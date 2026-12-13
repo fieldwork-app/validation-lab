@@ -1,0 +1,1249 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "road-times-001",
+  "exportedAt": "2026-12-13T22:22:21.471Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.229.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:measure_distance",
+    "release": "0.13.0",
+    "label": "Measure distance: time along the streets, each road at its speed",
+    "implementation": "vendor/street-engine.wasm (Graphways bf2184f as patched: graph.rs way_speed, clean_maxspeed and signal_direction, filters.rs way_passes_road_filter); src/street-engine.ts#networkFromBuffers; src/street-routes.ts#nearestAlongStreets",
+    "computation": {
+      "files": [
+        "src/street-engine.ts",
+        "src/street-routes.ts"
+      ],
+      "sha256": "2ac71a2f4c78feb6a629e0fd34ff69765805714ac11373b9a76656e01c0f2822"
+    }
+  },
+  "declaredParameters": {
+    "network": "driving",
+    "classSpeedsKmh": {
+      "motorway": 110,
+      "motorway_link": 60,
+      "trunk": 90,
+      "trunk_link": 45,
+      "primary": 65,
+      "primary_link": 45,
+      "secondary": 55,
+      "secondary_link": 40,
+      "tertiary": 45,
+      "tertiary_link": 35,
+      "unclassified": 45,
+      "residential": 30,
+      "living_street": 10,
+      "service": 20,
+      "track": 20,
+      "road": 50
+    },
+    "otherRoadKmh": 50,
+    "notDriven": [
+      "service",
+      "track"
+    ],
+    "trafficSignalS": 2,
+    "semantics": "A driving network keeps a way unless its highway, access-free tags or service exclude it (Graphways filters.rs, Drive). A way is timed at the speed posted on it where its maxspeed starts with a number above 0 (mph if the value says so, times 1.60934), and otherwise at its class speed, or the other-road speed for a class not listed. A segment entering a node tagged highway=traffic_signals gains 2 s (only along the way, or only against it, by traffic_signals:direction). Each segment's length is the engine's haversine on a 6,371,000 m sphere, scaled to the WGS84 geodesic between its ends, and its driving seconds are scaled by the same ratio; the 2 s at a signal are not. D2 is the shortest route by length between the junctions the points join, and d2_minutes the sum of its segments' seconds over 60.",
+    "town": "Each node: OSM id, longitude, latitude, its tags. Each way: id, the probe it is, tags, node ids."
+  },
+  "source": "A town made up for this check, written in this builder as a .osm.pbf for the street engine and as OSM XML for OSMnx.",
+  "input": {
+    "nodes": [
+      {
+        "id": 1,
+        "lon": 30.23976,
+        "lat": 1.54976,
+        "tags": {}
+      },
+      {
+        "id": 2,
+        "lon": 30.24212,
+        "lat": 1.54976,
+        "tags": {}
+      },
+      {
+        "id": 3,
+        "lon": 30.24388,
+        "lat": 1.54976,
+        "tags": {
+          "highway": "traffic_signals"
+        }
+      },
+      {
+        "id": 4,
+        "lon": 30.24624,
+        "lat": 1.54976,
+        "tags": {}
+      },
+      {
+        "id": 5,
+        "lon": 30.248,
+        "lat": 1.54976,
+        "tags": {}
+      },
+      {
+        "id": 6,
+        "lon": 30.24,
+        "lat": 1.55212,
+        "tags": {}
+      },
+      {
+        "id": 7,
+        "lon": 30.24176,
+        "lat": 1.55212,
+        "tags": {}
+      },
+      {
+        "id": 8,
+        "lon": 30.24412,
+        "lat": 1.55212,
+        "tags": {}
+      },
+      {
+        "id": 9,
+        "lon": 30.24588,
+        "lat": 1.55212,
+        "tags": {
+          "highway": "traffic_signals",
+          "traffic_signals:direction": "forward"
+        }
+      },
+      {
+        "id": 10,
+        "lon": 30.24824,
+        "lat": 1.55212,
+        "tags": {}
+      },
+      {
+        "id": 11,
+        "lon": 30.24024,
+        "lat": 1.55388,
+        "tags": {}
+      },
+      {
+        "id": 12,
+        "lon": 30.242,
+        "lat": 1.55388,
+        "tags": {}
+      },
+      {
+        "id": 13,
+        "lon": 30.24376,
+        "lat": 1.55388,
+        "tags": {}
+      },
+      {
+        "id": 14,
+        "lon": 30.24612,
+        "lat": 1.55388,
+        "tags": {}
+      },
+      {
+        "id": 15,
+        "lon": 30.24788,
+        "lat": 1.55388,
+        "tags": {}
+      },
+      {
+        "id": 16,
+        "lon": 30.23988,
+        "lat": 1.55624,
+        "tags": {}
+      },
+      {
+        "id": 17,
+        "lon": 30.24224,
+        "lat": 1.55624,
+        "tags": {}
+      },
+      {
+        "id": 18,
+        "lon": 30.244,
+        "lat": 1.55624,
+        "tags": {}
+      },
+      {
+        "id": 19,
+        "lon": 30.24576,
+        "lat": 1.55624,
+        "tags": {}
+      },
+      {
+        "id": 20,
+        "lon": 30.24812,
+        "lat": 1.55624,
+        "tags": {}
+      },
+      {
+        "id": 21,
+        "lon": 30.24012,
+        "lat": 1.558,
+        "tags": {}
+      },
+      {
+        "id": 22,
+        "lon": 30.24188,
+        "lat": 1.558,
+        "tags": {}
+      },
+      {
+        "id": 23,
+        "lon": 30.24424,
+        "lat": 1.558,
+        "tags": {}
+      },
+      {
+        "id": 24,
+        "lon": 30.246,
+        "lat": 1.558,
+        "tags": {}
+      },
+      {
+        "id": 25,
+        "lon": 30.24776,
+        "lat": 1.558,
+        "tags": {}
+      }
+    ],
+    "ways": [
+      {
+        "id": 1000,
+        "name": "A class speed, nothing posted",
+        "tags": {
+          "highway": "residential"
+        },
+        "refs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 1001,
+        "name": "Posted in km/h",
+        "tags": {
+          "highway": "primary",
+          "maxspeed": "50"
+        },
+        "refs": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": 1002,
+        "name": "Posted in mph",
+        "tags": {
+          "highway": "secondary",
+          "maxspeed": "30 mph"
+        },
+        "refs": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 1003,
+        "name": "Two values with a semicolon",
+        "tags": {
+          "highway": "tertiary",
+          "maxspeed": "50;70"
+        },
+        "refs": [
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "id": 1004,
+        "name": "Two lanes with a bar",
+        "tags": {
+          "highway": "trunk",
+          "maxspeed": "60|80"
+        },
+        "refs": [
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "id": 1005,
+        "name": "An implicit limit by country",
+        "tags": {
+          "highway": "unclassified",
+          "maxspeed": "RU:urban"
+        },
+        "refs": [
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "id": 1006,
+        "name": "No limit",
+        "tags": {
+          "highway": "primary",
+          "maxspeed": "none"
+        },
+        "refs": [
+          18,
+          19,
+          20
+        ]
+      },
+      {
+        "id": 1007,
+        "name": "At walking pace",
+        "tags": {
+          "highway": "residential",
+          "maxspeed": "walk"
+        },
+        "refs": [
+          21,
+          22,
+          23
+        ]
+      },
+      {
+        "id": 1008,
+        "name": "A road of unknown class",
+        "tags": {
+          "highway": "road"
+        },
+        "refs": [
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "id": 1009,
+        "name": "A class the speed table does not list",
+        "tags": {
+          "highway": "busway"
+        },
+        "refs": [
+          1,
+          6,
+          11
+        ]
+      },
+      {
+        "id": 1010,
+        "name": "A driveway",
+        "tags": {
+          "highway": "service",
+          "service": "driveway"
+        },
+        "refs": [
+          11,
+          16,
+          21
+        ]
+      },
+      {
+        "id": 1011,
+        "name": "Private access",
+        "tags": {
+          "highway": "residential",
+          "access": "private"
+        },
+        "refs": [
+          2,
+          7,
+          12
+        ]
+      },
+      {
+        "id": 1012,
+        "name": "A rest area",
+        "tags": {
+          "highway": "rest_area"
+        },
+        "refs": [
+          12,
+          17,
+          22
+        ]
+      },
+      {
+        "id": 1013,
+        "name": "One way, forward",
+        "tags": {
+          "highway": "primary",
+          "oneway": "yes"
+        },
+        "refs": [
+          3,
+          8,
+          13
+        ]
+      },
+      {
+        "id": 1014,
+        "name": "One way, against the drawing",
+        "tags": {
+          "highway": "secondary",
+          "oneway": "-1"
+        },
+        "refs": [
+          13,
+          18,
+          23
+        ]
+      },
+      {
+        "id": 1015,
+        "name": "One way at some hours",
+        "tags": {
+          "highway": "residential",
+          "oneway": "reversible"
+        },
+        "refs": [
+          4,
+          9,
+          14
+        ]
+      },
+      {
+        "id": 1016,
+        "name": "A roundabout",
+        "tags": {
+          "highway": "residential",
+          "junction": "roundabout"
+        },
+        "refs": [
+          14,
+          19,
+          24
+        ]
+      },
+      {
+        "id": 1017,
+        "name": "A decimal comma",
+        "tags": {
+          "highway": "tertiary",
+          "maxspeed": "40,5"
+        },
+        "refs": [
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "id": 1018,
+        "name": "A living street",
+        "tags": {
+          "highway": "living_street"
+        },
+        "refs": [
+          15,
+          20,
+          25
+        ]
+      },
+      {
+        "id": 1019,
+        "name": "Posted with its unit",
+        "tags": {
+          "highway": "motorway_link",
+          "maxspeed": "50 km/h"
+        },
+        "refs": [1,7]
+      },
+      {
+        "id": 1020,
+        "name": "No motor vehicles",
+        "tags": {
+          "highway": "residential",
+          "motor_vehicle": "no"
+        },
+        "refs": [7,13]
+      },
+      {
+        "id": 1021,
+        "name": "A service area",
+        "tags": {
+          "highway": "services"
+        },
+        "refs": [13,19]
+      },
+      {
+        "id": 1022,
+        "name": "Posted as zero",
+        "tags": {
+          "highway": "residential",
+          "maxspeed": "0"
+        },
+        "refs": [19,25]
+      }
+    ],
+    "osmXml": "road-times-001.osm"
+  },
+  "output": {
+    "segments": [
+      {
+        "from": 1,
+        "to": 2,
+        "way": "A class speed, nothing posted",
+        "lengthM": 262.6185441129916,
+        "driveS": 31.514225293558983,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "way": "A class speed, nothing posted",
+        "lengthM": 262.6185441129916,
+        "driveS": 31.514225293558983,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "way": "A class speed, nothing posted",
+        "lengthM": 195.85111764304196,
+        "driveS": 25.502134117165035,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 3,
+        "to": 2,
+        "way": "A class speed, nothing posted",
+        "lengthM": 195.85111764304196,
+        "driveS": 23.502134117165035,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "way": "A class speed, nothing posted",
+        "lengthM": 262.6185441125962,
+        "driveS": 31.514225293511544,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 4,
+        "to": 3,
+        "way": "A class speed, nothing posted",
+        "lengthM": 262.6185441125962,
+        "driveS": 33.514225293511544,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "way": "A class speed, nothing posted",
+        "lengthM": 195.85111764343725,
+        "driveS": 23.502134117212467,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "way": "A class speed, nothing posted",
+        "lengthM": 195.85111764343725,
+        "driveS": 23.502134117212467,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "way": "Posted in km/h",
+        "lengthM": 195.85090068394138,
+        "driveS": 14.101264849243778,
+        "postedM": 195.85090068394138,
+        "roadClass": "primary"
+      },
+      {
+        "from": 7,
+        "to": 6,
+        "way": "Posted in km/h",
+        "lengthM": 195.85090068394138,
+        "driveS": 14.101264849243778,
+        "postedM": 195.85090068394138,
+        "roadClass": "primary"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "way": "Posted in km/h",
+        "lengthM": 262.6182531896359,
+        "driveS": 18.908514229653786,
+        "postedM": 262.6182531896359,
+        "roadClass": "primary"
+      },
+      {
+        "from": 8,
+        "to": 7,
+        "way": "Posted in km/h",
+        "lengthM": 262.6182531896359,
+        "driveS": 18.908514229653786,
+        "postedM": 262.6182531896359,
+        "roadClass": "primary"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "way": "Posted in mph",
+        "lengthM": 195.85090068394138,
+        "driveS": 16.60356921599722,
+        "postedM": 195.85090068394138,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 9,
+        "to": 8,
+        "way": "Posted in mph",
+        "lengthM": 195.85090068394138,
+        "driveS": 14.603569215997219,
+        "postedM": 195.85090068394138,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "way": "Posted in mph",
+        "lengthM": 262.6182531896359,
+        "driveS": 19.582058721436308,
+        "postedM": 262.6182531896359,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 10,
+        "to": 9,
+        "way": "Posted in mph",
+        "lengthM": 262.6182531896359,
+        "driveS": 19.582058721436308,
+        "postedM": 262.6182531896359,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "way": "Two values with a semicolon",
+        "lengthM": 195.85073866838587,
+        "driveS": 14.101253184123784,
+        "postedM": 195.8507386683859,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "way": "Two values with a semicolon",
+        "lengthM": 195.85073866838587,
+        "driveS": 14.101253184123784,
+        "postedM": 195.8507386683859,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "way": "Two values with a semicolon",
+        "lengthM": 195.85073866878122,
+        "driveS": 14.101253184152249,
+        "postedM": 195.85073866878122,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 13,
+        "to": 12,
+        "way": "Two values with a semicolon",
+        "lengthM": 195.85073866878122,
+        "driveS": 14.101253184152249,
+        "postedM": 195.85073866878122,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "way": "Two lanes with a bar",
+        "lengthM": 262.6180359420348,
+        "driveS": 15.757082156522085,
+        "postedM": 262.6180359420348,
+        "roadClass": "trunk"
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "way": "Two lanes with a bar",
+        "lengthM": 262.6180359420348,
+        "driveS": 15.757082156522085,
+        "postedM": 262.6180359420348,
+        "roadClass": "trunk"
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "way": "Two lanes with a bar",
+        "lengthM": 195.85073866878122,
+        "driveS": 11.751044320126873,
+        "postedM": 195.85073866878122,
+        "roadClass": "trunk"
+      },
+      {
+        "from": 15,
+        "to": 14,
+        "way": "Two lanes with a bar",
+        "lengthM": 195.85073866878122,
+        "driveS": 11.751044320126873,
+        "postedM": 195.85073866878122,
+        "roadClass": "trunk"
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "way": "An implicit limit by country",
+        "lengthM": 262.6177442464291,
+        "driveS": 21.009419539714326,
+        "postedM": 0,
+        "roadClass": "unclassified"
+      },
+      {
+        "from": 17,
+        "to": 16,
+        "way": "An implicit limit by country",
+        "lengthM": 262.6177442464291,
+        "driveS": 21.009419539714326,
+        "postedM": 0,
+        "roadClass": "unclassified"
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "way": "An implicit limit by country",
+        "lengthM": 195.85052113307538,
+        "driveS": 15.66804169064603,
+        "postedM": 0,
+        "roadClass": "unclassified"
+      },
+      {
+        "from": 18,
+        "to": 17,
+        "way": "An implicit limit by country",
+        "lengthM": 195.85052113307538,
+        "driveS": 15.66804169064603,
+        "postedM": 0,
+        "roadClass": "unclassified"
+      },
+      {
+        "from": 18,
+        "to": 19,
+        "way": "No limit",
+        "lengthM": 195.85052113268,
+        "driveS": 10.847105785809969,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 19,
+        "to": 18,
+        "way": "No limit",
+        "lengthM": 195.85052113268,
+        "driveS": 10.847105785809969,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 19,
+        "to": 20,
+        "way": "No limit",
+        "lengthM": 262.6177442464291,
+        "driveS": 14.544982758263767,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 20,
+        "to": 19,
+        "way": "No limit",
+        "lengthM": 262.6177442464291,
+        "driveS": 14.544982758263767,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "way": "At walking pace",
+        "lengthM": 195.85035868819972,
+        "driveS": 23.502043042583963,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 22,
+        "to": 21,
+        "way": "At walking pace",
+        "lengthM": 195.85035868819972,
+        "driveS": 23.502043042583963,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "way": "At walking pace",
+        "lengthM": 262.6175264226186,
+        "driveS": 31.51410317071423,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 23,
+        "to": 22,
+        "way": "At walking pace",
+        "lengthM": 262.6175264226186,
+        "driveS": 31.51410317071423,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "way": "A road of unknown class",
+        "lengthM": 195.85035868819972,
+        "driveS": 14.10122582555038,
+        "postedM": 0,
+        "roadClass": "road"
+      },
+      {
+        "from": 24,
+        "to": 23,
+        "way": "A road of unknown class",
+        "lengthM": 195.85035868819972,
+        "driveS": 14.10122582555038,
+        "postedM": 0,
+        "roadClass": "road"
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "way": "A road of unknown class",
+        "lengthM": 195.85035868819972,
+        "driveS": 14.10122582555038,
+        "postedM": 0,
+        "roadClass": "road"
+      },
+      {
+        "from": 25,
+        "to": 24,
+        "way": "A road of unknown class",
+        "lengthM": 195.85035868819972,
+        "driveS": 14.10122582555038,
+        "postedM": 0,
+        "roadClass": "road"
+      },
+      {
+        "from": 1,
+        "to": 6,
+        "way": "A class the speed table does not list",
+        "lengthM": 262.32027603026194,
+        "driveS": 18.887059874178856,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "way": "A class the speed table does not list",
+        "lengthM": 262.32027603026194,
+        "driveS": 18.887059874178856,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 6,
+        "to": 11,
+        "way": "A class the speed table does not list",
+        "lengthM": 196.43613018835345,
+        "driveS": 14.143401373561447,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 11,
+        "to": 6,
+        "way": "A class the speed table does not list",
+        "lengthM": 196.43613018835345,
+        "driveS": 14.143401373561447,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 2,
+        "to": 7,
+        "way": "Private access",
+        "lengthM": 264.0142118838334,
+        "driveS": 31.681705426060006,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "way": "Private access",
+        "lengthM": 264.0142118838334,
+        "driveS": 31.681705426060006,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 7,
+        "to": 12,
+        "way": "Private access",
+        "lengthM": 196.43613018826508,
+        "driveS": 23.572335622591808,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 12,
+        "to": 7,
+        "way": "Private access",
+        "lengthM": 196.43613018826508,
+        "driveS": 23.572335622591808,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 12,
+        "to": 17,
+        "way": "A rest area",
+        "lengthM": 262.32028092153877,
+        "driveS": 18.88706022635079,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 17,
+        "to": 12,
+        "way": "A rest area",
+        "lengthM": 262.32028092153877,
+        "driveS": 18.88706022635079,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 17,
+        "to": 22,
+        "way": "A rest area",
+        "lengthM": 198.69253917006094,
+        "driveS": 14.305862820244387,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 22,
+        "to": 17,
+        "way": "A rest area",
+        "lengthM": 198.69253917006094,
+        "driveS": 14.305862820244387,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 3,
+        "to": 8,
+        "way": "One way, forward",
+        "lengthM": 262.32027603026194,
+        "driveS": 14.528507595522202,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 8,
+        "to": 13,
+        "way": "One way, forward",
+        "lengthM": 198.69254736423028,
+        "driveS": 11.00451031555737,
+        "postedM": 0,
+        "roadClass": "primary"
+      },
+      {
+        "from": 18,
+        "to": 13,
+        "way": "One way, against the drawing",
+        "lengthM": 262.32028092153877,
+        "driveS": 17.17005475122799,
+        "postedM": 0,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 23,
+        "to": 18,
+        "way": "One way, against the drawing",
+        "lengthM": 196.43613070086846,
+        "driveS": 12.857637645875029,
+        "postedM": 0,
+        "roadClass": "secondary"
+      },
+      {
+        "from": 4,
+        "to": 9,
+        "way": "One way at some hours",
+        "lengthM": 264.01421188376713,
+        "driveS": 33.68170542605205,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 9,
+        "to": 4,
+        "way": "One way at some hours",
+        "lengthM": 264.01421188376713,
+        "driveS": 31.68170542605205,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 9,
+        "to": 14,
+        "way": "One way at some hours",
+        "lengthM": 196.43613018826508,
+        "driveS": 23.572335622591808,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 14,
+        "to": 9,
+        "way": "One way at some hours",
+        "lengthM": 196.43613018826508,
+        "driveS": 23.572335622591808,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 14,
+        "to": 19,
+        "way": "A roundabout",
+        "lengthM": 264.0142102041941,
+        "driveS": 31.681705224503293,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 19,
+        "to": 24,
+        "way": "A roundabout",
+        "lengthM": 196.4361307009346,
+        "driveS": 23.572335684112147,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 5,
+        "to": 10,
+        "way": "A decimal comma",
+        "lengthM": 262.32027603026194,
+        "driveS": 23.60882484272357,
+        "postedM": 262.32027603026194,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 10,
+        "to": 5,
+        "way": "A decimal comma",
+        "lengthM": 262.32027603026194,
+        "driveS": 23.60882484272357,
+        "postedM": 262.32027603026194,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 10,
+        "to": 15,
+        "way": "A decimal comma",
+        "lengthM": 198.69254736423028,
+        "driveS": 17.882329262780726,
+        "postedM": 198.69254736423028,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 15,
+        "to": 10,
+        "way": "A decimal comma",
+        "lengthM": 198.69254736423028,
+        "driveS": 17.882329262780726,
+        "postedM": 198.69254736423028,
+        "roadClass": "tertiary"
+      },
+      {
+        "from": 15,
+        "to": 20,
+        "way": "A living street",
+        "lengthM": 262.3202809214726,
+        "driveS": 94.43530113173014,
+        "postedM": 0,
+        "roadClass": "living_street"
+      },
+      {
+        "from": 20,
+        "to": 15,
+        "way": "A living street",
+        "lengthM": 262.3202809214726,
+        "driveS": 94.43530113173014,
+        "postedM": 0,
+        "roadClass": "living_street"
+      },
+      {
+        "from": 20,
+        "to": 25,
+        "way": "A living street",
+        "lengthM": 198.69253916999486,
+        "driveS": 71.52931410119814,
+        "postedM": 0,
+        "roadClass": "living_street"
+      },
+      {
+        "from": 25,
+        "to": 20,
+        "way": "A living street",
+        "lengthM": 198.69253916999486,
+        "driveS": 71.52931410119814,
+        "postedM": 0,
+        "roadClass": "living_street"
+      },
+      {
+        "from": 1,
+        "to": 7,
+        "way": "Posted with its unit",
+        "lengthM": 342.973342271867,
+        "driveS": 24.694080643574424,
+        "postedM": 342.973342271867,
+        "roadClass": "motorway_link"
+      },
+      {
+        "from": 7,
+        "to": 1,
+        "way": "Posted with its unit",
+        "lengthM": 342.973342271867,
+        "driveS": 24.694080643574424,
+        "postedM": 342.973342271867,
+        "roadClass": "motorway_link"
+      },
+      {
+        "from": 13,
+        "to": 19,
+        "way": "A service area",
+        "lengthM": 342.97307037358115,
+        "driveS": 24.69406106689784,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 19,
+        "to": 13,
+        "way": "A service area",
+        "lengthM": 342.97307037358115,
+        "driveS": 24.69406106689784,
+        "postedM": 0,
+        "roadClass": null
+      },
+      {
+        "from": 19,
+        "to": 25,
+        "way": "Posted as zero",
+        "lengthM": 295.6444755816667,
+        "driveS": 35.4773370698,
+        "postedM": 0,
+        "roadClass": "residential"
+      },
+      {
+        "from": 25,
+        "to": 19,
+        "way": "Posted as zero",
+        "lengthM": 295.6444755816667,
+        "driveS": 35.4773370698,
+        "postedM": 0,
+        "roadClass": "residential"
+      }
+    ],
+    "journeys": [
+      {
+        "name": "From the north-west corner to the south-east",
+        "from": 1,
+        "to": 25,
+        "d1": 0,
+        "d2": 1373.8777570841612,
+        "d3": 3.953410501756971e-10,
+        "d2Minutes": 2.0423177931169385,
+        "d2AtPostedSpeed": 538.8240809406482,
+        "reason": null,
+        "path": [
+          1,
+          7,
+          12,
+          13,
+          19,
+          25
+        ]
+      },
+      {
+        "name": "Across the signals, west to east",
+        "from": 1,
+        "to": 5,
+        "d1": 0,
+        "d2": 721.0882058686298,
+        "d3": 195.85111764343725,
+        "d2Minutes": 1.4755097450705927,
+        "d2AtPostedSpeed": 0,
+        "reason": null,
+        "path": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Up the one-way streets",
+        "from": 23,
+        "to": 4,
+        "d1": 0,
+        "d2": 1181.8247896364742,
+        "d3": 0,
+        "d2Minutes": 1.683980260037816,
+        "d2AtPostedSpeed": 262.6180359420348,
+        "reason": null,
+        "path": [
+          23,
+          18,
+          13,
+          14,
+          9,
+          4
+        ]
+      }
+    ]
+  },
+  "assets": {
+    "road-times-001.osm": {
+      "sha256": "fb9b13ffc58d789f05787cd199fe9e5c53f71e4553b9a24ff8a3c5a4724e6e5d",
+      "bytes": 4726
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "88686b08947f00fb38b2d69ad85668cc94e459d2e840f84b232c3179847e01d7"
+  }
+}

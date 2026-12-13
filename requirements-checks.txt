@@ -40,3 +40,7 @@ scikit-image==0.26.0
 
 # Check 67: DuckDB runs each query Query tables with SQL ran in SQLite, on the same rows, as an engine by other authors.
 duckdb==2.0.1
+
+# The travel-time check: OSMnx's edge speeds and travel times (add_edge_speeds, add_edge_travel_times), by other
+# authors than Fieldwork's Measure distance, on the same street network. Installing it changed none of the pins above.
+osmnx==2.2.0

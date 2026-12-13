@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="Fieldwork validation fixture road-times-001">
+  <node id="1" lat="1.54976" lon="30.23976"/>
+  <node id="2" lat="1.54976" lon="30.24212"/>
+  <node id="3" lat="1.54976" lon="30.24388">
+    <tag k="highway" v="traffic_signals"/>
+  </node>
+  <node id="4" lat="1.54976" lon="30.24624"/>
+  <node id="5" lat="1.54976" lon="30.248"/>
+  <node id="6" lat="1.55212" lon="30.24"/>
+  <node id="7" lat="1.55212" lon="30.24176"/>
+  <node id="8" lat="1.55212" lon="30.24412"/>
+  <node id="9" lat="1.55212" lon="30.24588">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals:direction" v="forward"/>
+  </node>
+  <node id="10" lat="1.55212" lon="30.24824"/>
+  <node id="11" lat="1.55388" lon="30.24024"/>
+  <node id="12" lat="1.55388" lon="30.242"/>
+  <node id="13" lat="1.55388" lon="30.24376"/>
+  <node id="14" lat="1.55388" lon="30.24612"/>
+  <node id="15" lat="1.55388" lon="30.24788"/>
+  <node id="16" lat="1.55624" lon="30.23988"/>
+  <node id="17" lat="1.55624" lon="30.24224"/>
+  <node id="18" lat="1.55624" lon="30.244"/>
+  <node id="19" lat="1.55624" lon="30.24576"/>
+  <node id="20" lat="1.55624" lon="30.24812"/>
+  <node id="21" lat="1.558" lon="30.24012"/>
+  <node id="22" lat="1.558" lon="30.24188"/>
+  <node id="23" lat="1.558" lon="30.24424"/>
+  <node id="24" lat="1.558" lon="30.246"/>
+  <node id="25" lat="1.558" lon="30.24776"/>
+  <way id="1000">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <nd ref="5"/>
+    <tag k="highway" v="residential"/>
+  </way>
+  <way id="1001">
+    <nd ref="6"/>
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="primary"/>
+    <tag k="maxspeed" v="50"/>
+  </way>
+  <way id="1002">
+    <nd ref="8"/>
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="30 mph"/>
+  </way>
+  <way id="1003">
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <nd ref="13"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="maxspeed" v="50;70"/>
+  </way>
+  <way id="1004">
+    <nd ref="13"/>
+    <nd ref="14"/>
+    <nd ref="15"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="maxspeed" v="60|80"/>
+  </way>
+  <way id="1005">
+    <nd ref="16"/>
+    <nd ref="17"/>
+    <nd ref="18"/>
+    <tag k="highway" v="unclassified"/>
+    <tag k="maxspeed" v="RU:urban"/>
+  </way>
+  <way id="1006">
+    <nd ref="18"/>
+    <nd ref="19"/>
+    <nd ref="20"/>
+    <tag k="highway" v="primary"/>
+    <tag k="maxspeed" v="none"/>
+  </way>
+  <way id="1007">
+    <nd ref="21"/>
+    <nd ref="22"/>
+    <nd ref="23"/>
+    <tag k="highway" v="residential"/>
+    <tag k="maxspeed" v="walk"/>
+  </way>
+  <way id="1008">
+    <nd ref="23"/>
+    <nd ref="24"/>
+    <nd ref="25"/>
+    <tag k="highway" v="road"/>
+  </way>
+  <way id="1009">
+    <nd ref="1"/>
+    <nd ref="6"/>
+    <nd ref="11"/>
+    <tag k="highway" v="busway"/>
+  </way>
+  <way id="1010">
+    <nd ref="11"/>
+    <nd ref="16"/>
+    <nd ref="21"/>
+    <tag k="highway" v="service"/>
+    <tag k="service" v="driveway"/>
+  </way>
+  <way id="1011">
+    <nd ref="2"/>
+    <nd ref="7"/>
+    <nd ref="12"/>
+    <tag k="highway" v="residential"/>
+    <tag k="access" v="private"/>
+  </way>
+  <way id="1012">
+    <nd ref="12"/>
+    <nd ref="17"/>
+    <nd ref="22"/>
+    <tag k="highway" v="rest_area"/>
+  </way>
+  <way id="1013">
+    <nd ref="3"/>
+    <nd ref="8"/>
+    <nd ref="13"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="1014">
+    <nd ref="13"/>
+    <nd ref="18"/>
+    <nd ref="23"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="-1"/>
+  </way>
+  <way id="1015">
+    <nd ref="4"/>
+    <nd ref="9"/>
+    <nd ref="14"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="reversible"/>
+  </way>
+  <way id="1016">
+    <nd ref="14"/>
+    <nd ref="19"/>
+    <nd ref="24"/>
+    <tag k="highway" v="residential"/>
+    <tag k="junction" v="roundabout"/>
+  </way>
+  <way id="1017">
+    <nd ref="5"/>
+    <nd ref="10"/>
+    <nd ref="15"/>
+    <tag k="highway" v="tertiary"/>
+    <tag k="maxspeed" v="40,5"/>
+  </way>
+  <way id="1018">
+    <nd ref="15"/>
+    <nd ref="20"/>
+    <nd ref="25"/>
+    <tag k="highway" v="living_street"/>
+  </way>
+  <way id="1019">
+    <nd ref="1"/>
+    <nd ref="7"/>
+    <tag k="highway" v="motorway_link"/>
+    <tag k="maxspeed" v="50 km/h"/>
+  </way>
+  <way id="1020">
+    <nd ref="7"/>
+    <nd ref="13"/>
+    <tag k="highway" v="residential"/>
+    <tag k="motor_vehicle" v="no"/>
+  </way>
+  <way id="1021">
+    <nd ref="13"/>
+    <nd ref="19"/>
+    <tag k="highway" v="services"/>
+  </way>
+  <way id="1022">
+    <nd ref="19"/>
+    <nd ref="25"/>
+    <tag k="highway" v="residential"/>
+    <tag k="maxspeed" v="0"/>
+  </way>
+</osm>
