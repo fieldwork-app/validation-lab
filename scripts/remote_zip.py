@@ -6,7 +6,7 @@ seekable file object.
 """
 import io, sys, time, zipfile, urllib.error, urllib.request
 
-UA={'User-Agent':'fieldwork-validation-lab/0.1 (+https://github.com/digital-twin-ph)'}
+UA={'User-Agent':'fieldwork-validation-lab/0.1 (+https://github.com/fieldwork-app/validation-lab)'}
 
 def _fetch(url, headers, attempts=6):
     """Zenodo returns intermittent 504s; retry transient failures with backoff."""
