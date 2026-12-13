@@ -39,7 +39,7 @@ def bbox(lat, lon, radius_m):
 
 def fetch_page(key, extent, page):
     query = urllib.parse.urlencode({'api-key': key, 'extent': extent, 'page': page})
-    request = urllib.request.Request(f'{API}?{query}', headers={'User-Agent': 'fieldwork-validation-lab/0.1'})
+    request = urllib.request.Request(f'{API}?{query}', headers={'User-Agent': 'fieldwork-validation-lab/0.1 (+https://github.com/fieldwork-app/validation-lab)'})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
