@@ -1,0 +1,2445 @@
+{
+ "check": "69-road-times-osmnx",
+ "ranAt": "2026-12-13T22:22:23.088544+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "osmnx": "2.2.0",
+  "networkx": "3.6"
+ },
+ "fixture": {
+  "id": "road-times-001",
+  "sha256": "88686b08947f00fb38b2d69ad85668cc94e459d2e840f84b232c3179847e01d7",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.229.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:measure_distance",
+   "release": "0.13.0",
+   "label": "Measure distance: time along the streets, each road at its speed",
+   "implementation": "vendor/street-engine.wasm (Graphways bf2184f as patched: graph.rs way_speed, clean_maxspeed and signal_direction, filters.rs way_passes_road_filter); src/street-engine.ts#networkFromBuffers; src/street-routes.ts#nearestAlongStreets",
+   "computation": {
+    "files": [
+     "src/street-engine.ts",
+     "src/street-routes.ts"
+    ],
+    "sha256": "2ac71a2f4c78feb6a629e0fd34ff69765805714ac11373b9a76656e01c0f2822"
+   }
+  }
+ },
+ "criterion": {
+  "probes": "SAME probes: the same segments and directions, each speed within 1e-09 km/h",
+  "segments": "length within 1e-09 relative of the WGS84 geodesic; time within 1e-06 s of the length at OSMnx's speed plus the delay",
+  "signals": "a delay on exactly the segments entering a signal in its direction, within 0.01 s of 2 s",
+  "journeys": "the same path; D2 and its minutes within 1e-09 relative of the path's sums",
+  "DIFFERS": "recorded as findings about the two rules, not counted"
+ },
+ "probes": [
+  {
+   "probe": "A class speed, nothing posted",
+   "tags": {
+    "highway": "residential"
+   },
+   "expected": "SAME",
+   "rules": "Both use the class speed, 30.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "reference": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [
+      30.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "Posted in km/h",
+   "tags": {
+    "highway": "primary",
+    "maxspeed": "50"
+   },
+   "expected": "SAME",
+   "rules": "Both read 50.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       7
+      ]
+     ],
+     "reference": [
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       7
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [
+      50.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "Posted in mph",
+   "tags": {
+    "highway": "secondary",
+    "maxspeed": "30 mph"
+   },
+   "expected": "SAME",
+   "rules": "Both multiply 30 by 1.60934.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       9
+      ]
+     ],
+     "reference": [
+      [
+       8,
+       9
+      ],
+      [
+       9,
+       8
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       9
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      48.2802
+     ],
+     "reference": [
+      48.2802
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "No limit",
+   "tags": {
+    "highway": "primary",
+    "maxspeed": "none"
+   },
+   "expected": "SAME",
+   "rules": "Neither reads a number from 'none'; both take the class speed, 65.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       18,
+       19
+      ],
+      [
+       19,
+       18
+      ],
+      [
+       19,
+       20
+      ],
+      [
+       20,
+       19
+      ]
+     ],
+     "reference": [
+      [
+       18,
+       19
+      ],
+      [
+       19,
+       18
+      ],
+      [
+       19,
+       20
+      ],
+      [
+       20,
+       19
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      65.0
+     ],
+     "reference": [
+      65.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "At walking pace",
+   "tags": {
+    "highway": "residential",
+    "maxspeed": "walk"
+   },
+   "expected": "SAME",
+   "rules": "Neither reads a number from 'walk'; both take the class speed, 30.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       21,
+       22
+      ],
+      [
+       22,
+       21
+      ],
+      [
+       22,
+       23
+      ],
+      [
+       23,
+       22
+      ]
+     ],
+     "reference": [
+      [
+       21,
+       22
+      ],
+      [
+       22,
+       21
+      ],
+      [
+       22,
+       23
+      ],
+      [
+       23,
+       22
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [
+      30.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "A road of unknown class",
+   "tags": {
+    "highway": "road"
+   },
+   "expected": "SAME",
+   "rules": "Both have 50 for 'road'.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       23,
+       24
+      ],
+      [
+       24,
+       23
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       24
+      ]
+     ],
+     "reference": [
+      [
+       23,
+       24
+      ],
+      [
+       24,
+       23
+      ],
+      [
+       24,
+       25
+      ],
+      [
+       25,
+       24
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [
+      50.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "A class the speed table does not list",
+   "tags": {
+    "highway": "busway"
+   },
+   "expected": "SAME",
+   "rules": "Graphways' other-road speed is 50; OSMnx, with no tagged speed of that class, takes the fallback, given as 50.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       1,
+       6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       11
+      ],
+      [
+       11,
+       6
+      ]
+     ],
+     "reference": [
+      [
+       1,
+       6
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       11
+      ],
+      [
+       11,
+       6
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [
+      50.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "A driveway",
+   "tags": {
+    "highway": "service",
+    "service": "driveway"
+   },
+   "expected": "SAME",
+   "rules": "Both leave service roads out of a driving network.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "One way, forward",
+   "tags": {
+    "highway": "primary",
+    "oneway": "yes"
+   },
+   "expected": "SAME",
+   "rules": "Both drive it only along the way.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       3,
+       8
+      ],
+      [
+       8,
+       13
+      ]
+     ],
+     "reference": [
+      [
+       3,
+       8
+      ],
+      [
+       8,
+       13
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      65.0
+     ],
+     "reference": [
+      65.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "One way, against the drawing",
+   "tags": {
+    "highway": "secondary",
+    "oneway": "-1"
+   },
+   "expected": "SAME",
+   "rules": "Both drive it only against the way.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       18,
+       13
+      ],
+      [
+       23,
+       18
+      ]
+     ],
+     "reference": [
+      [
+       18,
+       13
+      ],
+      [
+       23,
+       18
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      55.0
+     ],
+     "reference": [
+      55.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "One way at some hours",
+   "tags": {
+    "highway": "residential",
+    "oneway": "reversible"
+   },
+   "expected": "SAME",
+   "rules": "Both drive a reversible way in both directions.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       4,
+       9
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       9,
+       14
+      ],
+      [
+       14,
+       9
+      ]
+     ],
+     "reference": [
+      [
+       4,
+       9
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       9,
+       14
+      ],
+      [
+       14,
+       9
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [
+      30.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "A roundabout",
+   "tags": {
+    "highway": "residential",
+    "junction": "roundabout"
+   },
+   "expected": "SAME",
+   "rules": "Both drive a roundabout only along the way.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       14,
+       19
+      ],
+      [
+       19,
+       24
+      ]
+     ],
+     "reference": [
+      [
+       14,
+       19
+      ],
+      [
+       19,
+       24
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [
+      30.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "A living street",
+   "tags": {
+    "highway": "living_street"
+   },
+   "expected": "SAME",
+   "rules": "Both have 10.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       15,
+       20
+      ],
+      [
+       20,
+       15
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       25,
+       20
+      ]
+     ],
+     "reference": [
+      [
+       15,
+       20
+      ],
+      [
+       20,
+       15
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       25,
+       20
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      10.0
+     ],
+     "reference": [
+      10.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "Posted with its unit",
+   "tags": {
+    "highway": "motorway_link",
+    "maxspeed": "50 km/h"
+   },
+   "expected": "SAME",
+   "rules": "Both read 50 from '50 km/h'.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       1,
+       7
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "reference": [
+      [
+       1,
+       7
+      ],
+      [
+       7,
+       1
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [
+      50.0
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "probe": "No motor vehicles",
+   "tags": {
+    "highway": "residential",
+    "motor_vehicle": "no"
+   },
+   "expected": "SAME",
+   "rules": "Both leave out motor_vehicle=no.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "ruleFindings": [
+  {
+   "probe": "Two values with a semicolon",
+   "tags": {
+    "highway": "tertiary",
+    "maxspeed": "50;70"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways reads the leading number, 50; OSMnx's pattern does not match '50;70', so it takes the class speed, 45.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       11,
+       12
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       12
+      ]
+     ],
+     "reference": [
+      [
+       11,
+       12
+      ],
+      [
+       12,
+       11
+      ],
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       12
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [
+      45.0
+     ],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "Two lanes with a bar",
+   "tags": {
+    "highway": "trunk",
+    "maxspeed": "60|80"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways reads the leading number, 60; OSMnx takes the mean of the lanes, 70.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       13,
+       14
+      ],
+      [
+       14,
+       13
+      ],
+      [
+       14,
+       15
+      ],
+      [
+       15,
+       14
+      ]
+     ],
+     "reference": [
+      [
+       13,
+       14
+      ],
+      [
+       14,
+       13
+      ],
+      [
+       14,
+       15
+      ],
+      [
+       15,
+       14
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      60.0
+     ],
+     "reference": [
+      70.0
+     ],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "An implicit limit by country",
+   "tags": {
+    "highway": "unclassified",
+    "maxspeed": "RU:urban"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways takes the class speed, 45; OSMnx reads 'RU:urban' from its table of implicit limits.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       16,
+       17
+      ],
+      [
+       17,
+       16
+      ],
+      [
+       17,
+       18
+      ],
+      [
+       18,
+       17
+      ]
+     ],
+     "reference": [
+      [
+       16,
+       17
+      ],
+      [
+       17,
+       16
+      ],
+      [
+       17,
+       18
+      ],
+      [
+       18,
+       17
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      45.0
+     ],
+     "reference": [
+      60.0
+     ],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "Private access",
+   "tags": {
+    "highway": "residential",
+    "access": "private"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways keeps access=private; OSMnx's drive filter leaves it out.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       2,
+       7
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       7,
+       12
+      ],
+      [
+       12,
+       7
+      ]
+     ],
+     "reference": [],
+     "agrees": false
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "A rest area",
+   "tags": {
+    "highway": "rest_area"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways keeps highway=rest_area; OSMnx's drive filter leaves it out.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       12,
+       17
+      ],
+      [
+       17,
+       12
+      ],
+      [
+       17,
+       22
+      ],
+      [
+       22,
+       17
+      ]
+     ],
+     "reference": [],
+     "agrees": false
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "A decimal comma",
+   "tags": {
+    "highway": "tertiary",
+    "maxspeed": "40,5"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways reads the leading number, 40; OSMnx reads the comma as a decimal point, 40.5.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       5,
+       10
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       15,
+       10
+      ]
+     ],
+     "reference": [
+      [
+       5,
+       10
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       15,
+       10
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      40.0
+     ],
+     "reference": [
+      40.5
+     ],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "A service area",
+   "tags": {
+    "highway": "services"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways keeps highway=services; OSMnx's drive filter leaves it out.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       13,
+       19
+      ],
+      [
+       19,
+       13
+      ]
+     ],
+     "reference": [],
+     "agrees": false
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      50.0
+     ],
+     "reference": [],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  },
+  {
+   "probe": "Posted as zero",
+   "tags": {
+    "highway": "residential",
+    "maxspeed": "0"
+   },
+   "expected": "DIFFERS",
+   "rules": "Graphways takes a posted 0 as nothing posted and uses the class speed, 30; OSMnx reads 0, so the road takes forever to drive.",
+   "figures": [
+    {
+     "what": "segments driven, from and to",
+     "fieldwork": [
+      [
+       19,
+       25
+      ],
+      [
+       25,
+       19
+      ]
+     ],
+     "reference": [
+      [
+       19,
+       25
+      ],
+      [
+       25,
+       19
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "speed, km an hour",
+     "fieldwork": [
+      30.0
+     ],
+     "reference": [
+      0.0
+     ],
+     "agrees": false
+    }
+   ],
+   "differs": true
+  }
+ ],
+ "segments": {
+  "count": 76,
+  "worstLengthRelative": 2.0190478381280324e-12,
+  "worstTimeS": 1.4210854715202004e-14,
+  "osmnxSphereNote": "OSMnx's own lengths are great circles on a 6,371,009 m sphere; recorded per segment, not compared.",
+  "rows": [
+   {
+    "from": 1,
+    "to": 2,
+    "way": "A class speed, nothing posted",
+    "lengthM": 262.6185441129916,
+    "geodesicM": 262.6185441125961,
+    "osmnxLengthM": 262.32440786453355,
+    "lengthAgrees": true,
+    "driveS": 31.514225293558983,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -7.105427357601002e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 2,
+    "to": 1,
+    "way": "A class speed, nothing posted",
+    "lengthM": 262.6185441129916,
+    "geodesicM": 262.6185441125961,
+    "osmnxLengthM": 262.32440786453355,
+    "lengthAgrees": true,
+    "driveS": 31.514225293558983,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -7.105427357601002e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "way": "A class speed, nothing posted",
+    "lengthM": 195.85111764304196,
+    "geodesicM": 195.85111764343722,
+    "osmnxLengthM": 195.63176179742425,
+    "lengthAgrees": true,
+    "driveS": 25.502134117165035,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": true,
+    "delayS": 2.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 3,
+    "to": 2,
+    "way": "A class speed, nothing posted",
+    "lengthM": 195.85111764304196,
+    "geodesicM": 195.85111764343722,
+    "osmnxLengthM": 195.63176179742425,
+    "lengthAgrees": true,
+    "driveS": 23.502134117165035,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 3,
+    "to": 4,
+    "way": "A class speed, nothing posted",
+    "lengthM": 262.6185441125962,
+    "geodesicM": 262.6185441125961,
+    "osmnxLengthM": 262.32440786453355,
+    "lengthAgrees": true,
+    "driveS": 31.514225293511544,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -7.105427357601002e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 4,
+    "to": 3,
+    "way": "A class speed, nothing posted",
+    "lengthM": 262.6185441125962,
+    "geodesicM": 262.6185441125961,
+    "osmnxLengthM": 262.32440786453355,
+    "lengthAgrees": true,
+    "driveS": 33.514225293511544,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": true,
+    "delayS": 1.999999999999993,
+    "timeAgrees": true
+   },
+   {
+    "from": 4,
+    "to": 5,
+    "way": "A class speed, nothing posted",
+    "lengthM": 195.85111764343725,
+    "geodesicM": 195.85111764343722,
+    "osmnxLengthM": 195.63176179742425,
+    "lengthAgrees": true,
+    "driveS": 23.502134117212467,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 5,
+    "to": 4,
+    "way": "A class speed, nothing posted",
+    "lengthM": 195.85111764343725,
+    "geodesicM": 195.85111764343722,
+    "osmnxLengthM": 195.63176179742425,
+    "lengthAgrees": true,
+    "driveS": 23.502134117212467,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 6,
+    "to": 7,
+    "way": "Posted in km/h",
+    "lengthM": 195.85090068394138,
+    "geodesicM": 195.8509006839413,
+    "osmnxLengthM": 195.63154362143646,
+    "lengthAgrees": true,
+    "driveS": 14.101264849243778,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 7,
+    "to": 6,
+    "way": "Posted in km/h",
+    "lengthM": 195.85090068394138,
+    "geodesicM": 195.8509006839413,
+    "osmnxLengthM": 195.63154362143646,
+    "lengthAgrees": true,
+    "driveS": 14.101264849243778,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 7,
+    "to": 8,
+    "way": "Posted in km/h",
+    "lengthM": 262.6182531896359,
+    "geodesicM": 262.6182531896357,
+    "osmnxLengthM": 262.3241153103681,
+    "lengthAgrees": true,
+    "driveS": 18.908514229653786,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 8,
+    "to": 7,
+    "way": "Posted in km/h",
+    "lengthM": 262.6182531896359,
+    "geodesicM": 262.6182531896357,
+    "osmnxLengthM": 262.3241153103681,
+    "lengthAgrees": true,
+    "driveS": 18.908514229653786,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "way": "Posted in mph",
+    "lengthM": 195.85090068394138,
+    "geodesicM": 195.8509006839413,
+    "osmnxLengthM": 195.63154362143646,
+    "lengthAgrees": true,
+    "driveS": 16.60356921599722,
+    "osmnxSpeedKph": 48.2802,
+    "signalExpected": true,
+    "delayS": 1.9999999999999982,
+    "timeAgrees": true
+   },
+   {
+    "from": 9,
+    "to": 8,
+    "way": "Posted in mph",
+    "lengthM": 195.85090068394138,
+    "geodesicM": 195.8509006839413,
+    "osmnxLengthM": 195.63154362143646,
+    "lengthAgrees": true,
+    "driveS": 14.603569215997219,
+    "osmnxSpeedKph": 48.2802,
+    "signalExpected": false,
+    "delayS": -1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "way": "Posted in mph",
+    "lengthM": 262.6182531896359,
+    "geodesicM": 262.6182531896357,
+    "osmnxLengthM": 262.3241153103681,
+    "lengthAgrees": true,
+    "driveS": 19.582058721436308,
+    "osmnxSpeedKph": 48.2802,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 10,
+    "to": 9,
+    "way": "Posted in mph",
+    "lengthM": 262.6182531896359,
+    "geodesicM": 262.6182531896357,
+    "osmnxLengthM": 262.3241153103681,
+    "lengthAgrees": true,
+    "driveS": 19.582058721436308,
+    "osmnxSpeedKph": 48.2802,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 11,
+    "to": 12,
+    "way": "Two values with a semicolon",
+    "lengthM": 195.85073866838587,
+    "geodesicM": 195.85073866878122,
+    "osmnxLengthM": 195.63138069786052,
+    "lengthAgrees": true,
+    "driveS": 14.101253184123784,
+    "osmnxSpeedKph": 45.0,
+    "signalExpected": false
+   },
+   {
+    "from": 12,
+    "to": 11,
+    "way": "Two values with a semicolon",
+    "lengthM": 195.85073866838587,
+    "geodesicM": 195.85073866878122,
+    "osmnxLengthM": 195.63138069786052,
+    "lengthAgrees": true,
+    "driveS": 14.101253184123784,
+    "osmnxSpeedKph": 45.0,
+    "signalExpected": false
+   },
+   {
+    "from": 12,
+    "to": 13,
+    "way": "Two values with a semicolon",
+    "lengthM": 195.85073866878122,
+    "geodesicM": 195.85073866878122,
+    "osmnxLengthM": 195.63138069786052,
+    "lengthAgrees": true,
+    "driveS": 14.101253184152249,
+    "osmnxSpeedKph": 45.0,
+    "signalExpected": false
+   },
+   {
+    "from": 13,
+    "to": 12,
+    "way": "Two values with a semicolon",
+    "lengthM": 195.85073866878122,
+    "geodesicM": 195.85073866878122,
+    "osmnxLengthM": 195.63138069786052,
+    "lengthAgrees": true,
+    "driveS": 14.101253184152249,
+    "osmnxSpeedKph": 45.0,
+    "signalExpected": false
+   },
+   {
+    "from": 13,
+    "to": 14,
+    "way": "Two lanes with a bar",
+    "lengthM": 262.6180359420348,
+    "geodesicM": 262.6180359420346,
+    "osmnxLengthM": 262.323896844664,
+    "lengthAgrees": true,
+    "driveS": 15.757082156522085,
+    "osmnxSpeedKph": 70.0,
+    "signalExpected": false
+   },
+   {
+    "from": 14,
+    "to": 13,
+    "way": "Two lanes with a bar",
+    "lengthM": 262.6180359420348,
+    "geodesicM": 262.6180359420346,
+    "osmnxLengthM": 262.323896844664,
+    "lengthAgrees": true,
+    "driveS": 15.757082156522085,
+    "osmnxSpeedKph": 70.0,
+    "signalExpected": false
+   },
+   {
+    "from": 14,
+    "to": 15,
+    "way": "Two lanes with a bar",
+    "lengthM": 195.85073866878122,
+    "geodesicM": 195.85073866838584,
+    "osmnxLengthM": 195.63138069746563,
+    "lengthAgrees": true,
+    "driveS": 11.751044320126873,
+    "osmnxSpeedKph": 70.0,
+    "signalExpected": false
+   },
+   {
+    "from": 15,
+    "to": 14,
+    "way": "Two lanes with a bar",
+    "lengthM": 195.85073866878122,
+    "geodesicM": 195.85073866838584,
+    "osmnxLengthM": 195.63138069746563,
+    "lengthAgrees": true,
+    "driveS": 11.751044320126873,
+    "osmnxSpeedKph": 70.0,
+    "signalExpected": false
+   },
+   {
+    "from": 16,
+    "to": 17,
+    "way": "An implicit limit by country",
+    "lengthM": 262.6177442464291,
+    "geodesicM": 262.6177442464289,
+    "osmnxLengthM": 262.32360351353253,
+    "lengthAgrees": true,
+    "driveS": 21.009419539714326,
+    "osmnxSpeedKph": 60.0,
+    "signalExpected": false
+   },
+   {
+    "from": 17,
+    "to": 16,
+    "way": "An implicit limit by country",
+    "lengthM": 262.6177442464291,
+    "geodesicM": 262.6177442464289,
+    "osmnxLengthM": 262.32360351353253,
+    "lengthAgrees": true,
+    "driveS": 21.009419539714326,
+    "osmnxSpeedKph": 60.0,
+    "signalExpected": false
+   },
+   {
+    "from": 17,
+    "to": 18,
+    "way": "An implicit limit by country",
+    "lengthM": 195.85052113307538,
+    "geodesicM": 195.85052113307535,
+    "osmnxLengthM": 195.6311619424405,
+    "lengthAgrees": true,
+    "driveS": 15.66804169064603,
+    "osmnxSpeedKph": 60.0,
+    "signalExpected": false
+   },
+   {
+    "from": 18,
+    "to": 17,
+    "way": "An implicit limit by country",
+    "lengthM": 195.85052113307538,
+    "geodesicM": 195.85052113307535,
+    "osmnxLengthM": 195.6311619424405,
+    "lengthAgrees": true,
+    "driveS": 15.66804169064603,
+    "osmnxSpeedKph": 60.0,
+    "signalExpected": false
+   },
+   {
+    "from": 18,
+    "to": 19,
+    "way": "No limit",
+    "lengthM": 195.85052113268,
+    "geodesicM": 195.85052113307535,
+    "osmnxLengthM": 195.6311619424405,
+    "lengthAgrees": true,
+    "driveS": 10.847105785809969,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 19,
+    "to": 18,
+    "way": "No limit",
+    "lengthM": 195.85052113268,
+    "geodesicM": 195.85052113307535,
+    "osmnxLengthM": 195.6311619424405,
+    "lengthAgrees": true,
+    "driveS": 10.847105785809969,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 19,
+    "to": 20,
+    "way": "No limit",
+    "lengthM": 262.6177442464291,
+    "geodesicM": 262.6177442464289,
+    "osmnxLengthM": 262.32360351353253,
+    "lengthAgrees": true,
+    "driveS": 14.544982758263767,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 20,
+    "to": 19,
+    "way": "No limit",
+    "lengthM": 262.6177442464291,
+    "geodesicM": 262.6177442464289,
+    "osmnxLengthM": 262.32360351353253,
+    "lengthAgrees": true,
+    "driveS": 14.544982758263767,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 21,
+    "to": 22,
+    "way": "At walking pace",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.8503586878043,
+    "osmnxLengthM": 195.63099858635115,
+    "lengthAgrees": true,
+    "driveS": 23.502043042583963,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 22,
+    "to": 21,
+    "way": "At walking pace",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.8503586878043,
+    "osmnxLengthM": 195.63099858635115,
+    "lengthAgrees": true,
+    "driveS": 23.502043042583963,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 22,
+    "to": 23,
+    "way": "At walking pace",
+    "lengthM": 262.6175264226186,
+    "geodesicM": 262.6175264230137,
+    "osmnxLengthM": 262.32338446879163,
+    "lengthAgrees": true,
+    "driveS": 31.51410317071423,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 23,
+    "to": 22,
+    "way": "At walking pace",
+    "lengthM": 262.6175264226186,
+    "geodesicM": 262.6175264230137,
+    "osmnxLengthM": 262.32338446879163,
+    "lengthAgrees": true,
+    "driveS": 31.51410317071423,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 23,
+    "to": 24,
+    "way": "A road of unknown class",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.8503586878043,
+    "osmnxLengthM": 195.63099858635115,
+    "lengthAgrees": true,
+    "driveS": 14.10122582555038,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 24,
+    "to": 23,
+    "way": "A road of unknown class",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.8503586878043,
+    "osmnxLengthM": 195.63099858635115,
+    "lengthAgrees": true,
+    "driveS": 14.10122582555038,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 24,
+    "to": 25,
+    "way": "A road of unknown class",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.85035868819963,
+    "osmnxLengthM": 195.63099858674605,
+    "lengthAgrees": true,
+    "driveS": 14.10122582555038,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 25,
+    "to": 24,
+    "way": "A road of unknown class",
+    "lengthM": 195.85035868819972,
+    "geodesicM": 195.85035868819963,
+    "osmnxLengthM": 195.63099858674605,
+    "lengthAgrees": true,
+    "driveS": 14.10122582555038,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 1,
+    "to": 6,
+    "way": "A class the speed table does not list",
+    "lengthM": 262.32027603026194,
+    "geodesicM": 262.3202760302162,
+    "osmnxLengthM": 263.7728752613447,
+    "lengthAgrees": true,
+    "driveS": 18.887059874178856,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 6,
+    "to": 1,
+    "way": "A class the speed table does not list",
+    "lengthM": 262.32027603026194,
+    "geodesicM": 262.3202760302162,
+    "osmnxLengthM": 263.7728752613447,
+    "lengthAgrees": true,
+    "driveS": 18.887059874178856,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 6,
+    "to": 11,
+    "way": "A class the speed table does not list",
+    "lengthM": 196.43613018835345,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 14.143401373561447,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 11,
+    "to": 6,
+    "way": "A class the speed table does not list",
+    "lengthM": 196.43613018835345,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 14.143401373561447,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": -1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 2,
+    "to": 7,
+    "way": "Private access",
+    "lengthM": 264.0142118838334,
+    "geodesicM": 264.0142118838202,
+    "osmnxLengthM": 265.4537823043793,
+    "lengthAgrees": true,
+    "driveS": 31.681705426060006,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false
+   },
+   {
+    "from": 7,
+    "to": 2,
+    "way": "Private access",
+    "lengthM": 264.0142118838334,
+    "geodesicM": 264.0142118838202,
+    "osmnxLengthM": 265.4537823043793,
+    "lengthAgrees": true,
+    "driveS": 31.681705426060006,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false
+   },
+   {
+    "from": 7,
+    "to": 12,
+    "way": "Private access",
+    "lengthM": 196.43613018826508,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 23.572335622591808,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false
+   },
+   {
+    "from": 12,
+    "to": 7,
+    "way": "Private access",
+    "lengthM": 196.43613018826508,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 23.572335622591808,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false
+   },
+   {
+    "from": 12,
+    "to": 17,
+    "way": "A rest area",
+    "lengthM": 262.32028092153877,
+    "geodesicM": 262.320280921522,
+    "osmnxLengthM": 263.7728700015065,
+    "lengthAgrees": true,
+    "driveS": 18.88706022635079,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 17,
+    "to": 12,
+    "way": "A rest area",
+    "lengthM": 262.32028092153877,
+    "geodesicM": 262.320280921522,
+    "osmnxLengthM": 263.7728700015065,
+    "lengthAgrees": true,
+    "driveS": 18.88706022635079,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 17,
+    "to": 22,
+    "way": "A rest area",
+    "lengthM": 198.69253917006094,
+    "geodesicM": 198.69253917008632,
+    "osmnxLengthM": 199.75243744085884,
+    "lengthAgrees": true,
+    "driveS": 14.305862820244387,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 22,
+    "to": 17,
+    "way": "A rest area",
+    "lengthM": 198.69253917006094,
+    "geodesicM": 198.69253917008632,
+    "osmnxLengthM": 199.75243744085884,
+    "lengthAgrees": true,
+    "driveS": 14.305862820244387,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 3,
+    "to": 8,
+    "way": "One way, forward",
+    "lengthM": 262.32027603026194,
+    "geodesicM": 262.3202760302162,
+    "osmnxLengthM": 263.7728752613447,
+    "lengthAgrees": true,
+    "driveS": 14.528507595522202,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 8,
+    "to": 13,
+    "way": "One way, forward",
+    "lengthM": 198.69254736423028,
+    "geodesicM": 198.69254736413376,
+    "osmnxLengthM": 199.75245308917735,
+    "lengthAgrees": true,
+    "driveS": 11.00451031555737,
+    "osmnxSpeedKph": 65.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 18,
+    "to": 13,
+    "way": "One way, against the drawing",
+    "lengthM": 262.32028092153877,
+    "geodesicM": 262.320280921522,
+    "osmnxLengthM": 263.7728700015065,
+    "lengthAgrees": true,
+    "driveS": 17.17005475122799,
+    "osmnxSpeedKph": 55.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 23,
+    "to": 18,
+    "way": "One way, against the drawing",
+    "lengthM": 196.43613070086846,
+    "geodesicM": 196.43613070093542,
+    "osmnxLengthM": 197.51319108782167,
+    "lengthAgrees": true,
+    "driveS": 12.857637645875029,
+    "osmnxSpeedKph": 55.0,
+    "signalExpected": false,
+    "delayS": 1.7763568394002505e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 4,
+    "to": 9,
+    "way": "One way at some hours",
+    "lengthM": 264.01421188376713,
+    "geodesicM": 264.0142118838202,
+    "osmnxLengthM": 265.4537823043793,
+    "lengthAgrees": true,
+    "driveS": 33.68170542605205,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": true,
+    "delayS": 1.9999999999999893,
+    "timeAgrees": true
+   },
+   {
+    "from": 9,
+    "to": 4,
+    "way": "One way at some hours",
+    "lengthM": 264.01421188376713,
+    "geodesicM": 264.0142118838202,
+    "osmnxLengthM": 265.4537823043793,
+    "lengthAgrees": true,
+    "driveS": 31.68170542605205,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -7.105427357601002e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 9,
+    "to": 14,
+    "way": "One way at some hours",
+    "lengthM": 196.43613018826508,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 23.572335622591808,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 14,
+    "to": 9,
+    "way": "One way at some hours",
+    "lengthM": 196.43613018826508,
+    "geodesicM": 196.4361301883452,
+    "osmnxLengthM": 197.51319812151368,
+    "lengthAgrees": true,
+    "driveS": 23.572335622591808,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 14,
+    "to": 19,
+    "way": "A roundabout",
+    "lengthM": 264.0142102041941,
+    "geodesicM": 264.0142102042226,
+    "osmnxLengthM": 265.45377054465513,
+    "lengthAgrees": true,
+    "driveS": 31.681705224503293,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 19,
+    "to": 24,
+    "way": "A roundabout",
+    "lengthM": 196.4361307009346,
+    "geodesicM": 196.43613070085706,
+    "osmnxLengthM": 197.51319108776835,
+    "lengthAgrees": true,
+    "driveS": 23.572335684112147,
+    "osmnxSpeedKph": 30.0,
+    "signalExpected": false,
+    "delayS": -3.552713678800501e-15,
+    "timeAgrees": true
+   },
+   {
+    "from": 5,
+    "to": 10,
+    "way": "A decimal comma",
+    "lengthM": 262.32027603026194,
+    "geodesicM": 262.3202760302162,
+    "osmnxLengthM": 263.7728752613447,
+    "lengthAgrees": true,
+    "driveS": 23.60882484272357,
+    "osmnxSpeedKph": 40.5,
+    "signalExpected": false
+   },
+   {
+    "from": 10,
+    "to": 5,
+    "way": "A decimal comma",
+    "lengthM": 262.32027603026194,
+    "geodesicM": 262.3202760302162,
+    "osmnxLengthM": 263.7728752613447,
+    "lengthAgrees": true,
+    "driveS": 23.60882484272357,
+    "osmnxSpeedKph": 40.5,
+    "signalExpected": false
+   },
+   {
+    "from": 10,
+    "to": 15,
+    "way": "A decimal comma",
+    "lengthM": 198.69254736423028,
+    "geodesicM": 198.69254736426302,
+    "osmnxLengthM": 199.75245308925648,
+    "lengthAgrees": true,
+    "driveS": 17.882329262780726,
+    "osmnxSpeedKph": 40.5,
+    "signalExpected": false
+   },
+   {
+    "from": 15,
+    "to": 10,
+    "way": "A decimal comma",
+    "lengthM": 198.69254736423028,
+    "geodesicM": 198.69254736426302,
+    "osmnxLengthM": 199.75245308925648,
+    "lengthAgrees": true,
+    "driveS": 17.882329262780726,
+    "osmnxSpeedKph": 40.5,
+    "signalExpected": false
+   },
+   {
+    "from": 15,
+    "to": 20,
+    "way": "A living street",
+    "lengthM": 262.3202809214726,
+    "geodesicM": 262.320280921551,
+    "osmnxLengthM": 263.77287000154644,
+    "lengthAgrees": true,
+    "driveS": 94.43530113173014,
+    "osmnxSpeedKph": 10.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 20,
+    "to": 15,
+    "way": "A living street",
+    "lengthM": 262.3202809214726,
+    "geodesicM": 262.320280921551,
+    "osmnxLengthM": 263.77287000154644,
+    "lengthAgrees": true,
+    "driveS": 94.43530113173014,
+    "osmnxSpeedKph": 10.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 20,
+    "to": 25,
+    "way": "A living street",
+    "lengthM": 198.69253916999486,
+    "geodesicM": 198.69253917008632,
+    "osmnxLengthM": 199.75243744085884,
+    "lengthAgrees": true,
+    "driveS": 71.52931410119814,
+    "osmnxSpeedKph": 10.0,
+    "signalExpected": false,
+    "delayS": -1.4210854715202004e-14,
+    "timeAgrees": true
+   },
+   {
+    "from": 25,
+    "to": 20,
+    "way": "A living street",
+    "lengthM": 198.69253916999486,
+    "geodesicM": 198.69253917008632,
+    "osmnxLengthM": 199.75243744085884,
+    "lengthAgrees": true,
+    "driveS": 71.52931410119814,
+    "osmnxSpeedKph": 10.0,
+    "signalExpected": false,
+    "delayS": -1.4210854715202004e-14,
+    "timeAgrees": true
+   },
+   {
+    "from": 1,
+    "to": 7,
+    "way": "Posted with its unit",
+    "lengthM": 342.973342271867,
+    "geodesicM": 342.97334227156483,
+    "osmnxLengthM": 343.92676766690505,
+    "lengthAgrees": true,
+    "driveS": 24.694080643574424,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 7,
+    "to": 1,
+    "way": "Posted with its unit",
+    "lengthM": 342.973342271867,
+    "geodesicM": 342.97334227156483,
+    "osmnxLengthM": 343.92676766690505,
+    "lengthAgrees": true,
+    "driveS": 24.694080643574424,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false,
+    "delayS": 0.0,
+    "timeAgrees": true
+   },
+   {
+    "from": 13,
+    "to": 19,
+    "way": "A service area",
+    "lengthM": 342.97307037358115,
+    "geodesicM": 342.97307037364436,
+    "osmnxLengthM": 343.9264875263331,
+    "lengthAgrees": true,
+    "driveS": 24.69406106689784,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 19,
+    "to": 13,
+    "way": "A service area",
+    "lengthM": 342.97307037358115,
+    "geodesicM": 342.97307037364436,
+    "osmnxLengthM": 343.9264875263331,
+    "lengthAgrees": true,
+    "driveS": 24.69406106689784,
+    "osmnxSpeedKph": 50.0,
+    "signalExpected": false
+   },
+   {
+    "from": 19,
+    "to": 25,
+    "way": "Posted as zero",
+    "lengthM": 295.6444755816667,
+    "geodesicM": 295.64447558139165,
+    "osmnxLengthM": 296.1767502369989,
+    "lengthAgrees": true,
+    "driveS": 35.4773370698,
+    "osmnxSpeedKph": 0.0,
+    "signalExpected": false
+   },
+   {
+    "from": 25,
+    "to": 19,
+    "way": "Posted as zero",
+    "lengthM": 295.6444755816667,
+    "geodesicM": 295.64447558139165,
+    "osmnxLengthM": 296.1767502369989,
+    "lengthAgrees": true,
+    "driveS": 35.4773370698,
+    "osmnxSpeedKph": 0.0,
+    "signalExpected": false
+   }
+  ]
+ },
+ "signals": {
+  "note": "OSMnx adds nothing at a traffic signal; Fieldwork's rule, 2 s each, is checked on its own segments: the seconds beyond the segment's length at OSMnx's speed.",
+  "segments": [
+   {
+    "from": 2,
+    "to": 3,
+    "delayS": 2.0
+   },
+   {
+    "from": 4,
+    "to": 3,
+    "delayS": 1.999999999999993
+   },
+   {
+    "from": 8,
+    "to": 9,
+    "delayS": 1.9999999999999982
+   },
+   {
+    "from": 4,
+    "to": 9,
+    "delayS": 1.9999999999999893
+   }
+  ],
+  "within": 0.01,
+  "agrees": true,
+  "noDelayElsewhere": true
+ },
+ "journeys": [
+  {
+   "name": "From the north-west corner to the south-east",
+   "joined": [
+    1,
+    25
+   ],
+   "fieldworkPath": [
+    1,
+    7,
+    12,
+    13,
+    19,
+    25
+   ],
+   "referencePath": [
+    1,
+    7,
+    12,
+    13,
+    19,
+    25
+   ],
+   "d2": 1373.8777570841612,
+   "pathLengthM": 1373.8777570841612,
+   "d2Minutes": 2.0423177931169385,
+   "pathMinutes": 2.0423177931169385,
+   "agrees": true,
+   "onOsmnxDriveNetwork": {
+    "path": [
+     1,
+     7,
+     8,
+     9,
+     14,
+     19,
+     25
+    ],
+    "lengthM": 1557.5373121191012,
+    "minutes": "infinite: the path crosses a road OSMnx reads as posted 0",
+    "samePath": false
+   }
+  },
+  {
+   "name": "Across the signals, west to east",
+   "joined": [
+    1,
+    4
+   ],
+   "fieldworkPath": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "referencePath": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "d2": 721.0882058686298,
+   "pathLengthM": 721.0882058686298,
+   "d2Minutes": 1.4755097450705927,
+   "pathMinutes": 1.4755097450705927,
+   "agrees": true,
+   "onOsmnxDriveNetwork": {
+    "path": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "lengthM": 721.0882058686294,
+    "minutes": 1.4405611550528878,
+    "samePath": true
+   }
+  },
+  {
+   "name": "Up the one-way streets",
+   "joined": [
+    23,
+    4
+   ],
+   "fieldworkPath": [
+    23,
+    18,
+    13,
+    14,
+    9,
+    4
+   ],
+   "referencePath": [
+    23,
+    18,
+    13,
+    14,
+    9,
+    4
+   ],
+   "d2": 1181.8247896364742,
+   "pathLengthM": 1181.8247896364742,
+   "d2Minutes": 1.683980260037816,
+   "pathMinutes": 1.6839802600378162,
+   "agrees": true,
+   "onOsmnxDriveNetwork": {
+    "path": [
+     23,
+     18,
+     13,
+     14,
+     9,
+     4
+    ],
+    "lengthM": 1181.8247896366574,
+    "minutes": 1.6540041728419583,
+    "samePath": true
+   }
+  }
+ ],
+ "notEstablished": [
+  "That a speed is right for a road: a class speed is a default, not a measurement.",
+  "That a real extract's tags are read as these are: this town is made up, and real maxspeed values are more varied.",
+  "Congestion, turns, road surface or time of day: neither side models them.",
+  "That 2 s is the right delay at a signal: it is Fieldwork's stated rule, and OSMnx has none to compare.",
+  "The route on OSMnx's own network, where the two keep different roads, is recorded, not compared."
+ ],
+ "agrees": true
+}
