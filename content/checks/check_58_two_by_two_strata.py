@@ -98,7 +98,7 @@ def greenland_robins(tables, level):
     return rr, rr * math.exp(-z * se), rr * math.exp(z * se)
 
 
-def r_opinion(script, tables):
+def r_opinion(script, tables, level):
     """An R script's answer for these strata: {"status": "answered", "values": [...]}; "failed", with R's own error;
     or "not available", with the reason, where there is no R or the package is not installed. A failure is never
     reported as "not available" (audit lab-checks-hardening, hardening-1)."""
@@ -110,7 +110,7 @@ def r_opinion(script, tables):
     if not shutil.which("Rscript"):
         return {"status": "not available", "reason": "Rscript is not installed"}
     try:
-        out = subprocess.run(["Rscript", str(HERE / script)], input="\n".join(",".join(str(v) for v in t) for t in tables),
+        out = subprocess.run(["Rscript", str(HERE / script), f"{level * 100:.10g}"], input="\n".join(",".join(str(v) for v in t) for t in tables),
                              capture_output=True, text=True, timeout=120, env={**os.environ, "LANGUAGE": "en"})
     except subprocess.TimeoutExpired:
         return {"status": "failed", "reason": f"{script} took longer than 120 s"}
@@ -128,18 +128,19 @@ def num(v):
     return None if v == "NA" else float(v)
 
 
-def epir(tables):
-    """epiR's Mantel-Haenszel risk ratio and interval for these strata."""
-    r = r_opinion("epir_mh.R", tables)
+def epir(tables, level):
+    """epiR's Mantel-Haenszel risk ratio and interval for these strata, at the case's declared level."""
+    r = r_opinion("epir_mh.R", tables, level)
     if r["status"] != "answered":
         return r
     est, lo, hi, version = r["values"][:4]
     return {"status": "answered", "value": float(est), "lower": float(lo), "upper": float(hi), "epiR": version}
 
 
-def metafor(tables):
-    """metafor's Mantel-Haenszel risk ratio and interval, and its Breslow-Day test, for these strata."""
-    r = r_opinion("metafor_mh.R", tables)
+def metafor(tables, level):
+    """metafor's Mantel-Haenszel risk ratio and interval, and its Breslow-Day test, for these strata, at the case's
+    declared level."""
+    r = r_opinion("metafor_mh.R", tables, level)
     if r["status"] != "answered":
         return r
     v = r["values"]
@@ -219,7 +220,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             every = list(cells.values())
             fw_rr = next(e for e in out["estimates"] if e["name"] == "risk ratio, Mantel-Haenszel")
             fw_tests = {t_["name"]: [t_["statistic"], t_["twoTailed"]] for t_ in out["tests"]}
-            opinions = {"epiR": epir(every), "metafor": metafor(every)}
+            opinions = {"epiR": epir(every, level), "metafor": metafor(every, level)}
             for who, op in opinions.items():
                 if op["status"] != "answered":
                     continue
