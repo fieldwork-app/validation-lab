@@ -1,6 +1,6 @@
 {
   "check": "27-rate-ratio",
-  "ranAt": "2026-12-14T00:20:57.279523+00:00",
+  "ranAt": "2026-12-14T11:58:18.676117+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -33,8 +33,8 @@
       {
         "note": "Snow Table IX, per house",
         "fieldwork": [
-          1.959963984540054,
-          1.959963984540054
+          1.9599639845400552,
+          1.9599639845400516
         ],
         "scipy": 1.959963984540054,
         "agrees": true
@@ -42,8 +42,8 @@
       {
         "note": "Table XII supply groups, per person",
         "fieldwork": [
-          1.9599639845400538,
-          1.9599639845400538
+          1.9599639845400536,
+          1.9599639845400536
         ],
         "scipy": 1.959963984540054,
         "agrees": true
@@ -51,8 +51,8 @@
       {
         "note": "the intermingled area against Lambeth only",
         "fieldwork": [
-          1.959963984540054,
-          1.9599639845400538
+          1.9599639845400536,
+          1.9599639845400536
         ],
         "scipy": 1.959963984540054,
         "agrees": true
@@ -60,8 +60,8 @@
       {
         "note": "S&V only against the intermingled area",
         "fieldwork": [
-          1.9599639845400518,
-          1.959963984540054
+          1.9599639845400534,
+          1.9599639845400534
         ],
         "scipy": 1.959963984540054,
         "agrees": true

@@ -99,7 +99,8 @@ def counts_from(tables: dict, request: dict) -> tuple[dict, list[str]]:
 def z_used(c: dict) -> list[float]:
     """The z quantile Fieldwork's own bounds imply, over its own counts: one per bound."""
     se = math.sqrt(1 / c["compared"]["events"] + 1 / c["reference"]["events"])
-    return [abs(math.log(c["ratio"]) - math.log(c["lower"])) / se, abs(math.log(c["upper"]) - math.log(c["ratio"])) / se]
+    # SIGNED, as check 30 keeps them: bounds the wrong way round give a negative z here, not the same one.
+    return [math.log(c["ratio"] / c["lower"]) / se, math.log(c["upper"] / c["ratio"]) / se]
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:

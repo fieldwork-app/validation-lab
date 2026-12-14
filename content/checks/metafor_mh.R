@@ -13,11 +13,13 @@
 # Exits 3 when metafor is not installed. Any other failure is R's own error, which the check records.
 if (!requireNamespace("metafor", quietly = TRUE)) { cat("metafor is not installed\n"); quit(status = 3) }
 suppressPackageStartupMessages(library(metafor))
+# THE LEVEL THE CASE DECLARES, in percent, as the check passes it (95 where none is given).
+level <- if (length(commandArgs(TRUE))) as.numeric(commandArgs(TRUE)[1]) else 95
 lines <- readLines(file("stdin"), warn = FALSE)
 cells <- do.call(rbind, lapply(strsplit(lines[nzchar(lines)], ","), as.numeric))
 # Warnings only say some strata have no odds ratio of their own; the Mantel-Haenszel figures do not use those.
-rr <- suppressWarnings(rma.mh(ai = cells[, 1], bi = cells[, 2], ci = cells[, 3], di = cells[, 4], measure = "RR", level = 95))
-or <- suppressWarnings(rma.mh(ai = cells[, 1], bi = cells[, 2], ci = cells[, 3], di = cells[, 4], measure = "OR", level = 95))
+rr <- suppressWarnings(rma.mh(ai = cells[, 1], bi = cells[, 2], ci = cells[, 3], di = cells[, 4], measure = "RR", level = level))
+or <- suppressWarnings(rma.mh(ai = cells[, 1], bi = cells[, 2], ci = cells[, 3], di = cells[, 4], measure = "OR", level = level))
 f <- function(x) if (is.null(x) || is.na(x)) "NA" else format(x, digits = 17)
 cat(f(exp(rr$beta)), f(exp(rr$ci.lb)), f(exp(rr$ci.ub)), f(or$BD), f(or$BDp), f(or$TA), f(or$TAp), or$k.pos,
     as.character(packageVersion("metafor")), "\n")
