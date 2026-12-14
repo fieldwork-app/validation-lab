@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "road-times-001",
-  "exportedAt": "2026-12-13T22:22:21.471Z",
+  "exportedAt": "2026-12-14T01:20:13.754Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.229.0"
@@ -16,7 +16,7 @@
         "src/street-engine.ts",
         "src/street-routes.ts"
       ],
-      "sha256": "2ac71a2f4c78feb6a629e0fd34ff69765805714ac11373b9a76656e01c0f2822"
+      "sha256": "aab5eb0bee15bb034e904dff887875206eb1f175578b25b768f0961687ca9401"
     }
   },
   "declaredParameters": {
@@ -1202,16 +1202,17 @@
         "from": 1,
         "to": 5,
         "d1": 0,
-        "d2": 721.0882058686298,
-        "d3": 195.85111764343725,
-        "d2Minutes": 1.4755097450705927,
+        "d2": 916.939323512067,
+        "d3": 0,
+        "d2Minutes": 1.8672119803574672,
         "d2AtPostedSpeed": 0,
         "reason": null,
         "path": [
           1,
           2,
           3,
-          4
+          4,
+          5
         ]
       },
       {
@@ -1244,6 +1245,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "88686b08947f00fb38b2d69ad85668cc94e459d2e840f84b232c3179847e01d7"
+    "value": "831047369f503e27cdfb7a4a83f7716b9b2680761784c91c8db9f5e87e275061"
   }
 }

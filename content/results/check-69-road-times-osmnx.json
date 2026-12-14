@@ -1,6 +1,6 @@
 {
  "check": "69-road-times-osmnx",
- "ranAt": "2026-12-13T22:22:23.088544+00:00",
+ "ranAt": "2026-12-14T01:20:32.730902+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,7 +9,7 @@
  },
  "fixture": {
   "id": "road-times-001",
-  "sha256": "88686b08947f00fb38b2d69ad85668cc94e459d2e840f84b232c3179847e01d7",
+  "sha256": "831047369f503e27cdfb7a4a83f7716b9b2680761784c91c8db9f5e87e275061",
   "application": {
    "name": "Fieldwork",
    "version": "0.229.0"
@@ -24,7 +24,7 @@
      "src/street-engine.ts",
      "src/street-routes.ts"
     ],
-    "sha256": "2ac71a2f4c78feb6a629e0fd34ff69765805714ac11373b9a76656e01c0f2822"
+    "sha256": "aab5eb0bee15bb034e904dff887875206eb1f175578b25b768f0961687ca9401"
    }
   }
  },
@@ -2361,34 +2361,37 @@
    "name": "Across the signals, west to east",
    "joined": [
     1,
-    4
+    5
    ],
    "fieldworkPath": [
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "referencePath": [
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
-   "d2": 721.0882058686298,
-   "pathLengthM": 721.0882058686298,
-   "d2Minutes": 1.4755097450705927,
-   "pathMinutes": 1.4755097450705927,
+   "d2": 916.939323512067,
+   "pathLengthM": 916.939323512067,
+   "d2Minutes": 1.8672119803574672,
+   "pathMinutes": 1.8672119803574672,
    "agrees": true,
    "onOsmnxDriveNetwork": {
     "path": [
      1,
      2,
      3,
-     4
+     4,
+     5
     ],
-    "lengthM": 721.0882058686294,
-    "minutes": 1.4405611550528878,
+    "lengthM": 916.9393235120667,
+    "minutes": 1.8318246786475407,
     "samePath": true
    }
   },
