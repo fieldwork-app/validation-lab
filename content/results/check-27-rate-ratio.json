@@ -1,6 +1,6 @@
 {
   "check": "27-rate-ratio",
-  "ranAt": "2026-11-26T13:41:49.333798+00:00",
+  "ranAt": "2026-12-14T00:20:57.260134+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -24,11 +24,49 @@
   "criterion": {
     "ratio": "within 1e-09 of statsmodels",
     "bounds": "within 1e-06 of confint_poisson_2indep(method='wald-log')",
-    "z": "1.9600 within 5e-5 of scipy.stats.norm.ppf(0.975)"
+    "z": "the z each of Fieldwork's bounds implies, over its own counts, within 1e-09 relative of scipy.stats.norm.ppf at the declared level",
+    "counts": "where the fixture holds input tables: summed here from the rows for each request, equal exactly, and the same groups left out"
   },
+  "countsFrom": "Fieldwork's output: this fixture holds no input tables, so a wrong sum cannot be seen",
   "zQuantile": {
-    "fieldwork": 1.96,
-    "scipy": 1.959963984540054,
+    "perComparison": [
+      {
+        "note": "Snow Table IX, per house",
+        "fieldwork": [
+          1.959963984540054,
+          1.959963984540054
+        ],
+        "scipy": 1.959963984540054,
+        "agrees": true
+      },
+      {
+        "note": "Table XII supply groups, per person",
+        "fieldwork": [
+          1.9599639845400538,
+          1.9599639845400538
+        ],
+        "scipy": 1.959963984540054,
+        "agrees": true
+      },
+      {
+        "note": "the intermingled area against Lambeth only",
+        "fieldwork": [
+          1.959963984540054,
+          1.9599639845400538
+        ],
+        "scipy": 1.959963984540054,
+        "agrees": true
+      },
+      {
+        "note": "S&V only against the intermingled area",
+        "fieldwork": [
+          1.9599639845400518,
+          1.959963984540054
+        ],
+        "scipy": 1.959963984540054,
+        "agrees": true
+      }
+    ],
     "agrees": true
   },
   "comparisons": [
@@ -36,10 +74,21 @@
       "note": "Snow Table IX, per house",
       "denominatorUnit": "houses",
       "counts": {
-        "comparedEvents": 1263,
-        "comparedUnits": 40046,
-        "referenceEvents": 98,
-        "referenceUnits": 26107
+        "from": "Fieldwork's output: this fixture holds no input tables",
+        "fieldwork": {
+          "comparedEvents": 1263,
+          "comparedUnits": 40046,
+          "referenceEvents": 98,
+          "referenceUnits": 26107
+        },
+        "used": {
+          "comparedEvents": 1263,
+          "comparedUnits": 40046,
+          "referenceEvents": 98,
+          "referenceUnits": 26107
+        },
+        "leftOut": null,
+        "agrees": null
       },
       "fieldwork": {
         "ratio": 8.401853429780243,
@@ -65,10 +114,21 @@
       "note": "Table XII supply groups, per person",
       "denominatorUnit": "people",
       "counts": {
-        "comparedEvents": 844,
-        "comparedUnits": 167654,
-        "referenceEvents": 18,
-        "referenceUnits": 19133
+        "from": "Fieldwork's output: this fixture holds no input tables",
+        "fieldwork": {
+          "comparedEvents": 844,
+          "comparedUnits": 167654,
+          "referenceEvents": 18,
+          "referenceUnits": 19133
+        },
+        "used": {
+          "comparedEvents": 844,
+          "comparedUnits": 167654,
+          "referenceEvents": 18,
+          "referenceUnits": 19133
+        },
+        "leftOut": null,
+        "agrees": null
       },
       "fieldwork": {
         "ratio": 5.351051040303906,
@@ -94,10 +154,21 @@
       "note": "the intermingled area against Lambeth only",
       "denominatorUnit": "people",
       "counts": {
-        "comparedEvents": 652,
-        "comparedUnits": 300149,
-        "referenceEvents": 18,
-        "referenceUnits": 19133
+        "from": "Fieldwork's output: this fixture holds no input tables",
+        "fieldwork": {
+          "comparedEvents": 652,
+          "comparedUnits": 300149,
+          "referenceEvents": 18,
+          "referenceUnits": 19133
+        },
+        "used": {
+          "comparedEvents": 652,
+          "comparedUnits": 300149,
+          "referenceEvents": 18,
+          "referenceUnits": 19133
+        },
+        "leftOut": null,
+        "agrees": null
       },
       "fieldwork": {
         "ratio": 2.3089857963137566,
@@ -123,10 +194,21 @@
       "note": "S&V only against the intermingled area",
       "denominatorUnit": "people",
       "counts": {
-        "comparedEvents": 844,
-        "comparedUnits": 167654,
-        "referenceEvents": 652,
-        "referenceUnits": 300149
+        "from": "Fieldwork's output: this fixture holds no input tables",
+        "fieldwork": {
+          "comparedEvents": 844,
+          "comparedUnits": 167654,
+          "referenceEvents": 652,
+          "referenceUnits": 300149
+        },
+        "used": {
+          "comparedEvents": 844,
+          "comparedUnits": 167654,
+          "referenceEvents": 652,
+          "referenceUnits": 300149
+        },
+        "leftOut": null,
+        "agrees": null
       },
       "fieldwork": {
         "ratio": 2.317489803898637,
@@ -153,6 +235,7 @@
   "notEstablished": [
     "That the comparison is fair: no interval speaks to confounding, and these customers were not randomised.",
     "That the log-normal interval is adequate at small counts. The Lambeth-only group has 18 events; a score interval is reported beside it rather than asserted equal. An exact conditional interval would be the better comparison and statsmodels documents that method as not yet implemented.",
+    "That Fieldwork summed the counts right: this fixture holds no input tables, so the counts are Fieldwork's own. The two-by-two's fixture holds them.",
     "What the right denominator is. Houses and people give different ratios over the same outbreak, and choosing between them is the practitioner's."
   ],
   "agrees": true

@@ -1,6 +1,6 @@
 {
  "check": "30-two-by-two",
- "ranAt": "2026-11-26T13:41:50.399864+00:00",
+ "ranAt": "2026-12-14T00:20:58.244190+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -26,11 +26,39 @@
   "estimates": "within 1e-09 of statsmodels Table2x2",
   "bounds": "within 1e-09 of the matching statsmodels interval at alpha=0.05",
   "orientation": "risks recomputed from the cells match the reported risks",
+  "z": "the z each of Fieldwork's bounds implies, over its own cells, within 1e-09 relative of scipy.stats.norm.ppf at the declared level",
   "labels": "present on every estimate, with its source 'results-panel' and never 'original-program'"
  },
  "zQuantile": {
-  "shared": 1.959963984540054,
-  "scipy": 1.959963984540054,
+  "perEstimate": [
+   {
+    "name": "risk ratio",
+    "fieldwork": [
+     1.9599639845400532,
+     1.9599639845400532
+    ],
+    "scipy": 1.959963984540054,
+    "agrees": true
+   },
+   {
+    "name": "odds ratio",
+    "fieldwork": [
+     1.9599639845400543,
+     1.9599639845400532
+    ],
+    "scipy": 1.959963984540054,
+    "agrees": true
+   },
+   {
+    "name": "risk difference",
+    "fieldwork": [
+     1.9599639845400545,
+     1.9599639845400545
+    ],
+    "scipy": 1.959963984540054,
+    "agrees": true
+   }
+  ],
   "agrees": true
  },
  "cells": {
