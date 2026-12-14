@@ -26,10 +26,20 @@ Criteria, fixed before running:
 
 1. **The ratio** to within 1e-9. It is one division and there is nothing to approximate.
 2. **Both interval bounds** to within 1e-6 of statsmodels at `wald-log`.
-3. **The z quantile**, 1.9600, against `scipy.stats.norm.ppf`, because Fieldwork hard-codes it.
+3. **The z quantile Fieldwork used**, read back from each of its bounds as
+   `|ln(bound) - ln(ratio)| / sqrt(1/a + 1/b)` over its own counts, within 1e-9 relative of
+   `scipy.stats.norm.ppf` at the declared level. Until 2026-12-13 this compared scipy with the
+   literal 1.9600, which tests scipy, not Fieldwork (audit lab-checks-hardening, hardening-4).
 4. **Dimensionlessness**: the rate's multiplier must not reach the ratio. Recomputed from raw
    counts here, so a multiplier leaking in would show as disagreement.
 5. **The score interval** is reported beside the declared one, never asserted equal.
+6. **The counts**, where the fixture holds the input tables: each group's events and units at
+   risk summed here from the table's rows for the comparison's request, equal to Fieldwork's
+   exactly, and the groups left out named alike. The ratio and its interval are then worked out
+   from the counts summed here, not from Fieldwork's. Until 2026-12-13 they came from Fieldwork's
+   output, so a wrong sum in Fieldwork was compared with itself (hardening-4). The retired
+   widget's fixture, rate-ratio-snow-001, holds no input tables: its counts are still
+   Fieldwork's, and the result says so.
 
 What this cannot establish: **that the comparison is fair.** The two companies' customers were
 not randomised and no interval speaks to confounding; Snow's own argument rests on the
@@ -63,6 +73,33 @@ TWO_BY_TWO_RESULT = HERE.parent / "results" / "check-27-two-by-two-rates.json"
 
 RATIO_TOL = 1e-9
 BOUND_TOL = 1e-6
+Z_TOL = 1e-9
+
+
+def counts_from(tables: dict, request: dict) -> tuple[dict, list[str]]:
+    """Each group's events and units at risk, summed from the input table the request reads, and the groups left
+    out. The table is the one whose keys hold the request's exposure and outcome columns."""
+    exposure, outcome = request["exposureColumn"], request["outcomeColumn"]
+    table = next(t for t in tables.values() if exposure in t["keys"] and outcome in t["keys"])
+    sums = {(g, m): 0 for g in (request["exposed"], request["unexposed"])
+            for m in (request["caseValue"], request["unitsAtRiskValue"])}
+    left_out = set()
+    for row in table["rows"]:
+        group, measure = row["key"][exposure], row["key"][outcome]
+        if (group, measure) in sums:
+            sums[(group, measure)] += row["value"]
+        elif group not in (request["exposed"], request["unexposed"]):
+            left_out.add(group)
+    return ({"comparedEvents": sums[(request["exposed"], request["caseValue"])],
+             "comparedUnits": sums[(request["exposed"], request["unitsAtRiskValue"])],
+             "referenceEvents": sums[(request["unexposed"], request["caseValue"])],
+             "referenceUnits": sums[(request["unexposed"], request["unitsAtRiskValue"])]}, sorted(left_out))
+
+
+def z_used(c: dict) -> list[float]:
+    """The z quantile Fieldwork's own bounds imply, over its own counts: one per bound."""
+    se = math.sqrt(1 / c["compared"]["events"] + 1 / c["reference"]["events"])
+    return [abs(math.log(c["ratio"]) - math.log(c["lower"])) / se, abs(math.log(c["upper"]) - math.log(c["ratio"])) / se]
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
@@ -75,9 +112,21 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
 
     comparisons = []
     divergences = []
+    has_input = "input" in fixture
+    z_rows = []
     for c in fixture["output"]["comparisons"]:
-        a, na = c["compared"]["events"], c["compared"]["unitsAtRisk"]
-        b, nb = c["reference"]["events"], c["reference"]["unitsAtRisk"]
+        fieldwork_counts = {"comparedEvents": c["compared"]["events"], "comparedUnits": c["compared"]["unitsAtRisk"],
+                            "referenceEvents": c["reference"]["events"], "referenceUnits": c["reference"]["unitsAtRisk"]}
+        if has_input:
+            counts, left_out = counts_from(fixture["input"], c["request"])
+            counts_agree = counts == fieldwork_counts and left_out == sorted(c.get("strataLeftOut", []))
+            if not counts_agree:
+                divergences.append({"note": c["note"], "what": "counts",
+                                    "fieldwork": [fieldwork_counts, c.get("strataLeftOut")], "summed": [counts, left_out]})
+        else:
+            counts, left_out, counts_agree = fieldwork_counts, None, None
+        a, na = counts["comparedEvents"], counts["comparedUnits"]
+        b, nb = counts["referenceEvents"], counts["referenceUnits"]
 
         # Recomputed from the raw counts, never from Fieldwork's rates: a multiplier that leaked
         # into the ratio would show up here as disagreement rather than being reproduced.
@@ -103,8 +152,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             {
                 "note": c["note"],
                 "denominatorUnit": c["denominatorUnit"],
-                "counts": {"comparedEvents": a, "comparedUnits": na,
-                           "referenceEvents": b, "referenceUnits": nb},
+                "counts": {"from": "summed here from the fixture's input" if has_input
+                           else "Fieldwork's output: this fixture holds no input tables",
+                           "fieldwork": fieldwork_counts, "used": counts, "leftOut": left_out, "agrees": counts_agree},
                 "fieldwork": {"ratio": c["ratio"], "lower": c["lower"], "upper": c["upper"]},
                 "statsmodels": {"ratio": ratio, "lower": lo, "upper": hi},
                 "scoreMethod": {"lower": score_lo, "upper": score_hi},
@@ -117,8 +167,14 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             }
         )
 
-    z = float(norm.ppf(0.975))
-    z_agrees = bool(abs(z - 1.9600) < 5e-5)
+    for c in fixture["output"]["comparisons"]:
+        z = float(norm.ppf(1 - (1 - c["level"] / 100) / 2))
+        used = z_used(c)
+        ok = all(abs(u - z) <= Z_TOL * z for u in used)
+        z_rows.append({"note": c["note"], "fieldwork": used, "scipy": z, "agrees": ok})
+        if not ok:
+            divergences.append({"note": c["note"], "what": "z", "fieldwork": used, "scipy": z})
+    z_agrees = all(r["agrees"] for r in z_rows)
 
     result = {
         "check": "27-rate-ratio",
@@ -134,9 +190,14 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "criterion": {
             "ratio": f"within {RATIO_TOL} of statsmodels",
             "bounds": f"within {BOUND_TOL} of confint_poisson_2indep(method='wald-log')",
-            "z": "1.9600 within 5e-5 of scipy.stats.norm.ppf(0.975)",
+            "z": f"the z each of Fieldwork's bounds implies, over its own counts, within {Z_TOL} relative of "
+                 "scipy.stats.norm.ppf at the declared level",
+            "counts": "where the fixture holds input tables: summed here from the rows for each request, equal "
+                      "exactly, and the same groups left out",
         },
-        "zQuantile": {"fieldwork": 1.9600, "scipy": z, "agrees": z_agrees},
+        "countsFrom": "summed here from the fixture's input" if has_input
+                      else "Fieldwork's output: this fixture holds no input tables, so a wrong sum cannot be seen",
+        "zQuantile": {"perComparison": z_rows, "agrees": z_agrees},
         "comparisons": comparisons,
         "divergences": divergences,
         "notEstablished": [
@@ -146,10 +207,12 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "18 events; a score interval is reported beside it rather than asserted equal. An "
             "exact conditional interval would be the better comparison and statsmodels documents "
             "that method as not yet implemented.",
+            *([] if has_input else ["That Fieldwork summed the counts right: this fixture holds no input tables, so "
+                                    "the counts are Fieldwork's own. The two-by-two's fixture holds them."]),
             "What the right denominator is. Houses and people give different ratios over the same "
             "outbreak, and choosing between them is the practitioner's.",
         ],
-        "agrees": bool(not divergences and z_agrees),
+        "agrees": bool(not divergences),
     }
     return result
 
@@ -169,13 +232,16 @@ def report(fixture_path: pathlib.Path, result_path: pathlib.Path) -> int:
     result = run(fixture_path)
     result_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     comparisons = result["comparisons"]
-    z, z_agrees = result["zQuantile"]["scipy"], result["zQuantile"]["agrees"]
     for c in comparisons:
         print(f"{'OK ' if c['agrees'] else 'DIFF'} {c['fieldwork']['ratio']:.4f} "
               f"[{c['fieldwork']['lower']:.4f}, {c['fieldwork']['upper']:.4f}]  "
               f"score [{c['scoreMethod']['lower']:.4f}, {c['scoreMethod']['upper']:.4f}]  "
               f"{c['note']}")
-    print(f"z: fieldwork 1.9600, scipy {z:.6f}, agrees {z_agrees}")
+    for z in result["zQuantile"]["perComparison"]:
+        print(f"z: fieldwork {z['fieldwork'][0]!r} and {z['fieldwork'][1]!r}, scipy {z['scipy']!r}, agrees {z['agrees']}")
+    print("counts:", result["countsFrom"], [c["counts"]["agrees"] for c in comparisons])
+    for d in result["divergences"]:
+        print("  DIVERGES", d)
     print("AGREES" if result["agrees"] else "DIVERGES")
     return 0 if result["agrees"] else 1
 

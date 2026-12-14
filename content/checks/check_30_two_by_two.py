@@ -23,7 +23,12 @@ Criteria, fixed before running:
 3. **Every interval bound** within 1e-9 at the matching method. 1e-9 is what detects a normal quantile typed as
    1.9600 for 1.959963984540054, which check 27 found once.
 4. **The orientation**: the risks recomputed from the cells equal the risks Fieldwork reported.
-5. **Each label says where it was read.** Every estimate carries a conventional label and its source. The source
+5. **The z quantile Fieldwork used**, read back from each bound of each interval over Fieldwork's own cells (Katz's
+   and Wald's standard errors on the log scale, the unpooled Wald's on the difference), within 1e-9 relative of
+   `scipy.stats.norm.ppf` at the declared level. Until 2026-12-13 this compared scipy with the literal
+   1.959963984540054, which tests scipy, not Fieldwork, and it was not part of the verdict (audit
+   lab-checks-hardening, hardening-4).
+6. **Each label says where it was read.** Every estimate carries a conventional label and its source. The source
    `results-panel` is a deduction from another program's published results panel, which is what was read.
    `original-program`, a claim that the label was read from that program itself, fails here, because nobody has done
    that. A label with no source fails too. A field that can be filled unverifiably is worse than no field.
@@ -42,6 +47,7 @@ from the people workflow itself, with the label fields under their current names
 Design record: fieldwork/docs/experiments/142-an-epi-kernel-exercised.md
 """
 import json
+import math
 import pathlib
 import platform
 import sys
@@ -87,6 +93,20 @@ def cells_from(table: dict, declared: dict) -> tuple[dict, list[str]]:
         elif group not in (declared["exposed"], declared["unexposed"]):
             left_out.add(group)
     return cells, sorted(left_out)
+
+
+def z_used(estimate: dict, cells: dict) -> list[float]:
+    """The z quantile Fieldwork's own bounds imply, over its own cells: one per bound."""
+    a, b = cells["exposedCases"], cells["exposedNonCases"]
+    c, d = cells["unexposedCases"], cells["unexposedNonCases"]
+    v, lo, hi = estimate["value"], estimate["lower"], estimate["upper"]
+    if estimate["name"] == "risk difference":
+        p1, p0 = a / (a + b), c / (c + d)
+        se = math.sqrt(p1 * (1 - p1) / (a + b) + p0 * (1 - p0) / (c + d))
+        return [(v - lo) / se, (hi - v) / se]
+    se = math.sqrt(1 / a - 1 / (a + b) + 1 / c - 1 / (c + d)) if estimate["name"] == "risk ratio" \
+        else math.sqrt(1 / a + 1 / b + 1 / c + 1 / d)
+    return [math.log(v / lo) / se, math.log(hi / v) / se]
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
@@ -156,7 +176,14 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "agrees": agrees,
         })
 
-    z = float(norm.ppf(1 - ALPHA / 2))
+    z = float(norm.ppf(1 - (1 - declared["level"] / 100) / 2))
+    z_rows = []
+    for estimate in out["estimates"]:
+        used = z_used(estimate, out["cells"])
+        ok = all(abs(u - z) <= TOL * z for u in used)
+        z_rows.append({"name": estimate["name"], "fieldwork": used, "scipy": z, "agrees": ok})
+        if not ok:
+            divergences.append({"what": f"z, {estimate['name']}", "fieldwork": used, "scipy": z})
     return {
         "check": "30-two-by-two",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -174,10 +201,11 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "estimates": f"within {TOL} of statsmodels Table2x2",
             "bounds": f"within {TOL} of the matching statsmodels interval at alpha={ALPHA}",
             "orientation": "risks recomputed from the cells match the reported risks",
+            "z": f"the z each of Fieldwork's bounds implies, over its own cells, within {TOL} relative of "
+                 "scipy.stats.norm.ppf at the declared level",
             "labels": f"present on every estimate, with its source {READ_FROM!r} and never 'original-program'",
         },
-        "zQuantile": {"shared": 1.959963984540054, "scipy": z,
-                      "agrees": bool(abs(z - 1.959963984540054) <= 1e-12)},
+        "zQuantile": {"perEstimate": z_rows, "agrees": all(r["agrees"] for r in z_rows)},
         "cells": {"fieldwork": out["cells"], "recomputed": cells, "leftOut": left_out, "agrees": cells_agree},
         "subjects": {"exposed": out["exposedTotal"], "unexposed": out["unexposedTotal"]},
         "orientation": orientation,
@@ -204,4 +232,8 @@ if __name__ == "__main__":
         f, s = estimate["fieldwork"], estimate["statsmodels"]
         print(f"  {estimate['name']:16} {f['value']:.6f} ({f['lower']:.6f} to {f['upper']:.6f}) "
               f"statsmodels {s['value']:.6f} ({s['lower']:.6f} to {s['upper']:.6f})  {estimate['agrees']}")
+    for z in report["zQuantile"]["perEstimate"]:
+        print(f"  z {z['name']:16} fieldwork {z['fieldwork'][0]!r} and {z['fieldwork'][1]!r}, scipy {z['scipy']!r}, {z['agrees']}")
+    for d in report["divergences"]:
+        print("  DIVERGES", d)
     print(f"Wrote {RESULT.relative_to(HERE.parent.parent)}")
