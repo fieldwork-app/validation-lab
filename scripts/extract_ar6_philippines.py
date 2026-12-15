@@ -17,6 +17,11 @@ in advance (see fieldwork docs/experiments/62 and the TODO entry of 2026-10-09):
   * AR6 derives a likely range (17th-83rd) from medium confidence and states it cannot derive a
     very likely range (5th-95th). Only the median and the likely range are extracted; the file
     offers all 107 quantiles including 0.0 and 1.0, which must not be read as a range.
+  * `--by-decade` (2026-12-15) writes a second extract beside the first, which it leaves as it is: every decade from
+    2020 to 2150, the five medium-confidence scenarios and the three AR6 gives at low confidence, for a figure of each
+    gauge's projection through time (the practitioner, of Kopp et al. 2014's figure: "We should also include our
+    projections"). Low confidence carries ice-sheet processes medium confidence leaves out; its range is the same
+    quantiles of a different p-box, and a `basis` of `low` says which.
   * No file attribute carries the baseline period. It is stated here from AR6 documentation and
     labelled as documentation-sourced, never inferred from the data.
 """
@@ -61,7 +66,7 @@ def gauge_sites():
     malaysian = {'KOTA_KINABALU', 'LAHAT_DATU', 'SANDAKAN', 'TAWAU'}
     return [r for r in gauges if r['name'] not in malaysian]
 
-def read_file(path, site_ids):
+def read_file(path, site_ids, years_wanted=YEARS):
     """Read the wanted cells, honouring units, scale_factor and _FillValue."""
     ds = Dataset(path)
     var = ds.variables['sea_level_change']
@@ -83,7 +88,7 @@ def read_file(path, site_ids):
         if not hits.size:
             raise SystemExit(f'{path.name}: quantile {q} is not published in this file')
         qi = int(hits[0])
-        for year in YEARS:
+        for year in years_wanted:
             if year not in years:
                 raise SystemExit(f'{path.name}: year {year} is not published in this file')
             yi = years[year]
@@ -99,34 +104,43 @@ def read_file(path, site_ids):
     ds.close()
     return out, meta, missing
 
+# THE EXTRACT BY DECADE: (basis, scenario, cache file) for each file read.
+DECADES = tuple(range(2020, 2151, 10))
+BY_DECADE = [('medium', s, '{}_' + s + '.nc') for s in ('ssp119', 'ssp126', 'ssp245', 'ssp370', 'ssp585')] + \
+            [('low', s, '{}_low_' + s + '.nc') for s in ('ssp126', 'ssp245', 'ssp585')]
+
 def main():
+    by_decade = '--by-decade' in sys.argv[1:]
+    wanted = BY_DECADE if by_decade else [(CONFIDENCE, s, '{}_' + s + '.nc') for s in SCENARIOS]
+    years_wanted = DECADES if by_decade else YEARS
     sites = gauge_sites()
     site_ids = [int(s['site_id']) for s in sites]
     print(f'sites: {len(sites)} published tide gauges -> ' + ', '.join(s['name'] for s in sites))
 
     rows, sources, missing_total = [], {}, 0
     for family_key, family_value in FAMILIES.items():
-        for scenario in SCENARIOS:
-            path = CACHE / f'{family_key}_{scenario}.nc'
+        for basis, scenario, named in wanted:
+            path = CACHE / named.format(family_key)
             if not path.exists():
                 raise SystemExit(f'missing {path}; run scripts/fetch_ar6.py first')
-            values, meta, missing = read_file(path, site_ids)
+            values, meta, missing = read_file(path, site_ids, years_wanted)
             missing_total += missing
-            sources[f'{family_key}/{scenario}'] = {
+            sources[f'{family_key}/{basis}/{scenario}' if by_decade else f'{family_key}/{scenario}'] = {
                 **meta,
                 'file': path.name,
                 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 'bytes': path.stat().st_size,
             }
             for (site, year, q), value in values.items():
-                rows.append({'site_id': site, 'scenario': scenario, 'basis': CONFIDENCE,
+                rows.append({'site_id': site, 'scenario': scenario, 'basis': basis,
                              'family': family_value, 'year': year, 'quantile': f'{q:g}',
                              'value_mm': '' if value is None else f'{value:g}'})
 
-    rows.sort(key=lambda r: (r['site_id'], r['scenario'], r['family'], r['year'], r['quantile']))
+    rows.sort(key=lambda r: (r['site_id'], r['basis'], r['scenario'], r['family'], r['year'], r['quantile']))
     out_dir = LAB / 'content' / 'results'
     out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = out_dir / 'ar6-philippines-gauges-extract.csv'
+    stem = 'ar6-philippines-gauges-by-decade' if by_decade else 'ar6-philippines-gauges-extract'
+    csv_path = out_dir / f'{stem}.csv'
     # `basis` is the host's key component: it names which published derivation a value came from.
     # `basisKind` in provenance says what that name is — here a confidence level whose file is a
     # p-box over workflows, not a single workflow identifier.
@@ -143,9 +157,12 @@ def main():
                     'conceptDOI': '10.5281/zenodo.5914709', 'versionDOI': '10.5281/zenodo.6382554',
                     'version': '20210809', 'licence': 'CC-BY-4.0', 'format': 'NetCDF4/HDF5'},
         'selection': {'sites': site_ids, 'siteKind': 'published tide gauges, Philippine',
-                      'scenarios': list(SCENARIOS), 'confidence': CONFIDENCE,
-                      'families': FAMILIES, 'years': list(YEARS), 'quantiles': list(QUANTILES)},
-        'basis': {'column': 'basis', 'value': CONFIDENCE, 'basisKind': 'confidence-pbox',
+                      'scenarios': sorted({s for _, s, _ in wanted}),
+                      'confidence': sorted({b for b, _, _ in wanted}) if by_decade else CONFIDENCE,
+                      'filesRead': [[b, s] for b, s, _ in wanted],
+                      'families': FAMILIES, 'years': list(years_wanted), 'quantiles': list(QUANTILES)},
+        'basis': {'column': 'basis', 'value': sorted({b for b, _, _ in wanted}) if by_decade else CONFIDENCE,
+                  'basisKind': 'confidence-pbox',
                   'note': 'The basis column names the published derivation. Its kind is '
                           'confidence-pbox: the file is a p-box combining workflow p-boxes, so no '
                           'single workflow identifier would be true of it.'},
@@ -184,7 +201,7 @@ def main():
             'baseline sea surface',
         ],
     }
-    json_path = out_dir / 'ar6-philippines-gauges-extract-provenance.json'
+    json_path = out_dir / f'{stem}-provenance.json'
     json_path.write_text(json.dumps(provenance, indent=2) + '\n')
     print(f'wrote {csv_path.relative_to(LAB)} ({len(rows)} rows, {missing_total} missing)')
     print(f'wrote {json_path.relative_to(LAB)}')
