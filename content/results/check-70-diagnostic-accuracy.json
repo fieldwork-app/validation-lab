@@ -1,0 +1,791 @@
+{
+ "check": "70-diagnostic-accuracy",
+ "fixture": "diagnostic-accuracy-001",
+ "fixtureDigest": "b3d92667547c2874e2e8326a286915348fe2cf4babe2905e03222c86994e9c60",
+ "release": "0.10.0",
+ "agrees": true,
+ "cases": [
+  {
+   "name": "moderate",
+   "cells": {
+    "name": "moderate",
+    "a": 90,
+    "b": 30,
+    "c": 10,
+    "d": 870
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 100,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.9,
+      0.8237774022599771,
+      0.9509953107785143
+     ],
+     "independent": [
+      0.9,
+      0.8237774022599773,
+      0.9509953107785141
+     ],
+     "agrees": true,
+     "epiR": [
+      0.9,
+      0.8237774022599773,
+      0.9509953107785141
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 900,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9666666666666667,
+      0.9528135522326134,
+      0.976552832319724
+     ],
+     "independent": [
+      0.9666666666666667,
+      0.9528135522326134,
+      0.976552832319724
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.9528138480605648,
+       0.9765526816580512
+      ],
+      "difference": [
+       -2.9582795135763007e-07,
+       1.5066167280419762e-07
+      ]
+     }
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 120,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.75,
+      0.6627307837080039,
+      0.8245353809699434
+     ],
+     "independent": [
+      0.75,
+      0.662730783708004,
+      0.8245353809699434
+     ],
+     "agrees": true,
+     "epiR": [
+      0.75,
+      0.662730783708004,
+      0.8245353809699434
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 880,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9886363636363636,
+      0.9792090038075413,
+      0.9938160269219468
+     ],
+     "independent": [
+      0.9886363636363636,
+      0.9792090038075413,
+      0.9938160269219468
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.9792092264395741,
+       0.9938159597148458
+      ],
+      "difference": [
+       -2.2263203280914468e-07,
+       6.720710099550331e-08
+      ]
+     }
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "small",
+   "cells": {
+    "name": "small",
+    "a": 8,
+    "b": 2,
+    "c": 1,
+    "d": 9
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 9,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8888888888888888,
+      0.517503485082663,
+      0.9971908632534008
+     ],
+     "independent": [
+      0.8888888888888888,
+      0.517503485082663,
+      0.9971908632534008
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8888888888888888,
+      0.517503485082663,
+      0.9971908632534008
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 11,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8181818181818182,
+      0.48224414763982726,
+      0.9771688017000404
+     ],
+     "independent": [
+      0.8181818181818182,
+      0.4822441476398273,
+      0.9771688017000404
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8181818181818182,
+      0.48224414763982737,
+      0.9771688017000404
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 10,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8,
+      0.4439045376923584,
+      0.9747892736731667
+     ],
+     "independent": [
+      0.8,
+      0.4439045376923585,
+      0.9747892736731666
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8,
+      0.4439045376923586,
+      0.9747892736731666
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 10,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.9,
+      0.5549838829718046,
+      0.9974714214555382
+     ],
+     "independent": [
+      0.9,
+      0.5549838829718047,
+      0.9974714214555382
+     ],
+     "agrees": true,
+     "epiR": [
+      0.9,
+      0.5549838829718046,
+      0.9974714214555382
+     ],
+     "agreesWithEpiR": true
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "denominators at 299 and 300",
+   "cells": {
+    "name": "denominators at 299 and 300",
+    "a": 250,
+    "b": 30,
+    "c": 49,
+    "d": 270
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 299,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8361204013377926,
+      0.7891970031652713,
+      0.8762342130544716
+     ],
+     "independent": [
+      0.8361204013377926,
+      0.7891970031652715,
+      0.8762342130544718
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8361204013377926,
+      0.7891970031652715,
+      0.8762342130544718
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 300,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9,
+      0.8608327216490345,
+      0.9290525343527771
+     ],
+     "independent": [
+      0.9,
+      0.8608327216490343,
+      0.9290525343527771
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.8608335376153785,
+       0.9290520854049847
+      ],
+      "difference": [
+       -8.159663440476805e-07,
+       4.4894779238635607e-07
+      ]
+     }
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 280,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8928571428571429,
+      0.8505887202082691,
+      0.9265346007651398
+     ],
+     "independent": [
+      0.8928571428571429,
+      0.8505887202082691,
+      0.9265346007651399
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8928571428571429,
+      0.8505887202082693,
+      0.9265346007651398
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 319,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.8463949843260188,
+      0.8027253166061589,
+      0.8818209128760391
+     ],
+     "independent": [
+      0.8463949843260188,
+      0.8027253166061589,
+      0.8818209128760391
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.8027261921359249,
+       0.8818203366998999
+      ],
+      "difference": [
+       -8.755297660201222e-07,
+       5.761761392442111e-07
+      ]
+     }
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "a zero false negative",
+   "cells": {
+    "name": "a zero false negative",
+    "a": 40,
+    "b": 5,
+    "c": 0,
+    "d": 55
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 40,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      1,
+      0.9119026971211976,
+      1
+     ],
+     "independent": [
+      1.0,
+      0.9119026971211976,
+      1.0
+     ],
+     "agrees": true,
+     "epiR": [
+      1.0,
+      0.9119026971211976,
+      1.0
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 60,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625737
+     ],
+     "independent": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625736
+     ],
+     "agrees": true,
+     "epiR": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625736
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 45,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8888888888888888,
+      0.759464191504486,
+      0.9629233386928087
+     ],
+     "independent": [
+      0.8888888888888888,
+      0.7594641915044859,
+      0.9629233386928087
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8888888888888888,
+      0.7594641915044859,
+      0.9629233386928087
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 55,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      1,
+      0.9351292391745754,
+      1
+     ],
+     "independent": [
+      1.0,
+      0.9351292391745754,
+      1.0
+     ],
+     "agrees": true,
+     "epiR": [
+      1.0,
+      0.9351292391745754,
+      1.0
+     ],
+     "agreesWithEpiR": true
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "a zero false positive",
+   "cells": {
+    "name": "a zero false positive",
+    "a": 40,
+    "b": 0,
+    "c": 5,
+    "d": 55
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 45,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.8888888888888888,
+      0.759464191504486,
+      0.9629233386928087
+     ],
+     "independent": [
+      0.8888888888888888,
+      0.7594641915044859,
+      0.9629233386928087
+     ],
+     "agrees": true,
+     "epiR": [
+      0.8888888888888888,
+      0.7594641915044859,
+      0.9629233386928087
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 55,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      1,
+      0.9351292391745754,
+      1
+     ],
+     "independent": [
+      1.0,
+      0.9351292391745754,
+      1.0
+     ],
+     "agrees": true,
+     "epiR": [
+      1.0,
+      0.9351292391745754,
+      1.0
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 40,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      1,
+      0.9119026971211976,
+      1
+     ],
+     "independent": [
+      1.0,
+      0.9119026971211976,
+      1.0
+     ],
+     "agrees": true,
+     "epiR": [
+      1.0,
+      0.9119026971211976,
+      1.0
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 60,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625737
+     ],
+     "independent": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625736
+     ],
+     "agrees": true,
+     "epiR": [
+      0.9166666666666666,
+      0.8161422166234142,
+      0.9723866896625736
+     ],
+     "agreesWithEpiR": true
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "everyone has the condition",
+   "cells": {
+    "name": "everyone has the condition",
+    "a": 30,
+    "b": 0,
+    "c": 10,
+    "d": 0
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 40,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0.75,
+      0.58803801984857,
+      0.873085201067155
+     ],
+     "independent": [
+      0.75,
+      0.5880380198485702,
+      0.873085201067155
+     ],
+     "agrees": true,
+     "epiR": [
+      0.75,
+      0.5880380198485701,
+      0.873085201067155
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "specificity",
+     "denominator": 0,
+     "agrees": true
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 30,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      1,
+      0.8842966917779722,
+      1
+     ],
+     "independent": [
+      1.0,
+      0.8842966917779722,
+      1.0
+     ],
+     "agrees": true,
+     "epiR": [
+      1.0,
+      0.8842966917779722,
+      1.0
+     ],
+     "agreesWithEpiR": true
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 10,
+     "method": "exact (Clopper-Pearson)",
+     "expectedMethod": "exact (Clopper-Pearson)",
+     "fieldwork": [
+      0,
+      0,
+      0.3084971078187607
+     ],
+     "independent": [
+      0.0,
+      0.0,
+      0.30849710781876083
+     ],
+     "agrees": true,
+     "epiR": [
+      0.0,
+      0.0,
+      0.30849710781876083
+     ],
+     "agreesWithEpiR": true
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  },
+  {
+   "name": "large",
+   "cells": {
+    "name": "large",
+    "a": 4500,
+    "b": 300,
+    "c": 500,
+    "d": 94700
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 5000,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9,
+      0.8913748542115199,
+      0.9080109616784157
+     ],
+     "independent": [
+      0.9,
+      0.89137485421152,
+      0.9080109616784157
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.8913750184255399,
+       0.9080108200184146
+      ],
+      "difference": [
+       -1.6421402004862529e-07,
+       1.4166000106285992e-07
+      ]
+     }
+    },
+    {
+     "name": "specificity",
+     "denominator": 95000,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9968421052631579,
+      0.9964646720859409,
+      0.9971793575676979
+     ],
+     "independent": [
+      0.9968421052631579,
+      0.9964646720859409,
+      0.9971793575676979
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.9964646794109822,
+       0.9971793517192493
+      ],
+      "difference": [
+       -7.325041240235919e-09,
+       5.848448614287349e-09
+      ]
+     }
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 4800,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9375,
+      0.9302959795160481,
+      0.9440042888358475
+     ],
+     "independent": [
+      0.9375,
+      0.9302959795160481,
+      0.9440042888358475
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.9302961185372518,
+       0.9440041755093107
+      ],
+      "difference": [
+       -1.3902120366005022e-07,
+       1.1332653682138982e-07
+      ]
+     }
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 95200,
+     "method": "Wilson score",
+     "expectedMethod": "Wilson score",
+     "fieldwork": [
+      0.9947478991596639,
+      0.9942683544913519,
+      0.9951875163734221
+     ],
+     "independent": [
+      0.9947478991596639,
+      0.9942683544913519,
+      0.9951875163734222
+     ],
+     "agrees": true,
+     "zRounding": {
+      "statsmodels": [
+       0.9942683636854928,
+       0.9951875086465614
+      ],
+      "difference": [
+       -9.194140893065139e-09,
+       7.726860706824823e-09
+      ]
+     }
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+ },
+ "ranAt": "2026-12-15T19:33:20+00:00",
+ "notEstablished": [
+  "That the rows and columns were named the right way round: the practitioner's declaration.",
+  "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
+  "A table with an empty group, which the two-by-two refuses before any measure is computed."
+ ]
+}
