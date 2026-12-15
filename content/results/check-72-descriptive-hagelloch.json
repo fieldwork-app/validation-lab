@@ -1,0 +1,50 @@
+{
+ "check": "72-descriptive-hagelloch",
+ "fixture": "descriptive-hagelloch-001",
+ "fixtureDigest": "c29229c8fa4bc543a50cf571b212e7cb5fcc50236c040c27c00c5483f5d57014",
+ "release": "0.1.0",
+ "agrees": true,
+ "steps": [
+  {
+   "id": "describe-gender",
+   "by": "gender",
+   "rows": 44,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "r": {
+    "status": "answered",
+    "compared": 44,
+    "wrong": [],
+    "notInFieldwork": []
+   },
+   "agrees": true
+  },
+  {
+   "id": "describe-class",
+   "by": "class",
+   "rows": 44,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "r": {
+    "status": "answered",
+    "compared": 44,
+    "wrong": [],
+    "notInFieldwork": []
+   },
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "numpy": "2.5.3"
+ },
+ "ranAt": "2026-12-15T21:35:00+00:00",
+ "notEstablished": [
+  "That age is the column to describe, or gender and class the groups: the workflow's choices.",
+  "Any quartile type but 7, which Fieldwork does not offer.",
+  "A column with values not recorded: Hagelloch's age and complications have none."
+ ]
+}

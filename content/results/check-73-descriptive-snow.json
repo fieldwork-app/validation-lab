@@ -1,0 +1,74 @@
+{
+ "check": "73-descriptive-snow",
+ "fixture": "descriptive-snow-001",
+ "fixtureDigest": "6199953ee61aece5abe384d8669356d6298d7cbf20c72bbfd7695fab3234ca12",
+ "release": "0.1.0",
+ "agrees": true,
+ "assignment": {
+  "addresses": 250,
+  "otherPump": [],
+  "largestDifferenceM": {
+   "d1": 1.8783055111271096e-09,
+   "d2": 5.684341886080802e-14,
+   "d3": 3.1591707028155724e-10,
+   "distance": 2.0474715256568743e-09
+  },
+  "closeCalls": {
+   "withinM": 5.0,
+   "addresses": [
+    "Death location 44",
+    "Death location 45",
+    "Death location 46",
+    "Death location 47",
+    "Death location 48",
+    "Death location 49"
+   ],
+   "samePump": true
+  },
+  "agrees": true
+ },
+ "steps": [
+  {
+   "id": "describe-deaths",
+   "by": null,
+   "rows": 9,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "r": {
+    "status": "answered",
+    "compared": 9,
+    "wrong": [],
+    "notInFieldwork": []
+   },
+   "agrees": true
+  },
+  {
+   "id": "describe-by-pump",
+   "by": "nearest_name",
+   "rows": 90,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "r": {
+    "status": "answered",
+    "compared": 90,
+    "wrong": [],
+    "notInFieldwork": []
+   },
+   "agrees": true
+  }
+ ],
+ "environment": {
+  "python": "3.13.3",
+  "numpy": "2.5.3",
+  "networkx": "3.6"
+ },
+ "ranAt": "2026-12-15T23:04:12+00:00",
+ "notEstablished": [
+  "That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
+  "That an address's nearest pump is the one anyone there drank from.",
+  "A house's risk: every address in the file has at least one death.",
+  "Fieldwork's sinusoidal junction search on a network larger than Soho's."
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "check": "70-diagnostic-accuracy",
  "fixture": "diagnostic-accuracy-001",
- "fixtureDigest": "b3d92667547c2874e2e8326a286915348fe2cf4babe2905e03222c86994e9c60",
+ "fixtureDigest": "e68a8cebcc571bbeb0154ca257647d982bd6a51c4fd321531d570c676d52a437",
  "release": "0.10.0",
  "agrees": true,
  "cases": [
@@ -782,7 +782,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-15T19:33:20+00:00",
+ "ranAt": "2026-12-15T23:04:36+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
