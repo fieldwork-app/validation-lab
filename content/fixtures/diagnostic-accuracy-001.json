@@ -1,0 +1,420 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "diagnostic-accuracy-001",
+  "exportedAt": "2026-12-15T19:25:03.005Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.232.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.10.0",
+    "label": "Two-by-two table: a test against its reference standard",
+    "implementation": "src/diagnostic-accuracy.ts#diagnosticEstimates; src/study-design.ts#readUnderDesign",
+    "computation": {
+      "files": [
+        "src/diagnostic-accuracy.ts",
+        "src/study-design.ts"
+      ],
+      "sha256": "6c88fcabfcb5d37476dec1f86a431706757310dfb9de3d15be80790d54193cd4"
+    }
+  },
+  "declaredParameters": {
+    "semantics": "Rows the test, positive then negative; columns the reference standard, present then absent. Sensitivity a/(a+c), specificity d/(b+d), positive predictive value a/(a+b), negative predictive value d/(c+d). Each 95% interval exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300. A denominator of 0 gives no value.",
+    "level": 95,
+    "exactBelow": 300
+  },
+  "source": "Tables written here, chosen for their edges.",
+  "input": {
+    "tables": [
+      {
+        "name": "moderate",
+        "a": 90,
+        "b": 30,
+        "c": 10,
+        "d": 870
+      },
+      {
+        "name": "small",
+        "a": 8,
+        "b": 2,
+        "c": 1,
+        "d": 9
+      },
+      {
+        "name": "denominators at 299 and 300",
+        "a": 250,
+        "b": 30,
+        "c": 49,
+        "d": 270
+      },
+      {
+        "name": "a zero false negative",
+        "a": 40,
+        "b": 5,
+        "c": 0,
+        "d": 55
+      },
+      {
+        "name": "a zero false positive",
+        "a": 40,
+        "b": 0,
+        "c": 5,
+        "d": 55
+      },
+      {
+        "name": "everyone has the condition",
+        "a": 30,
+        "b": 0,
+        "c": 10,
+        "d": 0
+      },
+      {
+        "name": "large",
+        "a": 4500,
+        "b": 300,
+        "c": 500,
+        "d": 94700
+      }
+    ]
+  },
+  "output": {
+    "tables": [
+      {
+        "name": "moderate",
+        "cells": {
+          "exposedCases": 90,
+          "exposedNonCases": 30,
+          "unexposedCases": 10,
+          "unexposedNonCases": 870
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.9,
+            "lower": 0.8237774022599771,
+            "upper": 0.9509953107785143,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 0.9666666666666667,
+            "lower": 0.9528135522326134,
+            "upper": 0.976552832319724,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 0.75,
+            "lower": 0.6627307837080039,
+            "upper": 0.8245353809699434,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0.9886363636363636,
+            "lower": 0.9792090038075413,
+            "upper": 0.9938160269219468,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "small",
+        "cells": {
+          "exposedCases": 8,
+          "exposedNonCases": 2,
+          "unexposedCases": 1,
+          "unexposedNonCases": 9
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.8888888888888888,
+            "lower": 0.517503485082663,
+            "upper": 0.9971908632534008,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 0.8181818181818182,
+            "lower": 0.48224414763982726,
+            "upper": 0.9771688017000404,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 0.8,
+            "lower": 0.4439045376923584,
+            "upper": 0.9747892736731667,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0.9,
+            "lower": 0.5549838829718046,
+            "upper": 0.9974714214555382,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "denominators at 299 and 300",
+        "cells": {
+          "exposedCases": 250,
+          "exposedNonCases": 30,
+          "unexposedCases": 49,
+          "unexposedNonCases": 270
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.8361204013377926,
+            "lower": 0.7891970031652713,
+            "upper": 0.8762342130544716,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 0.9,
+            "lower": 0.8608327216490345,
+            "upper": 0.9290525343527771,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 0.8928571428571429,
+            "lower": 0.8505887202082691,
+            "upper": 0.9265346007651398,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0.8463949843260188,
+            "lower": 0.8027253166061589,
+            "upper": 0.8818209128760391,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "a zero false negative",
+        "cells": {
+          "exposedCases": 40,
+          "exposedNonCases": 5,
+          "unexposedCases": 0,
+          "unexposedNonCases": 55
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 1,
+            "lower": 0.9119026971211976,
+            "upper": 1,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 0.9166666666666666,
+            "lower": 0.8161422166234142,
+            "upper": 0.9723866896625737,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 0.8888888888888888,
+            "lower": 0.759464191504486,
+            "upper": 0.9629233386928087,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 1,
+            "lower": 0.9351292391745754,
+            "upper": 1,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "a zero false positive",
+        "cells": {
+          "exposedCases": 40,
+          "exposedNonCases": 0,
+          "unexposedCases": 5,
+          "unexposedNonCases": 55
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.8888888888888888,
+            "lower": 0.759464191504486,
+            "upper": 0.9629233386928087,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 1,
+            "lower": 0.9351292391745754,
+            "upper": 1,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 1,
+            "lower": 0.9119026971211976,
+            "upper": 1,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0.9166666666666666,
+            "lower": 0.8161422166234142,
+            "upper": 0.9723866896625737,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "everyone has the condition",
+        "cells": {
+          "exposedCases": 30,
+          "exposedNonCases": 0,
+          "unexposedCases": 10,
+          "unexposedNonCases": 0
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.75,
+            "lower": 0.58803801984857,
+            "upper": 0.873085201067155,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": "No one in the table is free of the condition by the reference standard, so there is no specificity."
+          },
+          {
+            "name": "positive predictive value",
+            "value": 1,
+            "lower": 0.8842966917779722,
+            "upper": 1,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0,
+            "lower": 0,
+            "upper": 0.3084971078187607,
+            "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      },
+      {
+        "name": "large",
+        "cells": {
+          "exposedCases": 4500,
+          "exposedNonCases": 300,
+          "unexposedCases": 500,
+          "unexposedNonCases": 94700
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 0.9,
+            "lower": 0.8913748542115199,
+            "upper": 0.9080109616784157,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 0.9968421052631579,
+            "lower": 0.9964646720859409,
+            "upper": 0.9971793575676979,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 0.9375,
+            "lower": 0.9302959795160481,
+            "upper": 0.9440042888358475,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 0.9947478991596639,
+            "lower": 0.9942683544913519,
+            "upper": 0.9951875163734221,
+            "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "b3d92667547c2874e2e8326a286915348fe2cf4babe2905e03222c86994e9c60"
+  }
+}

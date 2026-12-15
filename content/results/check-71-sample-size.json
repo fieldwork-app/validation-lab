@@ -1,0 +1,891 @@
+{
+ "check": "71-sample-size",
+ "fixture": "sample-size-001",
+ "fixtureDigest": "805c773c9851db6846ee5ef25e6867357a667c3642c978937ba764b39f9aff95",
+ "release": "0.9.0",
+ "agrees": true,
+ "surveys": [
+  {
+   "inputs": {
+    "population": 999999,
+    "expectedPercent": 50,
+    "marginPercent": 5,
+    "designEffect": 1,
+    "clusters": 1,
+    "confidencePercent": 95
+   },
+   "fieldwork": {
+    "total": 384,
+    "perCluster": 384
+   },
+   "here": {
+    "perCluster": 384,
+    "total": 384,
+    "unrounded": 383.99837052914086
+   },
+   "agrees": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     383.99875438082387
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "unroundedGap": 0.0003838516830114713
+  },
+  {
+   "inputs": {
+    "population": 999999,
+    "expectedPercent": 50,
+    "marginPercent": 5,
+    "designEffect": 1,
+    "clusters": 1,
+    "confidencePercent": 99.99
+   },
+   "fieldwork": {
+    "total": 1512,
+    "perCluster": 1512
+   },
+   "here": {
+    "perCluster": 1512,
+    "total": 1512,
+    "unrounded": 1511.3827848043857
+   },
+   "agrees": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     1511.384293906324
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "unroundedGap": 0.0015091019383817184
+  },
+  {
+   "inputs": {
+    "population": 10000,
+    "expectedPercent": 50,
+    "marginPercent": 5,
+    "designEffect": 2,
+    "clusters": 10,
+    "confidencePercent": 95
+   },
+   "fieldwork": {
+    "total": 740,
+    "perCluster": 74
+   },
+   "here": {
+    "perCluster": 74,
+    "total": 740,
+    "unrounded": 369.9349820698568
+   },
+   "agrees": true
+  },
+  {
+   "inputs": {
+    "population": 500,
+    "expectedPercent": 20,
+    "marginPercent": 3,
+    "designEffect": 1,
+    "clusters": 1,
+    "confidencePercent": 95
+   },
+   "fieldwork": {
+    "total": 289,
+    "perCluster": 289
+   },
+   "here": {
+    "perCluster": 289,
+    "total": 289,
+    "unrounded": 288.6596479036666
+   },
+   "agrees": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     288.90387609124707
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "unroundedGap": 0.24422818758046105
+  },
+  {
+   "inputs": {
+    "population": 50000,
+    "expectedPercent": 5,
+    "marginPercent": 1,
+    "designEffect": 1.5,
+    "clusters": 30,
+    "confidencePercent": 90
+   },
+   "fieldwork": {
+    "total": 1890,
+    "perCluster": 63
+   },
+   "here": {
+    "perCluster": 63,
+    "total": 1890,
+    "unrounded": 1252.929515820593
+   },
+   "agrees": true
+  },
+  {
+   "inputs": {
+    "population": 200,
+    "expectedPercent": 90,
+    "marginPercent": 10,
+    "designEffect": 1,
+    "clusters": 1,
+    "confidencePercent": 80
+   },
+   "fieldwork": {
+    "total": 14,
+    "perCluster": 14
+   },
+   "here": {
+    "perCluster": 14,
+    "total": 14,
+    "unrounded": 13.76410789678173
+   },
+   "agrees": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     13.828491935081036
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "unroundedGap": 0.0643840382993055
+  }
+ ],
+ "groups": [
+  {
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 1,
+    "baselinePercent": 5,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 24
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 13,
+     "second": 13,
+     "total": 26
+    },
+    {
+     "method": "Fleiss",
+     "first": 12,
+     "second": 12,
+     "total": 24
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 16,
+     "second": 16,
+     "total": 32
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 13,
+     "second": 13,
+     "total": 26,
+     "unrounded": [
+      12.865025289377584,
+      12.865025289377584
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 12,
+     "second": 12,
+     "total": 24,
+     "unrounded": [
+      11.611258704927115,
+      11.611258704927115
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 16,
+     "second": 16,
+     "total": 32,
+     "unrounded": [
+      15.29395604047571,
+      15.29395604047571
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 12,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     11.611258704927113,
+     11.611258704927113
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 2,
+    "baselinePercent": 10,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 2
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 196,
+     "second": 391,
+     "total": 587
+    },
+    {
+     "method": "Fleiss",
+     "first": 205,
+     "second": 410,
+     "total": 615
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 223,
+     "second": 446,
+     "total": 669
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 196,
+     "second": 391,
+     "total": 587,
+     "unrounded": [
+      195.3498956104662,
+      390.6997912209324
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 205,
+     "second": 410,
+     "total": 615,
+     "unrounded": [
+      204.66003393270785,
+      409.3200678654157
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 223,
+     "second": 446,
+     "total": 669,
+     "unrounded": [
+      222.61591096737587,
+      445.23182193475174
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 205,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     204.66003393270782,
+     409.32006786541564
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 90,
+    "ratio": 1,
+    "baselinePercent": 20,
+    "effect": {
+     "kind": "risk ratio",
+     "value": 0.5
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 268,
+     "second": 268,
+     "total": 536
+    },
+    {
+     "method": "Fleiss",
+     "first": 266,
+     "second": 266,
+     "total": 532
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 286,
+     "second": 286,
+     "total": 572
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 268,
+     "second": 268,
+     "total": 536,
+     "unrounded": [
+      267.93928806673574,
+      267.93928806673574
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 266,
+     "second": 266,
+     "total": 532,
+     "unrounded": [
+      265.8559859362434,
+      265.8559859362434
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 286,
+     "second": 286,
+     "total": 572,
+     "unrounded": [
+      285.50573026920057,
+      285.50573026920057
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 266,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     265.8559859362434,
+     265.8559859362434
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 99,
+    "powerPercent": 95,
+    "ratio": 3,
+    "baselinePercent": 2,
+    "effect": {
+     "kind": "risk ratio",
+     "value": 3
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 432,
+     "second": 1296,
+     "total": 1728
+    },
+    {
+     "method": "Fleiss",
+     "first": 530,
+     "second": 1588,
+     "total": 2118
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 562,
+     "second": 1686,
+     "total": 2248
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 432,
+     "second": 1296,
+     "total": 1728,
+     "unrounded": [
+      431.99348669556747,
+      1295.9804600867024
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 530,
+     "second": 1588,
+     "total": 2118,
+     "unrounded": [
+      529.0184171667776,
+      1587.0552515003328
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 562,
+     "second": 1686,
+     "total": 2248,
+     "unrounded": [
+      561.8573585097406,
+      1685.5720755292218
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 530,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     529.0184171667771,
+     1587.0552515003315
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 90,
+    "powerPercent": 80,
+    "ratio": 0.5,
+    "baselinePercent": 30,
+    "effect": {
+     "kind": "percent",
+     "value": 45
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 198,
+     "second": 99,
+     "total": 297
+    },
+    {
+     "method": "Fleiss",
+     "first": 193,
+     "second": 97,
+     "total": 290
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 213,
+     "second": 107,
+     "total": 320
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 198,
+     "second": 99,
+     "total": 297,
+     "unrounded": [
+      197.84183142463246,
+      98.92091571231623
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 193,
+     "second": 97,
+     "total": 290,
+     "unrounded": [
+      192.8978021078413,
+      96.44890105392065
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 213,
+     "second": 107,
+     "total": 320,
+     "unrounded": [
+      212.4270522719306,
+      106.2135261359653
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 193,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     192.89780210784127,
+     96.44890105392064
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "case-control",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 1,
+    "baselinePercent": 40,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 10
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 17,
+     "second": 17,
+     "total": 34
+    },
+    {
+     "method": "Fleiss",
+     "first": 16,
+     "second": 16,
+     "total": 32
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 20,
+     "second": 20,
+     "total": 40
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 17,
+     "second": 17,
+     "total": 34,
+     "unrounded": [
+      16.50525738375466,
+      16.50525738375466
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 16,
+     "second": 16,
+     "total": 32,
+     "unrounded": [
+      15.270423704518667,
+      15.270423704518667
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 20,
+     "second": 20,
+     "total": 40,
+     "unrounded": [
+      19.294626726427428,
+      19.294626726427428
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 16,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     15.270423704518665,
+     15.270423704518665
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  },
+  {
+   "kind": "case-control",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 2,
+    "baselinePercent": 20,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 3
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 46,
+     "second": 91,
+     "total": 137
+    },
+    {
+     "method": "Fleiss",
+     "first": 47,
+     "second": 93,
+     "total": 140
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 53,
+     "second": 106,
+     "total": 159
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 46,
+     "second": 91,
+     "total": 137,
+     "unrounded": [
+      45.04929930860776,
+      90.09859861721552
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 47,
+     "second": 93,
+     "total": 140,
+     "unrounded": [
+      46.16327168188782,
+      92.32654336377564
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 53,
+     "second": 106,
+     "total": 159,
+     "unrounded": [
+      52.52077467586598,
+      105.04154935173196
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 47,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     48.6340212361057,
+     97.2680424722114
+    ],
+    "epiR": "2.0.91"
+   },
+   "epiRWeightsControls": {
+    "epiR": [
+     48.6340212361057,
+     97.2680424722114
+    ],
+    "fleiss": [
+     46.16327168188782,
+     92.32654336377564
+    ],
+    "same": false
+   },
+   "agrees": true
+  },
+  {
+   "kind": "case-control",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 4,
+    "baselinePercent": 10,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 0.4
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 240,
+     "second": 960,
+     "total": 1200
+    },
+    {
+     "method": "Fleiss",
+     "first": 211,
+     "second": 844,
+     "total": 1055
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 233,
+     "second": 929,
+     "total": 1162
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 240,
+     "second": 960,
+     "total": 1200,
+     "unrounded": [
+      239.84626072173913,
+      959.3850428869565
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 211,
+     "second": 844,
+     "total": 1055,
+     "unrounded": [
+      210.79690342012142,
+      843.1876136804857
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 233,
+     "second": 929,
+     "total": 1162,
+     "unrounded": [
+      232.04606421562076,
+      928.184256862483
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 211,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     175.87569459171195,
+     703.5027783668478
+    ],
+    "epiR": "2.0.91"
+   },
+   "epiRWeightsControls": {
+    "epiR": [
+     175.87569459171195,
+     703.5027783668478
+    ],
+    "fleiss": [
+     210.79690342012142,
+     843.1876136804857
+    ],
+    "same": false
+   },
+   "agrees": true
+  },
+  {
+   "kind": "case-control",
+   "inputs": {
+    "confidencePercent": 90,
+    "powerPercent": 85,
+    "ratio": 1,
+    "baselinePercent": 60,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 1.5
+    }
+   },
+   "fieldwork": [
+    {
+     "method": "Kelsey",
+     "first": 386,
+     "second": 386,
+     "total": 772
+    },
+    {
+     "method": "Fleiss",
+     "first": 385,
+     "second": 385,
+     "total": 770
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 406,
+     "second": 406,
+     "total": 812
+    }
+   ],
+   "here": [
+    {
+     "method": "Kelsey",
+     "first": 386,
+     "second": 386,
+     "total": 772,
+     "unrounded": [
+      385.8257701312765,
+      385.8257701312765
+     ]
+    },
+    {
+     "method": "Fleiss",
+     "first": 385,
+     "second": 385,
+     "total": 770,
+     "unrounded": [
+      384.4342877512095,
+      384.4342877512095
+     ]
+    },
+    {
+     "method": "Fleiss with continuity correction",
+     "first": 406,
+     "second": 406,
+     "total": 812,
+     "unrounded": [
+      405.81175355051766,
+      405.81175355051766
+     ]
+    }
+   ],
+   "statsmodelsFleissFirst": 385,
+   "agreesWithStatsmodels": true,
+   "epiR": {
+    "status": "answered",
+    "values": [
+     384.4342877512084,
+     384.4342877512084
+    ],
+    "epiR": "2.0.91"
+   },
+   "agreesWithEpiR": true,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+ },
+ "ranAt": "2026-12-15T19:33:34+00:00",
+ "notEstablished": [
+  "That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
+  "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered."
+ ]
+}

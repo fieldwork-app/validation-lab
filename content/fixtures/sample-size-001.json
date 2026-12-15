@@ -1,0 +1,493 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "sample-size-001",
+  "exportedAt": "2026-12-15T19:30:56.848Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.232.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:study_design",
+    "release": "0.9.0",
+    "label": "Study design: how many to study",
+    "implementation": "src/sample-size.ts#surveySampleSize, twoGroupSampleSize",
+    "computation": {
+      "files": [
+        "src/sample-size.ts"
+      ],
+      "sha256": "a87fb029db686192c76959753589b056278a8ef3df60fb009bc604588884aac2"
+    }
+  },
+  "declaredParameters": {
+    "semantics": "Survey: n0 = z^2 p(100-p)/e^2 with p and e in percent and z = qnorm(1-(1-c)/2); n = n0/(1+n0/N); per cluster ceil(deff n / clusters), rounded up once, at the end; total per cluster times clusters. Two groups: p1 from the effect (odds ratio: p0 OR/(1+p0(OR-1)); risk ratio: p0 RR; percent: as typed), r of the second group for each of the first, pbar = (p1 + r p0)/(1+r); Kelsey n1 = (za+zb)^2 pbar qbar (r+1)/(r d^2); Fleiss n1 = [za sqrt((r+1) pbar qbar) + zb sqrt(r p1 q1 + p0 q0)]^2/(r d^2); with continuity correction n1/4 (1+sqrt(1+2(r+1)/(n1 r |d|)))^2; za two-sided, zb = qnorm(power); first group ceil(n1), second ceil(r n1)."
+  },
+  "source": "Cases written here; the first of each kind is the worked case of the program the formulas were taken from.",
+  "input": {
+    "surveys": [
+      {
+        "population": 999999,
+        "expectedPercent": 50,
+        "marginPercent": 5,
+        "designEffect": 1,
+        "clusters": 1,
+        "confidencePercent": 95
+      },
+      {
+        "population": 999999,
+        "expectedPercent": 50,
+        "marginPercent": 5,
+        "designEffect": 1,
+        "clusters": 1,
+        "confidencePercent": 99.99
+      },
+      {
+        "population": 10000,
+        "expectedPercent": 50,
+        "marginPercent": 5,
+        "designEffect": 2,
+        "clusters": 10,
+        "confidencePercent": 95
+      },
+      {
+        "population": 500,
+        "expectedPercent": 20,
+        "marginPercent": 3,
+        "designEffect": 1,
+        "clusters": 1,
+        "confidencePercent": 95
+      },
+      {
+        "population": 50000,
+        "expectedPercent": 5,
+        "marginPercent": 1,
+        "designEffect": 1.5,
+        "clusters": 30,
+        "confidencePercent": 90
+      },
+      {
+        "population": 200,
+        "expectedPercent": 90,
+        "marginPercent": 10,
+        "designEffect": 1,
+        "clusters": 1,
+        "confidencePercent": 80
+      }
+    ],
+    "groups": [
+      {
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 1,
+          "baselinePercent": 5,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 24
+          }
+        }
+      },
+      {
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 2,
+          "baselinePercent": 10,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 2
+          }
+        }
+      },
+      {
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 90,
+          "ratio": 1,
+          "baselinePercent": 20,
+          "effect": {
+            "kind": "risk ratio",
+            "value": 0.5
+          }
+        }
+      },
+      {
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 99,
+          "powerPercent": 95,
+          "ratio": 3,
+          "baselinePercent": 2,
+          "effect": {
+            "kind": "risk ratio",
+            "value": 3
+          }
+        }
+      },
+      {
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 90,
+          "powerPercent": 80,
+          "ratio": 0.5,
+          "baselinePercent": 30,
+          "effect": {
+            "kind": "percent",
+            "value": 45
+          }
+        }
+      },
+      {
+        "kind": "case-control",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 1,
+          "baselinePercent": 40,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 10
+          }
+        }
+      },
+      {
+        "kind": "case-control",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 2,
+          "baselinePercent": 20,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 3
+          }
+        }
+      },
+      {
+        "kind": "case-control",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 4,
+          "baselinePercent": 10,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 0.4
+          }
+        }
+      },
+      {
+        "kind": "case-control",
+        "inputs": {
+          "confidencePercent": 90,
+          "powerPercent": 85,
+          "ratio": 1,
+          "baselinePercent": 60,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 1.5
+          }
+        }
+      }
+    ]
+  },
+  "output": {
+    "surveys": [
+      {
+        "kind": "survey",
+        "perCluster": 384,
+        "total": 384,
+        "uncorrected": 384.1458820694124,
+        "z": 1.9599639845400536
+      },
+      {
+        "kind": "survey",
+        "perCluster": 1512,
+        "total": 1512,
+        "uncorrected": 1513.6705226619417,
+        "z": 3.8905918864125826
+      },
+      {
+        "kind": "survey",
+        "perCluster": 74,
+        "total": 740,
+        "uncorrected": 384.1458820694124,
+        "z": 1.9599639845400536
+      },
+      {
+        "kind": "survey",
+        "perCluster": 289,
+        "total": 289,
+        "uncorrected": 682.9260125678442,
+        "z": 1.9599639845400536
+      },
+      {
+        "kind": "survey",
+        "perCluster": 63,
+        "total": 1890,
+        "uncorrected": 1285.13314069532,
+        "z": 1.6448536269514715
+      },
+      {
+        "kind": "survey",
+        "perCluster": 14,
+        "total": 14,
+        "uncorrected": 14.781369736348356,
+        "z": 1.2815515655446008
+      }
+    ],
+    "groups": [
+      {
+        "kind": "two-groups",
+        "p1": 0.5581395348837209,
+        "p0": 0.05,
+        "oddsRatio": 23.999999999999996,
+        "riskRatio": 11.162790697674417,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 13,
+            "second": 13,
+            "total": 26
+          },
+          {
+            "method": "Fleiss",
+            "first": 12,
+            "second": 12,
+            "total": 24
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 16,
+            "second": 16,
+            "total": 32
+          }
+        ]
+      },
+      {
+        "kind": "two-groups",
+        "p1": 0.18181818181818182,
+        "p0": 0.1,
+        "oddsRatio": 2,
+        "riskRatio": 1.8181818181818181,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 196,
+            "second": 391,
+            "total": 587
+          },
+          {
+            "method": "Fleiss",
+            "first": 205,
+            "second": 410,
+            "total": 615
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 223,
+            "second": 446,
+            "total": 669
+          }
+        ]
+      },
+      {
+        "kind": "two-groups",
+        "p1": 0.1,
+        "p0": 0.2,
+        "oddsRatio": 0.4444444444444445,
+        "riskRatio": 0.5,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 268,
+            "second": 268,
+            "total": 536
+          },
+          {
+            "method": "Fleiss",
+            "first": 266,
+            "second": 266,
+            "total": 532
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 286,
+            "second": 286,
+            "total": 572
+          }
+        ]
+      },
+      {
+        "kind": "two-groups",
+        "p1": 0.06,
+        "p0": 0.02,
+        "oddsRatio": 3.127659574468085,
+        "riskRatio": 3,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 432,
+            "second": 1296,
+            "total": 1728
+          },
+          {
+            "method": "Fleiss",
+            "first": 530,
+            "second": 1588,
+            "total": 2118
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 562,
+            "second": 1686,
+            "total": 2248
+          }
+        ]
+      },
+      {
+        "kind": "two-groups",
+        "p1": 0.45,
+        "p0": 0.3,
+        "oddsRatio": 1.909090909090909,
+        "riskRatio": 1.5,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 198,
+            "second": 99,
+            "total": 297
+          },
+          {
+            "method": "Fleiss",
+            "first": 193,
+            "second": 97,
+            "total": 290
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 213,
+            "second": 107,
+            "total": 320
+          }
+        ]
+      },
+      {
+        "kind": "case-control",
+        "p1": 0.8695652173913044,
+        "p0": 0.4,
+        "oddsRatio": 10.000000000000005,
+        "riskRatio": 2.1739130434782608,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 17,
+            "second": 17,
+            "total": 34
+          },
+          {
+            "method": "Fleiss",
+            "first": 16,
+            "second": 16,
+            "total": 32
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 20,
+            "second": 20,
+            "total": 40
+          }
+        ]
+      },
+      {
+        "kind": "case-control",
+        "p1": 0.42857142857142866,
+        "p0": 0.2,
+        "oddsRatio": 3.000000000000001,
+        "riskRatio": 2.1428571428571432,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 46,
+            "second": 91,
+            "total": 137
+          },
+          {
+            "method": "Fleiss",
+            "first": 47,
+            "second": 93,
+            "total": 140
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 53,
+            "second": 106,
+            "total": 159
+          }
+        ]
+      },
+      {
+        "kind": "case-control",
+        "p1": 0.042553191489361715,
+        "p0": 0.1,
+        "oddsRatio": 0.40000000000000013,
+        "riskRatio": 0.42553191489361714,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 240,
+            "second": 960,
+            "total": 1200
+          },
+          {
+            "method": "Fleiss",
+            "first": 211,
+            "second": 844,
+            "total": 1055
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 233,
+            "second": 929,
+            "total": 1162
+          }
+        ]
+      },
+      {
+        "kind": "case-control",
+        "p1": 0.6923076923076922,
+        "p0": 0.6,
+        "oddsRatio": 1.4999999999999993,
+        "riskRatio": 1.1538461538461537,
+        "methods": [
+          {
+            "method": "Kelsey",
+            "first": 386,
+            "second": 386,
+            "total": 772
+          },
+          {
+            "method": "Fleiss",
+            "first": 385,
+            "second": 385,
+            "total": 770
+          },
+          {
+            "method": "Fleiss with continuity correction",
+            "first": 406,
+            "second": 406,
+            "total": 812
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "805c773c9851db6846ee5ef25e6867357a667c3642c978937ba764b39f9aff95"
+  }
+}
