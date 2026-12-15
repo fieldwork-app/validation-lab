@@ -18,11 +18,16 @@ Criteria, fixed before running:
    is the second group over the first), equal after rounding up. Where R is installed, epiR (Stevenson and others),
    asked for its unrounded sizes, which must agree within 1e-9 relative: `epi.sscohortc` for two groups (its r is the
    exposed over the unexposed, so it is given 1/r), Fleiss without correction; and `epi.sscc` for cases and controls,
-   with one control a case only. At more than one, epi.sscc weights the controls' variance by r where Fleiss weights
-   the cases' (read in epiR 2.0.91's code), so the two differ by design: recorded, not a divergence. Rounded, epiR
-   rounds the second group up and multiplies it by r, keeping the ratio exact; Fieldwork rounds each group up. For a
-   survey with no clusters and a design effect of 1, `epi.sssimpleestb` with an absolute error, equal after rounding
-   up: it corrects with N - 1 (Cochran) where Kish's form has N, and the unrounded gap is recorded.
+   with one control a case only. At r != 1, epiR 2.0.91's `epi.sscc` inverts r in both its pooled proportion
+   `Pc = (r p1 + p0)/(r + 1)` and its alternative-hypothesis variance `p1 q1 + r p0 q0` (the formula for r = cases per
+   control, as in `epi.sscohortc`) while splitting `n.case = n/(1 + r)` and `n.control = r n.case` (and its own OR
+   solver uses `(p1 + r p0)/(r + 1)`). That internal inversion underpowers the 4:1 case (176 cases / 704 controls gives
+   71.1% power against the 80% target, vs 80.0% for Fleiss/Fieldwork/statsmodels' 211 / 844); recorded at r != 1, not a
+   divergence of Fieldwork. Rounded, `epi.sscohortc` rounds the unexposed group up and multiplies by r, keeping the
+   ratio exact, while unmatched `epi.sscc` and Fieldwork round each group up independently. For a survey with no
+   clusters and a design effect of 1, `epi.sssimpleestb` with an absolute error uses Cochran's N - 1 correction where
+   Kish's form has N: epiR's unrounded size must agree within 1e-9 relative of Cochran's formula, and the unrounded gap
+   against Kish and rounded agreement are recorded.
 
 History: the first run, 2026-12-15, found Fieldwork rounding a survey's corrected size to the nearest whole number,
 as the program its formulas came from does: 1,511.38 at 99.99% became 1,511, one fewer than the margin needs, where
@@ -60,8 +65,9 @@ def survey(i):
     z = norm.ppf(1 - (1 - i["confidencePercent"] / 100) / 2)
     n0 = z * z * i["expectedPercent"] * (100 - i["expectedPercent"]) / i["marginPercent"] ** 2
     n = n0 / (1 + n0 / i["population"])
+    cochran = n0 / (1 + (n0 - 1) / i["population"])
     per = math.ceil(i["designEffect"] * n / i["clusters"])
-    return {"perCluster": per, "total": per * i["clusters"], "unrounded": n}
+    return {"perCluster": per, "total": per * i["clusters"], "unrounded": n, "cochranUnrounded": cochran}
 
 
 def proportions(i):
@@ -113,15 +119,17 @@ def epir(args):
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     divergences, surveys, groups = [], [], []
-    for i, got in zip(fixture["input"]["surveys"], fixture["output"]["surveys"]):
+    for i, got in zip(fixture["input"]["surveys"], fixture["output"]["surveys"], strict=True):
         want = survey(i)
         ok = got["total"] == want["total"] and got["perCluster"] == want["perCluster"]
-        entry = {"inputs": i, "fieldwork": {"total": got["total"], "perCluster": got["perCluster"]}, "here": want, "agrees": ok}
+        entry = {"inputs": i, "fieldwork": {"total": got["total"], "perCluster": got["perCluster"]},
+                 "here": {k: v for k, v in want.items() if k != "cochranUnrounded"}, "agrees": ok}
         if i["clusters"] == 1 and i["designEffect"] == 1:
             op = epir(["survey", i["population"], i["expectedPercent"] / 100, i["marginPercent"] / 100, i["confidencePercent"] / 100])
             entry["epiR"] = op
             if op["status"] == "answered":
-                entry["agreesWithEpiR"] = math.ceil(op["values"][0]) == got["total"]
+                entry["agreesWithEpiR"] = close(op["values"][:1], [want["cochranUnrounded"]])
+                entry["roundedMatchesEpiR"] = math.ceil(op["values"][0]) == got["total"]
                 entry["unroundedGap"] = op["values"][0] - want["unrounded"]
                 ok = ok and entry["agreesWithEpiR"]
             elif op["status"] == "failed":
@@ -130,7 +138,7 @@ def run(fixture_path=FIXTURE):
         surveys.append(entry)
         if not ok:
             divergences.append({"what": "survey", **entry})
-    for case, got in zip(fixture["input"]["groups"], fixture["output"]["groups"]):
+    for case, got in zip(fixture["input"]["groups"], fixture["output"]["groups"], strict=True):
         i, kind = case["inputs"], case["kind"]
         want = two_groups(i)
         ok = got["methods"] == rounded(want)
@@ -158,7 +166,7 @@ def run(fixture_path=FIXTURE):
                     entry["agreesWithEpiR"] = same
                     ok = ok and same
                 else:
-                    entry["epiRWeightsControls"] = {"epiR": op["values"][:2], "fleiss": fleiss["unrounded"], "same": same}
+                    entry["epiRInvertedRatio"] = {"epiR": op["values"][:2], "fleiss": fleiss["unrounded"], "same": same}
             elif op["status"] == "failed":
                 ok = False
         entry["agrees"] = ok

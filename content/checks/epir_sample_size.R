@@ -7,7 +7,8 @@
 # and prints epiR's unrounded sizes (nfractional = TRUE), then its version: the total for a survey; the first and
 # second group for the others.
 # epiR is by other authors (Stevenson and others). epi.sscohortc is Fleiss without continuity correction; so is
-# epi.sscc with fleiss = FALSE, which at r > 1 weights the controls' variance by r (read in its code, epiR 2.0.91).
+# epi.sscc with fleiss = FALSE at r = 1, whereas at r != 1 epiR 2.0.91's epi.sscc inverts r in both Pc and its
+# alternative-hypothesis variance (using r = cases/controls while splitting n.control = r * n.case).
 #
 # Exits 3 when epiR is not installed, so the check can tell "not installed" from "epiR failed".
 if (!requireNamespace("epiR", quietly = TRUE)) { cat("epiR is not installed\n"); quit(status = 3) }

@@ -20,7 +20,8 @@ Criteria, fixed before running:
 1. Each value within 1e-12 of a/(a+c) and the like; a denominator of 0 gives no value, and Fieldwork says why.
 2. Each interval's method the one the rule names for its denominator.
 3. Each exact bound within 1e-9 relative of statsmodels' and of scipy's. Each Wilson bound within 1e-9 relative of
-   the formula at z = 1.96, and within 1e-6 absolute of statsmodels' at z = qnorm(0.975): THE KERNEL ROUNDS z TO 1.96
+   the formula at z = 1.96, and within 2e-6 absolute of statsmodels' at z = qnorm(0.975) (the worst-case theoretical
+   gap at n = 300, p = 0.5 is 1.02e-6; observed max here is 8.8e-7): THE KERNEL ROUNDS z TO 1.96
    (found by this check's first run, 2026-12-15), as the program its frequency tables are checked against does, so its
    Wilson bounds differ from R's and statsmodels' in the seventh decimal. Recorded for each Wilson bound as
    `zRounding`; whether the kernel should take the exact quantile is the practitioner's decision.
@@ -63,7 +64,9 @@ FORMULA = {"sensitivity": ("a", ("a", "c")), "specificity": ("d", ("b", "d")),
 def near(a, b, rel=REL):
     if a is None or b is None:
         return a is None and b is None
-    return abs(a - b) <= rel * max(1.0, abs(b))
+    if b == 0:
+        return abs(a) <= rel
+    return abs(a - b) <= rel * abs(b)
 
 
 def wilson(k, n, z):
@@ -112,6 +115,9 @@ def run(fixture_path=FIXTURE):
         cells = inputs[table["name"]]
         opinion = epir(cells)
         figures = []
+        seen = [e["name"] for e in table["estimates"]]
+        if len(seen) != len(FORMULA) or set(seen) != set(FORMULA):
+            divergences.append({"case": table["name"], "what": "measures", "fieldwork": seen, "expected": list(FORMULA)})
         for e in table["estimates"]:
             of, over = FORMULA[e["name"]]
             k, n = cells[of], sum(cells[x] for x in over)
@@ -132,7 +138,7 @@ def run(fixture_path=FIXTURE):
             rounding = None
             if n >= exact_below:
                 rounding = {"statsmodels": [float(sm[0]), float(sm[1])], "difference": [got[1] - float(sm[0]), got[2] - float(sm[1])]}
-                ok = ok and all(abs(x) <= 1e-6 for x in rounding["difference"])
+                ok = ok and all(abs(x) <= 2e-6 for x in rounding["difference"])
             if n < exact_below:
                 ok = ok and all(near(g, w) for g, w in zip(got[1:], clopper_pearson(k, n)))
             figure = {"name": e["name"], "denominator": n, "method": e["method"], "expectedMethod": method,

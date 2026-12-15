@@ -32,6 +32,7 @@
     "epiR": "2.0.91"
    },
    "agreesWithEpiR": true,
+   "roundedMatchesEpiR": true,
    "unroundedGap": 0.0003838516830114713
   },
   {
@@ -61,6 +62,7 @@
     "epiR": "2.0.91"
    },
    "agreesWithEpiR": true,
+   "roundedMatchesEpiR": true,
    "unroundedGap": 0.0015091019383817184
   },
   {
@@ -110,6 +112,7 @@
     "epiR": "2.0.91"
    },
    "agreesWithEpiR": true,
+   "roundedMatchesEpiR": true,
    "unroundedGap": 0.24422818758046105
   },
   {
@@ -159,6 +162,7 @@
     "epiR": "2.0.91"
    },
    "agreesWithEpiR": true,
+   "roundedMatchesEpiR": true,
    "unroundedGap": 0.0643840382993055
   }
  ],
@@ -699,7 +703,7 @@
     ],
     "epiR": "2.0.91"
    },
-   "epiRWeightsControls": {
+   "epiRInvertedRatio": {
     "epiR": [
      48.6340212361057,
      97.2680424722114
@@ -786,7 +790,7 @@
     ],
     "epiR": "2.0.91"
    },
-   "epiRWeightsControls": {
+   "epiRInvertedRatio": {
     "epiR": [
      175.87569459171195,
      703.5027783668478
@@ -883,7 +887,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-15T19:33:34+00:00",
+ "ranAt": "2026-12-15T19:59:41+00:00",
  "notEstablished": [
   "That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
   "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered."
