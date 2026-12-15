@@ -33,7 +33,8 @@ check(not bad, f'17th <= median <= 83rd at every point ({len(bad)} out of order)
 # The same values as the 2050 and 2100 extract where both have them.
 key = lambda r: (r['site_id'], r['scenario'], r['family'], r['year'], r['quantile'])
 medium = {key(r): r['value_mm'] for r in decade if r['basis'] == 'medium'}
-differ = [k for k in map(key, old) if medium.get(k) != dict(zip(map(key, old), (r['value_mm'] for r in old)))[k]]
+old_values = {key(r): r['value_mm'] for r in old}
+differ = [k for k, v in old_values.items() if medium.get(k) != v]
 check(not differ and len(old) == 288, f'the 2050 and 2100 extract\'s {len(old)} values, the same here ({len(differ)} differ)')
 
 # The likely range widens with time in every series: a projection's uncertainty grows.

@@ -168,11 +168,18 @@ def main():
                           'single workflow identifier would be true of it.'},
         'quantileBasis': {
             'kind': 'p-box bound',
-            'note': 'The medium-confidence files are p-boxes combining workflow p-boxes, named in '
-                    'each file\'s source attribute. A value is a bound on a quantile across the '
-                    'combined workflows, not a quantile of one distribution, and no workflow id is '
-                    'claimed. AR6 derives a likely range (17th-83rd) from medium confidence and '
-                    'states it cannot derive a very likely range (5th-95th).',
+            'note': ('The medium- and low-confidence files are each p-boxes combining workflow p-boxes, '
+                     'named in each file\'s source attribute. A value is a bound on a quantile across the '
+                     'combined workflows, not a quantile of one distribution, and no workflow id is '
+                     'claimed. AR6 derives a likely range (17th-83rd) from medium confidence and states '
+                     'it cannot derive a very likely range (5th-95th); low-confidence files carry '
+                     'additional ice-sheet processes in a separate p-box at the same quantiles, marked '
+                     'by basis="low".') if by_decade else
+                    ('The medium-confidence files are p-boxes combining workflow p-boxes, named in '
+                     'each file\'s source attribute. A value is a bound on a quantile across the '
+                     'combined workflows, not a quantile of one distribution, and no workflow id is '
+                     'claimed. AR6 derives a likely range (17th-83rd) from medium confidence and '
+                     'states it cannot derive a very likely range (5th-95th).'),
             'extractedQuantiles': list(QUANTILES),
             'availableButNotExtracted': 'the file publishes 107 quantiles including 0.0 and 1.0; '
                                         'these are not a range and not a worst case'},
