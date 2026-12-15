@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "sample-size-001",
-  "exportedAt": "2026-12-15T19:30:56.848Z",
+  "exportedAt": "2026-12-15T21:33:05.483Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
@@ -15,7 +15,7 @@
       "files": [
         "src/sample-size.ts"
       ],
-      "sha256": "a87fb029db686192c76959753589b056278a8ef3df60fb009bc604588884aac2"
+      "sha256": "6ecec1c1c6f5500a5d896dab2d6860a69e77bde6f0a12a8cc911aa7d5742cc75"
     }
   },
   "declaredParameters": {
@@ -488,6 +488,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "805c773c9851db6846ee5ef25e6867357a667c3642c978937ba764b39f9aff95"
+    "value": "b75c3d97cd6cc97edb891a2b1330e6239ab3bb16b787a45052c711af0ffe9af5"
   }
 }

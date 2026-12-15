@@ -1,0 +1,2097 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "descriptive-hagelloch-001",
+  "exportedAt": "2026-12-15T21:33:04.941Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.232.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:descriptive_statistics",
+    "release": "0.1.0",
+    "label": "Descriptive statistics: who fell ill, Hagelloch 1861",
+    "implementation": "src/descriptive-statistics.ts#describeTable",
+    "computation": {
+      "files": [
+        "src/descriptive-statistics.ts"
+      ],
+      "sha256": "af67a2a82dbbec8330ff94ca72244d08c8ddf0f0ad728ff8fb4a5997977bcec1"
+    }
+  },
+  "declaredParameters": {
+    "semantics": "For a column of numbers, in each group and in All: n, not recorded, mean, the sample standard deviation (n - 1), median, lower and upper quartiles by Hyndman and Fan type 7 (R quantile type 7, numpy linear), minimum and maximum. For a column of categories: n and percent of the group for each value. A blank by value is its own group, not recorded; All is every record."
+  },
+  "source": "examples/hagelloch-1861/cases.json, outbreaks 1.9.0 measles_hagelloch_1861, as Fieldwork bundles it.",
+  "input": {
+    "records": [
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 15,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 9,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 9,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 14,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 7,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 14,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": null,
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 12,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": null,
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 5,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 11,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "m",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "f",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 2,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": null,
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 8,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": "f",
+        "class": "1",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 10,
+        "gender": "f",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": "m",
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 4,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 13,
+        "gender": null,
+        "class": "2",
+        "complications": "yes"
+      },
+      {
+        "age": 3,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 6,
+        "gender": null,
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 0,
+        "gender": "m",
+        "class": "0",
+        "complications": "yes"
+      },
+      {
+        "age": 1,
+        "gender": null,
+        "class": "0",
+        "complications": "yes"
+      }
+    ],
+    "steps": [
+      {
+        "id": "describe-gender",
+        "settings": {
+          "columns": [
+            "age",
+            "complications"
+          ],
+          "by": "gender"
+        }
+      },
+      {
+        "id": "describe-class",
+        "settings": {
+          "columns": [
+            "age",
+            "complications"
+          ],
+          "by": "class"
+        }
+      }
+    ]
+  },
+  "output": {
+    "steps": [
+      {
+        "id": "describe-gender",
+        "table": {
+          "keys": [
+            "column",
+            "kind",
+            "value",
+            "gender",
+            "statistic"
+          ],
+          "rows": [
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "n"
+              },
+              "value": 188
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "mean"
+              },
+              "value": 6.98936170212766
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "standard deviation"
+              },
+              "value": 4.30146021929816
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "median"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "lower quartile"
+              },
+              "value": 3
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "upper quartile"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "maximum"
+              },
+              "value": 15
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "n"
+              },
+              "value": 83
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "mean"
+              },
+              "value": 6.74698795180723
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "standard deviation"
+              },
+              "value": 4.038966824826392
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "median"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "lower quartile"
+              },
+              "value": 3
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "upper quartile"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "maximum"
+              },
+              "value": 15
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "n"
+              },
+              "value": 94
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "mean"
+              },
+              "value": 7.085106382978722
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "standard deviation"
+              },
+              "value": 4.43267334678675
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "median"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "lower quartile"
+              },
+              "value": 3
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "upper quartile"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "maximum"
+              },
+              "value": 14
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "n"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "mean"
+              },
+              "value": 8
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "standard deviation"
+              },
+              "value": 5.272570530585627
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "median"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "lower quartile"
+              },
+              "value": 3.5
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "upper quartile"
+              },
+              "value": 12.5
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "maximum"
+              },
+              "value": 13
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "All",
+                "statistic": "n"
+              },
+              "value": 188
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "All",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "f",
+                "statistic": "n"
+              },
+              "value": 83
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "f",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "m",
+                "statistic": "n"
+              },
+              "value": 94
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "m",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "not recorded",
+                "statistic": "n"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "gender": "not recorded",
+                "statistic": "percent"
+              },
+              "value": 100
+            }
+          ]
+        }
+      },
+      {
+        "id": "describe-class",
+        "table": {
+          "keys": [
+            "column",
+            "kind",
+            "value",
+            "class",
+            "statistic"
+          ],
+          "rows": [
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "n"
+              },
+              "value": 188
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "mean"
+              },
+              "value": 6.98936170212766
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "standard deviation"
+              },
+              "value": 4.30146021929816
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "median"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "lower quartile"
+              },
+              "value": 3
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "upper quartile"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "maximum"
+              },
+              "value": 15
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "n"
+              },
+              "value": 30
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "mean"
+              },
+              "value": 7.933333333333332
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "standard deviation"
+              },
+              "value": 1.7798359733284486
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "median"
+              },
+              "value": 8
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "lower quartile"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "upper quartile"
+              },
+              "value": 9
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "minimum"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "maximum"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "n"
+              },
+              "value": 90
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "mean"
+              },
+              "value": 3.077777777777778
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "standard deviation"
+              },
+              "value": 1.879683082167913
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "median"
+              },
+              "value": 3
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "lower quartile"
+              },
+              "value": 2
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "upper quartile"
+              },
+              "value": 4
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "minimum"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "maximum"
+              },
+              "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "n"
+              },
+              "value": 68
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "not recorded"
+              },
+              "value": 0
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "mean"
+              },
+              "value": 11.75
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "standard deviation"
+              },
+              "value": 1.2740228916146707
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "median"
+              },
+              "value": 12
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "lower quartile"
+              },
+              "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "upper quartile"
+              },
+              "value": 13
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "minimum"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "maximum"
+              },
+              "value": 15
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "All",
+                "statistic": "n"
+              },
+              "value": 188
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "All",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "1",
+                "statistic": "n"
+              },
+              "value": 30
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "1",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "0",
+                "statistic": "n"
+              },
+              "value": 90
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "0",
+                "statistic": "percent"
+              },
+              "value": 100
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "2",
+                "statistic": "n"
+              },
+              "value": 68
+            },
+            {
+              "key": {
+                "column": "complications",
+                "kind": "categories",
+                "value": "yes",
+                "class": "2",
+                "statistic": "percent"
+              },
+              "value": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "c29229c8fa4bc543a50cf571b212e7cb5fcc50236c040c27c00c5483f5d57014"
+  }
+}
