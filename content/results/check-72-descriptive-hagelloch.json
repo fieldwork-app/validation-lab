@@ -2,37 +2,37 @@
  "check": "72-descriptive-hagelloch",
  "fixture": {
   "id": "descriptive-hagelloch-001",
-  "sha256": "c29229c8fa4bc543a50cf571b212e7cb5fcc50236c040c27c00c5483f5d57014",
+  "sha256": "e752406aa474f9e85f5245ea4ae72418c44794c3e7fcd92d2660784bf8e34b4e",
   "application": {
    "name": "Fieldwork",
    "version": "0.232.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:descriptive_statistics",
-   "release": "0.1.0",
+   "release": "0.2.0",
    "label": "Descriptive statistics: who fell ill, Hagelloch 1861",
    "implementation": "src/descriptive-statistics.ts#describeTable",
    "computation": {
     "files": [
      "src/descriptive-statistics.ts"
     ],
-    "sha256": "af67a2a82dbbec8330ff94ca72244d08c8ddf0f0ad728ff8fb4a5997977bcec1"
+    "sha256": "3f4c815a78db8b2b018ad0a2354935bbb1c158c208be4d6e4e9bf17a85f13b78"
    }
   }
  },
- "release": "0.1.0",
+ "release": "0.2.0",
  "agrees": true,
  "steps": [
   {
    "id": "describe-gender",
    "by": "gender",
-   "rows": 44,
+   "rows": 52,
    "missing": [],
    "extra": [],
    "wrong": [],
    "r": {
     "status": "answered",
-    "compared": 44,
+    "compared": 52,
     "wrong": [],
     "notInFieldwork": []
    },
@@ -41,13 +41,13 @@
   {
    "id": "describe-class",
    "by": "class",
-   "rows": 44,
+   "rows": 52,
    "missing": [],
    "extra": [],
    "wrong": [],
    "r": {
     "status": "answered",
-    "compared": 44,
+    "compared": 52,
     "wrong": [],
     "notInFieldwork": []
    },
@@ -59,9 +59,10 @@
   "python": "3.13.3",
   "numpy": "2.5.3"
  },
- "ranAt": "2026-12-16T00:59:29+00:00",
+ "ranAt": "2026-12-16T12:09:52+00:00",
  "notEstablished": [
   "That age is the column to describe, or gender and class the groups: the workflow's choices.",
+  "A tie for the mode: every group of Hagelloch's ages has one value ahead of the rest, so the smallest-of-the-tied rule is unexercised by this fixture. Check 73's distance column does exercise no mode at all.",
   "Any quartile type but 7, which Fieldwork does not offer.",
   "A column with values not recorded: Hagelloch's age and complications have none."
  ]

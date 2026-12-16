@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-snow-001",
-  "exportedAt": "2026-12-15T23:02:52.264Z",
+  "exportedAt": "2026-12-16T10:15:19.044Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.1.0",
+    "release": "0.2.0",
     "label": "Descriptive statistics: deaths at each address, by the nearest pump on foot, Soho 1854",
     "implementation": "src/descriptive-statistics.ts#describeTable; src/street-routes.ts",
     "computation": {
@@ -16,11 +16,11 @@
         "src/descriptive-statistics.ts",
         "src/street-routes.ts"
       ],
-      "sha256": "9398264cb37ea9a1a450523caf72beee316fa2ef3864f4be95ba33c6abfe7047"
+      "sha256": "ef7fcfe1d362da0a05ae4bcba182c42ae775f78403db48b6c927d743c418e74c"
     }
   },
   "declaredParameters": {
-    "semantics": "Nearest pump on foot: D1 the WGS84 geodesic from an address to its nearest junction, D3 from a pump's nearest junction to the pump, D2 the least total of the streets' stated lengths between the two junctions (Dijkstra, each street followed in the direction the network lists it); the nearest pump the one whose D1 + D2 + D3 is least. Distances in metres. Then, as descriptive-hagelloch-001: for a column of numbers, in each group and in All, n, not recorded, mean, the sample standard deviation (n - 1), median, quartiles by Hyndman and Fan type 7, minimum and maximum. Overall has no by column: All only."
+    "semantics": "Nearest pump on foot: D1 the WGS84 geodesic from an address to its nearest junction, D3 from a pump's nearest junction to the pump, D2 the least total of the streets' stated lengths between the two junctions (Dijkstra, each street followed in the direction the network lists it); the nearest pump the one whose D1 + D2 + D3 is least. Distances in metres. Then, as descriptive-hagelloch-001: for a column of numbers, in each group and in All, n, not recorded, mean, the sample standard deviation (n - 1), median, the mode and the values tied as mode, quartiles by Hyndman and Fan type 7, minimum and maximum. The mode is the smallest of the values that occur most often, and \"values tied as mode\" is how many occur that often; where no value occurs more than once neither has a value. Overall has no by column: All only."
   },
   "source": "examples/john-snow/points.json (Snow 1855, digitised by Robin Wilson) and examples/john-snow/network.json (OpenStreetMap contributors, ODbL; a present-day graph), as Fieldwork bundles them.",
   "input": {
@@ -14449,6 +14449,24 @@
                 "column": "DEATHS",
                 "kind": "numbers",
                 "value": "",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "DEATHS",
+                "kind": "numbers",
+                "value": "",
                 "statistic": "lower quartile"
               },
               "value": 1
@@ -14550,6 +14568,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "All",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "All",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "All",
                 "statistic": "lower quartile"
               },
               "value": 1
@@ -14631,6 +14669,26 @@
                 "value": "",
                 "nearest_name": "Broadwick Street",
                 "statistic": "median"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Broadwick Street",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Broadwick Street",
+                "statistic": "values tied as mode"
               },
               "value": 1
             },
@@ -14730,6 +14788,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "Kingly Street",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Kingly Street",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Kingly Street",
                 "statistic": "lower quartile"
               },
               "value": 1
@@ -14811,6 +14889,26 @@
                 "value": "",
                 "nearest_name": "Bridle Lane",
                 "statistic": "median"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Bridle Lane",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Bridle Lane",
+                "statistic": "values tied as mode"
               },
               "value": 1
             },
@@ -14910,6 +15008,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "Warwick Street",
+                "statistic": "mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Warwick Street",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "point_DEATHS",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Warwick Street",
                 "statistic": "lower quartile"
               },
               "value": 1
@@ -14993,6 +15111,26 @@
                 "statistic": "median"
               },
               "value": 190.7246766289272
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "All",
+                "statistic": "mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "All",
+                "statistic": "values tied as mode"
+              },
+              "value": null
             },
             {
               "key": {
@@ -15090,6 +15228,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "Broadwick Street",
+                "statistic": "mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Broadwick Street",
+                "statistic": "values tied as mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Broadwick Street",
                 "statistic": "lower quartile"
               },
               "value": 123.92032400372024
@@ -15173,6 +15331,26 @@
                 "statistic": "median"
               },
               "value": 147.4814866347003
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Kingly Street",
+                "statistic": "mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Kingly Street",
+                "statistic": "values tied as mode"
+              },
+              "value": null
             },
             {
               "key": {
@@ -15270,6 +15448,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "Bridle Lane",
+                "statistic": "mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Bridle Lane",
+                "statistic": "values tied as mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Bridle Lane",
                 "statistic": "lower quartile"
               },
               "value": 256.33672890672244
@@ -15360,6 +15558,26 @@
                 "kind": "numbers",
                 "value": "",
                 "nearest_name": "Warwick Street",
+                "statistic": "mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Warwick Street",
+                "statistic": "values tied as mode"
+              },
+              "value": null
+            },
+            {
+              "key": {
+                "column": "distance",
+                "kind": "numbers",
+                "value": "",
+                "nearest_name": "Warwick Street",
                 "statistic": "lower quartile"
               },
               "value": 232.5094497550979
@@ -15403,6 +15621,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "6199953ee61aece5abe384d8669356d6298d7cbf20c72bbfd7695fab3234ca12"
+    "value": "0da2532c299b9cdf06654884effcd4af235f2b52a1bf6efd6b5be24a2479870c"
   }
 }

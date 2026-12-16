@@ -4,8 +4,11 @@ Descriptive statistics 0.1.0 (Fieldwork, 2026-12-15), in Hagelloch's "Who fell i
 numbers, and complications, of categories, by gender and by school class. Here every figure is worked out again from
 the fixture's records:
 
-- numbers: n, not recorded, the mean, the sample standard deviation (n - 1), the median, the lower and upper quartiles
-  by Hyndman and Fan's type 7 (numpy's "linear", R's quantile type 7), the minimum and the maximum;
+- numbers: n, not recorded, the mean, the sample standard deviation (n - 1), the median, the mode and the values tied
+  as mode, the lower and upper quartiles by Hyndman and Fan's type 7 (numpy's "linear", R's quantile type 7), the
+  minimum and the maximum. The mode is the smallest of the values that occur most often and "values tied as mode" how
+  many occur that often, 1 where it is unique; where nothing repeats neither has a value. Descriptive statistics 0.2.0
+  added the two (2026-12-16), and this is the first time they have been checked against anything;
 - categories: each value's n and its percent of the group;
 - the groups: All, every record; each value of the by column; and "not recorded" for a blank by value.
 
@@ -16,8 +19,10 @@ Criteria, fixed before running:
 3. **Another opinion:** where R is installed, every figure of numbers within 1e-9 relative of R's `mean`, `sd`,
    `median`, `quantile(type = 7)`, `min` and `max`, and each category's count equal to R's `table`.
 
-What this cannot establish: that age is the column to describe, or gender and class the groups, which are the
-workflow's choices; any other quartile type, which Fieldwork does not offer; a column with values not recorded, which
+What this cannot establish: a tie for the mode - every group of Hagelloch's ages has a single most common value, so
+the smallest-of-the-tied rule is not exercised here, and only Fieldwork's own unit tests exercise it; check 73's
+distance column does exercise no mode at all. Nor: that age is the column to describe, or gender and class the groups,
+which are the workflow's choices; any other quartile type, which Fieldwork does not offer; a column with values not recorded, which
 Hagelloch's age and complications do not have (gender's 11 blanks are a group here, not missing values).
 
 Design record: fieldwork experiment 257, D10.
@@ -40,8 +45,8 @@ from .fixtures import load_fixture
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "descriptive-hagelloch-001.json"
 RESULT = HERE.parent / "results" / "check-72-descriptive-hagelloch.json"
-NUMBER_STATISTICS = ["n", "not recorded", "mean", "standard deviation", "median", "lower quartile", "upper quartile",
-                     "minimum", "maximum"]
+NUMBER_STATISTICS = ["n", "not recorded", "mean", "standard deviation", "median", "mode", "values tied as mode",
+                     "lower quartile", "upper quartile", "minimum", "maximum"]
 
 
 def blank(v):
@@ -59,12 +64,30 @@ def groups_of(records, by):
     return out
 
 
+def mode_of(present):
+    """The smallest of the values that occur most often, and how many occur that often.
+
+    A wide row holds one cell for each statistic, so a tie cannot be a list: Fieldwork reports the smallest tied value
+    and says how many tied. Where nothing repeats, or there is no value at all, neither has a value.
+    """
+    if not len(present):
+        return None, None
+    values, counts = np.unique(present, return_counts=True)
+    most = int(counts.max())
+    if most == 1:
+        return None, None
+    tied = values[counts == most]
+    return float(tied.min()), int(len(tied))
+
+
 def numbers(values):
     present = np.array([float(v) for v in values if not blank(v)])
     n = len(present)
+    mode, tied = mode_of(present)
     return {"n": n, "not recorded": len(values) - n, "mean": float(np.mean(present)),
             "standard deviation": float(np.std(present, ddof=1)) if n > 1 else None,
-            "median": float(np.median(present)), "lower quartile": float(np.quantile(present, 0.25, method="linear")),
+            "median": float(np.median(present)), "mode": mode, "values tied as mode": tied,
+            "lower quartile": float(np.quantile(present, 0.25, method="linear")),
             "upper quartile": float(np.quantile(present, 0.75, method="linear")),
             "minimum": float(np.min(present)), "maximum": float(np.max(present))}
 
@@ -152,6 +175,9 @@ def run(fixture_path=FIXTURE):
               "environment": {"python": platform.python_version(), "numpy": np.__version__},
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That age is the column to describe, or gender and class the groups: the workflow's choices.",
+                                 "A tie for the mode: every group of Hagelloch's ages has one value ahead of the rest, so "
+                                 "the smallest-of-the-tied rule is unexercised by this fixture. Check 73's distance column "
+                                 "does exercise no mode at all.",
                                  "Any quartile type but 7, which Fieldwork does not offer.",
                                  "A column with values not recorded: Hagelloch's age and complications have none."]}
     if sys.platform != "emscripten":

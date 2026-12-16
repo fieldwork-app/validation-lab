@@ -28,6 +28,17 @@ History: the first run, 2026-12-15, found Fieldwork rounding a survey's correcte
 as the program its formulas came from does: 1,511.38 at 99.99% became 1,511, one fewer than the margin needs, where
 epiR gives 1,512. Fieldwork now rounds up, once, at the end.
 
+**Asks that have no answer.** Since 2026-12-16 Study design refuses three asks it used to answer with a number, and the
+fixture records the refusal for each (PR #60 review). Three are arithmetic and are checked as such: a power at or below
+(100 - c)/2, where za + zb is not positive and Kelsey asked for no one at all; and a risk ratio whose p1 = p0 RR is
+above 1. The fourth, a case-control study asked for a risk ratio, is a property of the design — cases and controls are
+sampled by outcome, so the exposure odds are estimable and the risks are not — and what is checked there is that the
+ask is refused and the message says what to state instead.
+
+A survey whose total exceeds its population is reported with a flag rather than refused: the finite correction holds n
+under N, but a design effect and rounding each cluster up can still ask for more people than there are. The last survey
+case is one, and the flag is recomputed here.
+
 What this cannot establish: that the inputs are right for the study, which are the practitioner's assumptions, every
 one carried into the receipt; a matched design, a cluster-randomised one, or a test's sensitivity, none of which is
 offered.
@@ -61,7 +72,10 @@ def survey(i):
     n0 = z * z * i["expectedPercent"] * (100 - i["expectedPercent"]) / i["marginPercent"] ** 2
     n = n0 / (1 + n0 / i["population"])
     per = math.ceil(i["designEffect"] * n / i["clusters"])
-    return {"perCluster": per, "total": per * i["clusters"], "unrounded": n}
+    total = per * i["clusters"]
+    # BEYOND THE POPULATION: the correction holds n under N, but a design effect and rounding each cluster up need not.
+    return {"perCluster": per, "total": total, "unrounded": n,
+            **({"beyondPopulation": True} if total > i["population"] else {})}
 
 
 def proportions(i):
@@ -81,6 +95,29 @@ def two_groups(i):
     return [{"method": m, "first": math.ceil(raw), "second": math.ceil(raw * r), "total": math.ceil(raw) + math.ceil(raw * r),
              "unrounded": [raw, raw * r]}
             for m, raw in (("Kelsey", kelsey), ("Fleiss", fleiss), ("Fleiss with continuity correction", cc))]
+
+
+def why_refused(kind, i):
+    """What an independent reading finds wrong with an ask, from the declared formulas alone.
+
+    Three of the four are arithmetic and are checked as such. The fourth, a case-control study asked for a risk ratio,
+    is a matter of what the design can estimate: cases and controls are sampled by their outcome, so the exposure odds
+    are estimable and the risks are not. Nothing is recomputed for it; what is checked is that Fieldwork refuses, and
+    that the message says what to state instead.
+    """
+    if kind == "case-control" and i["effect"]["kind"] == "risk ratio":
+        return {"finding": "a design that cannot estimate a risk ratio",
+                "arithmetic": False,
+                "detail": "cases and controls are sampled by outcome, so the exposure odds are estimable, not the risks"}
+    za = norm.ppf(1 - (1 - i["confidencePercent"] / 100) / 2)
+    zb = norm.ppf(i["powerPercent"] / 100)
+    if za + zb <= 0:
+        return {"finding": "za + zb is not positive, so the formulas ask for no one at all",
+                "arithmetic": True, "za": za, "zb": zb, "sum": za + zb}
+    p1, p0 = proportions(i)
+    if not 0 < p1 < 1:
+        return {"finding": "p1 is not a proportion", "arithmetic": True, "p1": p1, "p0": p0}
+    return {"finding": "nothing: this ask has an answer here", "arithmetic": True}
 
 
 def rounded(rows):
@@ -115,8 +152,11 @@ def run(fixture_path=FIXTURE):
     divergences, surveys, groups = [], [], []
     for i, got in zip(fixture["input"]["surveys"], fixture["output"]["surveys"]):
         want = survey(i)
-        ok = got["total"] == want["total"] and got["perCluster"] == want["perCluster"]
-        entry = {"inputs": i, "fieldwork": {"total": got["total"], "perCluster": got["perCluster"]}, "here": want, "agrees": ok}
+        ok = got["total"] == want["total"] and got["perCluster"] == want["perCluster"] \
+            and bool(got.get("beyondPopulation")) == bool(want.get("beyondPopulation"))
+        entry = {"inputs": i, "fieldwork": {"total": got["total"], "perCluster": got["perCluster"],
+                                            "beyondPopulation": bool(got.get("beyondPopulation"))},
+                 "here": want, "agrees": ok}
         if i["clusters"] == 1 and i["designEffect"] == 1:
             op = epir(["survey", i["population"], i["expectedPercent"] / 100, i["marginPercent"] / 100, i["confidencePercent"] / 100])
             entry["epiR"] = op
@@ -165,14 +205,35 @@ def run(fixture_path=FIXTURE):
         groups.append(entry)
         if not ok:
             divergences.append({"what": kind, **entry})
+    refused = []
+    for ask, answer in zip(fixture["input"].get("refusedAsks", []), fixture["output"].get("refusedAsks", []), strict=True):
+        here = why_refused(ask["kind"], ask["inputs"])
+        ok = bool(answer["refusal"]) and not here["finding"].startswith("nothing")
+        entry = {"name": ask["name"], "kind": ask["kind"], "inputs": ask["inputs"], "refusal": answer["refusal"],
+                 "here": here, "agrees": ok}
+        if not here["arithmetic"]:
+            # THE WORDING IS THE WHOLE CHECK where nothing is recomputed (PR #10 review, 2026-12-16): a refusal that
+            # does not name what to state instead leaves the practitioner with no way forward, so it is read for that.
+            said = (answer["refusal"] or "").lower()
+            entry["saysWhatToState"] = {"oddsRatio": "odds ratio" in said, "percentExposed": "percent" in said}
+            ok = ok and all(entry["saysWhatToState"].values())
+            entry["agrees"] = ok
+        refused.append(entry)
+        if not ok:
+            divergences.append({"what": "a refused ask", **entry})
     report = {"check": "71-sample-size", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                           "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": not divergences, "surveys": surveys, "groups": groups,
+              "refusedAsks": refused,
               "divergences": divergences,
               "environment": {"python": platform.python_version(), "scipy": scipy.__version__, "statsmodels": statsmodels.__version__},
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
-                                 "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered."]}
+                                 "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered.",
+                                 "That a case-control study cannot detect a risk ratio: that is a property of the design, taken "
+                                 "as read here, and what is checked is that Fieldwork refuses and says what to state instead.",
+                                 "What a study should do when the total exceeds the population: Fieldwork reports it and says so; "
+                                 "whether to census everyone instead is the practitioner's call."]}
     if sys.platform != "emscripten":
         RESULT.parent.mkdir(parents=True, exist_ok=True)
         RESULT.write_text(json.dumps(report, indent=1) + "\n")
@@ -184,3 +245,5 @@ if __name__ == "__main__":
     print("agrees:", rep["agrees"])
     for d in rep["divergences"]:
         print(" ", d)
+    for a in rep.get("refusedAsks", []):
+        print(" ", a["name"], "->", a["here"]["finding"], "| refusal:", a["refusal"])

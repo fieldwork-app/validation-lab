@@ -12,7 +12,10 @@ specification and not as Fieldwork's code:
 - D2: networkx's Dijkstra over the streets' stated lengths, each street in the direction the network lists it; where a
   pair of junctions is listed twice, the shorter.
 - The nearest pump: the least D1 + D2 + D3.
-- The two tables: check 72's numpy and R, on records made from the assignment found here, not from Fieldwork's.
+- The two tables: check 72's numpy and R, on records made from the assignment found here, not from Fieldwork's. Since
+  Descriptive statistics 0.2.0 that includes the mode and the values tied as mode. The deaths at an address have a mode
+  of 1; the distance to the nearest pump has none at all, every address being a different walk, so the rule that leaves
+  both empty where nothing repeats is exercised here.
 
 So the tables are checked end to end: a different pump for an address would show as a different count.
 
@@ -129,6 +132,7 @@ def run(fixture_path=FIXTURE):
               "environment": {"python": platform.python_version(), "numpy": np.__version__, "networkx": nx.__version__},
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
+                                 "A tie for the mode: neither column here has two values level at the top.",
                                  "That an address's nearest pump is the one anyone there drank from.",
                                  "A house's risk: every address in the file has at least one death.",
                                  "Fieldwork's sinusoidal junction search on a network larger than Soho's."]}

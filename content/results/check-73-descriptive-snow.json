@@ -2,14 +2,14 @@
  "check": "73-descriptive-snow",
  "fixture": {
   "id": "descriptive-snow-001",
-  "sha256": "6199953ee61aece5abe384d8669356d6298d7cbf20c72bbfd7695fab3234ca12",
+  "sha256": "0da2532c299b9cdf06654884effcd4af235f2b52a1bf6efd6b5be24a2479870c",
   "application": {
    "name": "Fieldwork",
    "version": "0.232.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:descriptive_statistics",
-   "release": "0.1.0",
+   "release": "0.2.0",
    "label": "Descriptive statistics: deaths at each address, by the nearest pump on foot, Soho 1854",
    "implementation": "src/descriptive-statistics.ts#describeTable; src/street-routes.ts",
    "computation": {
@@ -17,11 +17,11 @@
      "src/descriptive-statistics.ts",
      "src/street-routes.ts"
     ],
-    "sha256": "9398264cb37ea9a1a450523caf72beee316fa2ef3864f4be95ba33c6abfe7047"
+    "sha256": "ef7fcfe1d362da0a05ae4bcba182c42ae775f78403db48b6c927d743c418e74c"
    }
   }
  },
- "release": "0.1.0",
+ "release": "0.2.0",
  "agrees": true,
  "assignment": {
   "addresses": 250,
@@ -50,13 +50,13 @@
   {
    "id": "describe-deaths",
    "by": null,
-   "rows": 9,
+   "rows": 11,
    "missing": [],
    "extra": [],
    "wrong": [],
    "r": {
     "status": "answered",
-    "compared": 9,
+    "compared": 11,
     "wrong": [],
     "notInFieldwork": []
    },
@@ -65,13 +65,13 @@
   {
    "id": "describe-by-pump",
    "by": "nearest_name",
-   "rows": 90,
+   "rows": 110,
    "missing": [],
    "extra": [],
    "wrong": [],
    "r": {
     "status": "answered",
-    "compared": 90,
+    "compared": 110,
     "wrong": [],
     "notInFieldwork": []
    },
@@ -83,9 +83,10 @@
   "numpy": "2.5.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-16T00:59:30+00:00",
+ "ranAt": "2026-12-16T12:09:53+00:00",
  "notEstablished": [
   "That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
+  "A tie for the mode: neither column here has two values level at the top.",
   "That an address's nearest pump is the one anyone there drank from.",
   "A house's risk: every address in the file has at least one death.",
   "Fieldwork's sinusoidal junction search on a network larger than Soho's."

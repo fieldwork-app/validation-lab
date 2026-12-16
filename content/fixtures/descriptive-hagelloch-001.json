@@ -1,25 +1,25 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-hagelloch-001",
-  "exportedAt": "2026-12-15T21:33:04.941Z",
+  "exportedAt": "2026-12-16T10:15:18.772Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.1.0",
+    "release": "0.2.0",
     "label": "Descriptive statistics: who fell ill, Hagelloch 1861",
     "implementation": "src/descriptive-statistics.ts#describeTable",
     "computation": {
       "files": [
         "src/descriptive-statistics.ts"
       ],
-      "sha256": "af67a2a82dbbec8330ff94ca72244d08c8ddf0f0ad728ff8fb4a5997977bcec1"
+      "sha256": "3f4c815a78db8b2b018ad0a2354935bbb1c158c208be4d6e4e9bf17a85f13b78"
     }
   },
   "declaredParameters": {
-    "semantics": "For a column of numbers, in each group and in All: n, not recorded, mean, the sample standard deviation (n - 1), median, lower and upper quartiles by Hyndman and Fan type 7 (R quantile type 7, numpy linear), minimum and maximum. For a column of categories: n and percent of the group for each value. A blank by value is its own group, not recorded; All is every record."
+    "semantics": "For a column of numbers, in each group and in All: n, not recorded, mean, the sample standard deviation (n - 1), median, mode, values tied as mode, lower and upper quartiles by Hyndman and Fan type 7 (R quantile type 7, numpy linear), minimum and maximum. The mode is the SMALLEST of the values that occur most often, and \"values tied as mode\" is how many values occur that often, 1 where the mode is unique; where no value occurs more than once, or there is no value at all, neither has a value. For a column of categories: n and percent of the group for each value. A blank by value is its own group, not recorded; All is every record."
   },
   "source": "examples/hagelloch-1861/cases.json, outbreaks 1.9.0 measles_hagelloch_1861, as Fieldwork bundles it.",
   "input": {
@@ -1245,6 +1245,26 @@
                 "kind": "numbers",
                 "value": "",
                 "gender": "All",
+                "statistic": "mode"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "All",
                 "statistic": "lower quartile"
               },
               "value": 3
@@ -1328,6 +1348,26 @@
                 "statistic": "median"
               },
               "value": 7
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "mode"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "f",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
             },
             {
               "key": {
@@ -1425,6 +1465,26 @@
                 "kind": "numbers",
                 "value": "",
                 "gender": "m",
+                "statistic": "mode"
+              },
+              "value": 13
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "m",
                 "statistic": "lower quartile"
               },
               "value": 3
@@ -1508,6 +1568,26 @@
                 "statistic": "median"
               },
               "value": 11
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "mode"
+              },
+              "value": 13
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "gender": "not recorded",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
             },
             {
               "key": {
@@ -1699,6 +1779,26 @@
                 "kind": "numbers",
                 "value": "",
                 "class": "All",
+                "statistic": "mode"
+              },
+              "value": 10
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "All",
                 "statistic": "lower quartile"
               },
               "value": 3
@@ -1782,6 +1882,26 @@
                 "statistic": "median"
               },
               "value": 8
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "mode"
+              },
+              "value": 8
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "1",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
             },
             {
               "key": {
@@ -1879,6 +1999,26 @@
                 "kind": "numbers",
                 "value": "",
                 "class": "0",
+                "statistic": "mode"
+              },
+              "value": 2
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "0",
                 "statistic": "lower quartile"
               },
               "value": 2
@@ -1962,6 +2102,26 @@
                 "statistic": "median"
               },
               "value": 12
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "mode"
+              },
+              "value": 13
+            },
+            {
+              "key": {
+                "column": "age",
+                "kind": "numbers",
+                "value": "",
+                "class": "2",
+                "statistic": "values tied as mode"
+              },
+              "value": 1
             },
             {
               "key": {
@@ -2092,6 +2252,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "c29229c8fa4bc543a50cf571b212e7cb5fcc50236c040c27c00c5483f5d57014"
+    "value": "e752406aa474f9e85f5245ea4ae72418c44794c3e7fcd92d2660784bf8e34b4e"
   }
 }

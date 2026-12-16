@@ -2,7 +2,7 @@
  "check": "71-sample-size",
  "fixture": {
   "id": "sample-size-001",
-  "sha256": "b75c3d97cd6cc97edb891a2b1330e6239ab3bb16b787a45052c711af0ffe9af5",
+  "sha256": "55d4cab60212b7f40078a50bd620b4523925701bd1224d3c5a2b050edbf1e46a",
   "application": {
    "name": "Fieldwork",
    "version": "0.232.0"
@@ -16,7 +16,7 @@
     "files": [
      "src/sample-size.ts"
     ],
-    "sha256": "6ecec1c1c6f5500a5d896dab2d6860a69e77bde6f0a12a8cc911aa7d5742cc75"
+    "sha256": "1dbfc31b699b07af11858f74beecff4cef9077ab8249b5093ecb9618f98bf921"
    }
   }
  },
@@ -34,7 +34,8 @@
    },
    "fieldwork": {
     "total": 384,
-    "perCluster": 384
+    "perCluster": 384,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 384,
@@ -63,7 +64,8 @@
    },
    "fieldwork": {
     "total": 1512,
-    "perCluster": 1512
+    "perCluster": 1512,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 1512,
@@ -92,7 +94,8 @@
    },
    "fieldwork": {
     "total": 740,
-    "perCluster": 74
+    "perCluster": 74,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 74,
@@ -112,7 +115,8 @@
    },
    "fieldwork": {
     "total": 289,
-    "perCluster": 289
+    "perCluster": 289,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 289,
@@ -141,7 +145,8 @@
    },
    "fieldwork": {
     "total": 1890,
-    "perCluster": 63
+    "perCluster": 63,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 63,
@@ -161,7 +166,8 @@
    },
    "fieldwork": {
     "total": 14,
-    "perCluster": 14
+    "perCluster": 14,
+    "beyondPopulation": false
    },
    "here": {
     "perCluster": 14,
@@ -178,6 +184,28 @@
    },
    "agreesWithEpiR": true,
    "unroundedGap": 0.0643840382993055
+  },
+  {
+   "inputs": {
+    "population": 50,
+    "expectedPercent": 50,
+    "marginPercent": 5,
+    "designEffect": 2,
+    "clusters": 10,
+    "confidencePercent": 95
+   },
+   "fieldwork": {
+    "total": 90,
+    "perCluster": 9,
+    "beyondPopulation": true
+   },
+   "here": {
+    "perCluster": 9,
+    "total": 90,
+    "unrounded": 44.24156694039472,
+    "beyondPopulation": true
+   },
+   "agrees": true
   }
  ],
  "groups": [
@@ -895,15 +923,112 @@
    "agrees": true
   }
  ],
+ "refusedAsks": [
+  {
+   "name": "a power at half the alpha",
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 80,
+    "powerPercent": 10,
+    "ratio": 1,
+    "baselinePercent": 20,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 2
+    }
+   },
+   "refusal": "A power of 10% at 80% confidence detects nothing a coin would not: state a power above 10%.",
+   "here": {
+    "finding": "za + zb is not positive, so the formulas ask for no one at all",
+    "arithmetic": true,
+    "za": 1.2815515655446004,
+    "zb": -1.2815515655446004,
+    "sum": 0.0
+   },
+   "agrees": true
+  },
+  {
+   "name": "a power below half the alpha",
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 90,
+    "powerPercent": 4,
+    "ratio": 1,
+    "baselinePercent": 20,
+    "effect": {
+     "kind": "odds ratio",
+     "value": 2
+    }
+   },
+   "refusal": "A power of 4% at 90% confidence detects nothing a coin would not: state a power above 5%.",
+   "here": {
+    "finding": "za + zb is not positive, so the formulas ask for no one at all",
+    "arithmetic": true,
+    "za": 1.644853626951472,
+    "zb": -1.7506860712521697,
+    "sum": -0.10583244430069771
+   },
+   "agrees": true
+  },
+  {
+   "name": "a case-control study asked for a risk ratio",
+   "kind": "case-control",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 1,
+    "baselinePercent": 40,
+    "effect": {
+     "kind": "risk ratio",
+     "value": 2
+    }
+   },
+   "refusal": "A case-control study cannot detect a risk ratio: state an odds ratio, or the percentage of cases exposed.",
+   "here": {
+    "finding": "a design that cannot estimate a risk ratio",
+    "arithmetic": false,
+    "detail": "cases and controls are sampled by outcome, so the exposure odds are estimable, not the risks"
+   },
+   "agrees": true,
+   "saysWhatToState": {
+    "oddsRatio": true,
+    "percentExposed": true
+   }
+  },
+  {
+   "name": "a risk ratio past 100%",
+   "kind": "two-groups",
+   "inputs": {
+    "confidencePercent": 95,
+    "powerPercent": 80,
+    "ratio": 1,
+    "baselinePercent": 40,
+    "effect": {
+     "kind": "risk ratio",
+     "value": 3
+    }
+   },
+   "refusal": "A risk ratio of 3 over 40% gives 120.0%, which is not a proportion.",
+   "here": {
+    "finding": "p1 is not a proportion",
+    "arithmetic": true,
+    "p1": 1.2000000000000002,
+    "p0": 0.4
+   },
+   "agrees": true
+  }
+ ],
  "divergences": [],
  "environment": {
   "python": "3.13.3",
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-16T00:59:28+00:00",
+ "ranAt": "2026-12-16T12:09:51+00:00",
  "notEstablished": [
   "That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
-  "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered."
+  "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered.",
+  "That a case-control study cannot detect a risk ratio: that is a property of the design, taken as read here, and what is checked is that Fieldwork refuses and says what to state instead.",
+  "What a study should do when the total exceeds the population: Fieldwork reports it and says so; whether to census everyone instead is the practitioner's call."
  ]
 }
