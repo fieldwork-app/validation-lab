@@ -1,0 +1,112 @@
+{
+ "check": "74-web-mercator",
+ "fixture": "web-mercator-001",
+ "fixtureDigest": "e4a97ba0741458a1389102881ea71b45808611c15d96f5b769a913d5be738725",
+ "release": "0.19.0",
+ "agrees": true,
+ "cases": [
+  {
+   "name": "manila",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    58
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 2.1316282072803006e-11,
+   "cellsCompared": 2320,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 2,
+   "agrees": true
+  },
+  {
+   "name": "oslo",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    30
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.5063505998114124e-12,
+   "cellsCompared": 1200,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 30,
+   "agrees": true
+  },
+  {
+   "name": "cape-town",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    50
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 6.437517185986508e-12,
+   "cellsCompared": 2000,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 10,
+   "agrees": true
+  },
+  {
+   "name": "across-the-equator",
+   "source": [
+    30,
+    30
+   ],
+   "grid": [
+    30,
+    30
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 7.105427357601002e-15,
+   "cellsCompared": 900,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 0,
+   "agrees": true
+  },
+  {
+   "name": "chmv2-cell",
+   "source": [
+    50,
+    80
+   ],
+   "grid": [
+    50,
+    78
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.7763568394002505e-15,
+   "cellsCompared": 3900,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 2,
+   "agrees": true
+  }
+ ],
+ "environment": {
+  "python": "3.13.3",
+  "numpy": "2.5.3",
+  "rasterio": "1.5.2",
+  "gdal": "3.12.2"
+ },
+ "ranAt": "2026-12-16T00:54:42+00:00",
+ "notEstablished": [
+  "That CHMv2's heights are right: the cells are synthetic.",
+  "Any resampling but nearest.",
+  "Files in other projections, which Raster input refuses.",
+  "The dialog's pictures drawn from a file's overview."
+ ]
+}
