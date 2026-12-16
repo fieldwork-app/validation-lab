@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "diagnostic-accuracy-001",
-  "exportedAt": "2026-12-15T23:04:23.946Z",
+  "exportedAt": "2026-12-16T10:15:18.289Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
@@ -16,11 +16,11 @@
         "src/diagnostic-accuracy.ts",
         "src/study-design.ts"
       ],
-      "sha256": "c48c62ce2233f49348d7dd37b72de46fa5e554205cfa764093da2764cb94ea59"
+      "sha256": "d374d2858aef9009a1738be46012c12cd1bcdf8d3cdc3e2a3eddc5da5294fcfe"
     }
   },
   "declaredParameters": {
-    "semantics": "Rows the test, positive then negative; columns the reference standard, present then absent. Sensitivity a/(a+c), specificity d/(b+d), positive predictive value a/(a+b), negative predictive value d/(c+d). Each 95% interval exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300. A denominator of 0 gives no value.",
+    "semantics": "Rows the test, positive then negative; columns the reference standard, present then absent. Sensitivity a/(a+c), specificity d/(b+d), positive predictive value a/(a+b), negative predictive value d/(c+d). Each 95% interval exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300 - except where the measure's numerator is its whole denominator, which from 300 is reported as 100% to 100% by the reference program's convention and named as that, not as Wilson's. A denominator of 0 gives no value.",
     "level": 95,
     "exactBelow": 300
   },
@@ -75,6 +75,13 @@
         "b": 300,
         "c": 500,
         "d": 94700
+      },
+      {
+        "name": "a perfect test at 300 each way",
+        "a": 300,
+        "b": 0,
+        "c": 0,
+        "d": 300
       }
     ]
   },
@@ -408,6 +415,53 @@
             "unavailable": null
           }
         ]
+      },
+      {
+        "name": "a perfect test at 300 each way",
+        "cells": {
+          "exposedCases": 300,
+          "exposedNonCases": 0,
+          "unexposedCases": 0,
+          "unexposedNonCases": 300
+        },
+        "estimates": [
+          {
+            "name": "sensitivity",
+            "value": 1,
+            "lower": 1,
+            "upper": 1,
+            "method": "all observations (100% by convention)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "specificity",
+            "value": 1,
+            "lower": 1,
+            "upper": 1,
+            "method": "all observations (100% by convention)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive predictive value",
+            "value": 1,
+            "lower": 1,
+            "upper": 1,
+            "method": "all observations (100% by convention)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative predictive value",
+            "value": 1,
+            "lower": 1,
+            "upper": 1,
+            "method": "all observations (100% by convention)",
+            "level": 95,
+            "unavailable": null
+          }
+        ]
       }
     ]
   },
@@ -415,6 +469,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e68a8cebcc571bbeb0154ca257647d982bd6a51c4fd321531d570c676d52a437"
+    "value": "2f66afc25bf2c69012a079c76f05cfac5cd483cd82522f513a38e7ba82c0582e"
   }
 }

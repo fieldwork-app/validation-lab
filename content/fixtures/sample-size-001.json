@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "sample-size-001",
-  "exportedAt": "2026-12-15T21:33:05.483Z",
+  "exportedAt": "2026-12-16T10:15:18.519Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
@@ -15,11 +15,11 @@
       "files": [
         "src/sample-size.ts"
       ],
-      "sha256": "6ecec1c1c6f5500a5d896dab2d6860a69e77bde6f0a12a8cc911aa7d5742cc75"
+      "sha256": "1dbfc31b699b07af11858f74beecff4cef9077ab8249b5093ecb9618f98bf921"
     }
   },
   "declaredParameters": {
-    "semantics": "Survey: n0 = z^2 p(100-p)/e^2 with p and e in percent and z = qnorm(1-(1-c)/2); n = n0/(1+n0/N); per cluster ceil(deff n / clusters), rounded up once, at the end; total per cluster times clusters. Two groups: p1 from the effect (odds ratio: p0 OR/(1+p0(OR-1)); risk ratio: p0 RR; percent: as typed), r of the second group for each of the first, pbar = (p1 + r p0)/(1+r); Kelsey n1 = (za+zb)^2 pbar qbar (r+1)/(r d^2); Fleiss n1 = [za sqrt((r+1) pbar qbar) + zb sqrt(r p1 q1 + p0 q0)]^2/(r d^2); with continuity correction n1/4 (1+sqrt(1+2(r+1)/(n1 r |d|)))^2; za two-sided, zb = qnorm(power); first group ceil(n1), second ceil(r n1)."
+    "semantics": "Survey: n0 = z^2 p(100-p)/e^2 with p and e in percent and z = qnorm(1-(1-c)/2); n = n0/(1+n0/N); per cluster ceil(deff n / clusters), rounded up once, at the end; total per cluster times clusters. Two groups: p1 from the effect (odds ratio: p0 OR/(1+p0(OR-1)); risk ratio: p0 RR; percent: as typed), r of the second group for each of the first, pbar = (p1 + r p0)/(1+r); Kelsey n1 = (za+zb)^2 pbar qbar (r+1)/(r d^2); Fleiss n1 = [za sqrt((r+1) pbar qbar) + zb sqrt(r p1 q1 + p0 q0)]^2/(r d^2); with continuity correction n1/4 (1+sqrt(1+2(r+1)/(n1 r |d|)))^2; za two-sided, zb = qnorm(power); first group ceil(n1), second ceil(r n1). A survey whose total exceeds the population is reported with beyondPopulation true: the finite correction holds n under N, but a design effect and rounding each cluster up can ask for more people than there are. Three asks are refused rather than answered: a power at or below (100 - c)/2, where za + zb is not positive; a case-control study asked for a risk ratio, which its design cannot estimate; and a risk ratio whose p1 = p0 RR is not a proportion."
   },
   "source": "Cases written here; the first of each kind is the worked case of the program the formulas were taken from.",
   "input": {
@@ -71,6 +71,14 @@
         "designEffect": 1,
         "clusters": 1,
         "confidencePercent": 80
+      },
+      {
+        "population": 50,
+        "expectedPercent": 50,
+        "marginPercent": 5,
+        "designEffect": 2,
+        "clusters": 10,
+        "confidencePercent": 95
       }
     ],
     "groups": [
@@ -191,6 +199,64 @@
           }
         }
       }
+    ],
+    "refusedAsks": [
+      {
+        "name": "a power at half the alpha",
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 80,
+          "powerPercent": 10,
+          "ratio": 1,
+          "baselinePercent": 20,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 2
+          }
+        }
+      },
+      {
+        "name": "a power below half the alpha",
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 90,
+          "powerPercent": 4,
+          "ratio": 1,
+          "baselinePercent": 20,
+          "effect": {
+            "kind": "odds ratio",
+            "value": 2
+          }
+        }
+      },
+      {
+        "name": "a case-control study asked for a risk ratio",
+        "kind": "case-control",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 1,
+          "baselinePercent": 40,
+          "effect": {
+            "kind": "risk ratio",
+            "value": 2
+          }
+        }
+      },
+      {
+        "name": "a risk ratio past 100%",
+        "kind": "two-groups",
+        "inputs": {
+          "confidencePercent": 95,
+          "powerPercent": 80,
+          "ratio": 1,
+          "baselinePercent": 40,
+          "effect": {
+            "kind": "risk ratio",
+            "value": 3
+          }
+        }
+      }
     ]
   },
   "output": {
@@ -236,6 +302,14 @@
         "total": 14,
         "uncorrected": 14.781369736348356,
         "z": 1.2815515655446008
+      },
+      {
+        "kind": "survey",
+        "perCluster": 9,
+        "total": 90,
+        "uncorrected": 384.1458820694124,
+        "z": 1.9599639845400536,
+        "beyondPopulation": true
       }
     ],
     "groups": [
@@ -482,12 +556,30 @@
           }
         ]
       }
+    ],
+    "refusedAsks": [
+      {
+        "name": "a power at half the alpha",
+        "refusal": "A power of 10% at 80% confidence detects nothing a coin would not: state a power above 10%."
+      },
+      {
+        "name": "a power below half the alpha",
+        "refusal": "A power of 4% at 90% confidence detects nothing a coin would not: state a power above 5%."
+      },
+      {
+        "name": "a case-control study asked for a risk ratio",
+        "refusal": "A case-control study cannot detect a risk ratio: state an odds ratio, or the percentage of cases exposed."
+      },
+      {
+        "name": "a risk ratio past 100%",
+        "refusal": "A risk ratio of 3 over 40% gives 120.0%, which is not a proportion."
+      }
     ]
   },
   "assets": {},
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "b75c3d97cd6cc97edb891a2b1330e6239ab3bb16b787a45052c711af0ffe9af5"
+    "value": "55d4cab60212b7f40078a50bd620b4523925701bd1224d3c5a2b050edbf1e46a"
   }
 }

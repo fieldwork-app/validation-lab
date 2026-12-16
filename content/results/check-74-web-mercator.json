@@ -2,7 +2,7 @@
  "check": "74-web-mercator",
  "fixture": {
   "id": "web-mercator-001",
-  "sha256": "cb206338c13d24ceb0b8bc1dccd6b313acb39378f4bcc37fc8d2c37398963b81",
+  "sha256": "34842b09a7089b34c7fa5f7267199a50b5fbd43b23b8c8a23c80116bd97415fb",
   "application": {
    "name": "Fieldwork",
    "version": "0.232.0"
@@ -16,7 +16,7 @@
     "files": [
      "src/web-mercator.ts"
     ],
-    "sha256": "df44e7d73e554ec4ad8f17dd9bdfa9f4b676a50a4cc586ce6ee7a9f701fb8a8d"
+    "sha256": "440f22b8a8e69d42679bcf26eeba4258deba8565f4d4e51045cf585ff0edbe65"
    }
   }
  },
@@ -38,6 +38,11 @@
    "cellsCompared": 2320,
    "cellsDiffering": 0,
    "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
    "fileRowsNotRead": 2,
    "agrees": true
   },
@@ -56,6 +61,11 @@
    "cellsCompared": 1200,
    "cellsDiffering": 0,
    "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
    "fileRowsNotRead": 30,
    "agrees": true
   },
@@ -74,6 +84,11 @@
    "cellsCompared": 2000,
    "cellsDiffering": 0,
    "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
    "fileRowsNotRead": 10,
    "agrees": true
   },
@@ -92,6 +107,11 @@
    "cellsCompared": 900,
    "cellsDiffering": 0,
    "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
    "fileRowsNotRead": 0,
    "agrees": true
   },
@@ -110,22 +130,88 @@
    "cellsCompared": 3900,
    "cellsDiffering": 0,
    "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
    "fileRowsNotRead": 2,
+   "agrees": true
+  },
+  {
+   "name": "a tile above a seam",
+   "source": [
+    4,
+    20
+   ],
+   "grid": [
+    4,
+    19
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.7212897773788427e-11,
+   "cellsCompared": 76,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [],
+    "cells": 0,
+    "furthestDegrees": 0.0
+   },
+   "fileRowsNotRead": 1,
+   "agrees": true
+  },
+  {
+   "name": "a tile below a seam",
+   "source": [
+    4,
+    20
+   ],
+   "grid": [
+    4,
+    20
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.7207568703270226e-11,
+   "cellsCompared": 80,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "onGDALsEdge": {
+    "rows": [
+     0
+    ],
+    "cells": 4,
+    "furthestDegrees": 1.7214674130627827e-11
+   },
+   "fileRowsNotRead": 0,
    "agrees": true
   }
  ],
+ "seam": {
+  "status": "checked",
+  "tiles": [
+   "a tile above a seam",
+   "a tile below a seam"
+  ],
+  "rows": 39,
+  "latticeRows": 39,
+  "keptTwice": [],
+  "lost": [],
+  "agrees": true
+ },
  "environment": {
   "python": "3.13.3",
   "numpy": "2.5.3",
   "rasterio": "1.5.2",
   "gdal": "3.12.2"
  },
- "ranAt": "2026-12-16T02:15:35+00:00",
+ "ranAt": "2026-12-16T10:29:15+00:00",
  "notEstablished": [
   "That CHMv2's heights are right: the cells are synthetic.",
   "Any resampling but nearest.",
   "Files in other projections, which Raster input refuses.",
   "The dialog's pictures drawn from a file's overview.",
-  "Sub-window reads: each case in the fixture reads the whole grid."
+  "Sub-window reads: each case in the fixture reads the whole grid.",
+  "That GDAL agrees on a row whose centre lands on the file's own edge: its warper counts that centre outside the source, by 1.7e-11 of a degree, and writes nodata. The seam row is checked by the stated rule and by the two tiles holding every row once, not by the warper."
  ]
 }

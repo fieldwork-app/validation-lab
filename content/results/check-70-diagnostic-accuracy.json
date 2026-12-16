@@ -2,7 +2,7 @@
  "check": "70-diagnostic-accuracy",
  "fixture": {
   "id": "diagnostic-accuracy-001",
-  "sha256": "e68a8cebcc571bbeb0154ca257647d982bd6a51c4fd321531d570c676d52a437",
+  "sha256": "2f66afc25bf2c69012a079c76f05cfac5cd483cd82522f513a38e7ba82c0582e",
   "application": {
    "name": "Fieldwork",
    "version": "0.232.0"
@@ -17,7 +17,7 @@
      "src/diagnostic-accuracy.ts",
      "src/study-design.ts"
     ],
-    "sha256": "c48c62ce2233f49348d7dd37b72de46fa5e554205cfa764093da2764cb94ea59"
+    "sha256": "d374d2858aef9009a1738be46012c12cd1bcdf8d3cdc3e2a3eddc5da5294fcfe"
    }
   }
  },
@@ -793,6 +793,150 @@
     "status": "answered",
     "epiR": "2.0.91"
    }
+  },
+  {
+   "name": "a perfect test at 300 each way",
+   "cells": {
+    "name": "a perfect test at 300 each way",
+    "a": 300,
+    "b": 0,
+    "c": 0,
+    "d": 300
+   },
+   "figures": [
+    {
+     "name": "sensitivity",
+     "denominator": 300,
+     "method": "all observations (100% by convention)",
+     "expectedMethod": "all observations (100% by convention)",
+     "fieldwork": [
+      1,
+      1,
+      1
+     ],
+     "independent": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "agrees": true,
+     "conventionInsteadOfWilson": {
+      "wilson": [
+       0.9873565700022643,
+       0.9999999999999999
+      ],
+      "statsmodels": [
+       0.9873570287754538,
+       0.9999999999999998
+      ],
+      "reported": [
+       1,
+       1
+      ],
+      "lowerBoundGivenUp": 0.012643429997735711
+     }
+    },
+    {
+     "name": "specificity",
+     "denominator": 300,
+     "method": "all observations (100% by convention)",
+     "expectedMethod": "all observations (100% by convention)",
+     "fieldwork": [
+      1,
+      1,
+      1
+     ],
+     "independent": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "agrees": true,
+     "conventionInsteadOfWilson": {
+      "wilson": [
+       0.9873565700022643,
+       0.9999999999999999
+      ],
+      "statsmodels": [
+       0.9873570287754538,
+       0.9999999999999998
+      ],
+      "reported": [
+       1,
+       1
+      ],
+      "lowerBoundGivenUp": 0.012643429997735711
+     }
+    },
+    {
+     "name": "positive predictive value",
+     "denominator": 300,
+     "method": "all observations (100% by convention)",
+     "expectedMethod": "all observations (100% by convention)",
+     "fieldwork": [
+      1,
+      1,
+      1
+     ],
+     "independent": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "agrees": true,
+     "conventionInsteadOfWilson": {
+      "wilson": [
+       0.9873565700022643,
+       0.9999999999999999
+      ],
+      "statsmodels": [
+       0.9873570287754538,
+       0.9999999999999998
+      ],
+      "reported": [
+       1,
+       1
+      ],
+      "lowerBoundGivenUp": 0.012643429997735711
+     }
+    },
+    {
+     "name": "negative predictive value",
+     "denominator": 300,
+     "method": "all observations (100% by convention)",
+     "expectedMethod": "all observations (100% by convention)",
+     "fieldwork": [
+      1,
+      1,
+      1
+     ],
+     "independent": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "agrees": true,
+     "conventionInsteadOfWilson": {
+      "wilson": [
+       0.9873565700022643,
+       0.9999999999999999
+      ],
+      "statsmodels": [
+       0.9873570287754538,
+       0.9999999999999998
+      ],
+      "reported": [
+       1,
+       1
+      ],
+      "lowerBoundGivenUp": 0.012643429997735711
+     }
+    }
+   ],
+   "epiR": {
+    "status": "answered",
+    "epiR": "2.0.91"
+   }
   }
  ],
  "divergences": [],
@@ -801,10 +945,11 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-16T00:59:09+00:00",
+ "ranAt": "2026-12-16T10:28:59+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
-  "A table with an empty group, which the two-by-two refuses before any measure is computed."
+  "A table with an empty group, which the two-by-two refuses before any measure is computed.",
+  "Whether 100% to 100% is the right interval where every observation is in the numerator: it is a convention taken from the reference program, and what it gives up against Wilson's interval is measured here (conventionInsteadOfWilson), not judged."
  ]
 }

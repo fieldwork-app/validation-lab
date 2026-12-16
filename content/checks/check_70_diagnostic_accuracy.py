@@ -3,7 +3,11 @@
 Two-by-two 0.10.0, under Study design 0.9.0's diagnostic accuracy design (Fieldwork, 2026-12-15), reads the rows as
 the test's result, positive then negative, and the columns as the reference standard's, present then absent. It
 reports sensitivity a/(a+c), specificity d/(b+d), the positive predictive value a/(a+b) and the negative predictive
-value d/(c+d), each with a 95% interval: exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300.
+value d/(c+d), each with a 95% interval: exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300
+— except where the numerator is the whole denominator, which from 300 is reported as 100% to 100% by the reference
+program's convention and named as that. This check's first run (2026-12-15) found 300 of 300 reported as 100% to 100%
+under the name "Wilson score", whose own lower bound there is 0.987357; the convention was then named in Fieldwork
+rather than changed, and the last case here holds a table where all four measures meet it.
 
 Here each is computed again from the fixture's four cells:
 
@@ -56,6 +60,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "diagnostic-accuracy-001.json"
 RESULT = HERE.parent / "results" / "check-70-diagnostic-accuracy.json"
 REL = 1e-9
+# WHERE A MEASURE'S NUMERATOR IS ITS WHOLE DENOMINATOR, at or above 300, the kernel keeps the reference program's
+# convention of 100% to 100% instead of Wilson's interval, and names it. Added to Fieldwork on 2026-12-16 after this
+# check's first run found a 1.26-point difference reported as "Wilson score" (PR #60 review).
+CONVENTION = "all observations (100% by convention)"
 FORMULA = {"sensitivity": ("a", ("a", "c")), "specificity": ("d", ("b", "d")),
            "positive predictive value": ("a", ("a", "b")), "negative predictive value": ("d", ("c", "d"))}
 
@@ -121,22 +129,31 @@ def run(fixture_path=FIXTURE):
                 if not ok:
                     divergences.append({"case": table["name"], "what": e["name"], "fieldwork": e, "expected": "no value, and why"})
                 continue
-            method = "exact (Clopper-Pearson)" if n < exact_below else "Wilson score"
+            whole = k == n
+            method = ("exact (Clopper-Pearson)" if n < exact_below
+                      else CONVENTION if whole else "Wilson score")
             sm = proportion_confint(k, n, alpha=0.05, method="beta" if n < exact_below else "wilson")
             got = [e["value"], e["lower"], e["upper"]]
             if n < exact_below:
                 want = [k / n, float(sm[0]), float(sm[1])]
+            elif whole:
+                want = [1.0, 1.0, 1.0]
             else:
                 want = [k / n, *wilson(k, n, 1.96)]
             ok = near(got[0], want[0], 1e-12) and near(got[1], want[1]) and near(got[2], want[2]) and e["method"] == method
-            rounding = None
-            if n >= exact_below:
+            rounding, convention = None, None
+            if n >= exact_below and whole:
+                # WHAT THE CONVENTION COSTS, measured rather than assumed: Wilson's own lower bound at k = n.
+                convention = {"wilson": list(wilson(k, n, 1.96)), "statsmodels": [float(sm[0]), float(sm[1])],
+                              "reported": [got[1], got[2]], "lowerBoundGivenUp": 1.0 - wilson(k, n, 1.96)[0]}
+            elif n >= exact_below:
                 rounding = {"statsmodels": [float(sm[0]), float(sm[1])], "difference": [got[1] - float(sm[0]), got[2] - float(sm[1])]}
                 ok = ok and all(abs(x) <= 1e-6 for x in rounding["difference"])
             if n < exact_below:
                 ok = ok and all(near(g, w) for g, w in zip(got[1:], clopper_pearson(k, n)))
             figure = {"name": e["name"], "denominator": n, "method": e["method"], "expectedMethod": method,
-                      "fieldwork": got, "independent": want, "agrees": ok, **({"zRounding": rounding} if rounding else {})}
+                      "fieldwork": got, "independent": want, "agrees": ok, **({"zRounding": rounding} if rounding else {}),
+                      **({"conventionInsteadOfWilson": convention} if convention else {})}
             if opinion["status"] == "answered" and n < exact_below:
                 theirs = opinion["values"][e["name"]]
                 figure["epiR"] = theirs
@@ -158,7 +175,10 @@ def run(fixture_path=FIXTURE):
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That the rows and columns were named the right way round: the practitioner's declaration.",
                                  "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
-                                 "A table with an empty group, which the two-by-two refuses before any measure is computed."]}
+                                 "A table with an empty group, which the two-by-two refuses before any measure is computed.",
+                                 "Whether 100% to 100% is the right interval where every observation is in the numerator: it is a "
+                                 "convention taken from the reference program, and what it gives up against Wilson's interval is "
+                                 "measured here (conventionInsteadOfWilson), not judged."]}
     if sys.platform != "emscripten":
         RESULT.parent.mkdir(parents=True, exist_ok=True)
         RESULT.write_text(json.dumps(report, indent=1) + "\n")
