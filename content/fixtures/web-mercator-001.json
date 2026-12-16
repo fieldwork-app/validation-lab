@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "web-mercator-001",
-  "exportedAt": "2026-12-16T00:53:55.205Z",
+  "exportedAt": "2026-12-16T01:12:56.204Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.232.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:raster_input",
-    "release": "0.19.0",
+    "release": "0.20.0",
     "label": "Raster input: a Web Mercator GeoTIFF read onto latitude and longitude",
     "implementation": "src/web-mercator.ts#mercatorGrid; src/web-mercator.ts#readMercatorWindow",
     "computation": {
@@ -10444,6 +10444,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e4a97ba0741458a1389102881ea71b45808611c15d96f5b769a913d5be738725"
+    "value": "cb206338c13d24ceb0b8bc1dccd6b313acb39378f4bcc37fc8d2c37398963b81"
   }
 }
