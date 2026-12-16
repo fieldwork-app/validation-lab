@@ -1,7 +1,26 @@
 {
  "check": "70-diagnostic-accuracy",
- "fixture": "diagnostic-accuracy-001",
- "fixtureDigest": "e68a8cebcc571bbeb0154ca257647d982bd6a51c4fd321531d570c676d52a437",
+ "fixture": {
+  "id": "diagnostic-accuracy-001",
+  "sha256": "e68a8cebcc571bbeb0154ca257647d982bd6a51c4fd321531d570c676d52a437",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:two_by_two",
+   "release": "0.10.0",
+   "label": "Two-by-two table: a test against its reference standard",
+   "implementation": "src/diagnostic-accuracy.ts#diagnosticEstimates; src/study-design.ts#readUnderDesign",
+   "computation": {
+    "files": [
+     "src/diagnostic-accuracy.ts",
+     "src/study-design.ts"
+    ],
+    "sha256": "c48c62ce2233f49348d7dd37b72de46fa5e554205cfa764093da2764cb94ea59"
+   }
+  }
+ },
  "release": "0.10.0",
  "agrees": true,
  "cases": [
@@ -782,7 +801,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-15T23:04:36+00:00",
+ "ranAt": "2026-12-16T00:59:09+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",

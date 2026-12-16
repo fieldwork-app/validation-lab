@@ -1,7 +1,26 @@
 {
  "check": "73-descriptive-snow",
- "fixture": "descriptive-snow-001",
- "fixtureDigest": "6199953ee61aece5abe384d8669356d6298d7cbf20c72bbfd7695fab3234ca12",
+ "fixture": {
+  "id": "descriptive-snow-001",
+  "sha256": "6199953ee61aece5abe384d8669356d6298d7cbf20c72bbfd7695fab3234ca12",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:descriptive_statistics",
+   "release": "0.1.0",
+   "label": "Descriptive statistics: deaths at each address, by the nearest pump on foot, Soho 1854",
+   "implementation": "src/descriptive-statistics.ts#describeTable; src/street-routes.ts",
+   "computation": {
+    "files": [
+     "src/descriptive-statistics.ts",
+     "src/street-routes.ts"
+    ],
+    "sha256": "9398264cb37ea9a1a450523caf72beee316fa2ef3864f4be95ba33c6abfe7047"
+   }
+  }
+ },
  "release": "0.1.0",
  "agrees": true,
  "assignment": {
@@ -64,7 +83,7 @@
   "numpy": "2.5.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-15T23:04:12+00:00",
+ "ranAt": "2026-12-16T00:59:30+00:00",
  "notEstablished": [
   "That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
   "That an address's nearest pump is the one anyone there drank from.",

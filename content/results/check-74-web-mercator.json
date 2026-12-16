@@ -1,0 +1,131 @@
+{
+ "check": "74-web-mercator",
+ "fixture": {
+  "id": "web-mercator-001",
+  "sha256": "cb206338c13d24ceb0b8bc1dccd6b313acb39378f4bcc37fc8d2c37398963b81",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:raster_input",
+   "release": "0.20.0",
+   "label": "Raster input: a Web Mercator GeoTIFF read onto latitude and longitude",
+   "implementation": "src/web-mercator.ts#mercatorGrid; src/web-mercator.ts#readMercatorWindow",
+   "computation": {
+    "files": [
+     "src/web-mercator.ts"
+    ],
+    "sha256": "df44e7d73e554ec4ad8f17dd9bdfa9f4b676a50a4cc586ce6ee7a9f701fb8a8d"
+   }
+  }
+ },
+ "release": "0.20.0",
+ "agrees": true,
+ "cases": [
+  {
+   "name": "manila",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    58
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 2.1316282072803006e-11,
+   "cellsCompared": 2320,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 2,
+   "agrees": true
+  },
+  {
+   "name": "oslo",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    30
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.5063505998114124e-12,
+   "cellsCompared": 1200,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 30,
+   "agrees": true
+  },
+  {
+   "name": "cape-town",
+   "source": [
+    40,
+    60
+   ],
+   "grid": [
+    40,
+    50
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 6.437517185986508e-12,
+   "cellsCompared": 2000,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 10,
+   "agrees": true
+  },
+  {
+   "name": "across-the-equator",
+   "source": [
+    30,
+    30
+   ],
+   "grid": [
+    30,
+    30
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 7.105427357601002e-15,
+   "cellsCompared": 900,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 0,
+   "agrees": true
+  },
+  {
+   "name": "chmv2-cell",
+   "source": [
+    50,
+    80
+   ],
+   "grid": [
+    50,
+    78
+   ],
+   "gridDiffers": {},
+   "largestGridDifferenceDegrees": 1.7763568394002505e-15,
+   "cellsCompared": 3900,
+   "cellsDiffering": 0,
+   "firstDiffering": [],
+   "fileRowsNotRead": 2,
+   "agrees": true
+  }
+ ],
+ "environment": {
+  "python": "3.13.3",
+  "numpy": "2.5.3",
+  "rasterio": "1.5.2",
+  "gdal": "3.12.2"
+ },
+ "ranAt": "2026-12-16T02:15:35+00:00",
+ "notEstablished": [
+  "That CHMv2's heights are right: the cells are synthetic.",
+  "Any resampling but nearest.",
+  "Files in other projections, which Raster input refuses.",
+  "The dialog's pictures drawn from a file's overview.",
+  "Sub-window reads: each case in the fixture reads the whole grid."
+ ]
+}
