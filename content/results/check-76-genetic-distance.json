@@ -1,0 +1,143 @@
+{
+ "check": "76-genetic-distance",
+ "fixture": {
+  "id": "genetic-distance-001",
+  "sha256": "32913b52bd4da12db0f7889cc6d2295568cd45d9a68d19335730a8299a2f38d7",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:genetic_distance",
+   "release": "0.1.0",
+   "label": "Genetic distance: Tamura-Nei 93, SNP, p-distance, and WHO SDRM site masking",
+   "implementation": "src/sequence-set.ts; src/genetic-distance.ts#computeGeneticDistances, buildHxb2SdrmMask; kernel/src/genetic_distance.rs",
+   "computation": {
+    "files": [
+     "kernel/src/genetic_distance.rs",
+     "src/genetic-distance.ts",
+     "src/sequence-set.ts"
+    ],
+    "sha256": "7db0169957b96afa2a9d03b2a82384d2e8af900d2ce495d456e9f6c1a787e145"
+   }
+  }
+ },
+ "release": "0.1.0",
+ "agrees": true,
+ "sdrmMask": {
+  "codons": 43,
+  "nucleotides": 129,
+  "derivedFromWho2009": true,
+  "source": "Bennett et al., PLoS ONE 2009;4(3):e4724, with HXB2 K03455.1 PR at 2253 and RT at 2550"
+ },
+ "cases": [
+  {
+   "name": "unequal-base-acgt",
+   "metric": "tn93",
+   "ambiguityMode": "skip",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 2.1619196086120063e-09,
+   "ape": {
+    "status": "not available",
+    "reason": "ape is not installed"
+   },
+   "agrees": true
+  },
+  {
+   "name": "unequal-base-p-distance",
+   "metric": "p-distance",
+   "ambiguityMode": "skip",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "ape": {
+    "status": "not available",
+    "reason": "ape is not installed"
+   },
+   "agrees": true
+  },
+  {
+   "name": "unequal-base-snp",
+   "metric": "snp",
+   "ambiguityMode": "skip",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "ape": {
+    "status": "not available",
+    "reason": "ape is not installed"
+   },
+   "agrees": true
+  },
+  {
+   "name": "ambiguity-resolve",
+   "metric": "tn93",
+   "ambiguityMode": "resolve",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "agrees": true
+  },
+  {
+   "name": "ambiguity-average",
+   "metric": "tn93",
+   "ambiguityMode": "average",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 3.1843192232344775e-10,
+   "agrees": true
+  },
+  {
+   "name": "ambiguity-skip",
+   "metric": "tn93",
+   "ambiguityMode": "skip",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "agrees": true
+  },
+  {
+   "name": "drm-unmasked-k103n-m184v",
+   "metric": "snp",
+   "ambiguityMode": "resolve",
+   "maskedSites": 0,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "agrees": true
+  },
+  {
+   "name": "drm-masked-k103n-m184v",
+   "metric": "snp",
+   "ambiguityMode": "resolve",
+   "maskedSites": 129,
+   "linkCount": 1,
+   "maxAbsError": 0.0,
+   "agrees": true
+  },
+  {
+   "name": "steegen-6-cluster-isolates-masked-tn93",
+   "metric": "tn93",
+   "ambiguityMode": "resolve",
+   "maskedSites": 129,
+   "linkCount": 3,
+   "maxAbsError": 4.807753837404727e-09,
+   "networkxComponentSizes": [
+    2,
+    2,
+    2
+   ],
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "networkx": "3.6"
+ },
+ "ranAt": "2026-12-16T18:35:19+00:00",
+ "notEstablished": [
+  "Live parity against R ape::dist.dna where the R ape package is not installed on the runner.",
+  "That genetic closeness proves direct transmission or direction of spread."
+ ]
+}

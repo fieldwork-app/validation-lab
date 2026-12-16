@@ -1,0 +1,840 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "call-mutations-001",
+  "exportedAt": "2026-12-16T16:29:24.034Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.232.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:call_mutations",
+    "release": "0.1.0",
+    "label": "Call mutations: pairwise reference aligner and IUPAC codon translation",
+    "implementation": "src/sequence-set.ts; src/pairwise-align-and-call.ts#alignQueryToReference, callMutationsFromAlignment; kernel/src/sequence_align.rs",
+    "computation": {
+      "files": [
+        "kernel/src/sequence_align.rs",
+        "src/pairwise-align-and-call.ts",
+        "src/sequence-set.ts"
+      ],
+      "sha256": "20f5786a522eec721920197797fef1a59b7f73557661bd7a3cf0bd4dfcf8ba68"
+    }
+  },
+  "declaredParameters": {
+    "referenceAccession": "K03455.1",
+    "referenceWindow1Based": [2253,4229],
+    "genes": [
+      {
+        "name": "PR",
+        "start1": 2253,
+        "end1": 2549
+      },
+      {
+        "name": "RT",
+        "start1": 2550,
+        "end1": 4229
+      }
+    ],
+    "semantics": "Semi-global banded Gotoh alignment against HXB2 K03455.1; strict-phased rejects codons with >= 2 ambiguous IUPAC bases yielding > 1 distinct AA; insertions use <ref><pos>ins and deletions <ref><pos>del."
+  },
+  "source": "Synthetic HXB2 pol edge cases plus five public-domain GenBank HIV-1 pol sequences from Steegen et al. 2016 (PLoS ONE, CC BY 4.0; INSDC KT893006.1, KT893009.1, KT893038.1, KT893090.1, KT893126.1).",
+  "input": {
+    "referencePol2253to4229": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGACAGCTGGACTGTCAATGACATACAGAAGTTAGTGGGGAAATTGAATTGGGCAAGTCAGATTTACCCAGGGATTAAAGTAAGGCAATTATGTAAACTCCTTAGAGGAACCAAAGCACTAACAGAAGTAATACCACTAACAGAAGAAGCAGAGCTAGAACTGGCAGAAAACAGAGAGATTCTAAAAGAACCAGTACATGGAGTGTATTATGACCCATCAAAAGACTTAATAGCAGAAATACAGAAGCAGGGGCAAGGCCAATGGACATATCAAATTTATCAAGAGCCATTTAAAAATCTGAAAACAGGAAAATATGCAAGAATGAGGGGTGCCCACACTAATGATGTAAAACAATTAACAGAGGCAGTGCAAAAAATAACCACAGAAAGCATAGTAATATGGGGAAAGACTCCTAAATTTAAACTGCCCATACAAAAGGAAACATGGGAAACATGGTGGACAGAGTATTGGCAAGCCACCTGGATTCCTGAGTGGGAGTTTGTTAATACCCCTCCCTTAGTGAAATTATGGTACCAGTTAGAGAAAGAACCCATAGTAGGAGCAGAAACCTTCTATGTAGATGGGGCAGCTAACAGGGAGACTAAATTAGGAAAAGCAGGATATGTTACTAATAGAGGAAGACAAAAAGTTGTCACCCTAACTGACACAACAAATCAGAAGACTGAGTTACAAGCAATTTATCTAGCTTTGCAGGATTCGGGATTAGAAGTAAACATAGTAACAGACTCACAATATGCATTAGGAATCATTCAAGCACAACCAGATCAAAGTGAATCAGAGTTAGTCAATCAAATAATAGAGCAGTTAATAAAAAAGGAAAAGGTCTATCTGGCATGGGTACCAGCACACAAAGGAATTGGAGGAAATGAACAAGTAGATAAATTAGTCAGTGCTGGAATCAGGAAAGTACTA",
+    "syntheticCases": [
+      {
+        "name": "hxb2-wild-type",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-k103n-mixture-aaw",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAWAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-k103n-reverse-complement",
+        "sequence": "GTCTTTTTCTGGCAGCACTATAGGCTGTACTGTCCATTTATCAGGATGGAGTTCATAACCCATCCAAAGGAATGGAGGTTCTTTCTGATGTTTTTTGTCTGGTGTGGTAAGTCCCCACCTCAACAGATGTTGTCTCAGCTCCTCTATTTTTGTTCTATGCTGCCCTATTTCTAAGTCAGATCCTACATACAAATCATCCATGTATTGATAGATAACTATGTCTGGATTTTGTTTTCTAAAAGGCTCTAAGATTTTTGTCATGCTACTTTGGAATATTGCTGGTGATCCTTTCCATCCCTGTGGAAGCACATTGTACTGATATCTAATCCCTGGTGTCTCATTGTTTATACTAGGTATGGTAAATGCAGTATACTTCCTGAAGTCTTCATCTAAGGGAACTGAAAAATATGCATCACCCACATCCAGTACTGTTACTGATTTGTTCTTTTTTAACCCTGCGGGATGTGGTATTCCTAATTGAACTTCCCAGAAGTCTTGAGTTCTCTTATTAAGTTCTCTGAAATCTACTAATTTTCTCCATTTAGTACTGTCTTTTTTCTTTATGGCAAATACTGGAGTATTGTATGGATTTTCAGGCCCAATTTTTGAAATTTTCCCTTCCTTTTCCATCTCTGTACAAATTTCTACTAATGCTTTTATTTTTTCTTCTGTCAATGGCCATTGTTTAACTTTTGGGCCATCCATTCCTGGCTTTAATTTTACTGGTACAGTCTCAATAGGGCTAATGGGAAAATTTAAAGTGCAACCAATCTGAGTCAACAGATTTCTTCCAATTATGTTGACAGGTGTAGGTCCTACTAATACTGTACCTATAGCTTTATGTCCACAGATTTCTATGAGTATCTGATCATACTGTCTTACTTTGATAAAACCTCCAATTCCCCCTATCATTTTTGGTTTCCATCTTCCTGGCAAACTCATTTCTTCTAATACTGTATCATCTGCTCCTGTATCTAATAGAGCTTCCTTTAGTTGCCCCCCTATCTTTATTGTGACGAGGGGTCGTTGCCAAAGAGTGACCTGAGG",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-v75-rtr-strict-phased",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTARTRGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-v75-rtr-permissive",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTARTRGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "permissive"
+      },
+      {
+        "name": "rt-d67-3bp-deletion",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAAGTACTAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-t69-3bp-insertion",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAGCAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGAAAAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      },
+      {
+        "name": "rt-k103-nnn-ambiguous",
+        "sequence": "CCTCAGGTCACTCTTTGGCAACGACCCCTCGTCACAATAAAGATAGGGGGGCAACTAAAGGAAGCTCTATTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATGAGTTTGCCAGGAAGATGGAAACCAAAAATGATAGGGGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAGATACTCATAGAAATCTGTGGACATAAAGCTATAGGTACAGTATTAGTAGGACCTACACCTGTCAACATAATTGGAAGAAATCTGTTGACTCAGATTGGTTGCACTTTAAATTTTCCCATTAGCCCTATTGAGACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAGTAGAAATTTGTACAGAGATGGAAAAGGAAGGGAAAATTTCAAAAATTGGGCCTGAAAATCCATACAATACTCCAGTATTTGCCATAAAGAAAAAAGACAGTACTAAATGGAGAAAATTAGTAGATTTCAGAGAACTTAATAAGAGAACTCAAGACTTCTGGGAAGTTCAATTAGGAATACCACATCCCGCAGGGTTAAAAAAGNNNAAATCAGTAACAGTACTGGATGTGGGTGATGCATATTTTTCAGTTCCCTTAGATGAAGACTTCAGGAAGTATACTGCATTTACCATACCTAGTATAAACAATGAGACACCAGGGATTAGATATCAGTACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAAAGTAGCATGACAAAAATCTTAGAGCCTTTTAGAAAACAAAATCCAGACATAGTTATCTATCAATACATGGATGATTTGTATGTAGGATCTGACTTAGAAATAGGGCAGCATAGAACAAAAATAGAGGAGCTGAGACAACATCTGTTGAGGTGGGGACTTACCACACCAGACAAAAAACATCAGAAAGAACCTCCATTCCTTTGGATGGGTTATGAACTCCATCCTGATAAATGGACAGTACAGCCTATAGTGCTGCCAGAAAAAGAC",
+        "policy": "strict-phased"
+      }
+    ],
+    "realIsolates": [
+      {
+        "accession": "KT893006.1",
+        "sequence": "CCTCAAATCACTCTTTGGCAGCGACCCCTTGTCACAATAAAAGTAGGGGGCCAGATAAAGGAAGCTCTTTTAGATACAGGAGCAGATGATACAGTATTAGAAGAAATAAATTTGCCAGGAAAATGGAAACCAAAAATGATAGGAGGAATAGGGGGATTTATCAAAGTAAGACAGTATGATCAAATAGTTATAGAAATTTGTGGAAAAAAGGCTATAGGTTCGGTACTGGTAGGACCTACACCGATCAACATAATTGGRAGGAATATGTTGACTCAGCTTGGGTGCACATTAAATTTTCCAATTAGTCCCATTGAAACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAAAGTTAAACAATGGCCATTGTCAGAAGAAAAAATAAAAGCATTAACAGAAATTTGTGAAGAAATGGAAAAGGAAGGAAAAATTACAAAAATTGGGCCTGATAACCCATATAACACTCCAGTATTTGCCATAAAAAAGAAGGACAGTACTAAATGGAGAAAATTAGTAGATTTCAGGGAACTCAATAAAAGAACTCAAGACTTTTGGGAGGTTCAATTGGGAATACCACACCCATCAGGGWTAAAAAAGAAAAAATCAGTAACAGTACTAGATGTGGGGGATGCATATTTTTCAGTTCCTTTGGATGAAGATTTCAGGAAGTATACTGCATTCACCATACCTAGTAYAAACAATGCAACACCAGGAATTAGATATCAATATAATGTGCTTCCACAGGGATGGAAGGGATCACCAGCAATATTCCAATGCAGCATGACAAAAATCTTAGAGCCCTTTAGGGCAAAAAACCCAGATATAGTTATCTACCAATATATGGATGACTTGTATGTAGGGTCTGACTTAGAAATAGGGCCACATAGAGCAAAAATAGAGGAGTTAAGAGATCACTTGTTAAAATGGGGATTTACCACACCAGACAAGAAGCATCAGAAAGAACCCCCATTTCTGTGGATGGGATATGAACTCCACCCTGACAAATGGACA",
+        "publishedTable2Sdrm": {
+          "PI": [],
+          "NRTI": [],
+          "NNRTI": [
+            "L100I"
+          ]
+        }
+      },
+      {
+        "accession": "KT893009.1",
+        "sequence": "CCTCAAATCACTCTTTGGCAACGACCCCTTATTACAATAAAAATAGGGGGCCAGAYAAGGGAGGCTCTCTTAGACACAGGAGCAGATGATACAGTATTAGAAGAAATAAATTTGCCAGGAAAATGGAAACCAAAAATGATAGGAGGAATTGGAGGTTTTATCAAAGTAAGACAGTATGATCAAATAACTATAGAAATTTGTGGAAAAAAGGCTATAGGTACAGTATTAGTGGGACCTACACCTATCAACATAATTGGCAGAAATATATTGACTCAGCTTGGATGCACACTAAATTTTCCAATTAGTTCCATTGAAACTGTACCAGTAAAATTGAAGCCAGGAATGGATGRCCCAAGAATTAAACAATGGCCATTGACAGAAGAGAAAATAAAAGCATTAACAGAAATTTGTGAAGAGATGGAGAAGGAAGGAAAAATTTCAAAAATTGGGCCTGAAAATCCATATAACACTCCAATATTTGCCATAAAAAGGAARAACAGTACTAAGTGGAGAAAATTAGTAGATTTCAGGGAACTCAATAAAAGRACTCAAGACTTTTGTGAAGTTCAATTRGGAATACCACACCCAGCAGGGTTAAAAARGAACAAATCAATGACAGTACTGGATGTGGGAGATGCATATTTTTCAGTTCCTCTAGATRAGGRCTTCAGGAAATATACTGCATTTACCATACCTAGTGTAAACAATGAAACACCAGGGATTAGATATCAATATAATGTGCTYCCACARGGATGGAAAGGATCACCAGCAATATTCCAGAGTAGCATGATAAAAATCTTAGAGCCCTTTAGARCAAAAAATCCAGAAATAGTCATTTGTCAATATATGGATGACTTGTATGTAGGATCTGACTTAGAAATAGGGCAACATAGAGCAAAGGTAGAGGAGCTAAGAGAACATYTATTGAAATGGGGATTTACCACACCAGACAAGAAAYATCARAAAGAACCCCCATTTCTYTGGATGGGGTATGAACTCCATCCTGACAAATGGACA",
+        "publishedTable2Sdrm": {
+          "PI": [],
+          "NRTI": [
+            "D67N",
+            "K65R"
+          ],
+          "NNRTI": [
+            "K103N",
+            "V106M",
+            "Y181C"
+          ]
+        }
+      },
+      {
+        "accession": "KT893038.1",
+        "sequence": "CCTCAAATCACTCTTTGGCAGCGACCCCTTGTCTCAATAAAAGTAGGGGGCCAGATAAAGGAGGCTCTCTTAGACACAGGAGCAGATGATACAGTATTAGAAGATATAAATTTGCCAGGAAAATGGAAACCAAAAATGATAGGAGGAATTGGAGGATTTATCAAAGTAAGACAGTATGATCAAATACTTATAGAAATTTGTGGAAAAAAGGCTATAGGTTCAGTATTAGTAGGGCCTACACCTGTCAACATAATTGGAAGGAACATGTTGACTCAGCTAGGATGCACACTAAATTTTCCAATTAGTCCCATTGAAACTGTACCAGTAAAATTGAAACCAGGAATGGATGGCCCAAAGGTTAAACAATGGCCATTGACAGAAGAGAAGATAAAAGCATTAACAGCAATTTGTGAAGAAATGGAGAAGGAAGGAAAAATTACAAAAATTGGGCCTGAAAATCCATATAACACTCCARTATTTGCCATAAAAAAGAAAGACAGTACTAAGTGGAGAAAATTARTRGATTTCAGGGAACTCAATAAAAGAACTCAAGACTTTTGGGAAGTTCAATTAGGAATACCACATCCAGCAGGATTACATAAGAAAAAATCAGTGACAGTACTAGATGTGGGGGATGCATATTTTTCAGTTCCCTTAGATGAAAGCTTCAGGAAATATACAGCATTCACCATACCTAGTATAAACAATGAGACACCAGGAATTAGATATCAATATAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTTCAAAGTAGTATGACAAGAATCTTAGAGCCCTTTAGAGCAAGAAATCCAGAAATAATCATCTATCAGTATGTGGATGACTTGTATGTAAGCTCTGACTTAGAAATAGGGCAACATAGAGCAAAAATAGAGGAGTTAAGAGCACATTTATTAAAGTGGGGATTCACCACACCAGACAAGAAACATCAGAAAGAACCCCCATTTCTTTGGATGGGGTATGAACTCCATCCTGACAAATGGACAGTACAGCCTATACAGCTGCCAGAAAAGGAGAGCTGGACTGTCAATGACAT",
+        "publishedTable2Sdrm": {
+          "PI": [],
+          "NRTI": [
+            "M184V"
+          ],
+          "NNRTI": [
+            "G190S"
+          ]
+        }
+      },
+      {
+        "accession": "KT893090.1",
+        "sequence": "CCTCAAATCACTCTTTGGCAGCGACCCCTTGTCACAATAAAAGTAGGGGGCCAGATAAAAGAAGCTCTCTTAGATACAGGRGCAGATGATACAATATTAGAAGAAATAAGTCTGCCAGGAAAATGGAAACCAAAAATGATAGGAGGAATTGGAGGTTTTATCAAAGTAAGACAATATGATCAAATAGTTATAGAAATTTGTGGAAAAAAGGCTATAGGTTCAGTATTAGTAGGACCYACACCTGTCAACATAATTGGCAGAAATATGTTGACTCAGCTTGGATGTACACTAAATTTTCCAATTAGTCCTATTGAAACTGTGCCAGTAAAATTAAAGCCAGGAATGGATGGYCCAAAAGTTAAACAATGGCCATTGACAGAAGAAAAAATAAAAGCATTAACAATGATTTGTGARGAAATGGAAAAGGAAGGAAAAATCACAAAAATTGGGCCTGAAAATCCATATAACACTCCAGTATTTGCCATAAAAAAGAAGGACAGTACTAAGTGGAGAAAATTAGTAGATTTCAGGGAACTCAATAAAAGAACTCAAGACTTTTGGGAGGTTCAATTAGGAATACCACACCCAGCAGGATTAAAAAAGAAGAAATCAGTGACAGTRCTRGATGTGGGGGATGCATATTTTTCAGTTCCTTTAGATGAAAACTTTAGGAAATATACTGCATTCACCATACCTAGTATAAACAATGAAACACCAGGRRTTAGATATCAATACAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATMTTCCAGAGTAGCATGACAAAAATTTTAGARCCCTTTAGGACACAAAATCCAGACATAGTTATCTATCAATATATGGATGACTTGTATGTAGGATCTGACTTAGAAATAGGGCAACAYAGAGCAAAAATAGAGGAGTTAAGAGAACATTTACTGARATGGGGATTTACCACACCAGACAAGAARCATCAGAAAGAACCCCCATTTCTGTGGATGGGGTATGAACTCCATCCTGACAAATGGACAGTACAGCCTATAACTCTGCCAGAAAAAACAGACTGGACTGTCAATGATATACAGAAATTAGTAGGAAAATTAAAYTGGGCAAGTCAAATTTATGCAGGGATTAAAGTAAGACAGCTGTGTAAGCTCCTTAGGGGAGCCAAGGCACTAACAGACATAGTACCACTGACTGAAGAAGCAGAATTAGAATTGGCAGAGAACAGGGAGATTCTAAGAGAACCAGTACATGGAGTATATTATGACCCATCAAAAGATTTAATAGCTGAGATACAGAAACAAGGAAATGACCAATGGACATATCAAATTTATCAAGAACCATTTAAAAATCTGAAGACAGGGAAATATGCAAAAATGAGGACTGCCCACACTAATGATGTAAAACAGTTAACAGAGGCAGTGCAGAAAATATCTATGGAAAGTATAGTAATATGGGGTAAGATTCCTAAATTTAGACTACCCATCCAAAAAGACACATGGGGGGCATGGT",
+        "publishedTable2Sdrm": {
+          "PI": [
+            "V32I"
+          ],
+          "NRTI": [],
+          "NNRTI": []
+        }
+      },
+      {
+        "accession": "KT893126.1",
+        "sequence": "CCTCAAATCACTCTTTGGCAGCGACCCCTTGTCTCAATAAAAGTAGGGGGCCAGATAAAGGAGGCTCTATTAGACACAGGAGCAGATGATACAGTATTAGAAGAAATAAGTTTGCCAGGAAAATGGAAACCAAAAATGATAGGGGGAATTGGAGGCTTTATTAAAGTAAGACAATATGATCAAATACCTATAGAAATTTGTGGAAAAAAGGCTATAGGTACAGTGTTAGTAGGACCTACACCTGTCAACATCATTGGAAGAAATATGTTGACTCAGCTTGGCTGCACTCTAAATTTTCCAATCAGTCCTATTGAAACTGTACCAGTAAAATTAAAGCCAGGAATGGATGGCCCAAARGTTAAACAATGGCCATTGACAGAAGAAAAAATAAATGCATTAAAAGCAATTTGTGAAGAAATGGAAAAGGAAGGAAAAATTACAAGAATTGGGCCTGAAAATCCATATAACACTCCAGTATTTGCCATAAAAAGGAAAGACRRTACTAMATGGAGAAAATTAGTAGATTTCAGGGAACTTAATAAAAGAACTCAAGAYTTTTGGGAGGTTCAATTAGGAATACCACACCCAGCAGGGTTAGAAAAGAAAAAATCAATAACAGTATTGGATGTGGGGGATGCATATTTTTCAGTTCCTTTAGATGAAAGCTTYAGGAAATACACTGCATTCACCATACCTAGTAGAAACAATGAAACACCAGGGATCAGATATCAATATAATGTGCTTCCACAGGGATGGAAAGGATCACCAGCAATATTCCAGAGTAGCATGACAAAAATCTTAGAGCCCTTTAGGACACRAAATCCAGAGATAGTCATCTGTCAATATGTGGATGATTTATATGTAGCATCTGATCTAGAAATAAGGGAACATAGAGCAAAAATAGAGGAGTTAAGAGACCATCTATTAAAGTGGGGAYTTACCACACCAGAAAAGAAACATCAGAAAGAACCCCCATATCTTTGGATGGGGTATGAGCTCCATCCTGATAAATGGACAGTACAGCCTATACAGCTGCCAACAAAGGATAGCTGGACTGTCAATGATATACAGAAGTTAGTGGGAAAATTAAACTGGGCAAGTCAGATTTACCCAGGGATTAAAGTAAGGCAACTCTGTAAACTCATTAGGGGGACCAAAGCACTGACAGACATAGTGCCACTAACTGAAGAAGCAGAACTAGAATTGGCAGAGAACAGGGAGATTCTAAAAGAACCAGTACATGGGGTATATTATGACCCATCAAAAGACTTGATAGCTGAAATACAGAAACAGGGAGATGATCAATGGACATATCAAATTTACCAAGAACAA",
+        "publishedTable2Sdrm": {
+          "PI": [],
+          "NRTI": [
+            "K65R",
+            "M184V"
+          ],
+          "NNRTI": [
+            "K101E",
+            "Y181C",
+            "G190A"
+          ]
+        }
+      }
+    ]
+  },
+  "output": {
+    "syntheticCases": [
+      {
+        "name": "hxb2-wild-type",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-k103n-mixture-aaw",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [
+            "K103N"
+          ],
+          "mixtureMutations": [
+            "K103N"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-k103n-reverse-complement",
+        "policy": "strict-phased",
+        "strand": "-",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [
+            "K103N"
+          ],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-v75-rtr-strict-phased",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": [
+            75
+          ]
+        }
+      },
+      {
+        "name": "rt-v75-rtr-permissive",
+        "policy": "permissive",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [
+            "V75I",
+            "V75M"
+          ],
+          "mixtureMutations": [
+            "V75I",
+            "V75M"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-d67-3bp-deletion",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [
+            "D67del"
+          ],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-t69-3bp-insertion",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [
+            "T69ins"
+          ],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "name": "rt-k103-nnn-ambiguous",
+        "policy": "strict-phased",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3299,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 250,
+          "firstCodon": 1,
+          "lastCodon": 250,
+          "mutations": [],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": [
+            103
+          ]
+        }
+      }
+    ],
+    "realIsolates": [
+      {
+        "accession": "KT893006.1",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3269,
+        "identityPercent": 89.28,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [
+            "V3I",
+            "I15V",
+            "L19I",
+            "M36I",
+            "S37N",
+            "R41K",
+            "L63V",
+            "H69K",
+            "T74S",
+            "V82I",
+            "L89M",
+            "I93L"
+          ],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 240,
+          "firstCodon": 1,
+          "lastCodon": 240,
+          "mutations": [
+            "T27S",
+            "V35T",
+            "T39E",
+            "S48T",
+            "E53D",
+            "A98S",
+            "L100I",
+            "I135T",
+            "E138A",
+            "S162C",
+            "K173A",
+            "Q174K",
+            "Q197P",
+            "T200A",
+            "Q207D",
+            "R211K",
+            "L214F"
+          ],
+          "mixtureMutations": [
+            "L100I",
+            "I135T"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "accession": "KT893009.1",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3269,
+        "identityPercent": 89.97,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [
+            "V3I",
+            "V11I",
+            "L19I",
+            "L19T",
+            "K20R",
+            "M36I",
+            "S37N",
+            "R41K",
+            "L63T",
+            "H69K",
+            "V82I",
+            "L89I",
+            "I93L"
+          ],
+          "mixtureMutations": [
+            "L19I",
+            "L19T"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 240,
+          "firstCodon": 1,
+          "lastCodon": 240,
+          "mutations": [
+            "P4S",
+            "G18D",
+            "K20R",
+            "V21I",
+            "V35T",
+            "T39E",
+            "V60I",
+            "K65R",
+            "D67N",
+            "W88C",
+            "K102R",
+            "K103N",
+            "V106M",
+            "E122K",
+            "D123G",
+            "I135V",
+            "T165I",
+            "K173A",
+            "K173T",
+            "Q174K",
+            "D177E",
+            "Y181C",
+            "T200A",
+            "I202V",
+            "Q207E",
+            "R211K",
+            "L214F",
+            "H221Y"
+          ],
+          "mixtureMutations": [
+            "G18D",
+            "K102R",
+            "E122K",
+            "D123G",
+            "K173A",
+            "K173T",
+            "H221Y"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "accession": "KT893038.1",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3319,
+        "identityPercent": 89.22,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [
+            "V3I",
+            "T12S",
+            "I15V",
+            "L19I",
+            "E35D",
+            "M36I",
+            "S37N",
+            "R41K",
+            "H69K",
+            "T74S",
+            "L89M",
+            "I93L"
+          ],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 256,
+          "firstCodon": 1,
+          "lastCodon": 256,
+          "mutations": [
+            "V35T",
+            "E36A",
+            "T39E",
+            "S48T",
+            "V60I",
+            "K101H",
+            "D123S",
+            "K166R",
+            "K173A",
+            "Q174R",
+            "D177E",
+            "V179I",
+            "M184V",
+            "G190S",
+            "T200A",
+            "Q207A",
+            "R211K",
+            "L214F",
+            "V245Q",
+            "D250E"
+          ],
+          "mixtureMutations": [
+            "V60I"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": [
+            75
+          ]
+        }
+      },
+      {
+        "accession": "KT893090.1",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3753,
+        "identityPercent": 89.53,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [
+            "V3I",
+            "I15V",
+            "L19I",
+            "V32I",
+            "M36I",
+            "R41K",
+            "L63V",
+            "H69K",
+            "T74S",
+            "L89M",
+            "I93L"
+          ],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 401,
+          "firstCodon": 1,
+          "lastCodon": 401,
+          "mutations": [
+            "V35T",
+            "E36M",
+            "T39E",
+            "S48T",
+            "D123N",
+            "I142V",
+            "K173T",
+            "T200A",
+            "Q207E",
+            "R211K",
+            "L214F",
+            "V245T",
+            "P272A",
+            "T286A",
+            "E291D",
+            "V292I",
+            "I293V",
+            "K311R",
+            "Q334N",
+            "G335D",
+            "R356K",
+            "G359T",
+            "T376S",
+            "T377M",
+            "T386I",
+            "K390R",
+            "E396D",
+            "E399G",
+            "T400A"
+          ],
+          "mixtureMutations": [
+            "I142V",
+            "R211K"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [250,251],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        }
+      },
+      {
+        "accession": "KT893126.1",
+        "strand": "+",
+        "refStart1": 2253,
+        "refEnd1": 3584,
+        "identityPercent": 89.56,
+        "PR": {
+          "gene": "PR",
+          "coveredCodons": 99,
+          "firstCodon": 1,
+          "lastCodon": 99,
+          "mutations": [
+            "V3I",
+            "T12S",
+            "I15V",
+            "L19I",
+            "M36I",
+            "R41K",
+            "L63P",
+            "H69K",
+            "L89M",
+            "I93L"
+          ],
+          "mixtureMutations": [],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": []
+        },
+        "RT": {
+          "gene": "RT",
+          "coveredCodons": 345,
+          "firstCodon": 1,
+          "lastCodon": 345,
+          "mutations": [
+            "K32N",
+            "V35K",
+            "E36A",
+            "T39E",
+            "S48T",
+            "K49R",
+            "K65R",
+            "K70T",
+            "K101E",
+            "V106I",
+            "D123S",
+            "I135R",
+            "K173T",
+            "Q174R",
+            "D177E",
+            "Y181C",
+            "M184V",
+            "G190A",
+            "G196R",
+            "Q197E",
+            "T200A",
+            "Q207D",
+            "R211K",
+            "L214F",
+            "D218E",
+            "F227Y",
+            "V245Q",
+            "E248T",
+            "L283I",
+            "E291D",
+            "V292I",
+            "I293V",
+            "Q334D",
+            "G335D",
+            "P345Q"
+          ],
+          "mixtureMutations": [
+            "K70T",
+            "Q174R",
+            "L214F"
+          ],
+          "deletions": [],
+          "insertions": [],
+          "frameshifts": [],
+          "stopCodons": [],
+          "ambiguousCodons": [
+            68
+          ]
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "607d62a16d27fe43b9960a5c442f737dc39213979ffa7e0cbe93745795e41e92"
+  }
+}
