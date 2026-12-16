@@ -24,6 +24,12 @@
  },
  "release": "0.1.0",
  "agrees": true,
+ "sdrmMask": {
+  "codons": 43,
+  "nucleotides": 129,
+  "derivedFromWho2009": true,
+  "source": "Bennett et al., PLoS ONE 2009;4(3):e4724, with HXB2 K03455.1 PR at 2253 and RT at 2550"
+ },
  "cases": [
   {
    "name": "unequal-base-acgt",
@@ -129,7 +135,7 @@
   "python": "3.13.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-16T16:34:30+00:00",
+ "ranAt": "2026-12-16T18:35:19+00:00",
  "notEstablished": [
   "Live parity against R ape::dist.dna where the R ape package is not installed on the runner.",
   "That genetic closeness proves direct transmission or direction of spread."

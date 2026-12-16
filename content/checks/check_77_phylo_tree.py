@@ -1,9 +1,9 @@
 """Check 77: Phylogenetic tree import (Newick and Nextstrain Auspice v2 JSON) and root-to-tip distances,
 checked against independent graph shortest paths in NetworkX and molecular-clock slope in SciPy.
 
-Fieldwork's Genomic Epidemiology Phase B spike (`src/phylo-tree.ts`, Experiment 259) parses Newick and
-Auspice v2 JSON trees, distinguishes rooted vs unrooted (trifurcating root) and cladogram vs phylogram,
-and exports a tip-level DataTable (`phyloTipTable`) with exact root-to-tip distances.
+Fieldwork's Tree input widget, on main since release 0.232.0 (`src/phylo-tree.ts`, Experiment 259), parses
+Newick and Auspice v2 JSON trees, distinguishes rooted vs unrooted (trifurcating root) and cladogram vs
+phylogram, and exports a tip-level DataTable (`phyloTipTable`) with exact root-to-tip distances.
 
 Criteria, fixed before running:
 1. Every tip's root-to-tip distance matches NetworkX's weighted shortest path length from root to tip
@@ -175,13 +175,40 @@ def run(fixture_path=FIXTURE):
     if not aus_ok:
         divergences.append({"what": "auspiceJson", "maxAbsError": aus_err, "clockSlope": float(clock.slope)})
 
-    # 3. Cladogram & unrooted flags
-    clado_ok = fixture["output"]["cladogram"]["summary"]["hasBranchLengths"] is False
-    unrooted_ok = fixture["output"]["unrooted"]["summary"]["rooted"] is False
+    # 3. Cladogram and unrooted: read from the two Newick strings here, not taken from the summary.
+    # A tree with no branch lengths and a tree whose root has three children are what the two inputs are;
+    # reading the flags alone would pass whatever the widget wrote, including a flag it set from nothing.
+    G_cla, root_cla, tips_cla = parse_newick_to_nx(fixture["input"]["cladogramNewick"])
+    clado_lengths = [d.get("length") for _, _, d in G_cla.edges(data=True)]
+    clado_summary = fixture["output"]["cladogram"]["summary"]
+    clado_want = {
+        "tipCount": len(tips_cla),
+        "totalNodes": G_cla.number_of_nodes(),
+        "hasBranchLengths": any(length is not None for length in clado_lengths),
+        "missingBranchLengthCount": sum(1 for length in clado_lengths if length is None),
+        "rooted": G_cla.out_degree(root_cla) <= 2,
+    }
+    clado_got = {key: clado_summary[key] for key in clado_want}
+    clado_ok = clado_got == clado_want
     if not clado_ok:
-        divergences.append({"what": "cladogram", "got": fixture["output"]["cladogram"]["summary"]})
+        divergences.append({"what": "cladogram", "got": clado_got, "wanted": clado_want})
+
+    G_unr, root_unr, tips_unr = parse_newick_to_nx(fixture["input"]["unrootedNewick"])
+    unrooted_summary = fixture["output"]["unrooted"]["summary"]
+    unrooted_want = {
+        "tipCount": len(tips_unr),
+        "totalNodes": G_unr.number_of_nodes(),
+        "rooted": G_unr.out_degree(root_unr) <= 2,
+        "hasBranchLengths": any(d.get("length") is not None for _, _, d in G_unr.edges(data=True)),
+        "maxRootDistance": max(nx.shortest_path_length(G_unr, root_unr, t, weight="length") for t in tips_unr),
+    }
+    unrooted_got = {key: unrooted_summary[key] for key in unrooted_want}
+    unrooted_ok = (unrooted_got["maxRootDistance"] is not None
+                   and abs(unrooted_got["maxRootDistance"] - unrooted_want["maxRootDistance"]) <= 1e-7
+                   and {k: v for k, v in unrooted_got.items() if k != "maxRootDistance"}
+                   == {k: v for k, v in unrooted_want.items() if k != "maxRootDistance"})
     if not unrooted_ok:
-        divergences.append({"what": "unrooted", "got": fixture["output"]["unrooted"]["summary"]})
+        divergences.append({"what": "unrooted", "got": unrooted_got, "wanted": unrooted_want})
 
     report = {
         "check": "77-phylo-tree",
@@ -197,8 +224,9 @@ def run(fixture_path=FIXTURE):
             {"name": "newickDated", "tips": len(want_nwk), "maxAbsError": nwk_err, "agrees": nwk_ok},
             {"name": "auspiceJson", "tips": len(want_aus), "maxAbsError": aus_err,
              "clockSlopePerYear": float(clock.slope), "clockR2": float(clock.rvalue ** 2), "agrees": aus_ok},
-            {"name": "cladogram", "hasBranchLengths": False, "agrees": clado_ok},
-            {"name": "unrooted", "rooted": False, "agrees": unrooted_ok},
+            {"name": "cladogram", "tips": len(tips_cla), "readHere": clado_want, "agrees": clado_ok},
+            {"name": "unrooted", "tips": len(tips_unr), "readHere": unrooted_want,
+             "rootChildren": G_unr.out_degree(root_unr), "agrees": unrooted_ok},
         ],
         "divergences": divergences,
         "environment": {"python": platform.python_version(), "networkx": nx.__version__, "scipy": scipy.__version__},

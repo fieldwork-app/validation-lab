@@ -39,12 +39,27 @@
   },
   {
    "name": "cladogram",
-   "hasBranchLengths": false,
+   "tips": 4,
+   "readHere": {
+    "tipCount": 4,
+    "totalNodes": 7,
+    "hasBranchLengths": false,
+    "missingBranchLengthCount": 6,
+    "rooted": true
+   },
    "agrees": true
   },
   {
    "name": "unrooted",
-   "rooted": false,
+   "tips": 3,
+   "readHere": {
+    "tipCount": 3,
+    "totalNodes": 4,
+    "rooted": false,
+    "hasBranchLengths": true,
+    "maxRootDistance": 0.3
+   },
+   "rootChildren": 3,
    "agrees": true
   }
  ],
@@ -54,7 +69,7 @@
   "networkx": "3.6",
   "scipy": "1.18.1"
  },
- "ranAt": "2026-12-16T16:34:30+00:00",
+ "ranAt": "2026-12-16T18:35:22+00:00",
  "notEstablished": [
   "Live parity against R ape::read.tree or Bio.Phylo where those packages are not installed.",
   "Phylogenetic tree inference (out of scope for Fieldwork)."

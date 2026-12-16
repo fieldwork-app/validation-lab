@@ -368,8 +368,9 @@
   "python": "3.13.3",
   "numpy": "2.5.3"
  },
- "ranAt": "2026-12-16T16:34:29+00:00",
+ "ranAt": "2026-12-16T18:35:17+00:00",
  "notEstablished": [
+  "That the aligner is a third party's. The banded Gotoh aligner and IUPAC codon translator compared against here are written in this repository in numpy, with the same scoring Fieldwork uses (+2 match, +1 ambiguous match, -2 mismatch, -6 gap open, -1 gap extend) and the same 1.2x strand ratio. Two implementations of one published algorithm agreeing says the algorithm was implemented twice the same way; the five Steegen isolates, called by Stanford CPR v6.0, are the outside opinion.",
   "Live Stanford Sierra API agreement on non-WHO-SDRM polymorphisms.",
   "Clinical treatment recommendations."
  ]

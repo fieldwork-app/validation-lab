@@ -1,9 +1,10 @@
 """Check 75: Call mutations (pairwise reference alignment and IUPAC codon translation), checked independently
 in Python and against Steegen et al. 2016's published Stanford CPR v6.0 WHO 2009 SDRM calls.
 
-Fieldwork's Genomic Epidemiology Phase B spike (`src/pairwise-align-and-call.ts`, Experiment 259) aligns raw
-unaligned nucleotide sequences to a declared reference (HIV-1 HXB2 K03455.1) and translates PR (2253..2549)
-and RT (2550..4229) codons with explicit IUPAC ambiguity handling (`strict-phased` vs `permissive`).
+Fieldwork's Call mutations widget, on main since release 0.232.0 (`src/pairwise-align-and-call.ts`, Experiment
+259), aligns raw unaligned nucleotide sequences to a declared reference (HIV-1 HXB2 K03455.1) and translates
+PR (2253..2549) and RT (2550..4229) codons with explicit IUPAC ambiguity handling (`strict-phased` vs
+`permissive`).
 
 Criteria, fixed before running:
 1. Every synthetic edge case (wild-type, single-base IUPAC mixture AAW -> K103N, reverse-complement detection,
@@ -268,6 +269,11 @@ def run(fixture_path=FIXTURE):
         "environment": {"python": platform.python_version(), "numpy": np.__version__},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
+            "That the aligner is a third party's. The banded Gotoh aligner and IUPAC codon translator compared "
+            "against here are written in this repository in numpy, with the same scoring Fieldwork uses "
+            "(+2 match, +1 ambiguous match, -2 mismatch, -6 gap open, -1 gap extend) and the same 1.2x strand "
+            "ratio. Two implementations of one published algorithm agreeing says the algorithm was implemented "
+            "twice the same way; the five Steegen isolates, called by Stanford CPR v6.0, are the outside opinion.",
             "Live Stanford Sierra API agreement on non-WHO-SDRM polymorphisms.",
             "Clinical treatment recommendations.",
         ],

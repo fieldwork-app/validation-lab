@@ -2,10 +2,10 @@
 checked independently in Python, verified for cluster component parity with NetworkX, and checked
 against R's ape::dist.dna where R + ape are installed.
 
-Fieldwork's Genomic Epidemiology Phase B spike (`src/genetic-distance.ts`, Experiment 259) computes pairwise
-Tamura-Nei 1993 (TN93; Mol Biol Evol 10:512-526), SNP, and p-distance over aligned nucleotide sets with
-three IUPAC ambiguity modes (`resolve`, `average`, `skip`) and first-class HXB2 WHO 2009 SDRM masking
-(43 codons = 129 nt positions).
+Fieldwork's Genetic distance widget, on main since release 0.232.0 (`src/genetic-distance.ts`, Experiment
+259), computes pairwise Tamura-Nei 1993 (TN93; Mol Biol Evol 10:512-526), SNP, and p-distance over aligned
+nucleotide sets with three IUPAC ambiguity modes (`resolve`, `average`, `skip`) and first-class HXB2 WHO 2009
+SDRM masking (43 codons = 129 nt positions).
 
 Criteria, fixed before running:
 1. Every pairwise distance agrees with the independent Python Tamura-Nei 1993 / SNP implementation to within
@@ -37,6 +37,50 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "genetic-distance-001.json"
 RESULT = HERE.parent / "results" / "check-76-genetic-distance.json"
 R_HELPER = HERE / "r_genetic_distance.R"
+
+# THE WHO 2009 SURVEILLANCE DRUG RESISTANCE MUTATIONS, written out here from Bennett et al., PLoS ONE
+# 2009;4(3):e4724, Tables 1 and 2 (open access), not read from Fieldwork. Each is the mutation as the paper
+# names it: wild-type residue, codon, substitution. Several mutations share a codon, and it is the codon that
+# is masked, so the positions below are the paper's mutations and the set of codons follows from them.
+WHO_2009_SDRM_PI = (
+    "L23I L24I D30N V32I M46I M46L I47V I47A G48V G48M I50V I50L F53L F53Y I54V I54L I54M I54A I54T I54S "
+    "G73S G73T G73C G73A L76V V82A V82T V82F V82S V82C V82M V82L N83D I84V I84A I84C I85V N88D N88S L90M"
+).split()
+WHO_2009_SDRM_NRTI = (
+    "M41L K65R D67N D67G D67E T69D T69ins K70R K70E L74V L74I V75M V75T V75A V75S F77L Y115F F116Y "
+    "Q151M M184V M184I L210W T215Y T215F T215I T215S T215C T215D T215V T215E K219Q K219E K219N K219R"
+).split()
+WHO_2009_SDRM_NNRTI = (
+    "L100I K101E K101P K103N K103S V106M V106A V179F Y181C Y181I Y181V Y188L Y188H Y188C "
+    "G190A G190S G190E P225H M230L"
+).split()
+# HIV-1 HXB2 (GenBank K03455.1) pol gene starts, as published: protease codon 1 at 2253, reverse
+# transcriptase codon 1 at 2550.
+HXB2_PR_START_1BASED = 2253
+HXB2_RT_START_1BASED = 2550
+
+
+def _codons(tokens):
+    """The codon numbers the paper's mutation names carry, each once, in order."""
+    return sorted({int("".join(ch for ch in t[1:] if ch.isdigit())) for t in tokens})
+
+
+def who_2009_sdrm_offsets(window_start_1based, window_length):
+    """The 0-based nucleotide offsets a WHO 2009 SDRM mask covers in a reference-coordinate window.
+
+    Derived here from the published mutation list and the published HXB2 gene starts, so an off-by-one in
+    Fieldwork's own coordinates shows up as a set that does not match rather than passing on a count alone.
+    """
+    offsets = set()
+    for start, codons in ((HXB2_PR_START_1BASED, _codons(WHO_2009_SDRM_PI)),
+                          (HXB2_RT_START_1BASED, _codons(WHO_2009_SDRM_NRTI + WHO_2009_SDRM_NNRTI))):
+        for codon in codons:
+            first = start + (codon - 1) * 3
+            for k in range(3):
+                offset = first + k - window_start_1based
+                if 0 <= offset < window_length:
+                    offsets.add(offset)
+    return offsets
 
 
 def ape_second_opinion(sequences, metric):
@@ -129,6 +173,24 @@ def run(fixture_path=FIXTURE):
     divergences, cases = [], []
     if len(sdrm_indices) != 129:
         divergences.append({"what": "sdrm-mask-size", "got": len(sdrm_indices), "expected": 129})
+    # THE MASK ITSELF, not only its size: every masked case is a window of this length that begins at HXB2
+    # protease codon 1, so the offsets the WHO 2009 list gives can be worked out here and compared one for one.
+    # Checking the count alone would pass an off-by-one that moved a codon, as long as it moved it inside.
+    masked_lengths = {len(c["sequences"][0]["sequence"]) for c in fixture["input"]["cases"] if c["masked"]}
+    sdrm_mask_derived = None
+    if len(masked_lengths) == 1:
+        window_length = masked_lengths.pop()
+        sdrm_mask_derived = who_2009_sdrm_offsets(HXB2_PR_START_1BASED, window_length)
+        if sdrm_mask_derived != sdrm_indices:
+            divergences.append({
+                "what": "sdrm-mask-positions",
+                "window1Based": [HXB2_PR_START_1BASED, HXB2_PR_START_1BASED + window_length - 1],
+                "inFixtureOnly": sorted(sdrm_indices - sdrm_mask_derived),
+                "inWho2009Only": sorted(sdrm_mask_derived - sdrm_indices),
+            })
+    elif masked_lengths:
+        divergences.append({"what": "sdrm-mask-window", "got": sorted(masked_lengths),
+                            "expected": "one alignment length across the masked cases"})
 
     for inp, out in zip(fixture["input"]["cases"], fixture["output"]["cases"], strict=True):
         seqs = inp["sequences"]
@@ -195,6 +257,12 @@ def run(fixture_path=FIXTURE):
         },
         "release": fixture["operation"]["release"],
         "agrees": not divergences,
+        "sdrmMask": {
+            "codons": len(_codons(WHO_2009_SDRM_PI)) + len(_codons(WHO_2009_SDRM_NRTI + WHO_2009_SDRM_NNRTI)),
+            "nucleotides": len(sdrm_indices),
+            "derivedFromWho2009": sdrm_mask_derived is not None and sdrm_mask_derived == sdrm_indices,
+            "source": "Bennett et al., PLoS ONE 2009;4(3):e4724, with HXB2 K03455.1 PR at 2253 and RT at 2550",
+        },
         "cases": cases,
         "divergences": divergences,
         "environment": {"python": platform.python_version(), "networkx": nx.__version__},
