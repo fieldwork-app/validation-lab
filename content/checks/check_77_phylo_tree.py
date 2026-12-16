@@ -116,8 +116,13 @@ def outside_opinions(newick, summary, tips=()):
         opinions[name] = op
         if op["status"] != "answered":
             continue
+        # ROOTEDNESS IS THE READER'S OWN VERDICT WHERE IT HAS ONE. ape::read.tree reports ape::is.rooted, which
+        # is what is compared here, so the criterion is answered by ape's rule and not by this file's restating
+        # of it. Bio.Phylo has no such call, so for it the root's own degree stands in -- three children at the
+        # root is what unrooted means in Newick.
         read_here = {"tipCount": op["tipCount"], "totalNodes": op["totalNodes"],
-                     "rooted": op["rootChildren"] <= 2, "hasBranchLengths": op["hasBranchLengths"]}
+                     "rooted": op.get("rooted", op["rootChildren"] <= 2),
+                     "hasBranchLengths": op["hasBranchLengths"]}
         disagrees = {k: {"fieldwork": summary[k], name: v} for k, v in read_here.items() if summary[k] != v}
         if want_tips and "tips" in op:
             err = 0.0

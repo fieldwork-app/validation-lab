@@ -197,7 +197,7 @@
   "biopython": "1.89",
   "ape": "5.8.1"
  },
- "ranAt": "2026-12-16T21:38:04+00:00",
+ "ranAt": "2026-12-16T22:09:22+00:00",
  "notEstablished": [
   "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is checked against NetworkX and SciPy only.",
   "Anything about the two readers where they are not installed: the result's environment names the ones that answered.",
