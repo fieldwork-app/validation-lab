@@ -44,3 +44,10 @@ duckdb==2.0.1
 # The travel-time check: OSMnx's edge speeds and travel times (add_edge_speeds, add_edge_travel_times), by other
 # authors than Fieldwork's Measure distance, on the same street network. Installing it changed none of the pins above.
 osmnx==2.2.0
+
+# Checks 75 and 77: Biopython. Bio.Align.PairwiseAligner re-aligns every sequence check 75 calls mutations from,
+# by other authors than both Fieldwork and this repository's own numpy Gotoh; Bio.Phylo reads the same Newick
+# trees check 77 reads. The Pyodide distribution at v314.0.6 carries biopython 1.87, so both notebooks load it
+# in the browser kernel too and each result records the version that answered. Where it is absent the checks
+# record "not available" rather than failing.
+biopython==1.89
