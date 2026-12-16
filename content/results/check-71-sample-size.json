@@ -989,7 +989,11 @@
     "arithmetic": false,
     "detail": "cases and controls are sampled by outcome, so the exposure odds are estimable, not the risks"
    },
-   "agrees": true
+   "agrees": true,
+   "saysWhatToState": {
+    "oddsRatio": true,
+    "percentExposed": true
+   }
   },
   {
    "name": "a risk ratio past 100%",
@@ -1020,7 +1024,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-16T10:29:12+00:00",
+ "ranAt": "2026-12-16T12:09:51+00:00",
  "notEstablished": [
   "That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
   "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered.",

@@ -206,11 +206,18 @@ def run(fixture_path=FIXTURE):
         if not ok:
             divergences.append({"what": kind, **entry})
     refused = []
-    for ask, answer in zip(fixture["input"].get("refusedAsks", []), fixture["output"].get("refusedAsks", [])):
+    for ask, answer in zip(fixture["input"].get("refusedAsks", []), fixture["output"].get("refusedAsks", []), strict=True):
         here = why_refused(ask["kind"], ask["inputs"])
         ok = bool(answer["refusal"]) and not here["finding"].startswith("nothing")
         entry = {"name": ask["name"], "kind": ask["kind"], "inputs": ask["inputs"], "refusal": answer["refusal"],
                  "here": here, "agrees": ok}
+        if not here["arithmetic"]:
+            # THE WORDING IS THE WHOLE CHECK where nothing is recomputed (PR #10 review, 2026-12-16): a refusal that
+            # does not name what to state instead leaves the practitioner with no way forward, so it is read for that.
+            said = (answer["refusal"] or "").lower()
+            entry["saysWhatToState"] = {"oddsRatio": "odds ratio" in said, "percentExposed": "percent" in said}
+            ok = ok and all(entry["saysWhatToState"].values())
+            entry["agrees"] = ok
         refused.append(entry)
         if not ok:
             divergences.append({"what": "a refused ask", **entry})

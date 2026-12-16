@@ -41,7 +41,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 2,
    "agrees": true
@@ -64,7 +67,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 30,
    "agrees": true
@@ -87,7 +93,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 10,
    "agrees": true
@@ -110,7 +119,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 0,
    "agrees": true
@@ -133,7 +145,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 2,
    "agrees": true
@@ -156,7 +171,10 @@
    "onGDALsEdge": {
     "rows": [],
     "cells": 0,
-    "furthestDegrees": 0.0
+    "furthestDegrees": 0.0,
+    "fileRowTheRuleGives": {},
+    "cellsByTheRule": 0,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 1,
    "agrees": true
@@ -181,7 +199,12 @@
      0
     ],
     "cells": 4,
-    "furthestDegrees": 1.7214674130627827e-11
+    "furthestDegrees": 1.7214674130627827e-11,
+    "fileRowTheRuleGives": {
+     "0": 0
+    },
+    "cellsByTheRule": 4,
+    "agreesWithTheRule": true
    },
    "fileRowsNotRead": 0,
    "agrees": true
@@ -205,13 +228,13 @@
   "rasterio": "1.5.2",
   "gdal": "3.12.2"
  },
- "ranAt": "2026-12-16T10:29:15+00:00",
+ "ranAt": "2026-12-16T12:09:54+00:00",
  "notEstablished": [
   "That CHMv2's heights are right: the cells are synthetic.",
   "Any resampling but nearest.",
   "Files in other projections, which Raster input refuses.",
   "The dialog's pictures drawn from a file's overview.",
   "Sub-window reads: each case in the fixture reads the whole grid.",
-  "That GDAL agrees on a row whose centre lands on the file's own edge: its warper counts that centre outside the source, by 1.7e-11 of a degree, and writes nodata. The seam row is checked by the stated rule and by the two tiles holding every row once, not by the warper."
+  "That GDAL agrees on a row whose centre lands on the file's own edge: its warper counts that centre outside the source, by 1.7e-11 of a degree, and writes nodata. Those cells are held to the file row the stated rule gives them, and to the two tiles keeping every row once, but no second implementation answers there."
  ]
 }
