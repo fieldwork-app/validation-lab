@@ -23,6 +23,7 @@ equator), across the equator, and at CHMv2's own cell, 1.19 m.
 - Another resampling: Fieldwork offers nearest only, so a mean or a sum over the rows skipped is not checked.
 - Files in other projections, which Raster input still refuses.
 - The pictures the dialog draws from a file's overview, which are not reprojected.
+- Sub-window reads: each case in the fixture reads the whole grid.
 """
 import json
 import pathlib
@@ -75,8 +76,16 @@ def compare(source, made):
     grid_differs = {k: {"fieldwork": theirs[k], "here": here[k]} for k in ("width", "height")
                     if theirs[k] != here[k]}
     largest = max(abs(a - b) for a, b in zip(theirs["origin"] + theirs["resolution"], here["origin"] + here["resolution"]))
-    want = cells_here(source, theirs)
-    got = np.array(made["values"], dtype=np.float32).reshape(theirs["height"], theirs["width"])
+    expected_len = theirs["height"] * theirs["width"]
+    raw = np.array(made["values"], dtype=np.float32)
+    if raw.size != expected_len:
+        grid_differs["valuesLength"] = {"fieldwork": int(raw.size), "expected": int(expected_len)}
+        return {"name": source["name"], "source": [source["width"], source["height"]], "grid": [theirs["width"], theirs["height"]],
+                "gridDiffers": grid_differs, "largestGridDifferenceDegrees": largest,
+                "cellsCompared": 0, "cellsDiffering": 0, "firstDiffering": [],
+                "fileRowsNotRead": source["height"], "agrees": False}
+    want = cells_here(source, here if not grid_differs else theirs)
+    got = raw.reshape(theirs["height"], theirs["width"])
     differ = np.argwhere(~((got == want) | (np.isnan(got) & np.isnan(want))))
     taken = {int(v) // 1000 for v in got[~np.isnan(got)].ravel()}
     return {"name": source["name"], "source": [source["width"], source["height"]], "grid": [theirs["width"], theirs["height"]],
@@ -90,17 +99,18 @@ def compare(source, made):
 
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
-    cases = [compare(s, m) for s, m in zip(fixture["input"]["cases"], fixture["output"]["cases"])]
+    cases = [compare(s, m) for s, m in zip(fixture["input"]["cases"], fixture["output"]["cases"], strict=True)]
     report = {"check": "74-web-mercator", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                           "operation": fixture["operation"]},
-              "release": fixture["operation"]["release"], "agrees": all(c["agrees"] for c in cases), "cases": cases,
+              "release": fixture["operation"]["release"], "agrees": bool(cases) and all(c["agrees"] for c in cases), "cases": cases,
               "environment": {"python": platform.python_version(), "numpy": np.__version__, "rasterio": rasterio.__version__,
                               "gdal": rasterio.__gdal_version__},
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That CHMv2's heights are right: the cells are synthetic.",
                                  "Any resampling but nearest.",
                                  "Files in other projections, which Raster input refuses.",
-                                 "The dialog's pictures drawn from a file's overview."]}
+                                 "The dialog's pictures drawn from a file's overview.",
+                                 "Sub-window reads: each case in the fixture reads the whole grid."]}
     if sys.platform != "emscripten":
         RESULT.parent.mkdir(parents=True, exist_ok=True)
         RESULT.write_text(json.dumps(report, indent=1) + "\n")

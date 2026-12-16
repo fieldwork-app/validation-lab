@@ -120,11 +120,12 @@
   "rasterio": "1.5.2",
   "gdal": "3.12.2"
  },
- "ranAt": "2026-12-16T01:12:56+00:00",
+ "ranAt": "2026-12-16T02:15:35+00:00",
  "notEstablished": [
   "That CHMv2's heights are right: the cells are synthetic.",
   "Any resampling but nearest.",
   "Files in other projections, which Raster input refuses.",
-  "The dialog's pictures drawn from a file's overview."
+  "The dialog's pictures drawn from a file's overview.",
+  "Sub-window reads: each case in the fixture reads the whole grid."
  ]
 }
