@@ -1,0 +1,62 @@
+{
+ "check": "77-phylo-tree",
+ "fixture": {
+  "id": "phylo-tree-001",
+  "sha256": "6ff03c4ae3c2919d3be869519ce6fc489dd796421fa4b4be18bb0ef55784f905",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:tree_input",
+   "release": "0.1.0",
+   "label": "Phylogenetic tree: Newick and Auspice v2 JSON parsing and root-to-tip distances",
+   "implementation": "src/phylo-tree.ts#parseNewick, parseAuspiceJson, phyloTipTable",
+   "computation": {
+    "files": [
+     "src/phylo-tree.ts"
+    ],
+    "sha256": "675f156934d222cd7503cb721110cf8c3f56b4cf334656c9bc6f556dd13f121c"
+   }
+  }
+ },
+ "release": "0.1.0",
+ "agrees": true,
+ "cases": [
+  {
+   "name": "newickDated",
+   "tips": 8,
+   "maxAbsError": 8.673617379884035e-19,
+   "agrees": true
+  },
+  {
+   "name": "auspiceJson",
+   "tips": 4,
+   "maxAbsError": 0.0,
+   "clockSlopePerYear": 0.0068606913062992,
+   "clockR2": 0.7029333997626932,
+   "agrees": true
+  },
+  {
+   "name": "cladogram",
+   "hasBranchLengths": false,
+   "agrees": true
+  },
+  {
+   "name": "unrooted",
+   "rooted": false,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "networkx": "3.6",
+  "scipy": "1.18.1"
+ },
+ "ranAt": "2026-12-16T16:34:30+00:00",
+ "notEstablished": [
+  "Live parity against R ape::read.tree or Bio.Phylo where those packages are not installed.",
+  "Phylogenetic tree inference (out of scope for Fieldwork)."
+ ]
+}

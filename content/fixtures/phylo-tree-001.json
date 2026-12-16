@@ -1,0 +1,260 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "phylo-tree-001",
+  "exportedAt": "2026-12-16T16:28:06.837Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.232.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:tree_input",
+    "release": "0.1.0",
+    "label": "Phylogenetic tree: Newick and Auspice v2 JSON parsing and root-to-tip distances",
+    "implementation": "src/phylo-tree.ts#parseNewick, parseAuspiceJson, phyloTipTable",
+    "computation": {
+      "files": [
+        "src/phylo-tree.ts"
+      ],
+      "sha256": "675f156934d222cd7503cb721110cf8c3f56b4cf334656c9bc6f556dd13f121c"
+    }
+  },
+  "declaredParameters": {
+    "semantics": "Root-to-tip distance equals the sum of branch lengths along the unique path from the root to each tip; trifurcating Newick roots are flagged unrooted; cladograms without branch lengths report hasBranchLengths=false."
+  },
+  "source": "Synthetic Newick, Auspice v2 JSON, cladogram, and unrooted tree test cases.",
+  "input": {
+    "newickDated": "((('EBOV 01'[&country=\"Guinea\"]:0.0012,EBOV_02:0.0018)92:0.0009,(EBOV_03:0.0021,EBOV_04:0.0025)88:0.0011)97:0.0015,((EBOV_05:0.0030,EBOV_06:0.0034)84:0.0014,(EBOV_07:0.0040,EBOV_08:0.0045)95:0.0016)99:0.0012);",
+    "auspiceJson": {
+      "meta": {
+        "title": "HIV-1 pol South Africa subset"
+      },
+      "tree": {
+        "name": "NODE_0",
+        "node_attrs": {
+          "div": 0,
+          "num_date": {
+            "value": 2010
+          }
+        },
+        "children": [
+          {
+            "name": "NODE_1",
+            "node_attrs": {
+              "div": 0.008,
+              "num_date": {
+                "value": 2012
+              }
+            },
+            "children": [
+              {
+                "name": "KT892997.1",
+                "node_attrs": {
+                  "div": 0.013,
+                  "num_date": {
+                    "value": 2013.37
+                  },
+                  "province": {
+                    "value": "Free State"
+                  }
+                }
+              },
+              {
+                "name": "KT893005.1",
+                "node_attrs": {
+                  "div": 0.017,
+                  "num_date": {
+                    "value": 2013.37
+                  },
+                  "province": {
+                    "value": "Free State"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "NODE_2",
+            "node_attrs": {
+              "div": 0.01,
+              "num_date": {
+                "value": 2012.5
+              }
+            },
+            "children": [
+              {
+                "name": "KT893046.1",
+                "node_attrs": {
+                  "div": 0.015,
+                  "num_date": {
+                    "value": 2013.75
+                  },
+                  "province": {
+                    "value": "KwaZulu-Natal"
+                  }
+                }
+              },
+              {
+                "name": "KT893155.1",
+                "node_attrs": {
+                  "div": 0.022,
+                  "num_date": {
+                    "value": 2014.37
+                  },
+                  "province": {
+                    "value": "KwaZulu-Natal"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cladogramNewick": "((A,B),(C,D));",
+    "unrootedNewick": "(A:0.1,B:0.2,C:0.3);"
+  },
+  "output": {
+    "newickDated": {
+      "summary": {
+        "tipCount": 8,
+        "internalNodeCount": 7,
+        "totalNodes": 15,
+        "rooted": true,
+        "hasBranchLengths": true,
+        "missingBranchLengthCount": 0,
+        "hasNegativeBranchLengths": false,
+        "maxRootDistance": 0.007299999999999999,
+        "attrKeys": []
+      },
+      "tips": [
+        {
+          "tip_id": "EBOV 01",
+          "depth": 3,
+          "parent_support": 92,
+          "root_to_tip": 0.0036
+        },
+        {
+          "tip_id": "EBOV 02",
+          "depth": 3,
+          "parent_support": 92,
+          "root_to_tip": 0.0042
+        },
+        {
+          "tip_id": "EBOV 03",
+          "depth": 3,
+          "parent_support": 88,
+          "root_to_tip": 0.0047
+        },
+        {
+          "tip_id": "EBOV 04",
+          "depth": 3,
+          "parent_support": 88,
+          "root_to_tip": 0.0051
+        },
+        {
+          "tip_id": "EBOV 05",
+          "depth": 3,
+          "parent_support": 84,
+          "root_to_tip": 0.0056
+        },
+        {
+          "tip_id": "EBOV 06",
+          "depth": 3,
+          "parent_support": 84,
+          "root_to_tip": 0.006
+        },
+        {
+          "tip_id": "EBOV 07",
+          "depth": 3,
+          "parent_support": 95,
+          "root_to_tip": 0.0068
+        },
+        {
+          "tip_id": "EBOV 08",
+          "depth": 3,
+          "parent_support": 95,
+          "root_to_tip": 0.0073
+        }
+      ]
+    },
+    "auspiceJson": {
+      "summary": {
+        "tipCount": 4,
+        "internalNodeCount": 3,
+        "totalNodes": 7,
+        "rooted": true,
+        "hasBranchLengths": true,
+        "missingBranchLengthCount": 0,
+        "hasNegativeBranchLengths": false,
+        "maxRootDistance": 0.022,
+        "attrKeys": [
+          "div",
+          "num_date",
+          "province"
+        ]
+      },
+      "tips": [
+        {
+          "tip_id": "KT892997.1",
+          "depth": 2,
+          "province": "Free State",
+          "num_date": 2013.37,
+          "root_to_tip": 0.013
+        },
+        {
+          "tip_id": "KT893005.1",
+          "depth": 2,
+          "province": "Free State",
+          "num_date": 2013.37,
+          "root_to_tip": 0.017
+        },
+        {
+          "tip_id": "KT893046.1",
+          "depth": 2,
+          "province": "KwaZulu-Natal",
+          "num_date": 2013.75,
+          "root_to_tip": 0.015
+        },
+        {
+          "tip_id": "KT893155.1",
+          "depth": 2,
+          "province": "KwaZulu-Natal",
+          "num_date": 2014.37,
+          "root_to_tip": 0.022
+        }
+      ]
+    },
+    "cladogram": {
+      "summary": {
+        "tipCount": 4,
+        "internalNodeCount": 3,
+        "totalNodes": 7,
+        "rooted": true,
+        "hasBranchLengths": false,
+        "missingBranchLengthCount": 6,
+        "hasNegativeBranchLengths": false,
+        "maxRootDistance": null,
+        "attrKeys": []
+      }
+    },
+    "unrooted": {
+      "summary": {
+        "tipCount": 3,
+        "internalNodeCount": 1,
+        "totalNodes": 4,
+        "rooted": false,
+        "hasBranchLengths": true,
+        "missingBranchLengthCount": 0,
+        "hasNegativeBranchLengths": false,
+        "maxRootDistance": 0.3,
+        "attrKeys": []
+      }
+    }
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "6ff03c4ae3c2919d3be869519ce6fc489dd796421fa4b4be18bb0ef55784f905"
+  }
+}

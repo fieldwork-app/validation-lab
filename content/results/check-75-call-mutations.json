@@ -1,0 +1,376 @@
+{
+ "check": "75-call-mutations",
+ "fixture": {
+  "id": "call-mutations-001",
+  "sha256": "607d62a16d27fe43b9960a5c442f737dc39213979ffa7e0cbe93745795e41e92",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:call_mutations",
+   "release": "0.1.0",
+   "label": "Call mutations: pairwise reference aligner and IUPAC codon translation",
+   "implementation": "src/sequence-set.ts; src/pairwise-align-and-call.ts#alignQueryToReference, callMutationsFromAlignment; kernel/src/sequence_align.rs",
+   "computation": {
+    "files": [
+     "kernel/src/sequence_align.rs",
+     "src/pairwise-align-and-call.ts",
+     "src/sequence-set.ts"
+    ],
+    "sha256": "20f5786a522eec721920197797fef1a59b7f73557661bd7a3cf0bd4dfcf8ba68"
+   }
+  }
+ },
+ "release": "0.1.0",
+ "agrees": true,
+ "syntheticCases": [
+  {
+   "name": "hxb2-wild-type",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-k103n-mixture-aaw",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [
+     "K103N"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [
+     "K103N"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-k103n-reverse-complement",
+   "policy": "strict-phased",
+   "strand": "-",
+   "fieldworkRT": {
+    "mutations": [
+     "K103N"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [
+     "K103N"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-v75-rtr-strict-phased",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": [
+     75
+    ]
+   },
+   "independentRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": [
+     75
+    ]
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-v75-rtr-permissive",
+   "policy": "permissive",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [
+     "V75I",
+     "V75M"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [
+     "V75I",
+     "V75M"
+    ],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-d67-3bp-deletion",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [],
+    "deletions": [
+     "D67del"
+    ],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [],
+    "deletions": [
+     "D67del"
+    ],
+    "insertions": [],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-t69-3bp-insertion",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [
+     "T69ins"
+    ],
+    "ambiguousCodons": []
+   },
+   "independentRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [
+     "T69ins"
+    ],
+    "ambiguousCodons": []
+   },
+   "agrees": true
+  },
+  {
+   "name": "rt-k103-nnn-ambiguous",
+   "policy": "strict-phased",
+   "strand": "+",
+   "fieldworkRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": [
+     103
+    ]
+   },
+   "independentRT": {
+    "mutations": [],
+    "deletions": [],
+    "insertions": [],
+    "ambiguousCodons": [
+     103
+    ]
+   },
+   "agrees": true
+  }
+ ],
+ "realIsolates": [
+  {
+   "accession": "KT893006.1",
+   "fieldworkSdrm": {
+    "PI": [],
+    "NRTI": [],
+    "NNRTI": [
+     "L100I"
+    ]
+   },
+   "independentSdrm": {
+    "PI": [],
+    "NRTI": [],
+    "NNRTI": [
+     "L100I"
+    ]
+   },
+   "publishedTable2Sdrm": {
+    "PI": [],
+    "NRTI": [],
+    "NNRTI": [
+     "L100I"
+    ]
+   },
+   "agrees": true
+  },
+  {
+   "accession": "KT893009.1",
+   "fieldworkSdrm": {
+    "PI": [],
+    "NRTI": [
+     "D67N",
+     "K65R"
+    ],
+    "NNRTI": [
+     "K103N",
+     "V106M",
+     "Y181C"
+    ]
+   },
+   "independentSdrm": {
+    "PI": [],
+    "NRTI": [
+     "D67N",
+     "K65R"
+    ],
+    "NNRTI": [
+     "K103N",
+     "V106M",
+     "Y181C"
+    ]
+   },
+   "publishedTable2Sdrm": {
+    "PI": [],
+    "NRTI": [
+     "D67N",
+     "K65R"
+    ],
+    "NNRTI": [
+     "K103N",
+     "V106M",
+     "Y181C"
+    ]
+   },
+   "agrees": true
+  },
+  {
+   "accession": "KT893038.1",
+   "fieldworkSdrm": {
+    "PI": [],
+    "NRTI": [
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190S"
+    ]
+   },
+   "independentSdrm": {
+    "PI": [],
+    "NRTI": [
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190S"
+    ]
+   },
+   "publishedTable2Sdrm": {
+    "PI": [],
+    "NRTI": [
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190S"
+    ]
+   },
+   "agrees": true
+  },
+  {
+   "accession": "KT893090.1",
+   "fieldworkSdrm": {
+    "PI": [
+     "V32I"
+    ],
+    "NRTI": [],
+    "NNRTI": []
+   },
+   "independentSdrm": {
+    "PI": [
+     "V32I"
+    ],
+    "NRTI": [],
+    "NNRTI": []
+   },
+   "publishedTable2Sdrm": {
+    "PI": [
+     "V32I"
+    ],
+    "NRTI": [],
+    "NNRTI": []
+   },
+   "agrees": true
+  },
+  {
+   "accession": "KT893126.1",
+   "fieldworkSdrm": {
+    "PI": [],
+    "NRTI": [
+     "K65R",
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190A",
+     "K101E",
+     "Y181C"
+    ]
+   },
+   "independentSdrm": {
+    "PI": [],
+    "NRTI": [
+     "K65R",
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190A",
+     "K101E",
+     "Y181C"
+    ]
+   },
+   "publishedTable2Sdrm": {
+    "PI": [],
+    "NRTI": [
+     "K65R",
+     "M184V"
+    ],
+    "NNRTI": [
+     "G190A",
+     "K101E",
+     "Y181C"
+    ]
+   },
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "environment": {
+  "python": "3.13.3",
+  "numpy": "2.5.3"
+ },
+ "ranAt": "2026-12-16T16:34:29+00:00",
+ "notEstablished": [
+  "Live Stanford Sierra API agreement on non-WHO-SDRM polymorphisms.",
+  "Clinical treatment recommendations."
+ ]
+}
