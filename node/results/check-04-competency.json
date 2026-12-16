@@ -1,6 +1,6 @@
 {
   "check": "04-competency-questions",
-  "ranAt": "2026-10-08T13:16:53.069Z",
+  "ranAt": "2026-12-16T21:38:29.603Z",
   "environment": {
     "engine": "Comunica 4.5.0 over an N3 store",
     "runtime": "v22.23.3",

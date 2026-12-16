@@ -1,5 +1,6 @@
 """Check 75: Call mutations (pairwise reference alignment and IUPAC codon translation), checked independently
-in Python and against Steegen et al. 2016's published Stanford CPR v6.0 WHO 2009 SDRM calls.
+in Python, re-aligned by Biopython, and checked against Steegen et al. 2016's published Stanford CPR v6.0
+WHO 2009 SDRM calls.
 
 Fieldwork's Call mutations widget, on main since release 0.232.0 (`src/pairwise-align-and-call.ts`, Experiment
 259), aligns raw unaligned nucleotide sequences to a declared reference (HIV-1 HXB2 K03455.1) and translates
@@ -11,12 +12,16 @@ Criteria, fixed before running:
    unphased 2-base codon RTR under strict-phased vs permissive, 3-bp deletion D67del, 3-bp insertion T69ins,
    and NNN ambiguous codon) matches the independent Python reference implementation on strand, mutations,
    deletions, insertions, and ambiguousCodons.
-2. Every one of the five public-domain GenBank HIV-1 pol isolates from Steegen et al. 2016 (KT893006.1,
+2. Bio.Align.PairwiseAligner, set to the scoring Fieldwork declares, lands on the same alignment of every
+   sequence, and the same calls are read from it. Strand is decided there by score rather than by seed hits,
+   so the two rules agreeing is two rules agreeing.
+3. Every one of the five public-domain GenBank HIV-1 pol isolates from Steegen et al. 2016 (KT893006.1,
    KT893009.1, KT893038.1, KT893090.1, KT893126.1) matches Steegen Table 2's published Stanford CPR v6.0
    WHO 2009 SDRMs exactly across PI, NRTI, and NNRTI, and agrees with independent Python codon translation.
 
 What this cannot establish: full-genome (> 10 kb) pairwise alignment parity; non-WHO-SDRM polymorphisms
-against live Stanford Sierra API; clinical treatment recommendations.
+against live Stanford Sierra API; clinical treatment recommendations. The codon translator all three
+alignments are read with is this file's own, whoever aligned them.
 
 Design record: fieldwork docs/experiments/259-genomic-epidemiology-phase-b.md.
 """
@@ -68,6 +73,67 @@ WHO_2009_SDRM = {
         "Y188L", "Y188H", "Y188C", "G190A", "G190S", "G190E", "P225H", "M230L",
     },
 }
+
+
+ALIGN_ALPHABET = "ACGTURYMKSWBDHVN"
+
+
+def biopython_aligner():
+    """Bio.Align.PairwiseAligner set to the scoring Fieldwork declares, or None where Biopython is absent.
+
+    The substitution matrix is built from the same rule the widget declares and this file's own aligner
+    applies -- +2 for an unambiguous match, +1 where the reference base is one of an ambiguous query base's
+    possibilities, -2 otherwise. Biopython charges open_gap_score for a gap's first base and
+    extend_gap_score for each one after it, so a Gotoh -6 open plus -1 per base is -7 and -1 here. End gaps
+    on the reference are free (end_deletion_score), which is what makes the alignment semi-global: the query
+    is a fragment of the pol window, not the whole of it.
+    """
+    try:
+        from Bio.Align import PairwiseAligner, substitution_matrices
+    except ImportError:
+        return None
+    matrix = substitution_matrices.Array(alphabet=ALIGN_ALPHABET, dims=2)
+    for ref_base in ALIGN_ALPHABET:
+        for query_base in ALIGN_ALPHABET:
+            possibilities = set(IUPAC.get(query_base, ""))
+            matrix[ref_base, query_base] = (
+                2.0 if (len(possibilities) == 1 and ref_base in possibilities)
+                else (1.0 if ref_base in possibilities else -2.0))
+    aligner = PairwiseAligner()
+    aligner.substitution_matrix = matrix
+    aligner.mode = "global"
+    aligner.open_gap_score = -7.0
+    aligner.extend_gap_score = -1.0
+    aligner.end_deletion_score = 0.0
+    return aligner
+
+
+def biopython_align(ref, query, aligner):
+    """The same question asked of another author's aligner, answered in this file's own alignment shape.
+
+    Strand is decided by which of the sequence and its reverse complement scores higher, which is a
+    different rule from the seed-hit ratio below -- so the two agreeing on strand is two rules agreeing,
+    not one rule run twice.
+    """
+    if aligner is None:
+        return {"status": "not available", "reason": "Biopython is not installed"}
+    rc = revcomp(query)
+    strand = "-" if aligner.score(ref, rc) > aligner.score(ref, query) else "+"
+    q = rc if strand == "-" else query
+    ref_blocks, query_blocks = aligner.align(ref, q)[0].aligned
+    aligned, ins = {}, {}
+    for (ref_start, ref_end), (query_start, _) in zip(ref_blocks, query_blocks):
+        for k in range(ref_end - ref_start):
+            aligned[int(ref_start) + k] = q[int(query_start) + k]
+    for i in range(1, len(ref_blocks)):
+        for j in range(int(ref_blocks[i - 1][1]), int(ref_blocks[i][0])):
+            aligned[j] = "-"                      # the reference advanced and the query did not: a deletion
+        q_prev_end, q_next = int(query_blocks[i - 1][1]), int(query_blocks[i][0])
+        if q_next > q_prev_end:                   # the query advanced and the reference did not: an insertion
+            ins[int(ref_blocks[i - 1][1]) - 1] = q[q_prev_end:q_next]
+    import Bio
+    return {"status": "answered", "version": Bio.__version__, "strand": strand, "aligned": aligned,
+            "insertions": ins}
 
 
 def revcomp(seq):
@@ -208,13 +274,37 @@ def run(fixture_path=FIXTURE):
     win_start = fixture["declaredParameters"]["referenceWindow1Based"][0]
     genes = {g["name"]: g for g in fixture["declaredParameters"]["genes"]}
     divergences = []
+    aligner = biopython_aligner()
+
+    def second_opinion(sequence, policy, strand, aln, ins, rt_want, pr_want):
+        """Re-align with Biopython and translate the result with the same translator, then compare the calls.
+
+        What this tests is the alignment: the codon translator is this file's either way. An identical
+        alignment is reported as such, because two aligners landing on the same gaps is the stronger
+        statement, and the calls are compared whether or not the alignments match.
+        """
+        bio = biopython_align(ref_pol, sequence, aligner)
+        if bio["status"] != "answered":
+            return bio, True
+        bio_rt = translate_gene(ref_pol, win_start, genes["RT"], bio["aligned"], bio["insertions"], policy)
+        bio_pr = translate_gene(ref_pol, win_start, genes["PR"], bio["aligned"], bio["insertions"], policy)
+        agrees = (bio["strand"] == strand and bio_rt == rt_want
+                  and bio_pr["mutations"] == pr_want["mutations"])
+        report = {"status": "answered", "version": bio["version"], "strand": bio["strand"],
+                  "sameAlignment": bio["aligned"] == aln and bio["insertions"] == ins,
+                  "agrees": agrees}
+        if not agrees:
+            report["RT"] = bio_rt
+            report["PRmutations"] = bio_pr["mutations"]
+        return report, agrees
 
     synth_results = []
     for inp, out in zip(fixture["input"]["syntheticCases"], fixture["output"]["syntheticCases"], strict=True):
         strand, aln, ins = semiglobal_align(ref_pol, inp["sequence"])
         rt_want = translate_gene(ref_pol, win_start, genes["RT"], aln, ins, inp["policy"])
         pr_want = translate_gene(ref_pol, win_start, genes["PR"], aln, ins, inp["policy"])
-        ok = (
+        bio_report, bio_ok = second_opinion(inp["sequence"], inp["policy"], strand, aln, ins, rt_want, pr_want)
+        ok = bio_ok and (
             out["strand"] == strand
             and out["RT"]["mutations"] == rt_want["mutations"]
             and out["RT"]["deletions"] == rt_want["deletions"]
@@ -224,7 +314,7 @@ def run(fixture_path=FIXTURE):
         )
         entry = {"name": inp["name"], "policy": inp["policy"], "strand": out["strand"],
                  "fieldworkRT": {k: out["RT"][k] for k in ("mutations", "deletions", "insertions", "ambiguousCodons")},
-                 "independentRT": rt_want, "agrees": ok}
+                 "independentRT": rt_want, "biopython": bio_report, "agrees": ok}
         synth_results.append(entry)
         if not ok:
             divergences.append({"what": "synthetic", **entry})
@@ -246,9 +336,11 @@ def run(fixture_path=FIXTURE):
         fw_sdrm = sdrms(out["PR"]["mutations"], out["RT"]["mutations"], out["RT"]["insertions"])
         ind_sdrm = sdrms(pr_want["mutations"], rt_want["mutations"], rt_want["insertions"])
         pub_sdrm = {k: sorted(v) for k, v in inp["publishedTable2Sdrm"].items()}
-        ok = (out["strand"] == strand) and (fw_sdrm == ind_sdrm == pub_sdrm)
+        bio_report, bio_ok = second_opinion(inp["sequence"], "strict-phased", strand, aln, ins, rt_want, pr_want)
+        ok = bio_ok and (out["strand"] == strand) and (fw_sdrm == ind_sdrm == pub_sdrm)
         entry = {"accession": inp["accession"], "fieldworkSdrm": fw_sdrm,
-                 "independentSdrm": ind_sdrm, "publishedTable2Sdrm": pub_sdrm, "agrees": ok}
+                 "independentSdrm": ind_sdrm, "publishedTable2Sdrm": pub_sdrm,
+                 "biopython": bio_report, "agrees": ok}
         real_results.append(entry)
         if not ok:
             divergences.append({"what": "real-isolate", **entry})
@@ -266,14 +358,18 @@ def run(fixture_path=FIXTURE):
         "syntheticCases": synth_results,
         "realIsolates": real_results,
         "divergences": divergences,
-        "environment": {"python": platform.python_version(), "numpy": np.__version__},
+        "environment": {"python": platform.python_version(), "numpy": np.__version__,
+                        **({"biopython": synth_results[0]["biopython"]["version"]}
+                           if synth_results[0]["biopython"]["status"] == "answered" else {})},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
-            "That the aligner is a third party's. The banded Gotoh aligner and IUPAC codon translator compared "
-            "against here are written in this repository in numpy, with the same scoring Fieldwork uses "
-            "(+2 match, +1 ambiguous match, -2 mismatch, -6 gap open, -1 gap extend) and the same 1.2x strand "
-            "ratio. Two implementations of one published algorithm agreeing says the algorithm was implemented "
-            "twice the same way; the five Steegen isolates, called by Stanford CPR v6.0, are the outside opinion.",
+            "That the codon translator is a third party's. Each sequence is aligned three times -- by "
+            "Fieldwork, by the banded Gotoh aligner written in numpy in this repository, and by "
+            "Bio.Align.PairwiseAligner, which is another author's -- but the IUPAC codon translation of all "
+            "three alignments is this file's own translate_gene. The outside opinion on the calls themselves "
+            "is the five Steegen isolates, whose SDRMs were called by Stanford CPR v6.0.",
+            "A third aligner, where Biopython is not installed on the runner: the result's environment says "
+            "whether it answered.",
             "Live Stanford Sierra API agreement on non-WHO-SDRM polymorphisms.",
             "Clinical treatment recommendations.",
         ],

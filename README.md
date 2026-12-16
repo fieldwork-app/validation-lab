@@ -73,6 +73,26 @@ Headlessly in CPython, which is faster for iterating but **is not the browser ke
 
 Either way the recorded report names the runtime, so a CPython result is never mistaken for a Pyodide one.
 
+### The checks that ask R
+
+Six checks run R, through a helper script in `content/checks/*.R`: 58, 70 and 71 ask `epiR`, 72 asks base R,
+and 76 and 77 ask `ape`. (Check 65 is different: `metafor`'s figures are held in `check_65_metafor.json` with
+the versions that made them, rather than run again.) R is not in `requirements-checks.txt`, because pip cannot
+install it:
+
+    Rscript -e 'install.packages(c("epiR", "ape", "jsonlite"), repos = "https://cloud.r-project.org")'
+
+Where `Rscript` or a package is missing, the helper exits with status 3 and the check records `not available`
+with the reason, against that case, rather than failing or passing quietly. The publishing runner has no R, so
+a result recorded there says `not available` where a local run says `answered`. Nothing in R runs in the
+browser kernel.
+
+### Biopython in two places
+
+Checks 75 and 77 ask `Bio.Align.PairwiseAligner` and `Bio.Phylo`. Biopython is pinned at 1.89 in
+`requirements-checks.txt` and the Pyodide distribution at v314.0.6 carries 1.87, so both notebooks load it in
+the browser kernel too and each result records the version that answered.
+
 ## Fixtures
 
 Fixtures are produced on the Fieldwork side, which is the direction the boundary allows. From a Fieldwork checkout:
