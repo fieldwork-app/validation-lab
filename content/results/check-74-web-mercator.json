@@ -1,7 +1,25 @@
 {
  "check": "74-web-mercator",
- "fixture": "web-mercator-001",
- "fixtureDigest": "e4a97ba0741458a1389102881ea71b45808611c15d96f5b769a913d5be738725",
+ "fixture": {
+  "id": "web-mercator-001",
+  "sha256": "e4a97ba0741458a1389102881ea71b45808611c15d96f5b769a913d5be738725",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.232.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:raster_input",
+   "release": "0.19.0",
+   "label": "Raster input: a Web Mercator GeoTIFF read onto latitude and longitude",
+   "implementation": "src/web-mercator.ts#mercatorGrid; src/web-mercator.ts#readMercatorWindow",
+   "computation": {
+    "files": [
+     "src/web-mercator.ts"
+    ],
+    "sha256": "df44e7d73e554ec4ad8f17dd9bdfa9f4b676a50a4cc586ce6ee7a9f701fb8a8d"
+   }
+  }
+ },
  "release": "0.19.0",
  "agrees": true,
  "cases": [
@@ -102,7 +120,7 @@
   "rasterio": "1.5.2",
   "gdal": "3.12.2"
  },
- "ranAt": "2026-12-16T00:54:42+00:00",
+ "ranAt": "2026-12-16T00:59:30+00:00",
  "notEstablished": [
   "That CHMv2's heights are right: the cells are synthetic.",
   "Any resampling but nearest.",

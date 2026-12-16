@@ -165,7 +165,8 @@ def run(fixture_path=FIXTURE):
         groups.append(entry)
         if not ok:
             divergences.append({"what": kind, **entry})
-    report = {"check": "71-sample-size", "fixture": fixture["fixtureId"], "fixtureDigest": digest,
+    report = {"check": "71-sample-size", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
+                          "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": not divergences, "surveys": surveys, "groups": groups,
               "divergences": divergences,
               "environment": {"python": platform.python_version(), "scipy": scipy.__version__, "statsmodels": statsmodels.__version__},

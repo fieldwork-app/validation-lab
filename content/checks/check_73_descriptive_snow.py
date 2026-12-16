@@ -121,7 +121,8 @@ def run(fixture_path=FIXTURE):
     records = [{"DEATHS": a["DEATHS"], "point_DEATHS": a["DEATHS"], "distance": here[a["name"]]["distance"],
                 "nearest_name": here[a["name"]]["pump"], "_overall": "all"} for a in fixture["input"]["addresses"]]
     steps = [compare_step(records, request, made) for request, made in zip(fixture["input"]["steps"], fixture["output"]["steps"])]
-    report = {"check": "73-descriptive-snow", "fixture": fixture["fixtureId"], "fixtureDigest": digest,
+    report = {"check": "73-descriptive-snow", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
+                          "operation": fixture["operation"]},
               "release": fixture["operation"]["release"],
               "agrees": assignment["agrees"] and all(s["agrees"] for s in steps),
               "assignment": assignment, "steps": steps,

@@ -91,7 +91,8 @@ def compare(source, made):
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     cases = [compare(s, m) for s, m in zip(fixture["input"]["cases"], fixture["output"]["cases"])]
-    report = {"check": "74-web-mercator", "fixture": fixture["fixtureId"], "fixtureDigest": digest,
+    report = {"check": "74-web-mercator", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
+                          "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": all(c["agrees"] for c in cases), "cases": cases,
               "environment": {"python": platform.python_version(), "numpy": np.__version__, "rasterio": rasterio.__version__,
                               "gdal": rasterio.__gdal_version__},

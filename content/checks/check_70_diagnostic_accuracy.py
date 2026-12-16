@@ -150,7 +150,8 @@ def run(fixture_path=FIXTURE):
             divergences.append({"case": table["name"], "what": "epiR failed", "reason": opinion["reason"]})
         cases.append({"name": table["name"], "cells": cells, "figures": figures,
                       "epiR": {k: v for k, v in opinion.items() if k != "values"}})
-    report = {"check": "70-diagnostic-accuracy", "fixture": fixture["fixtureId"], "fixtureDigest": digest,
+    report = {"check": "70-diagnostic-accuracy", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
+                          "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": not divergences, "cases": cases,
               "divergences": divergences,
               "environment": {"python": platform.python_version(), "scipy": scipy.__version__, "statsmodels": statsmodels.__version__},

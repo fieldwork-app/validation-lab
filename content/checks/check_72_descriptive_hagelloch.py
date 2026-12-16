@@ -145,7 +145,8 @@ def run(fixture_path=FIXTURE):
         steps.append(entry)
         if not entry["agrees"]:
             divergences.append(entry)
-    report = {"check": "72-descriptive-hagelloch", "fixture": fixture["fixtureId"], "fixtureDigest": digest,
+    report = {"check": "72-descriptive-hagelloch", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
+                          "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": not divergences, "steps": steps,
               "divergences": divergences,
               "environment": {"python": platform.python_version(), "numpy": np.__version__},
