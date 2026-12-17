@@ -51,3 +51,8 @@ osmnx==2.2.0
 # in the browser kernel too and each result records the version that answered. Where it is absent the checks
 # record "not available" rather than failing.
 biopython==1.89
+
+# Check 78's R reference: bibliometrix::biblioAnalysis tallies each author's works and AuthorsFrac, the same works
+# shared out 1/k, by other authors than Fieldwork and than this repository's pandas. It is an R package, not a pip
+# one, so it is not pinned here -- install it in R with install.packages("bibliometrix"). The check records the
+# version that answered and reports "not available" where R or the package is absent, as the browser kernel is.
