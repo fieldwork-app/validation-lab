@@ -1,0 +1,75 @@
+{
+ "check": "78-fractional-shares",
+ "ranAt": "2026-12-17T09:22:43.114465+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "pandas": "2.3.3"
+ },
+ "fixture": {
+  "id": "appraised-works-shares-001",
+  "sha256": "3b86e0755b7b94484ac09ccf59474e47e1ba34abfb14909b784f00b5c042a6b4",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.233.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:appraised_works_table",
+   "release": "0.5.0",
+   "label": "Appraised works table: a work counted whole or shared out, by author and by country",
+   "implementation": "src/appraise-marts.ts#martTable",
+   "computation": {
+    "files": [
+     "src/appraise-marts.ts"
+    ],
+    "sha256": "35f295c958be02d15575d4312dba1e2d11cd1eec9f44f6aed0cd9f3bdd2337b4"
+   }
+  }
+ },
+ "criterion": {
+  "marts": "the number of rows equal and the digest of the share lines equal, a share to nine decimals",
+  "countries": "every country's full count exactly and its fractional total to 1e-9",
+  "invariant": "the shares add back to the number of works naming at least one author, and at least one country"
+ },
+ "cases": [
+  {
+   "name": "authors mart",
+   "rows": 192210,
+   "agrees": true
+  },
+  {
+   "name": "countries mart",
+   "rows": 29549,
+   "agrees": true
+  },
+  {
+   "name": "every country, counted whole and shared out",
+   "rows": 195,
+   "agrees": true
+  }
+ ],
+ "invariants": [
+  {
+   "what": "the author shares add back to the works naming an author",
+   "works": 25293,
+   "shares": 25293.0,
+   "agrees": true
+  },
+  {
+   "what": "the country shares add back to the works naming a country",
+   "works": 18326,
+   "shares": 18326.0,
+   "agrees": true
+  }
+ ],
+ "agrees": true,
+ "divergences": [],
+ "notEstablished": [
+  "That the source named the authors or the countries correctly: the source's question, not the arithmetic's.",
+  "Which line differs, where a digest does not match: a digest says whether all agree.",
+  "That 1/k is the right way to share a work out: the design declares that, and this check only holds it to it.",
+  "That bibliometrix or VOSviewer would compute the same: neither is run here.",
+  "The institutions, which have no mart of their own yet.",
+  "That an authorship's position is Fieldwork's: it is the row's place in the source's own order, which both sides read from the same list. A reordering of the source would move both the same way."
+ ]
+}
