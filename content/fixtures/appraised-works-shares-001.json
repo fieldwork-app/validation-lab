@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "appraised-works-shares-001",
-  "exportedAt": "2026-12-17T09:21:09.181Z",
+  "exportedAt": "2026-12-17T10:11:19.005Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.233.0"
@@ -157065,6 +157065,140 @@
       "rows": {
         "lines": 192210,
         "sha256": "ff1c6c526b233d1e13c1231c943be2f62823521f2d8d2a78f6764d46d59bfc87"
+      },
+      "byAuthor": {
+        "authors": 130010,
+        "lines": {
+          "lines": 130010,
+          "sha256": "4babba05aac608049861a57eb25a5e4080bd0719c9074ddb11ae92c24ea6bc67"
+        },
+        "top": [
+          {
+            "author": "Michigan Department of Health & Human Services",
+            "works_full": 138,
+            "works_fractional": 138
+          },
+          {
+            "author": "Karnan A",
+            "works_full": 29,
+            "works_fractional": 21.625
+          },
+          {
+            "author": "สำนักระบาดวิทยา",
+            "works_full": 19,
+            "works_fractional": 19
+          },
+          {
+            "author": "Eurosurveillance editorial team",
+            "works_full": 10,
+            "works_fractional": 10
+          },
+          {
+            "author": "Baalann KP",
+            "works_full": 20,
+            "works_fractional": 9.75
+          },
+          {
+            "author": "COVID-19 National Incident Room Surveillance Team",
+            "works_full": 11,
+            "works_fractional": 9.333333333
+          },
+          {
+            "author": "Health Protection Surveillance Centre (HPSC)",
+            "works_full": 9,
+            "works_fractional": 8.5
+          },
+          {
+            "author": "Chandini Raina MacIntyre",
+            "works_full": 24,
+            "works_fractional": 8.065873016
+          },
+          {
+            "author": "Muhammad Shakir Balogun",
+            "works_full": 55,
+            "works_fractional": 7.181273233
+          },
+          {
+            "author": "Jaranit Kaewkungwal",
+            "works_full": 8,
+            "works_fractional": 7.142857143
+          },
+          {
+            "author": "World Health Organization",
+            "works_full": 7,
+            "works_fractional": 7
+          },
+          {
+            "author": "European Food Safety Authority (EFSA)",
+            "works_full": 22,
+            "works_fractional": 6.935164835
+          },
+          {
+            "author": "Alex Riolexus Ario",
+            "works_full": 67,
+            "works_fractional": 6.235272289
+          },
+          {
+            "author": "Ernest Kenu",
+            "works_full": 47,
+            "works_fractional": 6.094389821
+          },
+          {
+            "author": "Martyn Kirk",
+            "works_full": 41,
+            "works_fractional": 6.03733391
+          },
+          {
+            "author": "Rome Buathong",
+            "works_full": 31,
+            "works_fractional": 6.020927406
+          },
+          {
+            "author": "Asian Development Bank",
+            "works_full": 6,
+            "works_fractional": 6
+          },
+          {
+            "author": "Martin Wiedmann",
+            "works_full": 25,
+            "works_fractional": 5.938492063
+          },
+          {
+            "author": "Rapeepong Suphanchaimat",
+            "works_full": 31,
+            "works_fractional": 5.676424964
+          },
+          {
+            "author": "World Bank",
+            "works_full": 6,
+            "works_fractional": 5.5
+          },
+          {
+            "author": "Murewanhema G",
+            "works_full": 11,
+            "works_fractional": 5.326190476
+          },
+          {
+            "author": "Marion Koopmans",
+            "works_full": 50,
+            "works_fractional": 5.287461382
+          },
+          {
+            "author": "Wiysonge CS",
+            "works_full": 22,
+            "works_fractional": 5.273412698
+          },
+          {
+            "author": "Chukwuma David Umeokonkwo",
+            "works_full": 41,
+            "works_fractional": 5.245290309
+          },
+          {
+            "author": "Claire Jenkins",
+            "works_full": 44,
+            "works_fractional": 5.171163182
+          }
+        ]
       }
     },
     "countries": {
@@ -158056,6 +158190,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "3b86e0755b7b94484ac09ccf59474e47e1ba34abfb14909b784f00b5c042a6b4"
+    "value": "daf7f4a3168e62b3a24a281f98ba827afc6fb86e9b597731e0bb4660fa3edf0f"
   }
 }
