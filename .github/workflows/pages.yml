@@ -1,22 +1,31 @@
 name: Pages
 
+# A PULL REQUEST IS CHECKED, NOT ONLY A MERGE (2026-12-17). Everything that establishes whether the lab's notebooks
+# still run lives in `build`, and `build` ran only after a merge to main. So a pull request -- which is how every
+# change reaches main, since main requires one -- got no checks at all, and a broken notebook was found by the
+# publish failing afterwards. The lab is where "agrees" is established for Fieldwork's computations; a repository
+# whose own changes are unchecked until after they land is a weak place to establish it from.
+#
+# `build` now runs on a pull request too. `deploy` does not: publishing stays a thing that happens when main moves.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
+# Only what `build` needs. Publishing rights belong to `deploy`, which asks for them itself, so a pull request's run
+# never holds them.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A pull request's build is its own, and a newer push to the same branch replaces it. The Pages group below is
+    # left to `deploy` alone, so a branch being checked never queues behind a publish, or holds one up.
+    concurrency:
+      group: lab-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,13 +67,23 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run --silent check:notebooks-browser
+      # The artifact is only of use to `deploy`, which a pull request does not reach.
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _output
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
