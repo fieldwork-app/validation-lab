@@ -1,22 +1,32 @@
 name: Pages
 
+# A PULL REQUEST IS CHECKED, NOT ONLY A MERGE (2026-12-17). Everything that establishes whether the lab's notebooks
+# still run lives in `build`, and `build` ran only after a merge to main. So a pull request -- which is how every
+# change reaches main, since main requires one -- got no checks at all, and a broken notebook was found by the
+# publish failing afterwards. The lab is where "agrees" is established for Fieldwork's computations; a repository
+# whose own changes are unchecked until after they land is a weak place to establish it from.
+#
+# `build` now runs on a pull request too. `deploy` does not: publishing stays a thing that happens when main moves,
+# which the guards below read off the ref rather than the event, so a manual run on a branch cannot publish either.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
+# Only what `build` needs. Publishing rights belong to `deploy`, which asks for them itself, so a pull request's run
+# never holds them.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A pull request's build is its own, and a newer push to the same branch replaces it. The Pages group below is
+    # left to `deploy` alone, so a branch being checked never queues behind a publish, or holds one up.
+    concurrency:
+      group: lab-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +37,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check the Node-side ontology check still runs
+      # THE ONTOLOGY CHECK DOES NOT RUN HERE, and until 2026-12-17 this step said it did. Its name claimed to check it
+      # and `|| echo "::warning::"` swallowed the exit code, so the step showed a green tick beside a warning that the
+      # check had reported non-zero. It reports non-zero in CI every time: `check:ontology` passes
+      # `../../fieldwork/ontology` to the script, a sibling checkout of fieldwork-app/fieldwork, and only this
+      # repository is checked out here, so it exits on ENOENT before reading anything. Two checks gate this job, not
+      # three: the notebooks in CPython and the notebooks in the browser kernel.
+      #
+      # It could be made to gate. The script takes its directory as argv[2], so a sparse checkout of fieldwork's
+      # `ontology/` into the workspace and an explicit path would run it. That makes this lab's green depend on
+      # another repository, which wants a pinned commit rather than its moving main -- the same argument that put
+      # Fieldwork's parity read on a pinned lab commit. Left for the practitioner to decide; not taken here.
+      - name: Install the Node check environment
         working-directory: node
-        run: |
-          npm ci
-          npm run --silent check:ontology || echo "::warning::ontology check reported a non-zero exit; see the step log"
+        run: npm ci
       # The notebooks are the instrument that checks Fieldwork's computations. Until
       # 2026-10-11 nothing executed them, so the site was built from notebooks nobody had
       # run. A broken notebook now blocks publishing rather than being published.
@@ -58,13 +77,27 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run --silent check:notebooks-browser
+      # The artifact is only of use to `deploy`, which only main reaches. Guarded on the ref, not on the event: with
+      # `workflow_dispatch` in `on:`, `github.event_name != 'pull_request'` is true for a manual run on any branch,
+      # which would upload the artifact and enter `deploy`, there to fail against the github-pages environment's
+      # main-only policy. The ref covers all three triggers at once.
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: _output
 
   deploy:
     needs: build
+    # Publishing happens when main moves, whichever trigger moved it, and never from a branch. See the artifact step.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
