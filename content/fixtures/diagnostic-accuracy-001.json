@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "diagnostic-accuracy-001",
-  "exportedAt": "2026-12-16T10:15:18.289Z",
+  "exportedAt": "2026-12-18T15:26:17.459Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.232.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
@@ -16,7 +16,7 @@
         "src/diagnostic-accuracy.ts",
         "src/study-design.ts"
       ],
-      "sha256": "d374d2858aef9009a1738be46012c12cd1bcdf8d3cdc3e2a3eddc5da5294fcfe"
+      "sha256": "faa01fca8857b4cabb0dce3d172c08fb1273e02f4fae82e33765ae98734e8436"
     }
   },
   "declaredParameters": {
@@ -469,6 +469,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "2f66afc25bf2c69012a079c76f05cfac5cd483cd82522f513a38e7ba82c0582e"
+    "value": "faba562100cdc91e33cccc3d38f0c18e6748145b86935dbaff7f04bf729cb9fa"
   }
 }
