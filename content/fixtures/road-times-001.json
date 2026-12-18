@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "road-times-001",
-  "exportedAt": "2026-12-14T01:20:13.754Z",
+  "exportedAt": "2026-12-18T15:26:17.708Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.229.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:measure_distance",
@@ -16,7 +16,7 @@
         "src/street-engine.ts",
         "src/street-routes.ts"
       ],
-      "sha256": "aab5eb0bee15bb034e904dff887875206eb1f175578b25b768f0961687ca9401"
+      "sha256": "0a67f16ae5ed3529d864dfe5055622cf5aa338a1b63c479c4cbaeda076c5bc5d"
     }
   },
   "declaredParameters": {
@@ -1245,6 +1245,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "831047369f503e27cdfb7a4a83f7716b9b2680761784c91c8db9f5e87e275061"
+    "value": "8d74596d5eaaa7e76bbd97f30d440746040a81a63747768e633c31b4c70f5ee3"
   }
 }

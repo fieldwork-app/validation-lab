@@ -1,6 +1,6 @@
 {
  "check": "69-road-times-osmnx",
- "ranAt": "2026-12-14T01:20:32.730902+00:00",
+ "ranAt": "2026-12-18T15:28:00.479334+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,10 +9,10 @@
  },
  "fixture": {
   "id": "road-times-001",
-  "sha256": "831047369f503e27cdfb7a4a83f7716b9b2680761784c91c8db9f5e87e275061",
+  "sha256": "8d74596d5eaaa7e76bbd97f30d440746040a81a63747768e633c31b4c70f5ee3",
   "application": {
    "name": "Fieldwork",
-   "version": "0.229.0"
+   "version": "0.234.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:measure_distance",
@@ -24,7 +24,7 @@
      "src/street-engine.ts",
      "src/street-routes.ts"
     ],
-    "sha256": "aab5eb0bee15bb034e904dff887875206eb1f175578b25b768f0961687ca9401"
+    "sha256": "0a67f16ae5ed3529d864dfe5055622cf5aa338a1b63c479c4cbaeda076c5bc5d"
    }
   }
  },
