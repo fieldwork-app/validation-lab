@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "snap-soho-001",
-  "exportedAt": "2026-12-12T18:03:34.491Z",
+  "exportedAt": "2026-12-18T20:29:41.974Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.227.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:snap_to_network",
@@ -11185,6 +11185,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "5431c618ca2bff9dfedb9a966c180cf3048921bba375b788ffb993b8aa0a2197"
+    "value": "44dff338535605643a6d2cd042cab8fc0aa56fae9cf5b2cd6ba96acb6164941b"
   }
 }

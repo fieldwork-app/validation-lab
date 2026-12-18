@@ -1,6 +1,6 @@
 {
   "check": "24-project-forward",
-  "ranAt": "2026-11-26T13:41:48.425725+00:00",
+  "ranAt": "2026-12-18T20:30:18.908914+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,16 +9,22 @@
   },
   "fixture": {
     "id": "project-forward-utm30n-001",
-    "sha256": "01f828f50ae780418bcb417c12319637c4b177201abfcf9fbe499f8703d7adc4",
+    "sha256": "09f78c4158d93cdac2c7309aecb1a06edd576f25651f4581b63885ce609be473",
     "application": {
       "name": "Fieldwork",
-      "version": "0.200.0"
+      "version": "0.234.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:reproject",
       "release": "1.0.0",
       "label": "Reproject points",
-      "implementation": "src/reproject.ts#projectFromCRS84"
+      "implementation": "src/reproject.ts#projectFromCRS84",
+      "computation": {
+        "files": [
+          "src/reproject.ts"
+        ],
+        "sha256": "60c2362782d54324f65d30ca53cde70ef12c00ef2edb837fb1b807190d18a344"
+      }
     },
     "selfReportedMaxRoundTripM": 2e-09,
     "coordinateDecimals": 3

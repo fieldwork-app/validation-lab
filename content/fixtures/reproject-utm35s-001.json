@@ -1,16 +1,22 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "reproject-utm35s-001",
-  "exportedAt": "2026-11-26T13:41:20.994Z",
+  "exportedAt": "2026-12-18T20:29:41.221Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:reproject",
     "release": "1.0.0",
     "label": "Reproject input",
-    "implementation": "src/reproject.ts#reprojectToCRS84"
+    "implementation": "src/reproject.ts#reprojectToCRS84",
+    "computation": {
+      "files": [
+        "src/reproject.ts"
+      ],
+      "sha256": "60c2362782d54324f65d30ca53cde70ef12c00ef2edb837fb1b807190d18a344"
+    }
   },
   "declaredParameters": {
     "sourceCRS": "EPSG:32735",
@@ -23,7 +29,7 @@
     "zone": 35,
     "hemisphere": "south",
     "operation": "UTM inverse projection to geographic coordinates on the WGS84 datum",
-    "library": "proj4 2.19.10"
+    "library": "proj4 2.23.0"
   },
   "selfReported": {
     "transformed": 9,
@@ -130,6 +136,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "1814c9978a9c5088c20da8f9ba274462c666aadc0e075f27bed66052eb6cc928"
+    "value": "07f3015b76155bee26d7092f89027f65047f5cbaa6f427b55a153a157938d5f1"
   }
 }
