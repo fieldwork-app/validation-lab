@@ -1,6 +1,6 @@
 {
  "check": "06-mean-center",
- "ranAt": "2026-11-26T13:41:46.178522+00:00",
+ "ranAt": "2026-12-18T20:30:18.705390+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,16 +9,22 @@
  },
  "fixture": {
   "id": "mean-center-001",
-  "sha256": "52f5a4eef5e6b0a9f7191975079083aa0cb1a719cff1f6ebf7f7ecc90c1c2d09",
+  "sha256": "547c54fb1f43e78184cd2c1ed95bd11257829d6258e84aa6bae2ba4a30efc4db",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.234.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:mean_center",
-   "release": "0.5.0",
+   "release": "0.6.0",
    "label": "Mean center",
-   "implementation": "src/mean-center.ts#computeMeanCenter"
+   "implementation": "src/mean-center.ts#computeMeanCenter",
+   "computation": {
+    "files": [
+     "src/mean-center.ts"
+    ],
+    "sha256": "0754854cd9fb7247f54aa00677919b98272244d6d537d8b22ab187f0e49c8615"
+   }
   },
   "declaredMethod": "Unweighted arithmetic mean of WGS84 UTM easting and northing; center returned in CRS84."
  },
@@ -41,12 +47,12 @@
   ],
   "coordinates": [
    25.933405345718498,
-   -24.60836795881989
+   -24.608367958819894
   ]
  },
  "eastingDifferenceM": 0.0,
  "northingDifferenceM": 9.313225746154785e-10,
- "separationM": 4.0849636598139197e-10,
+ "separationM": 6.052448653009908e-10,
  "countAgrees": true,
  "notEstablished": "Whether an unweighted mean centre is an appropriate summary. The fixture includes an outlier that pulls it, and both implementations are pulled identically.",
  "agrees": true

@@ -1,16 +1,22 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "measure-area-001",
-  "exportedAt": "2026-12-04T21:52:24.506Z",
+  "exportedAt": "2026-12-18T20:29:41.474Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.214.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:measure_area",
-    "release": "0.4.1",
+    "release": "0.4.2",
     "label": "Calculate area",
-    "implementation": "src/area-computation.ts#calculateArea"
+    "implementation": "src/area-computation.ts#calculateArea",
+    "computation": {
+      "files": [
+        "src/area-computation.ts"
+      ],
+      "sha256": "31422cd46cb39e28ee19bf4e848ff8afb6fa212c13578b9ebc4babf99c85a254"
+    }
   },
   "declaredParameters": {
     "method": "Geodesic polygon area on the WGS84 ellipsoid (Karney, GeographicLib 2.2.0, in the Rust kernel)",
@@ -119,6 +125,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "2ce7b7581b230b9c7a665c502f9e3adffa2d7adf929b460f91c1c9f1c59a8e4e"
+    "value": "06089f657c9aed9ae4384fefcea4cfb7527ef912f43995205dccea1b3cd8a04d"
   }
 }

@@ -1,6 +1,6 @@
 {
  "check": "19-snap",
- "ranAt": "2026-12-12T18:03:34.592648+00:00",
+ "ranAt": "2026-12-18T20:30:18.819254+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,10 +9,10 @@
  },
  "fixture": {
   "id": "snap-soho-001",
-  "sha256": "5431c618ca2bff9dfedb9a966c180cf3048921bba375b788ffb993b8aa0a2197",
+  "sha256": "44dff338535605643a6d2cd042cab8fc0aa56fae9cf5b2cd6ba96acb6164941b",
   "application": {
    "name": "Fieldwork",
-   "version": "0.227.0"
+   "version": "0.234.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:snap_to_network",

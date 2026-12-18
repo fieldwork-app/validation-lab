@@ -1,16 +1,22 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "mean-center-001",
-  "exportedAt": "2026-11-26T13:41:16.947Z",
+  "exportedAt": "2026-12-18T20:29:41.720Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:mean_center",
-    "release": "0.5.0",
+    "release": "0.6.0",
     "label": "Mean center",
-    "implementation": "src/mean-center.ts#computeMeanCenter"
+    "implementation": "src/mean-center.ts#computeMeanCenter",
+    "computation": {
+      "files": [
+        "src/mean-center.ts"
+      ],
+      "sha256": "0754854cd9fb7247f54aa00677919b98272244d6d537d8b22ab187f0e49c8615"
+    }
   },
   "declaredParameters": {
     "zone": 35,
@@ -58,7 +64,7 @@
     ]
   },
   "output": {
-    "coordinates": [25.933405345718498,-24.60836795881989],
+    "coordinates": [25.933405345718498,-24.608367958819894],
     "projected": [392027.48851484177,7277997.451901149],
     "crs": "EPSG:32735",
     "count": 6
@@ -68,6 +74,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "52f5a4eef5e6b0a9f7191975079083aa0cb1a719cff1f6ebf7f7ecc90c1c2d09"
+    "value": "547c54fb1f43e78184cd2c1ed95bd11257829d6258e84aa6bae2ba4a30efc4db"
   }
 }

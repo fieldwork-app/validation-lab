@@ -1,6 +1,6 @@
 {
   "check": "01-reproject",
-  "ranAt": "2026-11-26T13:41:45.580746+00:00",
+  "ranAt": "2026-12-18T20:30:18.522043+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,16 +9,22 @@
   },
   "fixture": {
     "id": "reproject-utm35s-001",
-    "sha256": "1814c9978a9c5088c20da8f9ba274462c666aadc0e075f27bed66052eb6cc928",
+    "sha256": "07f3015b76155bee26d7092f89027f65047f5cbaa6f427b55a153a157938d5f1",
     "application": {
       "name": "Fieldwork",
-      "version": "0.200.0"
+      "version": "0.234.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:reproject",
       "release": "1.0.0",
       "label": "Reproject input",
-      "implementation": "src/reproject.ts#reprojectToCRS84"
+      "implementation": "src/reproject.ts#reprojectToCRS84",
+      "computation": {
+        "files": [
+          "src/reproject.ts"
+        ],
+        "sha256": "60c2362782d54324f65d30ca53cde70ef12c00ef2edb837fb1b807190d18a344"
+      }
     },
     "selfReportedMaxRoundTripM": 1e-09
   },
