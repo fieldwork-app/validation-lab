@@ -90,7 +90,11 @@ R and was wrong for the runner: **until 2026-12-19 `pages.yml` installed no R**,
 while agreeing with a Python formula passed unseen. This passage said as much and nothing read it (`lab-3`,
 Fieldwork's biostatistics audit of 2026-12-17). The runner now installs R and the five packages, and
 `scripts/check_oracles.py --require r` fails the build if any of them cannot answer, so the arms cannot go
-quiet again without something failing. Nothing in R runs in the browser kernel, where `not available` stays
+quiet again without something failing. It earned that on its first run: `install.packages` unpacked all five,
+printed `DONE` for each and exited 0, while `epiR` and `bibliometrix` could not be loaded at all — both reach
+`sf`, `sf` reaches `units`, and `libudunits2.so.0` was not on the runner. Without the gate that build would
+have gone green with two of the five oracles silent. The runner now installs `libudunits2-dev` and `sf`'s GDAL,
+GEOS and PROJ as well. Nothing in R runs in the browser kernel, where `not available` stays
 the honest answer.
 
 ### Biopython in two places

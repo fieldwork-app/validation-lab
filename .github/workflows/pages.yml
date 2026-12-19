@@ -70,6 +70,16 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
+      # THE SYSTEM LIBRARIES THE BINARIES LINK AGAINST, which the binaries do not bring (found by this gate on its
+      # first run, 2026-12-19). `epiR` and `bibliometrix` both reach `sf`, and `sf` reaches `units`: every package
+      # unpacked and reported DONE, and then `units.so` could not load for want of `libudunits2.so.0`, so loading
+      # `epiR` or `bibliometrix` failed. GDAL, GEOS and PROJ are `sf`'s own three, listed with it rather than waiting
+      # to be found one failure at a time.
+      - name: Install the system libraries sf and units link against
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            libudunits2-dev libgdal-dev libgeos-dev libproj-dev
       - name: Install the R packages the checks ask for
         run: >
           Rscript -e 'install.packages(c("epiR", "metafor", "jsonlite", "ape", "bibliometrix"))'
