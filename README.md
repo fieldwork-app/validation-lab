@@ -93,8 +93,11 @@ Fieldwork's biostatistics audit of 2026-12-17). The runner now installs R and th
 quiet again without something failing. It earned that on its first run: `install.packages` unpacked all five,
 printed `DONE` for each and exited 0, while `epiR` and `bibliometrix` could not be loaded at all — both reach
 `sf`, `sf` reaches `units`, and `libudunits2.so.0` was not on the runner. Without the gate that build would
-have gone green with two of the five oracles silent. The runner now installs `libudunits2-dev` and `sf`'s GDAL,
-GEOS and PROJ as well. Nothing in R runs in the browser kernel, where `not available` stays
+have gone green with two of the five oracles silent — and on the run after that, `bibliometrix` reached `igraph`
+and `igraph` wanted `libglpk.so.40`. Guessing at system libraries one build at a time is no way to do this, so
+the runner resolves them with `setup-r-dependencies`, which reads each package's system requirements from the
+same database Posit publishes and installs them. The five R packages are named; nothing else decides what goes
+in underneath them. Nothing in R runs in the browser kernel, where `not available` stays
 the honest answer.
 
 ### Biopython in two places

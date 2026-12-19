@@ -70,19 +70,25 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
-      # THE SYSTEM LIBRARIES THE BINARIES LINK AGAINST, which the binaries do not bring (found by this gate on its
-      # first run, 2026-12-19). `epiR` and `bibliometrix` both reach `sf`, and `sf` reaches `units`: every package
-      # unpacked and reported DONE, and then `units.so` could not load for want of `libudunits2.so.0`, so loading
-      # `epiR` or `bibliometrix` failed. GDAL, GEOS and PROJ are `sf`'s own three, listed with it rather than waiting
-      # to be found one failure at a time.
-      - name: Install the system libraries sf and units link against
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            libudunits2-dev libgdal-dev libgeos-dev libproj-dev
-      - name: Install the R packages the checks ask for
-        run: >
-          Rscript -e 'install.packages(c("epiR", "metafor", "jsonlite", "ape", "bibliometrix"))'
+      # THE SYSTEM LIBRARIES, RESOLVED RATHER THAN GUESSED (2026-12-19, after two builds spent guessing them).
+      #
+      # A binary R package unpacks cleanly and then fails to load for want of a system shared library it links
+      # against, and the dependency tree here is large: `epiR` and `bibliometrix` both reach `sf`, which reaches
+      # `units`, and `bibliometrix` reaches `igraph`, `pdftools`, `ragg`, `XML` and `stringi` among others. Guessing
+      # cost two builds -- `libudunits2.so.0` first, then `libglpk.so.40` -- with no reason to think the third guess
+      # would be the last.
+      #
+      # `setup-r-dependencies` resolves them with `pak`, which reads each package's system requirements from the
+      # same database Posit's package manager publishes and apt-installs them. The list of R packages is the five the
+      # helpers ask for by name, and nothing else decides what is installed underneath.
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::epiR
+            any::metafor
+            any::jsonlite
+            any::ape
+            any::bibliometrix
       # AND A GATE, so the install cannot go quiet again. Removing, renaming or breaking the step above would put the
       # seven arms back to "not available" and back to passing, which is the whole of the defect; this fails instead.
       # It establishes that each oracle CAN answer, not that a check asked it -- the notebooks' own `agrees: False`
