@@ -12,7 +12,8 @@ repository holds the notebooks, the fixtures and the machine-readable results.
 
 - The lab does not import or re-execute Fieldwork's JavaScript.
 - Fieldwork does not call, embed or depend on the lab.
-- Neither side shares a numerical module with the other.
+- Neither side shares a numerical module with the other -- and where a library is shared after all, H3 and HDF5
+  today, the check says so and states what it cannot establish.
 - A notebook recomputes from a fixture's `declaredParameters` and `input` only.
   Fieldwork's intermediate values are deliberately absent from fixtures.
 - Every fixture is identified by SHA-256 and verified before comparison.
@@ -21,18 +22,25 @@ repository holds the notebooks, the fixtures and the machine-readable results.
 
 A notebook that reused the implementation under test would measure nothing.
 
-**Five of these are checked, and fail the build.** `python scripts/check_charter.py` runs first in CI, before
-anything is installed, and decides: that the lab recomputes in Python and no other language computes an answer; that
-no Fieldwork code is imported here; that every fixture is verified by its declared digest before comparison; that the
-tolerance is stated in the notebook before the comparison runs; and that a check which broke never reports what a
-check that was skipped reports. It prints its known gaps, each dated and reasoned, and fails on anything not among
-them -- so a shortfall stays visible and a new one stops the build.
+**The gate.** `python scripts/check_charter.py` runs first in CI, before anything is installed, and fails the build
+on: another language computing an answer; Fieldwork code imported here; a library both sides compute with that is
+not declared, with its cost, in the script's `SHARED_UPSTREAMS`; a fixture carrying a section no fixture declares; a
+fixture not verified by its declared digest; a notebook that runs its comparison before stating its tolerance; a
+disagreement turning to agreement in the same change that moved its tolerance, or a result that recorded one being
+deleted; and a check that broke reporting what a skipped check reports. It prints its known gaps, each dated and
+reasoned, and fails on anything not among them -- so a shortfall stays visible and a new one stops the build.
 
 Until 19 December 2026 every rule here was prose, and prose does not fail a build: nine checks had been calling R for
 weeks against the third line of this README, each returning the same "not available" that a correctly skipped check
-returns, so the violation looked exactly like conformance. Three rules still rest on a human reading -- whether a
-check recomputes from `declaredParameters` and `input` *only*, whether the two sides share a numerical module in
-substance, and whether a disagreement was published rather than tuned away.
+returns, so the violation looked exactly like conformance.
+
+**What the gate cannot decide, and why.** That a check recomputes from `declaredParameters` and `input` *only* does not
+show in the code: a check's input often sits inside the fixture's `output`, and handing Fieldwork's output to an
+oracle is right when the oracle *measures* it -- shapely's area of the polygon Fieldwork drew -- and wrong only when
+it *produces the expected value* from it. The dataflow is the same; only the intent differs. The gate checks the door
+instead: no fixture carries an undeclared section a second answer could arrive through. Nor can it tell when a
+criterion was reworded to fit a result without a number moving, or see tuning in six results that keep their
+tolerance as an inline literal; it names those six on every run. These stay with the reviewer.
 
 ## Where things stand, 26 November 2026
 

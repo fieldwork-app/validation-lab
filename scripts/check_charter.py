@@ -13,10 +13,13 @@ noticed, because nothing was looking. Fieldwork enforces its own rules with abou
 one check, `run_notebooks.py`, and it verifies only that notebooks execute and that `agrees` matches what was
 recorded. This script is the missing half.
 
-It does not check every rule. Three of the eight cannot be settled by reading the tree -- whether a check recomputes
-from `declaredParameters` and `input` *only*, whether the two sides share a numerical module in substance, and
-whether a disagreement was published rather than tuned away, all turn on what a human reads. Those stay in review.
-What is here is what a machine can decide, and each rule says which README bullet it is.
+It does not check every rule, and says which it cannot. On 2026-12-19 the three rules first left to review were each
+taken apart to see what a machine could decide. Two could be, wholly or in their important half: a library both
+sides compute with is now declared with its cost or fails (shared_modules), and a disagreement that turns to
+agreement in the same change that moved its tolerance fails (disagreements_stand). The third -- that a check
+recomputes from `declaredParameters` and `input` *only* -- cannot, for reasons its function records, and only the
+door it guards is checked (fixtures_declare_sections). Each rule says which README bullet it is, and each prints
+where it is blind.
 
 **Known gaps are listed, dated and named, never allowed quietly.** A gap on the list is reported on every run and does
 not fail the build; anything *not* on the list fails. So an existing shortfall stays visible and a new one stops the
@@ -27,7 +30,9 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -53,6 +58,21 @@ KNOWN_GAPS = {
             "it needs that fixture re-exported from Fieldwork."
         ),
     },
+    "fixtures-declare-sections": {
+        "detect-unusual-counts-001.json": (
+            "2026-12-19: 'rReference' holds R's figures for made-up-40 -- surveillance 1.25.0 on R 4.4.1, run "
+            "2026-11-21 -- and check_53's fifth comparison reads them as a third reading of the same days. Held, not "
+            "run, so it breaks no Python-only rule; but the R retirement of the same day removed check 65's held "
+            "metafor figures and never saw these, because it searched content/checks and not the fixtures. Clearing "
+            "it is the practitioner's decision: retire the fifth comparison as check 65's was, or declare held "
+            "figures a fixture section with the versions that made them."
+        ),
+        "rate-ratio-snow-001.json": (
+            "2026-12-19: a fixture from before the schema -- 'id' where every other fixture says fixtureId, and no "
+            "schema, declaredParameters or integrity at all. The same debt as check_27's entry under "
+            "fixtures-verified, and cleared by the same re-export from Fieldwork."
+        ),
+    },
     "criterion-before-comparison": {
         "70-diagnostic-accuracy-vs-scipy-and-statsmodels.ipynb":
             "2026-12-19: states its criteria in the check module's docstring but not in the notebook before the "
@@ -75,22 +95,95 @@ LANGUAGE_RUNTIMES = {"rscript", "r", "node", "nodejs", "deno", "bun", "julia", "
                      "stata", "matlab", "octave", "sas", "java", "dotnet", "osascript"}
 FOREIGN_SUFFIXES = {".r", ".R", ".js", ".mjs", ".ts", ".rb", ".pl", ".jl", ".do", ".sas", ".m"}
 
+# WHAT EACH PIN WRAPS. The charter's third bullet says neither side shares a numerical module, and until 2026-12-19
+# that was prose -- which is how the lab came to pin h3 4.5.0 against Fieldwork's h3-js 4.5.0, two bindings of one C
+# library at one version, with the consequence stated four times in check_21_hex.py and nowhere a build could see it.
+# Every pin in requirements-checks.txt must appear here saying what it computes with. None means it brings its own
+# numerics (its own C, Fortran or Rust, written by its own authors) and shares no library with another entry.
+UPSTREAMS = {
+    "pyproj": "PROJ", "rasterio": "GDAL", "shapely": "GEOS", "geopandas": "GEOS", "libpysal": "GEOS",
+    "h3": "h3lib", "h5py": "libhdf5", "opencv-python-headless": "OpenCV", "duckdb": "DuckDB",
+    "rapidfuzz": "rapidfuzz-cpp", "jellyfish": None, "numpy": None, "scipy": None, "pandas": None,
+    "networkx": None, "statsmodels": None, "patsy": None, "esda": None, "scikit-image": None,
+    "segno": None, "osmnx": None, "biopython": None, "nbclient": None, "ipykernel": None,
+}
+
+# THE OTHER SIDE, DECLARED AND DATED. The lab's CI checks out the lab alone, so Fieldwork's dependencies cannot be
+# read here; they are copied in and dated instead. THIS LIST GOES STALE SILENTLY -- it is the weak joint in this rule,
+# and re-reading Fieldwork's package.json and kernel/Cargo.toml belongs in whatever moves FIELDWORK_DEPENDENCIES_ASOF.
+FIELDWORK_DEPENDENCIES_ASOF = "2026-12-19"
+FIELDWORK_UPSTREAMS = {
+    "h3-js": "h3lib", "h5wasm": "libhdf5", "sql.js": "SQLite", "@turf/jsts": "JTS", "proj4": "proj4js",
+    "@turf/area": None, "@turf/buffer": None, "@turf/boolean-point-in-polygon": None, "hyparquet": None,
+    "qrcode-generator": None, "terrio-js": None, "cytoscape": None, "vega": None, "vega-lite": None,
+    "libm": None, "i_overlay": None,
+}
+
+# A SHARED LIBRARY IS DECLARED, NOT DENIED. Each entry says what the check can no longer establish because of it. An
+# intersection NOT listed here fails the build; clearing one means removing the dependency, not editing this text.
+SHARED_UPSTREAMS = {
+    "h3lib": (
+        "2026-12-19: the lab's h3 and Fieldwork's h3-js are two bindings of the same C library, both at 4.5.0, so "
+        "check 21 cannot establish that H3 indexing is right -- only that Fieldwork calls it correctly, orders the "
+        "result as it says, and applies its own sparse-cell rule, which is the part that is Fieldwork's alone. The "
+        "check says so in its docstring, its recorded note and its 'what this cannot establish'."
+    ),
+    "libhdf5": (
+        "2026-12-19: the lab's h5py and Fieldwork's h5wasm are two readers over the same C library, so a defect in "
+        "libhdf5 itself would be shared and check 35 would not see it. The check says so."
+    ),
+}
+
+# KINSHIP THAT IS NOT SHARING, judged once and written down so it is not re-judged by whoever reads the table next.
+LINEAGE_NOTES = (
+    "GEOS and JTS are kin -- GEOS began as a C++ port of the Java Topology Suite -- so shapely and @turf/jsts share "
+    "algorithms and a lineage, but not a codebase: the two have been maintained apart for two decades by different "
+    "authors, and a defect in one does not travel. PROJ and proj4js are further apart still: proj4js is an "
+    "independent reimplementation, not a binding, though both read the same EPSG parameter tables, so a wrong "
+    "parameter WOULD be shared while a wrong transformation would not. Both pairs are counted independent here."
+)
+
+# WHAT A FIXTURE MAY CARRY. The charter's fourth bullet -- recompute from declaredParameters and input only -- cannot
+# be decided by reading a check (see the module docstring), but the door it guards can be: a fixture carries declared
+# sections and nothing else, so there is no undeclared channel for a second answer to arrive through. Each section
+# says which side it is on, because that is the whole distinction: params and input are recomputed FROM, output and
+# the claims beside it are only ever compared WITH.
+FIXTURE_SECTIONS = {
+    "schema": "which fixture schema this is", "fixtureId": "its name", "exportedAt": "when Fieldwork wrote it",
+    "application": "which application exported it", "operation": "which widget or operation ran",
+    "declaredParameters": "RECOMPUTE FROM: the settings Fieldwork declares it ran with",
+    "input": "RECOMPUTE FROM: the data it ran on",
+    "output": "COMPARE WITH: what Fieldwork produced, never an input to the recomputation",
+    "selfReported": "COMPARE WITH: Fieldwork's own count of what it did -- a claim to be checked, never taken",
+    "series": "BOTH, and named apart: each series' counts and periods are recomputed FROM; its runs carry what "
+              "Fieldwork produced for each setting and are only compared WITH",
+    "replay": "RECOMPUTE FROM: how the run was configured, in words, where parameters alone do not say",
+    "assets": "the data files it points at, by digest", "integrity": "its own digest",
+    "source": "where the data came from", "note": "a note to the reader",
+    "alsoExercises": "which other widgets this run passes through, for the parity ledger",
+    "boundaryProvenance": "where a boundary came from and who modified it",
+}
+
 
 class Result:
     def __init__(self) -> None:
         self.rules: list[tuple[str, str, list[str], list[str]]] = []
         self.notes: list[str] = []
 
-    def rule(self, key: str, bullet: str, violations: list[str]) -> None:
-        """Record a rule's outcome, splitting its findings into live violations and listed gaps."""
-        gaps = KNOWN_GAPS.get(key, {})
+    def rule(self, key: str, bullet: str, violations: list[str], gaps: dict | None = None,
+             label: str = "known gap") -> None:
+        """Record a rule's outcome, splitting its findings into live violations and listed ones.
+
+        Listed is KNOWN_GAPS by default: a debt, dated. A rule may pass its own list instead -- shared-modules does,
+        because a library both sides declare is not a debt but a stated limit, and is labelled so."""
+        gaps = KNOWN_GAPS.get(key, {}) if gaps is None else gaps
         live = [v for v in violations if v.split(":")[0].strip() not in gaps]
         listed = [v for v in violations if v.split(":")[0].strip() in gaps]
-        self.rules.append((key, bullet, live, listed))
+        self.rules.append((key, bullet, live, listed, gaps, label))
 
     @property
     def failed(self) -> bool:
-        return any(live for _, _, live, _ in self.rules)
+        return any(live for _, _, live, *_ in self.rules)
 
 
 def check_modules() -> list[Path]:
@@ -264,32 +357,213 @@ def absent_is_not_broken(result: Result) -> None:
                 found)
 
 
+def shared_modules(result: Result) -> None:
+    """README: 'Neither side shares a numerical module with the other -- and where a library is shared after all, the
+    check says so and states what it cannot establish.'
+
+    Until 2026-12-19 the bullet stopped at the first clause, and two checks openly contradicted it: h3 against h3-js (check 21) and h5py against h5wasm (check 35), each stating what that cost and
+    neither visible to a build. The rule now says what the lab actually does, and this makes it hold: every pin says
+    what it computes with, and a library on both sides is either declared with its consequence or fails.
+
+    What this does not decide is whether two libraries are the same "in substance" when they are not the same code --
+    that judgment is written once in LINEAGE_NOTES and in UPSTREAMS, dated, where a reviewer can disagree with it.
+    """
+    found = []
+    pins = []
+    for line in (ROOT / "requirements-checks.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "==" in line:
+            pins.append(line.split("==", 1)[0].strip().lower())
+    for pin in pins:
+        if pin not in UPSTREAMS:
+            found.append(f"{pin}: pinned in requirements-checks.txt without saying what it computes with "
+                         f"-- add it to UPSTREAMS, with None if it brings its own numerics")
+    ours = {UPSTREAMS[p] for p in pins if UPSTREAMS.get(p)}
+    theirs = {u for u in FIELDWORK_UPSTREAMS.values() if u}
+    for upstream in sorted(ours & theirs):
+        users = sorted(p for p in pins if UPSTREAMS.get(p) == upstream)
+        others = sorted(d for d, u in FIELDWORK_UPSTREAMS.items() if u == upstream)
+        found.append(f"{upstream}: the lab's {', '.join(users)} and Fieldwork's {', '.join(others)} both compute "
+                     f"with it")
+    result.rule("shared-modules", "where both sides compute with one library, the check says what it cannot "
+                "establish", found, gaps=SHARED_UPSTREAMS, label="declared ")
+    result.notes.append(f"Fieldwork's dependencies are declared here as of {FIELDWORK_DEPENDENCIES_ASOF}, because "
+                        "the lab's build cannot read them; re-read package.json and kernel/Cargo.toml when that "
+                        "date moves. " + LINEAGE_NOTES)
+
+
+def fixtures_declare_sections(result: Result) -> None:
+    """README: 'A notebook recomputes from a fixture's declaredParameters and input only.' -- the part a machine can see.
+
+    The rule itself cannot be decided by reading a check, and the attempt is recorded so nobody repeats it: a check's
+    input often lives inside `output` (check_34 recomputes from fixture["output"]["cases"][i]["input"]["rows"]), and
+    handing Fieldwork's output to an oracle is correct practice when the oracle MEASURES it (check_18 asks shapely for
+    the area of the polygon Fieldwork drew) and a violation only when it produces the EXPECTED value from it -- the
+    same dataflow either way, differing in intent alone. A taint pass flagged 37 of 75 modules at 265 sites, nearly all
+    legitimate. What can be decided is the door: a fixture carries declared sections and nothing else, so a second
+    answer has no undeclared way in.
+    """
+    found = []
+    for path in sorted((CONTENT / "fixtures").glob("*.json")):
+        try:
+            fixture = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            found.append(f"{path.name}: will not read as JSON ({error})")
+            continue
+        extra = sorted(set(fixture) - set(FIXTURE_SECTIONS))
+        if extra:
+            found.append(f"{path.name}: carries {', '.join(repr(k) for k in extra)}, which no fixture declares")
+    result.rule("fixtures-declare-sections", "a fixture carries declared sections only, so no second answer arrives "
+                "unannounced", found)
+
+
+def _git(*args: str) -> str | None:
+    try:
+        done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def _disagreements(value) -> int:
+    """How many places in a recorded result say agrees: False -- the result itself, and every case inside it."""
+    if isinstance(value, dict):
+        return (value.get("agrees") is False) + sum(_disagreements(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(_disagreements(v) for v in value)
+    return 0
+
+
+def _criterion(recorded: dict) -> str:
+    stated = recorded.get("criterion", recorded.get("criteria"))
+    return json.dumps(stated, sort_keys=True) if stated is not None else ""
+
+
+def _tolerances(source: str | None) -> dict[str, str]:
+    """A check module's top-level numeric constants: where a tolerance lives when it is not in the criterion text."""
+    if not source:
+        return {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return {}
+    found = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
+                and node.targets[0].id.isupper():
+            literals = [n for n in ast.walk(node.value) if isinstance(n, ast.Constant)]
+            if literals and all(isinstance(n.value, (int, float)) and not isinstance(n.value, bool)
+                                for n in literals):
+                found[node.targets[0].id] = ast.unparse(node.value)
+    return found
+
+
+def disagreements_stand(result: Result) -> None:
+    """README: 'Disagreements are published with both values, never tuned away.' -- the tuning, which a diff shows.
+
+    A disagreement that becomes an agreement is usually good news: Fieldwork was fixed. It is tuning when the same
+    change moved the criterion -- the recorded criterion text, or a numeric constant in the check module that wrote the
+    result -- because then the comparison changed and not the thing compared. A genuine fix leaves the tolerance alone,
+    so this fails on a fix almost never. Deleting a result that recorded a disagreement fails too: that is the
+    disagreement unpublished.
+
+    Not decided here: whether a criterion was REWORDED to accommodate a result, without a number moving. That stays
+    with the reviewer.
+
+    Compared against the merge base: --since REF, else the pull request's base branch, else origin/main.
+    """
+    since = next((sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == "--since"), None)
+    since = since or (f"origin/{os.environ['GITHUB_BASE_REF']}" if os.environ.get("GITHUB_BASE_REF") else "origin/main")
+    base = (_git("merge-base", since, "HEAD") or "").strip()
+    if not base:
+        result.notes.append(f"disagreements were not compared: no merge base with {since} (a shallow clone, or no "
+                            f"such ref). In CI the checkout must fetch history for this rule to look at anything.")
+        result.rule("disagreements-stand", "a disagreement is never tuned away, nor its result deleted", [])
+        return
+    changed = _git("diff", "--name-status", "--no-renames", base, "HEAD", "--", "content/results/") or ""
+    found = []
+    for line in changed.splitlines():
+        status, _, rel = line.partition("\t")
+        if not rel.endswith(".json") or status == "A":
+            continue
+        before_text = _git("show", f"{base}:{rel}")
+        try:
+            before = json.loads(before_text) if before_text else None
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(before, dict):
+            continue
+        was = _disagreements(before)
+        if not was:
+            continue
+        name = Path(rel).name
+        if status == "D":
+            found.append(f"{name}: deleted while it recorded {was} disagreement(s), so they are no longer published")
+            continue
+        try:
+            after = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        now = _disagreements(after)
+        if now >= was:
+            continue
+        moved = []
+        if _criterion(before) != _criterion(after):
+            moved.append("its recorded criterion")
+        number = re.match(r"check-(\d+)", name)
+        for module in (sorted(CHECKS.glob(f"check_{number.group(1)}_*.py")) if number else []):
+            old = _tolerances(_git("show", f"{base}:{module.relative_to(ROOT).as_posix()}"))
+            new = _tolerances(module.read_text(encoding="utf-8"))
+            moved += [f"{module.name}'s {k} ({old[k]} -> {new[k]})" for k in sorted(old) if k in new and old[k] != new[k]]
+        if moved:
+            found.append(f"{name}: {was - now} disagreement(s) became agreement in the same change that moved "
+                         f"{'; '.join(moved)}")
+    result.rule("disagreements-stand", "a disagreement is never tuned away, nor its result deleted", found)
+    # WHERE THIS RULE IS BLIND, SAID EVERY RUN. A result with no criterion field, written by a module with no numeric
+    # top-level constant, keeps its tolerance somewhere this rule cannot see -- an inline literal -- so tuning it
+    # would pass. Deleting it is still caught. Worth reading first among these: any that records a disagreement now.
+    blind = []
+    for path in sorted((CONTENT / "results").glob("check-*.json")):
+        number = re.match(r"check-(\d+)", path.name)
+        try:
+            recorded = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        modules = sorted(CHECKS.glob(f"check_{number.group(1)}_*.py")) if number else []
+        if not _criterion(recorded) and not any(_tolerances(m.read_text(encoding="utf-8")) for m in modules):
+            blind.append(path.name + (" (records a disagreement now)" if _disagreements(recorded) else ""))
+    if blind:
+        result.notes.append(f"{len(blind)} result(s) keep their tolerance where the tuning rule cannot see it -- no "
+                            f"criterion field, and no numeric constant in the module: {', '.join(blind)}. Giving "
+                            f"each a criterion field, or its tolerance a named constant, closes it.")
+
+
 def main() -> int:
     listing = "--list" in sys.argv
     result = Result()
-    for rule in (python_only, no_fieldwork_code, fixtures_verified, criterion_before_comparison,
-                 absent_is_not_broken):
+    for rule in (python_only, no_fieldwork_code, shared_modules, fixtures_declare_sections, fixtures_verified,
+                 criterion_before_comparison, disagreements_stand, absent_is_not_broken):
         rule(result)
 
     print("The lab's charter, checked\n" + "=" * 26)
     print(f"{len(check_modules())} check modules, {len(list(CONTENT.glob('*.ipynb')))} notebooks\n")
-    for key, bullet, live, listed in result.rules:
+    for key, bullet, live, listed, gaps, label in result.rules:
         mark = "FAIL" if live else ("ok  " if not listed else "ok* ")
         print(f"  {mark}  {bullet}")
         for item in live:
             print(f"          VIOLATION  {item}")
         for item in listed:
             name = item.split(":")[0].strip()
-            print(f"          known gap  {item}")
-            print(f"                     {KNOWN_GAPS[key][name]}")
+            print(f"          {label:<9}  {item}")
+            print(f"                     {gaps[name]}")
     for note in result.notes:
         print(f"\n  note      {note}")
-    gaps = sum(len(listed) for _, _, _, listed in result.rules)
-    print(f"\n  ok* means the rule holds but for {gaps} listed gap(s), each dated and reasoned above."
-          if gaps else "\n  No listed gaps.")
-    print("  Three rules stay in review and are not checked here: that a check recomputes from declaredParameters")
-    print("  and input only, that neither side shares a numerical module in substance, and that a disagreement was")
-    print("  published rather than tuned away.")
+    gaps = sum(len(listed) for _, _, _, listed, *_ in result.rules)
+    print(f"\n  ok* means the rule holds but for {gaps} listed item(s), each dated and reasoned above."
+          if gaps else "\n  No listed items.")
+    print("  Still in review, because no reading of the tree decides them: whether a check recomputes from")
+    print("  declaredParameters and input ONLY (its fixture's door is checked above, its intent is not), and whether")
+    print("  a criterion was reworded to accommodate a result without a number moving.")
 
     if result.failed and not listing:
         print("\nThe charter is broken. A rule above is not a suggestion: it is why running the lab means anything.")
