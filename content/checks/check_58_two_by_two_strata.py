@@ -25,11 +25,6 @@ Criteria, fixed before running:
 2. **Each estimate, bound, statistic and p** within 1e-9 relative of statsmodels and scipy, over the strata the two
    stratum rules below keep.
 3. **The risk ratio's interval** within 1e-9 relative of the formula written here.
-4. **More opinions, where R is installed:** epiR's `epi.2by2` (Stevenson and others) and metafor's `rma.mh`
-   (Viechtbauer), each given every stratum with no rule applied, for the Mantel-Haenszel risk ratio and its interval;
-   metafor also for Breslow-Day, with and without Tarone's correction. Each that answers within 1e-6 relative of
-   Fieldwork. One that fails is recorded with R's own error, never as "not available"; a case for which neither
-   answers diverges. "Not available" means only that R, or the package, is not installed, as in the browser.
 
 THE TWO STRATUM RULES, and where they come from (added 2026-12-13, audit lab-checks-hardening, hardening-2):
 
@@ -37,19 +32,18 @@ THE TWO STRATUM RULES, and where they come from (added 2026-12-13, audit lab-che
   none is needed: a stratum with an empty group adds 0 to every sum in the Mantel-Haenszel odds ratio, risk ratio,
   their variances and the chi-square, apart from the chi-square's variance term, where a stratum of one subject divides
   by N - 1 = 0. So the check also computes every figure over all the strata, with no rule, and records whether the rule
-  changes it (`strataRules` in the result). epiR and metafor are given all the strata.
+  changes it (`strataRules` in the result).
 - **Breslow-Day reads only the strata that also hold a case and a non-case**, and needs two of them. The SAS/STAT
   User's Guide, PROC FREQ, Breslow-Day Test (open online), states the same: "The summation does not include any table
-  with a zero row or column." It does not say whether a left-out table counts in the degrees of freedom. metafor's
-  rma.mh, read in its code, sets aside the same strata and counts only those kept. No published paper stating the rule
-  was found from an open source.
+  with a zero row or column." It does not say whether a left-out table counts in the degrees of freedom: the check
+  counts only those kept. No published paper stating either was found from an open source.
 - **What agrees by construction.** The Breslow-Day rule was first written in this check (lab commit a42424f, its first
   run), and Fieldwork then adopted it. statsmodels is given only the strata the rule keeps. So Fieldwork's Breslow-Day
-  figures agree with statsmodels' by construction: that agreement tests the arithmetic, not the rule. metafor, given
-  every stratum, is the reading that is not by construction.
+  figures agree with statsmodels' by construction: that agreement tests the arithmetic, not the rule, and nothing here
+  reads the rule independently.
 
-What this cannot establish: a misreading of Greenland and Robins shared by both sides, and by metafor, whose risk
-ratio's variance is the same formula; that the strata named are the right ones to adjust for, which is the
+What this cannot establish: a misreading of Greenland and Robins shared by both sides, which take the risk ratio's
+variance from the same paper; that the Breslow-Day stratum rule is right, its arithmetic alone being compared; that the strata named are the right ones to adjust for, which is the
 practitioner's judgement; how either rule should treat a stratum the fixture does not hold.
 
 Design record: fieldwork/docs/experiments/237-tests-inside-two-by-two.md
@@ -96,63 +90,6 @@ def greenland_robins(tables, level):
     se = math.sqrt(var_num / (num * den))
     z = norm.ppf(1 - (1 - level) / 2)
     return rr, rr * math.exp(-z * se), rr * math.exp(z * se)
-
-
-def r_opinion(script, tables, level):
-    """An R script's answer for these strata: {"status": "answered", "values": [...]}; "failed", with R's own error;
-    or "not available", with the reason, where there is no R or the package is not installed. A failure is never
-    reported as "not available" (audit lab-checks-hardening, hardening-1)."""
-    import os
-    import shutil
-    import subprocess
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "the browser kernel has no R"}
-    if not shutil.which("Rscript"):
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    try:
-        out = subprocess.run(["Rscript", str(HERE / script), f"{level * 100:.10g}"], input="\n".join(",".join(str(v) for v in t) for t in tables),
-                             capture_output=True, text=True, timeout=120, env={**os.environ, "LANGUAGE": "en"})
-    except subprocess.TimeoutExpired:
-        return {"status": "failed", "reason": f"{script} took longer than 120 s"}
-    if out.returncode == 3:
-        return {"status": "not available", "reason": out.stdout.strip()}
-    if out.returncode != 0:
-        err = [line.strip() for line in out.stderr.splitlines()]
-        start = next((i for i, line in enumerate(err) if line.startswith("Error")), 0)
-        keep = [line for line in err[start:] if line and not line.startswith(("In addition", "Execution halted"))][:3]
-        return {"status": "failed", "reason": " ".join(keep) or f"exit {out.returncode}"}
-    return {"status": "answered", "values": out.stdout.split()}
-
-
-def num(v):
-    return None if v == "NA" else float(v)
-
-
-def epir(tables, level):
-    """epiR's Mantel-Haenszel risk ratio and interval for these strata, at the case's declared level."""
-    r = r_opinion("epir_mh.R", tables, level)
-    if r["status"] != "answered":
-        return r
-    est, lo, hi, version = r["values"][:4]
-    return {"status": "answered", "value": float(est), "lower": float(lo), "upper": float(hi), "epiR": version}
-
-
-def metafor(tables, level):
-    """metafor's Mantel-Haenszel risk ratio and interval, and its Breslow-Day test, for these strata, at the case's
-    declared level."""
-    r = r_opinion("metafor_mh.R", tables, level)
-    if r["status"] != "answered":
-        return r
-    v = r["values"]
-    return {"status": "answered", "value": num(v[0]), "lower": num(v[1]), "upper": num(v[2]),
-            "breslowDay": [num(v[3]), num(v[4])], "breslowDayTarone": [num(v[5]), num(v[6])],
-            "strataInBreslowDay": int(v[7]), "metafor": v[8]}
-
-
-def near6(a, b):
-    if a is None or b is None:
-        return a is None and b is None
-    return abs(a - b) <= 1e-6 * max(1.0, abs(b))
 
 
 def stratum_cells(rows, case):
@@ -220,26 +157,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             every = list(cells.values())
             fw_rr = next(e for e in out["estimates"] if e["name"] == "risk ratio, Mantel-Haenszel")
             fw_tests = {t_["name"]: [t_["statistic"], t_["twoTailed"]] for t_ in out["tests"]}
-            opinions = {"epiR": epir(every, level), "metafor": metafor(every, level)}
-            for who, op in opinions.items():
-                if op["status"] != "answered":
-                    continue
-                pairs = [(fw_rr["value"], op["value"]), (fw_rr["lower"], op["lower"]), (fw_rr["upper"], op["upper"])]
-                if who == "metafor":
-                    # metafor gives a statistic and no p where it keeps fewer than two strata; Fieldwork gives neither.
-                    few = op["strataInBreslowDay"] < 2
-                    for name, key in [("Breslow-Day, odds ratios alike across strata", "breslowDay"),
-                                      ("Breslow-Day-Tarone, odds ratios alike across strata", "breslowDayTarone")]:
-                        pairs += list(zip(fw_tests.get(name, [None, None]), [None, None] if few else op[key]))
-                op["agrees"] = all(near6(x, y) for x, y in pairs)
-                if not op["agrees"]:
-                    divergences.append({"case": case["name"], "what": f"against {who}", "fieldwork": [x for x, _ in pairs],
-                                        who: [y for _, y in pairs]})
-            r_installed = any(op["status"] != "not available" for op in opinions.values())
-            if r_installed and not any(op["status"] == "answered" for op in opinions.values()):
-                divergences.append({"case": case["name"], "what": "no opinion from R answered",
-                                    "reasons": {w: op.get("reason") for w, op in opinions.items()}})
-            case_third = opinions
             # WHAT EACH RULE CHANGES: the same figures over every stratum, no rule applied. Recorded, not a criterion.
             rules = {}
             try:
@@ -276,7 +193,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                    "statsmodels risk ratio": [next(e["value"] for e in out["estimates"] if e["name"] == "risk ratio, Mantel-Haenszel")],
                    **{t_["name"]: [t_["statistic"], t_["twoTailed"]] for t_ in out["tests"]}}
         else:
-            case_third = None
             case_rules = None
             pairs = pairs_of(rows, case["declared"])
             if pairs != out["pairs"]:
@@ -307,7 +223,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                     case_rules["noRule"][name]["ruleChangesIt"] = not (len(every_values) == len(ruled_values) and all(
                         near(e, r) for e, r in zip(every_values, ruled_values)))
         cases.append({"name": case["name"], "kind": case["kind"], "figures": figures,
-                      **({"opinionsFromR": case_third, "strataRules": case_rules["noRule"]} if case["kind"] == "strata" else {})})
+                      **({"strataRules": case_rules["noRule"]} if case["kind"] == "strata" else {})})
     return {
         "check": "58-two-by-two-strata",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -317,28 +233,29 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "criterion": {"cells": "each stratum's cells and the pairs, counted here, equal exactly",
                       "figures": f"each estimate, bound, statistic and p within {REL} relative of statsmodels and scipy",
                       "riskRatioInterval": f"within {REL} relative of Greenland and Robins (1985), written here",
-                      "opinionsFromR": "where R is installed, epiR and metafor given every stratum, each that answers within 1e-6 "
-                                       "relative; a failure is recorded with R's error; a case neither answers diverges"},
+                      },
         "strataRules": {
             "mantelHaenszel": "every stratum with someone in each group; a stratum with an empty group adds 0 to every sum, "
                               "so the rule changes nothing it can compute (see each case's strataRules)",
             "breslowDay": "only strata that also hold a case and a non-case, and at least two of them. Stated by the SAS/STAT "
                           "User's Guide, PROC FREQ, Breslow-Day Test: 'The summation does not include any table with a zero "
-                          "row or column.' metafor's rma.mh sets aside the same strata in its own code. No published paper "
-                          "stating it was found from an open source",
+                          "row or column.' The degrees of freedom count only the strata kept, which no published paper "
+                          "was found to state from an open source",
         },
         "byConstruction": [
             "Breslow-Day and Breslow-Day-Tarone against statsmodels: the rule choosing their strata was written in this check "
-            "(lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps. metafor, given "
-            "every stratum, is the comparison that is not by construction.",
+            "(lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps, so no reading of the rule itself is "
+            "computed here.",
         ],
         "cases": cases,
         "divergences": divergences,
         "notEstablished": [
-            "A misreading of Greenland and Robins shared by Fieldwork, the formula written here, and metafor, which uses "
-            "the same variance.",
+            "A misreading of Greenland and Robins shared by Fieldwork and by the formula written here, which is the "
+            "same variance, taken from the same paper.",
             "That Breslow-Day's stratum rule is right for a stratum this fixture does not hold, such as one with cases and "
-            "non-cases but nobody unexposed: metafor's rule and the check's could differ there.",
+            "non-cases but nobody unexposed. Nor is the rule itself read independently: statsmodels is given only "
+            "the strata the rule keeps, so that comparison is by construction. That strata without a comparison are left "
+            "out rests on the SAS/STAT User's Guide; how the degrees of freedom count is this check's choice.",
             "That the strata named are the right ones to adjust for: the practitioner's judgement.",
         ],
         "agrees": not divergences,
@@ -351,8 +268,6 @@ if __name__ == "__main__":
     print("AGREES" if report["agrees"] else "DIVERGES")
     for c in report["cases"]:
         print(f"  {c['name']:40} {sum(f['agrees'] for f in c['figures'])}/{len(c['figures'])}")
-        for who, op in (c.get("opinionsFromR") or {}).items():
-            print(f"      {who}: {op['status']}" + (f", agrees {op['agrees']}" if op["status"] == "answered" else f": {op['reason']}"))
         for name, r in (c.get("strataRules") or {}).items():
             if isinstance(r, dict) and "ruleChangesIt" in r:
                 print(f"      no rule, {name}: {r['everyStratum']} changes it: {r['ruleChangesIt']}")

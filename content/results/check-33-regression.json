@@ -1,6 +1,6 @@
 {
   "check": "33-regression",
-  "ranAt": "2026-11-26T13:42:03.010333+00:00",
+  "ranAt": "2026-12-19T05:36:44.116682+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -44,7 +44,7 @@
     "se": "relative difference below 1e-06",
     "profile": "both limits, relative difference below 0.0001",
     "hac": "relative difference below 1e-06, Newey-West 14 lags without correction",
-    "authors": "the authors' archived R coefficient and HAC standard error, below 1e-09"
+    "authors": "the authors' archived coefficient and HAC standard error, below 1e-09"
   },
   "comparisons": [
     {

@@ -22,7 +22,6 @@ Criteria, fixed before running:
 
 What this cannot establish: that a published position is where the monitor stands, nor any CRS but CRS84.
 """
-import hashlib
 import json
 import math
 import pathlib
@@ -33,6 +32,7 @@ from datetime import datetime, timezone
 import geopandas
 import pandas as pd
 import shapely
+from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "points-from-xy-001.json"
@@ -54,8 +54,13 @@ def placeable(x_text, y_text):
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
-    text = fixture_path.read_text(encoding="utf-8")
-    fixture = json.loads(text)
+    # VERIFIED, NOT MERELY RECORDED (2026-12-19). Until this date the digest below was taken over the file's bytes and
+    # written into the result without ever being compared with anything -- a recorded number, not a verification, and
+    # taken by a rule checks/fixtures.py documents as unworkable: JupyterLite serves a .json as parsed JSON and the
+    # kernel reads a re-serialised form, so a digest over the bytes can never match. load_fixture takes it over the
+    # canonical form the fixture declares and raises where it differs, which is what "verified before comparison" in
+    # the README's rules means.
+    fixture, digest = load_fixture(fixture_path)
     cases = []
     for case in fixture["output"]["cases"]:
         m = case["mapping"]
@@ -86,7 +91,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "environment": {"runtime": f"CPython {platform.python_version()} on {platform.system()} {platform.machine()}",
                         "isPyodide": sys.platform == "emscripten", "geopandas": geopandas.__version__,
                         "shapely": shapely.__version__, "pandas": pd.__version__},
-        "fixture": {"id": fixture.get("fixtureId"), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "fixture": {"id": fixture.get("fixtureId"), "sha256": digest,
                     "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": "the same rows placed and not placed; every placed x and y exactly geopandas.points_from_xy's; "
                      "the same count of distinct positions; CRS EPSG:4326 with the longitude as x",

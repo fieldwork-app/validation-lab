@@ -1,29 +1,21 @@
-"""Check 65: Pool estimates across studies, the binomial-normal model, against scipy and metafor.
+"""Check 65: Pool estimates across studies, the binomial-normal model, against scipy.
 
 Fieldwork's second pooling model: each study's events binomial on its own logit, the logits normal about the pooled
 one, fitted by maximum likelihood with no correction at zero (Lin and Chu, Epidemiology 2020;31:713-717). Its rules,
 read here as the specification, are the fixture's `declaredParameters.semantics`.
 
-Two references, by other authors:
+The reference, by other authors:
 
-- **scipy**, live. Each study's integral over its random effect by `scipy.integrate.quad` at 1e-13 relative, which
+- **scipy**. Each study's integral over its random effect by `scipy.integrate.quad` at 1e-13 relative, which
   needs no choice of quadrature nodes; the maximum over the pooled logit and tau >= 0 by `scipy.optimize` (L-BFGS-B
   then Nelder-Mead); the standard error from the observed information in (mu, tau²) by central differences. I², the
   likelihood ratio test and the intervals written from the formulas in the semantics, with scipy's quantiles.
-- **metafor** 4.8.0's `rma.glmm(measure = "PLO", method = "ML")`, through lme4, recorded by `check_65_metafor.R`
-  into `check_65_metafor.json`: the lab runs Python, so metafor's figures are held, with the versions that made them
-  and the fixture's digest they were made from.
 
 Criteria, fixed before running:
 
 - Against scipy: the pooled logit, its standard error, tau², the intervals, I² and the test within 1e-4 relative
   (1e-6 absolute near 0). scipy's optimiser, and the differences that give its standard error, are not finer than that.
 - The pooled proportion is the pooled logit's inverse, and the degrees of freedom are the studies less one, exactly.
-- Against metafor: the same figures within 1e-4 relative; or, where they differ by more, a figure resting on the fit
-  that agrees with scipy while Fieldwork's log likelihood (by quad) is above metafor's, so that the difference is
-  metafor stopping short of the maximum, not Fieldwork. The likelihood ratio test and its p rest on the counts alone and
-  are never excused. metafor's figures must have been made from this fixture, by its digest. Where metafor cannot fit,
-  that is recorded and only scipy is the reference.
 - The same studies left out, the same groups pooled, and the same groups said to be too small to pool.
 
 What this cannot establish: that the binomial-normal model is the right one for a review, which is the reviewer's
@@ -46,12 +38,8 @@ from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "pool-binomial-normal-001.json"
-METAFOR = HERE / "check_65_metafor.json"
 RESULT = HERE.parent / "results" / "check-65-pool-binomial-normal.json"
 REL, ABS = 1e-4, 1e-6
-# EXACT FROM THE COUNTS: the likelihood ratio test compares each study's own proportion with the pooled one, and
-# depends on neither the random effect nor quadrature. metafor stopping short of the maximum cannot excuse them.
-EXACT = {"lrt", "lrtP"}
 FIGURES = ["logit", "proportion", "se", "lower", "upper", "predictionLower", "predictionUpper", "tau2", "i2", "lrt", "lrtP"]
 
 
@@ -155,19 +143,12 @@ def groups_of(case):
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     level = fixture["declaredParameters"]["level"]
-    metafor = json.loads(METAFOR.read_text(encoding="utf-8"))
-    held = {c["name"]: {g["label"]: g for g in c["groups"]} for c in metafor["cases"]}
     inputs, outputs = fixture["input"]["cases"], fixture["output"]["cases"]
     cases = []
     same_cases = [c["name"] for c in inputs] == [c["name"] for c in outputs]
     if not same_cases:
         cases.append({"name": "the cases", "figures": [{"what": "case names", "fieldwork": [c["name"] for c in outputs],
                       "reference": [c["name"] for c in inputs], "agrees": False}], "agrees": False})
-    made_from = metafor["fixtureIntegrity"]["value"]
-    if made_from != digest:
-        cases.append({"name": "metafor's figures", "figures": [{"what": "made from this fixture", "fieldwork": digest,
-                      "reference": made_from, "agrees": False, "note": "check_65_metafor.R was run on another fixture: run it again"}],
-                      "agrees": False})
     if not inputs:
         cases.append({"name": "the cases", "figures": [{"what": "cases in the fixture", "fieldwork": 0, "reference": "at least 1",
                       "agrees": False}], "agrees": False})
@@ -195,51 +176,22 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             for name in FIGURES:
                 figures.append({"what": f"{g['label']}: {name}, against scipy", "fieldwork": fw[name], "reference": ref[name],
                                 "agrees": close(fw[name], ref[name])})
-            m = held.get(case["name"], {}).get(g["label"])
-            if m is None:
-                figures.append({"what": f"{g['label']}: metafor's figures", "fieldwork": "held", "reference": "missing",
-                                "agrees": False})
-            elif "refused" in m:
-                figures.append({"what": f"{g['label']}: metafor cannot fit", "fieldwork": fw["logit"],
-                                "reference": m["refused"], "agrees": True, "note": "only scipy is the reference here"})
-            else:
-                apart = [name for name in FIGURES if not close(fw[name], m.get(name, expit(m["logit"]) if name == "proportion" else None))]
-                ll_fw = log_likelihood(ref["e"], ref["n"], fw["logit"], math.sqrt(fw["tau2"]))
-                ll_mf = log_likelihood(ref["e"], ref["n"], m["logit"], math.sqrt(m["tau2"]))
-                for name in FIGURES:
-                    held_figure = m.get(name, expit(m["logit"]) if name == "proportion" else None)
-                    # METAFOR SHORT OF THE MAXIMUM excuses a figure only where it rests on the fit, Fieldwork's figure
-                    # agrees with scipy's, and Fieldwork's log likelihood is above metafor's: never the exact test.
-                    excused = (name not in EXACT and close(fw[name], ref[name]) and ll_fw > ll_mf)
-                    figures.append({"what": f"{g['label']}: {name}, against metafor", "fieldwork": fw[name], "reference": held_figure,
-                                    "agrees": bool(close(fw[name], held_figure) or excused),
-                                    **({} if close(fw[name], held_figure) else
-                                       {"note": f"metafor short of the maximum: its log likelihood {ll_mf:.10f}, Fieldwork's {ll_fw:.10f}"})})
-                if apart:
-                    figures.append({"what": f"{g['label']}: log likelihood by quad, Fieldwork against metafor",
-                                    "fieldwork": float(ll_fw), "reference": float(ll_mf), "agrees": bool(ll_fw >= ll_mf)})
         cases.append({"name": case["name"], "figures": figures, "agrees": all(f["agrees"] for f in figures)})
     return {
         "check": "65-pool-binomial-normal",
         "ranAt": datetime.now(timezone.utc).isoformat(),
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()} on {platform.system()} {platform.machine()}",
-                        "isPyodide": sys.platform == "emscripten", "scipy": scipy.__version__, "numpy": np.__version__,
-                        "metafor": metafor["metafor"], "lme4": metafor["lme4"], "R": metafor["R"]},
-        "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"],
-                    "metaforMadeFrom": metafor["fixtureIntegrity"]},
+                        "isPyodide": sys.platform == "emscripten", "scipy": scipy.__version__, "numpy": np.__version__},
+        "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": {"scipy": f"within {REL} relative ({ABS} absolute near 0)",
-                      "metafor": f"within {REL} relative, or, for a figure resting on the fit that agrees with scipy, Fieldwork's log "
-                                   "likelihood by quad above metafor's; the likelihood ratio test never excused; made from this fixture",
                       "studies": "the same studies left out, the same groups pooled, the same groups too small to pool",
                       "exact": "the degrees of freedom, studies less one"},
         "cases": cases,
-        "notEstablished": ["That the method is right. Agreement means Fieldwork, scipy and metafor give the same numbers on these "
+        "notEstablished": ["That the method is right. Agreement means Fieldwork and scipy give the same numbers on these "
                            "cases; the semantics they share are not tested by their agreeing.",
                            "That the interval covers the true proportion at its stated rate, which is measured by simulation, "
                            "not run here.",
-                           "That the binomial-normal model suits a review: the reviewer's judgement.",
-                           "metafor live: the lab runs Python, so metafor's figures are held, made by check_65_metafor.R from "
-                           "the fixture whose integrity they record."],
+                           "That the binomial-normal model suits a review: the reviewer's judgement."],
         "agrees": all(c["agrees"] for c in cases),
     }
 

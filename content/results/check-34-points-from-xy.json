@@ -1,6 +1,6 @@
 {
   "check": "34-points-from-xy",
-  "ranAt": "2026-11-26T13:42:03.444884+00:00",
+  "ranAt": "2026-12-19T04:50:33.725339+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,7 +10,7 @@
   },
   "fixture": {
     "id": "points-from-xy-001",
-    "sha256": "7b44a816f1bc6b1c560cfb755ef30dc69c11f9d70cbb22bdd898e68f431f82cd",
+    "sha256": "a5bfaf0d0f50b95abbd9b84cf9bff63fd7d3adf7be88242af4946d0e9ae40f1d",
     "application": {
       "name": "Fieldwork",
       "version": "0.200.0"

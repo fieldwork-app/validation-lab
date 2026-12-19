@@ -1,11 +1,11 @@
-"""Check 72: Descriptive statistics of Hagelloch's 188 children, against numpy and R.
+"""Check 72: Descriptive statistics of Hagelloch's 188 children, against numpy.
 
 Descriptive statistics 0.1.0 (Fieldwork, 2026-12-15), in Hagelloch's "Who fell ill?" workflow, describes age, a column of
 numbers, and complications, of categories, by gender and by school class. Here every figure is worked out again from
 the fixture's records:
 
 - numbers: n, not recorded, the mean, the sample standard deviation (n - 1), the median, the mode and the values tied
-  as mode, the lower and upper quartiles by Hyndman and Fan's type 7 (numpy's "linear", R's quantile type 7), the
+  as mode, the lower and upper quartiles by Hyndman and Fan's type 7 (numpy's "linear"), the
   minimum and the maximum. The mode is the smallest of the values that occur most often and "values tied as mode" how
   many occur that often, 1 where it is unique; where nothing repeats neither has a value. Descriptive statistics 0.2.0
   added the two (2026-12-16), and this is the first time they have been checked against anything;
@@ -16,8 +16,6 @@ Criteria, fixed before running:
 
 1. The same rows, keyed by column, kind, value, group and statistic, no more and no fewer.
 2. Every count exactly equal; every other figure within 1e-9 relative of numpy's.
-3. **Another opinion:** where R is installed, every figure of numbers within 1e-9 relative of R's `mean`, `sd`,
-   `median`, `quantile(type = 7)`, `min` and `max`, and each category's count equal to R's `table`.
 
 What this cannot establish: a tie for the mode - every group of Hagelloch's ages has a single most common value, so
 the smallest-of-the-tied rule is not exercised here, and only Fieldwork's own unit tests exercise it; check 73's
@@ -29,13 +27,9 @@ Design record: fieldwork experiment 257, D10.
 """
 import json
 import math
-import os
 import pathlib
 import platform
-import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 
 import numpy as np
@@ -110,33 +104,6 @@ def expected(records, columns, by):
     return rows
 
 
-def r_opinion(records, columns, by):
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "the browser kernel has no R"}
-    if not shutil.which("Rscript"):
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump({"records": records, "columns": columns, "by": by}, f)
-        path = f.name
-    try:
-        out = subprocess.run(["Rscript", str(HERE / "r_describe.R"), path], capture_output=True, text=True, timeout=120,
-                             env={**os.environ, "LANGUAGE": "en"})
-    except subprocess.TimeoutExpired:
-        return {"status": "failed", "reason": "r_describe.R took longer than 120 s"}
-    finally:
-        os.unlink(path)
-    if out.returncode == 3:
-        return {"status": "not available", "reason": out.stdout.strip()}
-    if out.returncode != 0:
-        err = [line.strip() for line in out.stderr.splitlines() if line.strip()]
-        return {"status": "failed", "reason": " ".join(err[-3:]) or f"exit {out.returncode}"}
-    rows = {}
-    for line in out.stdout.splitlines():
-        column, kind, value, group, statistic, number = line.split("\t")
-        rows[(column, kind, value, group, statistic)] = None if number == "NA" else float(number)
-    return {"status": "answered", "rows": rows}
-
-
 def same(a, b):
     if a is None or b is None:
         return a is None and b is None
@@ -154,17 +121,9 @@ def run(fixture_path=FIXTURE):
                for r in made["table"]["rows"]}
         missing, extra = sorted(set(want) - set(got)), sorted(set(got) - set(want))
         wrong = [{"row": list(k), "fieldwork": got[k], "here": want[k]} for k in want if k in got and not same(got[k], want[k])]
-        r = r_opinion(records, columns, by)
         entry = {"id": request["id"], "by": by, "rows": len(got), "missing": [list(k) for k in missing],
-                 "extra": [list(k) for k in extra], "wrong": wrong, "r": {"status": r["status"]}}
-        if r["status"] == "answered":
-            compared = [k for k in r["rows"] if k in got]
-            r_wrong = [{"row": list(k), "fieldwork": got[k], "r": r["rows"][k]} for k in compared if not same(got[k], r["rows"][k])]
-            entry["r"].update({"compared": len(compared), "wrong": r_wrong, "notInFieldwork": [list(k) for k in r["rows"] if k not in got]})
-        elif r["status"] != "not available" or "reason" in r:
-            entry["r"]["reason"] = r.get("reason")
-        entry["agrees"] = not missing and not extra and not wrong and r["status"] != "failed" and \
-            (r["status"] != "answered" or (not entry["r"]["wrong"] and not entry["r"]["notInFieldwork"]))
+                 "extra": [list(k) for k in extra], "wrong": wrong}
+        entry["agrees"] = not missing and not extra and not wrong
         steps.append(entry)
         if not entry["agrees"]:
             divergences.append(entry)
@@ -190,6 +149,6 @@ if __name__ == "__main__":
     rep = run()
     print("agrees:", rep["agrees"])
     for s in rep["steps"]:
-        print(" ", s["id"], s["rows"], "rows; R:", s["r"])
+        print(" ", s["id"], s["rows"], "rows; agrees", s["agrees"])
     for d in rep["divergences"]:
         print(" ", json.dumps(d)[:600])

@@ -9,7 +9,7 @@ The rules Fieldwork states, read here as the specification:
 - The residual variance is RSS / (n - p); each coefficient's interval is plus or minus t on n - p degrees of freedom
   times its standard error, and p is two-sided on the same t.
 - The log-likelihood is -n/2 (log(2 pi RSS / n) + 1).
-- A categorical term against its first value in sorted order; a spline as R's bs(z, df = 4).
+- A categorical term against its first value in sorted order; a spline as a cubic B-spline basis, bs(z, df = 4).
 - A row missing any column the model reads is left out and has no fitted value.
 - Every term is reported, the intercept and a spline's basis columns aside, and the model's columns are all counted.
 

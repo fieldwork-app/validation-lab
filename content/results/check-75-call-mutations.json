@@ -460,7 +460,7 @@
   "numpy": "2.5.3",
   "biopython": "1.89"
  },
- "ranAt": "2026-12-16T21:38:01+00:00",
+ "ranAt": "2026-12-19T05:40:31+00:00",
  "notEstablished": [
   "That the codon translator is a third party's. Each sequence is aligned three times -- by Fieldwork, by the banded Gotoh aligner written in numpy in this repository, and by Bio.Align.PairwiseAligner, which is another author's -- but the IUPAC codon translation of all three alignments is this file's own translate_gene. The outside opinion on the calls themselves is the five Steegen isolates, whose SDRMs were called by Stanford CPR v6.0.",
   "A third aligner, where Biopython is not installed on the runner: the result's environment says whether it answered.",
