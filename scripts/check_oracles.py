@@ -24,6 +24,7 @@ NOT RUN BY DEFAULT, because a learner's CPython run is the other caller of these
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -40,32 +41,54 @@ R_PACKAGES = {
 }
 
 
+# ABSENT AND WILL-NOT-LOAD ARE DIFFERENT FACTS, and the first version of this reported both as "not installed"
+# (found by this gate's second run, 2026-12-19: `bibliometrix` installed, printed DONE, and would not load; the gate
+# said it was not installed, which was false and left a maintainer nothing to act on). `requireNamespace(quietly =
+# TRUE)` swallows the reason, and the reason is the whole of what is needed here -- a binary package that unpacked
+# cleanly usually fails to load for want of a system shared library, and R's error names the file. So each package is
+# LOADED, with the error caught and reported, one tab-separated line a package.
+R_PROBE = "\n".join([
+    'for (name in commandArgs(TRUE)) {',
+    '  answer <- tryCatch(',
+    '    paste0("version\\t", as.character(utils::packageVersion(name)), {loadNamespace(name); ""}),',
+    '    error = function(e) paste0("error\\t", gsub("[\\r\\n\\t]+", " ", conditionMessage(e))))',
+    '  cat(name, "\\t", answer, "\\n", sep = "")',
+    '}',
+])
+
+
 def r_missing() -> list[str]:
-    """What stops R answering here: no `Rscript`, or a package that will not load. Each package is asked for by
-    `requireNamespace`, which is what every helper asks before it does anything."""
+    """What stops R answering here: no `Rscript`, a package that is absent, or one that is present and will not load.
+    Each package is loaded, not merely looked for, because loading is what every helper does."""
     if not shutil.which("Rscript"):
         return ["Rscript is not on PATH"]
-    asked = ";".join(
-        f'cat("{name}", if (requireNamespace("{name}", quietly = TRUE)) '
-        f'as.character(packageVersion("{name}")) else "MISSING", "\\n")'
-        for name in R_PACKAGES
-    )
     try:
-        out = subprocess.run(["Rscript", "-e", asked], capture_output=True, text=True, timeout=300)
+# NO `--args`: `Rscript -e <expr> --args a b` puts the literal "--args" into `commandArgs(TRUE)` itself,
+        # which this read as a package name and then failed on. The names follow the expression directly.
+        # IN ENGLISH, as every helper already asks (`LANGUAGE=en` in each check's `r_opinion`). Without it R answers
+        # in the machine's locale -- "aucun package nomme ... n'est trouve" on the machine this was written on -- and
+        # the reason a build failed should not depend on who ran it.
+        out = subprocess.run(["Rscript", "-e", R_PROBE, *R_PACKAGES], env={**os.environ, "LANGUAGE": "en"},
+                             capture_output=True, text=True, timeout=300)
     except subprocess.TimeoutExpired:
         return ["Rscript did not answer within 300 s"]
     if out.returncode != 0:
         return [f"Rscript exited {out.returncode}: {(out.stderr or '').strip()[-300:]}"]
-    missing = []
+    missing, answered = [], set()
     for line in out.stdout.splitlines():
-        parts = line.split()
-        if len(parts) != 2:
+        parts = line.split("\t")
+        if len(parts) != 3:
             continue
-        name, version = parts
-        if version == "MISSING":
-            missing.append(f"{name} is not installed, so checks {R_PACKAGES[name]} would record \"not available\"")
+        name, kind, detail = parts
+        answered.add(name)
+        if kind == "version":
+            print(f"  ok    {name:<14} {detail}  for checks {R_PACKAGES[name]}")
         else:
-            print(f"  ok    {name:<14} {version}  for checks {R_PACKAGES[name]}")
+            missing.append(f"{name} will not load, so checks {R_PACKAGES[name]} would record \"not available\". "
+                           f"R says: {detail[:300]}")
+    for name in R_PACKAGES:
+        if name not in answered:
+            missing.append(f"{name} was not reported on at all, so checks {R_PACKAGES[name]} cannot be trusted here")
     return missing
 
 
