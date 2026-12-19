@@ -1,18 +1,24 @@
 {
  "check": "53-detect-unusual-counts",
- "ranAt": "2026-11-26T13:47:20+00:00",
+ "ranAt": "2026-12-19T05:31:11+00:00",
  "fixture": {
   "id": "detect-unusual-counts-001",
-  "sha256": "d9aaaf7c1f7ab2d075cb45e8073c7889611b21d6a3afd51588272bb0efadef6e",
+  "sha256": "a3bf1474a7f92a2771b8fa9a77a668ac1bc4d497eab7fa3f78e46285ec0ec498",
   "application": {
    "name": "Fieldwork",
-   "version": "0.200.0"
+   "version": "0.234.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:detect_unusual_counts",
-   "release": "0.3.0",
+   "release": "0.5.1",
    "label": "Detect unusual counts: EARS C1, C2, C3, CUSUM and EWMA on four series",
-   "implementation": "src/aberration.ts#detect"
+   "implementation": "src/aberration.ts#detect",
+   "computation": {
+    "files": [
+     "src/aberration.ts"
+    ],
+    "sha256": "73bbbbd592e65b5eb0a2822f734f4b4cd14b6e8b39ec85e173681a0ab593e98c"
+   }
   }
  },
  "agrees": true,
@@ -20,8 +26,7 @@
   "the same periods computed",
   "the same numbers, within 1e-06",
   "the same signals, except at the limit, listed",
-  "the same refusals",
-  "against R on made-up-40: C1, C2 thresholds and CUSUM; C3 reported"
+  "the same refusals"
  ],
  "runs": [
   {
@@ -29,7 +34,7 @@
    "agrees": true,
    "periods": 40,
    "signals": 2,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -38,7 +43,7 @@
    "agrees": true,
    "periods": 40,
    "signals": 3,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -47,7 +52,7 @@
    "agrees": true,
    "periods": 40,
    "signals": 5,
-   "largestRelativeDifference": 1.9068289901887408e-08,
+   "largestRelativeDifference": 2.382826395770948e-16,
    "atTheLimit": [],
    "differs": []
   },
@@ -74,7 +79,7 @@
    "agrees": true,
    "periods": 175,
    "signals": 5,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -83,7 +88,7 @@
    "agrees": true,
    "periods": 175,
    "signals": 7,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -92,7 +97,7 @@
    "agrees": true,
    "periods": 175,
    "signals": 19,
-   "largestRelativeDifference": 1.9068289901887408e-08,
+   "largestRelativeDifference": 2.5698146487526804e-16,
    "atTheLimit": [],
    "differs": []
   },
@@ -137,7 +142,7 @@
    "agrees": true,
    "periods": 156,
    "signals": 7,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -146,7 +151,7 @@
    "agrees": true,
    "periods": 156,
    "signals": 15,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -155,7 +160,7 @@
    "agrees": true,
    "periods": 156,
    "signals": 43,
-   "largestRelativeDifference": 1.9068289901887408e-08,
+   "largestRelativeDifference": 2.265802909405385e-16,
    "atTheLimit": [],
    "differs": []
   },
@@ -182,7 +187,7 @@
    "agrees": true,
    "periods": 120,
    "signals": 6,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -191,7 +196,7 @@
    "agrees": true,
    "periods": 120,
    "signals": 7,
-   "largestRelativeDifference": 4.259914748538861e-09,
+   "largestRelativeDifference": 0.0,
    "atTheLimit": [],
    "differs": []
   },
@@ -200,7 +205,7 @@
    "agrees": true,
    "periods": 120,
    "signals": 2,
-   "largestRelativeDifference": 1.9068289901887408e-08,
+   "largestRelativeDifference": 3.9957201785182243e-16,
    "atTheLimit": [],
    "differs": []
   },
@@ -241,98 +246,6 @@
    "differs": []
   }
  ],
- "againstR": {
-  "ears-c1": {
-   "largestThresholdDifference": 0.0,
-   "signals": {
-    "here": [
-     "2026-10-26",
-     "2026-10-27"
-    ],
-    "R": [
-     "2026-10-26",
-     "2026-10-27"
-    ]
-   },
-   "judged": true,
-   "agrees": true
-  },
-  "ears-c2": {
-   "largestThresholdDifference": 0.0,
-   "signals": {
-    "here": [
-     "2026-10-26",
-     "2026-10-27",
-     "2026-10-28"
-    ],
-    "R": [
-     "2026-10-26",
-     "2026-10-27",
-     "2026-10-28"
-    ]
-   },
-   "judged": true,
-   "agrees": true
-  },
-  "ears-c3": {
-   "largestThresholdDifference": 11.18602121107245,
-   "signals": {
-    "here": [
-     "2026-10-26",
-     "2026-10-27",
-     "2026-10-28",
-     "2026-10-29",
-     "2026-10-30"
-    ],
-    "R": [
-     "2026-10-27",
-     "2026-10-28",
-     "2026-10-29",
-     "2026-10-30"
-    ]
-   },
-   "judged": false
-  },
-  "cusum": {
-   "largestThresholdDifference": 0,
-   "signals": {
-    "here": [
-     "2026-10-27",
-     "2026-10-28",
-     "2026-10-29",
-     "2026-10-30",
-     "2026-10-31",
-     "2026-11-01",
-     "2026-11-02",
-     "2026-11-03",
-     "2026-11-04",
-     "2026-11-05",
-     "2026-11-06",
-     "2026-11-07",
-     "2026-11-08",
-     "2026-11-09"
-    ],
-    "R": [
-     "2026-10-27",
-     "2026-10-28",
-     "2026-10-29",
-     "2026-10-30",
-     "2026-10-31",
-     "2026-11-01",
-     "2026-11-02",
-     "2026-11-03",
-     "2026-11-04",
-     "2026-11-05",
-     "2026-11-06",
-     "2026-11-07",
-     "2026-11-08",
-     "2026-11-09"
-    ]
-   },
-   "judged": true,
-   "agrees": true
-  }
- },
  "series": [
   {
    "id": "made-up-40",
@@ -362,7 +275,7 @@
  "notEstablished": [
   "That a signal is an outbreak: both sides compute the same statistic from the same baseline.",
   "That any alpha, h or L suits a surveillance system: they are decisions about false alarms.",
-  "A seasonal baseline (Farrington, or a GLM): Fieldwork has none, and seasonal-weekly shows what follows.",
+  "The seasonal methods: Farrington flexible, Farrington with Noufaily's settings and the CDC's historical limits, which Fieldwork added after release 0.3.0. The fixture runs five of the widget's eight methods; seasonal-weekly shows what the five without a seasonal baseline do with a season.",
   "Fieldwork's reading of a table into a series (periods put in order, a missing period counted as 0): the fixture carries the series as Fieldwork read them, so that step is checked by Fieldwork's own tests."
  ],
  "environment": {

@@ -1,6 +1,6 @@
 """Check 77: Phylogenetic tree import (Newick and Nextstrain Auspice v2 JSON) and root-to-tip distances,
 checked against independent graph shortest paths in NetworkX, molecular-clock slope in SciPy, and the same
-Newick strings read by Bio.Phylo and by R's ape::read.tree.
+Newick strings read by Bio.Phylo.
 
 Fieldwork's Tree input widget, on main since release 0.232.0 (`src/phylo-tree.ts`, Experiment 259), parses
 Newick and Auspice v2 JSON trees, distinguishes rooted vs unrooted (trifurcating root) and cladogram vs
@@ -11,9 +11,11 @@ Criteria, fixed before running:
    within 1e-7 absolute, and every tip's node depth matches unweighted shortest path length exactly.
 2. Rooted vs unrooted (`rooted`) and branch-length presence (`hasBranchLengths`) match on the cladogram
    and trifurcating unrooted test trees.
-3. Bio.Phylo and ape::read.tree, given the same three Newick strings, report the same tip count, node total,
-   rootedness, branch-length presence and root-to-tip distances. Where a reader is not installed its opinion
-   says so and the check is unaffected: a question that could not be asked is not an answer.
+3. Bio.Phylo, given the same three Newick strings, reports the same tip count, node total, rootedness,
+   branch-length presence and root-to-tip distances. Where it is not installed its opinion says so and the check is
+   unaffected: a question that could not be asked is not an answer.
+
+   Rootedness is read from the root's own degree: three children at the root is what unrooted means in Newick.
 4. Molecular clock regression (`scipy.stats.linregress` of root-to-tip vs `num_date` on the Auspice tree)
    is finite and positive, matching the tree's dated divergence.
 
@@ -26,10 +28,7 @@ import json
 import pathlib
 import platform
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 from io import StringIO
 
@@ -42,7 +41,6 @@ from .fixtures import load_fixture
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "phylo-tree-001.json"
 RESULT = HERE.parent / "results" / "check-77-phylo-tree.json"
-R_HELPER = HERE / "r_phylo_tree.R"
 
 
 def biopython_tree(newick):
@@ -66,37 +64,11 @@ def biopython_tree(newick):
     return op
 
 
-def ape_second_opinion(newick):
-    """Ask R's ape::read.tree to read the same Newick string, when R + ape are available."""
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "R is not available in the browser kernel"}
-    rscript = shutil.which("Rscript")
-    if not rscript:
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
-        json.dump({"newick": newick}, tf)
-        tpath = pathlib.Path(tf.name)
-    try:
-        proc = subprocess.run([rscript, str(R_HELPER), str(tpath)], capture_output=True, text=True, check=False)
-    finally:
-        tpath.unlink(missing_ok=True)
-    if proc.returncode == 3:
-        return {"status": "not available", "reason": proc.stdout.strip() or "ape/jsonlite not installed"}
-    if proc.returncode != 0:
-        return {"status": "failed", "reason": (proc.stderr or proc.stdout).strip()[:300]}
-    op = json.loads(proc.stdout)
-    # ape keeps the Newick quoting around a label with a space in it; Fieldwork and Bio.Phylo both drop it.
-    if "tips" in op:
-        op["tips"] = {name.strip("'"): value for name, value in op["tips"].items()}
-    op["status"] = "answered"
-    return op
-
-
 def newick_label(name):
     """The label a Newick string carries, by the format's own convention.
 
     Felsenstein's Newick description has an unquoted underscore stand for a blank, and the quotes around a
-    quoted label are not part of it. Fieldwork converts; ape and Bio.Phylo both keep the underscore as read.
+    quoted label are not part of it. Fieldwork converts; Bio.Phylo keeps the underscore as read.
     Tips are matched here on the converted label, so a distance is compared with the distance for the same
     tip, and the difference in convention is reported as itself.
     """
@@ -104,7 +76,7 @@ def newick_label(name):
 
 
 def outside_opinions(newick, summary, tips=()):
-    """Bio.Phylo's and ape::read.tree's reading of one Newick string, each compared with Fieldwork's own.
+    """Bio.Phylo's reading of one Newick string, compared with Fieldwork's own.
 
     Returns (opinions, ok). Where a package is not installed the opinion says so and ok is unaffected:
     a question that could not be asked is not an answer, and the recorded result names the runner that
@@ -112,14 +84,12 @@ def outside_opinions(newick, summary, tips=()):
     """
     opinions, ok = {}, True
     want_tips = {t["tip_id"]: t["root_to_tip"] for t in tips}
-    for name, op in (("biopython", biopython_tree(newick)), ("ape", ape_second_opinion(newick))):
+    for name, op in (("biopython", biopython_tree(newick)),):
         opinions[name] = op
         if op["status"] != "answered":
             continue
-        # ROOTEDNESS IS THE READER'S OWN VERDICT WHERE IT HAS ONE. ape::read.tree reports ape::is.rooted, which
-        # is what is compared here, so the criterion is answered by ape's rule and not by this file's restating
-        # of it. Bio.Phylo has no such call, so for it the root's own degree stands in -- three children at the
-        # root is what unrooted means in Newick.
+        # ROOTEDNESS: Bio.Phylo has no call that answers it, so the root's own degree stands in -- three children
+        # at the root is what unrooted means in Newick.
         read_here = {"tipCount": op["tipCount"], "totalNodes": op["totalNodes"],
                      "rooted": op.get("rooted", op["rootChildren"] <= 2),
                      "hasBranchLengths": op["hasBranchLengths"]}
@@ -354,7 +324,7 @@ def run(fixture_path=FIXTURE):
              "outside": nwk_opinions, "agrees": nwk_ok},
             {"name": "auspiceJson", "tips": len(want_aus), "maxAbsError": aus_err,
              "clockSlopePerYear": float(clock.slope), "clockR2": float(clock.rvalue ** 2),
-             "outside": {"reason": "Auspice v2 JSON is not Newick: neither Bio.Phylo nor ape reads it"},
+             "outside": {"reason": "Auspice v2 JSON is not Newick: Bio.Phylo does not read it"},
              "agrees": aus_ok},
             {"name": "cladogram", "tips": len(tips_cla), "readHere": clado_want,
              "outside": clado_opinions, "agrees": clado_ok},
@@ -364,15 +334,13 @@ def run(fixture_path=FIXTURE):
         "divergences": divergences,
         "environment": {"python": platform.python_version(), "networkx": nx.__version__, "scipy": scipy.__version__,
                         **({"biopython": nwk_opinions["biopython"]["version"]}
-                           if nwk_opinions["biopython"]["status"] == "answered" else {}),
-                        **({"ape": nwk_opinions["ape"]["apeVersion"]}
-                           if nwk_opinions["ape"]["status"] == "answered" else {})},
+                           if nwk_opinions["biopython"]["status"] == "answered" else {})},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
-            "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is "
+            "A second reading of the Auspice v2 JSON. Bio.Phylo reads Newick; the Auspice tree is "
             "checked against NetworkX and SciPy only.",
-            "Anything about the two readers where they are not installed: the result's environment names the "
-            "ones that answered.",
+            "Anything from Bio.Phylo where it is not installed: the result's environment says whether it "
+            "answered.",
             "Phylogenetic tree inference (out of scope for Fieldwork).",
         ],
     }

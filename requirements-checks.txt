@@ -52,7 +52,5 @@ osmnx==2.2.0
 # record "not available" rather than failing.
 biopython==1.89
 
-# Check 78's R reference: bibliometrix::biblioAnalysis tallies each author's works and AuthorsFrac, the same works
-# shared out 1/k, by other authors than Fieldwork and than this repository's pandas. It is an R package, not a pip
-# one, so it is not pinned here -- install it in R with install.packages("bibliometrix"). The check records the
-# version that answered and reports "not available" where R or the package is absent, as the browser kernel is.
+# The lab recomputes in Python; nothing here is in another language. See README, "The rules that make it worth
+# running", and scripts/check_charter.py, which fails the build otherwise.

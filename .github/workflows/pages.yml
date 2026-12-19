@@ -29,6 +29,9 @@ jobs:
       cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The charter's tuning rule compares results with the pull request's base, so it needs history.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,6 +57,14 @@ jobs:
       # The notebooks are the instrument that checks Fieldwork's computations. Until
       # 2026-10-11 nothing executed them, so the site was built from notebooks nobody had
       # run. A broken notebook now blocks publishing rather than being published.
+      # THE CHARTER IS CHECKED BEFORE THE NOTEBOOKS RUN, and needs nothing installed: it reads the tree. README's
+      # "The rules that make it worth running" was eight prose rules until 2026-12-19, and prose does not fail a
+      # build -- nine checks had been calling R for weeks against a rule stated in the README's third line, each
+      # returning the same "not available" a correctly skipped check returns, so the violation looked exactly like
+      # conformance. Five of the eight rules are now decided by a machine. It runs first because a check that
+      # breaks the charter proves nothing, however green its notebook is.
+      - name: Check the lab's charter
+        run: python scripts/check_charter.py
       - name: Install the check environment
         run: pip install -r requirements-checks.txt
       - name: Execute every notebook

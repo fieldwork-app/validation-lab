@@ -1,4 +1,4 @@
-"""Check 70: Two-by-two's measures of a test against its reference standard, against statsmodels, scipy and epiR.
+"""Check 70: Two-by-two's measures of a test against its reference standard, against statsmodels and scipy.
 
 Two-by-two 0.10.0, under Study design 0.9.0's diagnostic accuracy design (Fieldwork, 2026-12-15), reads the rows as
 the test's result, positive then negative, and the columns as the reference standard's, present then absent. It
@@ -16,7 +16,7 @@ Here each is computed again from the fixture's four cells:
   `proportion_confint(method="beta")`;
 - the Wilson interval (Wilson, 1927), written here from the paper's formula, with no continuity correction, at
   z = 1.96, the value Fieldwork's kernel uses for 95%; and statsmodels' `proportion_confint(method="wilson")`, which
-  takes z = qnorm(0.975) = 1.959964..., recorded beside it;
+  takes the exact quantile, z = 1.959964..., recorded beside it;
 - which method each denominator should take, by the rule declared in the fixture.
 
 Criteria, fixed before running:
@@ -24,14 +24,10 @@ Criteria, fixed before running:
 1. Each value within 1e-12 of a/(a+c) and the like; a denominator of 0 gives no value, and Fieldwork says why.
 2. Each interval's method the one the rule names for its denominator.
 3. Each exact bound within 1e-9 relative of statsmodels' and of scipy's. Each Wilson bound within 1e-9 relative of
-   the formula at z = 1.96, and within 1e-6 absolute of statsmodels' at z = qnorm(0.975): THE KERNEL ROUNDS z TO 1.96
+   the formula at z = 1.96, and within 1e-6 absolute of statsmodels' at the exact quantile: THE KERNEL ROUNDS z TO 1.96
    (found by this check's first run, 2026-12-15), as the program its frequency tables are checked against does, so its
-   Wilson bounds differ from R's and statsmodels' in the seventh decimal. Recorded for each Wilson bound as
+   Wilson bounds differ from statsmodels' in the seventh decimal. Recorded for each Wilson bound as
    `zRounding`; whether the kernel should take the exact quantile is the practitioner's decision.
-4. **Another opinion, where R is installed:** epiR's `epi.tests(method = "exact")` (Stevenson and others) for every
-   measure Fieldwork gives an exact interval, each bound within 1e-6 relative. epiR gives exact intervals only, so a
-   Wilson interval is not compared with it. A failure is recorded with R's own error; "not available" means only that
-   R or epiR is not installed, as in the browser.
 
 What this cannot establish: that the rows and columns were named the right way round, which is the practitioner's
 declaration; whether the predictive values should be reported, which follows how people were enrolled and is the
@@ -41,11 +37,8 @@ Design record: fieldwork TODO, 0.232 item 8.
 """
 import json
 import math
-import os
 import pathlib
 import platform
-import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -89,28 +82,6 @@ def clopper_pearson(k, n, level=0.95):
     return float(lo), float(hi)
 
 
-def epir(table):
-    """epiR's exact intervals for se, sp, pv.pos and pv.neg, or why there are none."""
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "the browser kernel has no R"}
-    if not shutil.which("Rscript"):
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    try:
-        out = subprocess.run(["Rscript", str(HERE / "epir_tests.R")], input=",".join(str(table[k]) for k in "abcd"),
-                             capture_output=True, text=True, timeout=120, env={**os.environ, "LANGUAGE": "en"})
-    except subprocess.TimeoutExpired:
-        return {"status": "failed", "reason": "epir_tests.R took longer than 120 s"}
-    if out.returncode == 3:
-        return {"status": "not available", "reason": out.stdout.strip()}
-    if out.returncode != 0:
-        err = [line.strip() for line in out.stderr.splitlines() if line.strip()]
-        return {"status": "failed", "reason": " ".join(err[-3:]) or f"exit {out.returncode}"}
-    words = out.stdout.split()
-    vals = [None if w == "NA" else float(w) for w in words[:12]]
-    names = ["sensitivity", "specificity", "positive predictive value", "negative predictive value"]
-    return {"status": "answered", "epiR": words[12], "values": {n: vals[3 * i:3 * i + 3] for i, n in enumerate(names)}}
-
-
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     exact_below = fixture["declaredParameters"]["exactBelow"]
@@ -118,7 +89,6 @@ def run(fixture_path=FIXTURE):
     inputs = {t["name"]: t for t in fixture["input"]["tables"]}
     for table in fixture["output"]["tables"]:
         cells = inputs[table["name"]]
-        opinion = epir(cells)
         figures = []
         for e in table["estimates"]:
             of, over = FORMULA[e["name"]]
@@ -154,19 +124,10 @@ def run(fixture_path=FIXTURE):
             figure = {"name": e["name"], "denominator": n, "method": e["method"], "expectedMethod": method,
                       "fieldwork": got, "independent": want, "agrees": ok, **({"zRounding": rounding} if rounding else {}),
                       **({"conventionInsteadOfWilson": convention} if convention else {})}
-            if opinion["status"] == "answered" and n < exact_below:
-                theirs = opinion["values"][e["name"]]
-                figure["epiR"] = theirs
-                figure["agreesWithEpiR"] = all(near(g, t, 1e-6) for g, t in zip(got, theirs))
-                ok = ok and figure["agreesWithEpiR"]
-                figure["agrees"] = ok
             figures.append(figure)
             if not ok:
                 divergences.append({"case": table["name"], "what": e["name"], "figure": figure})
-        if opinion["status"] == "failed":
-            divergences.append({"case": table["name"], "what": "epiR failed", "reason": opinion["reason"]})
-        cases.append({"name": table["name"], "cells": cells, "figures": figures,
-                      "epiR": {k: v for k, v in opinion.items() if k != "values"}})
+        cases.append({"name": table["name"], "cells": cells, "figures": figures})
     report = {"check": "70-diagnostic-accuracy", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                           "operation": fixture["operation"]},
               "release": fixture["operation"]["release"], "agrees": not divergences, "cases": cases,

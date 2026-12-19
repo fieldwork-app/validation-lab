@@ -49,13 +49,7 @@
       0.8237774022599773,
       0.9509953107785141
      ],
-     "agrees": true,
-     "epiR": [
-      0.9,
-      0.8237774022599773,
-      0.9509953107785141
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -99,13 +93,7 @@
       0.662730783708004,
       0.8245353809699434
      ],
-     "agrees": true,
-     "epiR": [
-      0.75,
-      0.662730783708004,
-      0.8245353809699434
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -134,11 +122,7 @@
       ]
      }
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "small",
@@ -165,13 +149,7 @@
       0.517503485082663,
       0.9971908632534008
      ],
-     "agrees": true,
-     "epiR": [
-      0.8888888888888888,
-      0.517503485082663,
-      0.9971908632534008
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -188,13 +166,7 @@
       0.4822441476398273,
       0.9771688017000404
      ],
-     "agrees": true,
-     "epiR": [
-      0.8181818181818182,
-      0.48224414763982737,
-      0.9771688017000404
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "positive predictive value",
@@ -211,13 +183,7 @@
       0.4439045376923585,
       0.9747892736731666
      ],
-     "agrees": true,
-     "epiR": [
-      0.8,
-      0.4439045376923586,
-      0.9747892736731666
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -234,19 +200,9 @@
       0.5549838829718047,
       0.9974714214555382
      ],
-     "agrees": true,
-     "epiR": [
-      0.9,
-      0.5549838829718046,
-      0.9974714214555382
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "denominators at 299 and 300",
@@ -273,13 +229,7 @@
       0.7891970031652715,
       0.8762342130544718
      ],
-     "agrees": true,
-     "epiR": [
-      0.8361204013377926,
-      0.7891970031652715,
-      0.8762342130544718
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -323,13 +273,7 @@
       0.8505887202082691,
       0.9265346007651399
      ],
-     "agrees": true,
-     "epiR": [
-      0.8928571428571429,
-      0.8505887202082693,
-      0.9265346007651398
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -358,11 +302,7 @@
       ]
      }
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "a zero false negative",
@@ -389,13 +329,7 @@
       0.9119026971211976,
       1.0
      ],
-     "agrees": true,
-     "epiR": [
-      1.0,
-      0.9119026971211976,
-      1.0
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -412,13 +346,7 @@
       0.8161422166234142,
       0.9723866896625736
      ],
-     "agrees": true,
-     "epiR": [
-      0.9166666666666666,
-      0.8161422166234142,
-      0.9723866896625736
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "positive predictive value",
@@ -435,13 +363,7 @@
       0.7594641915044859,
       0.9629233386928087
      ],
-     "agrees": true,
-     "epiR": [
-      0.8888888888888888,
-      0.7594641915044859,
-      0.9629233386928087
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -458,19 +380,9 @@
       0.9351292391745754,
       1.0
      ],
-     "agrees": true,
-     "epiR": [
-      1.0,
-      0.9351292391745754,
-      1.0
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "a zero false positive",
@@ -497,13 +409,7 @@
       0.7594641915044859,
       0.9629233386928087
      ],
-     "agrees": true,
-     "epiR": [
-      0.8888888888888888,
-      0.7594641915044859,
-      0.9629233386928087
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -520,13 +426,7 @@
       0.9351292391745754,
       1.0
      ],
-     "agrees": true,
-     "epiR": [
-      1.0,
-      0.9351292391745754,
-      1.0
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "positive predictive value",
@@ -543,13 +443,7 @@
       0.9119026971211976,
       1.0
      ],
-     "agrees": true,
-     "epiR": [
-      1.0,
-      0.9119026971211976,
-      1.0
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -566,19 +460,9 @@
       0.8161422166234142,
       0.9723866896625736
      ],
-     "agrees": true,
-     "epiR": [
-      0.9166666666666666,
-      0.8161422166234142,
-      0.9723866896625736
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "everyone has the condition",
@@ -605,13 +489,7 @@
       0.5880380198485702,
       0.873085201067155
      ],
-     "agrees": true,
-     "epiR": [
-      0.75,
-      0.5880380198485701,
-      0.873085201067155
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "specificity",
@@ -633,13 +511,7 @@
       0.8842966917779722,
       1.0
      ],
-     "agrees": true,
-     "epiR": [
-      1.0,
-      0.8842966917779722,
-      1.0
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     },
     {
      "name": "negative predictive value",
@@ -656,19 +528,9 @@
       0.0,
       0.30849710781876083
      ],
-     "agrees": true,
-     "epiR": [
-      0.0,
-      0.0,
-      0.30849710781876083
-     ],
-     "agreesWithEpiR": true
+     "agrees": true
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "large",
@@ -788,11 +650,7 @@
       ]
      }
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   },
   {
    "name": "a perfect test at 300 each way",
@@ -932,11 +790,7 @@
       "lowerBoundGivenUp": 0.012643429997735711
      }
     }
-   ],
-   "epiR": {
-    "status": "answered",
-    "epiR": "2.0.91"
-   }
+   ]
   }
  ],
  "divergences": [],
@@ -945,7 +799,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-18T15:27:13+00:00",
+ "ranAt": "2026-12-19T05:40:25+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
