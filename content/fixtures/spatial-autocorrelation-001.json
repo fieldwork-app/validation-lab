@@ -1,16 +1,24 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-001",
-  "exportedAt": "2026-12-11T18:31:10.037Z",
+  "exportedAt": "2026-12-19T11:28:14.435Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.226.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:spatial_autocorrelation",
-    "release": "0.4.0",
+    "release": "0.5.0",
     "label": "Spatial autocorrelation: Moran's I and local Moran over areas",
-    "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs"
+    "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs",
+    "computation": {
+      "files": [
+        "kernel/src/moran.rs",
+        "kernel/src/neighbours.rs",
+        "src/spatial-autocorrelation.ts"
+      ],
+      "sha256": "2536654c4abe5afb2bbdd34d7c7e8ce04d7e84e64ba448080f84c98568ff75f9"
+    }
   },
   "declaredParameters": {
     "shuffles": 999,
@@ -18,7 +26,7 @@
     "significance": 0.05,
     "neighbours": "queen",
     "weights": "row-standardised",
-    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands). Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). The layer's z = (I - E[I]) / sqrt(V[I]) with V[I] under randomization (Cliff and Ord, esda VI_rand), and p two-tailed from the normal curve, as ArcGIS states them (global.variance, global.z, global.p; since Spatial autocorrelation 0.4.0). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). Shuffled p-values (global.pShuffled, each area's p): the smaller tail count plus 1 over shuffles plus 1, a shuffle tied with the observed value counted in either tail; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
+    "semantics": "Parts with one id are one area; an area with no value is left out. Neighbours share a vertex, coordinates compared exactly (libpysal Queen); an area sharing none is joined to its nearest by centroid, both ways (libpysal KNN k=1 and attach_islands), or, where a case's options.islands is leave-out (since Spatial autocorrelation 0.5.0), left out before the neighbours are built and listed in excluded, so no area is joined. Weights rows standardised. Global I = n/S0 sum z Wz / sum z^2, E[I] = -1/(n-1). The layer's z = (I - E[I]) / sqrt(V[I]) with V[I] under randomization (Cliff and Ord, esda VI_rand), and p two-tailed from the normal curve, as ArcGIS states them (global.variance, global.z, global.p; since Spatial autocorrelation 0.4.0). Local I_i = (n-1) z_i lag_i / sum z^2 with z standardised by the population sd; quadrant 1 HH, 2 LH, 3 LL, 4 HL. By rate, each area's rate standardised first as Assuncao and Reis (esda assuncao_rate). Shuffled p-values (global.pShuffled, each area's p): the smaller tail count plus 1 over shuffles plus 1, a shuffle tied with the observed value counted in either tail; global by permuting all values, local by conditional randomisation, drawn from mulberry32 with the seed, so a different stream from any reference."
   },
   "source": "Layers made up for this check, written in this builder.",
   "input": {
@@ -1303,6 +1311,480 @@
           "shuffles": 999,
           "seed": 20261208
         }
+      },
+      {
+        "name": "The grid and its island, the island left out",
+        "features": [
+          {
+            "id": "a0",
+            "name": "a0",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,0],[1,0],[1,1],[0,1],[0,0]]
+              ]
+            },
+            "properties": {
+              "y": 1,
+              "events": 3,
+              "people": 100
+            }
+          },
+          {
+            "id": "a1",
+            "name": "a1",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,0],[2,0],[2,1],[1,1],[1,0]]
+              ]
+            },
+            "properties": {
+              "y": 2,
+              "events": 5,
+              "people": 120
+            }
+          },
+          {
+            "id": "a2",
+            "name": "a2",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,0],[3,0],[3,1],[2,1],[2,0]]
+              ]
+            },
+            "properties": {
+              "y": 2,
+              "events": 4,
+              "people": 90
+            }
+          },
+          {
+            "id": "a3",
+            "name": "a3",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,0],[4,0],[4,1],[3,1],[3,0]]
+              ]
+            },
+            "properties": {
+              "y": 3,
+              "events": 6,
+              "people": 110
+            }
+          },
+          {
+            "id": "a4",
+            "name": "a4",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,1],[1,1],[1,2],[0,2],[0,1]]
+              ]
+            },
+            "properties": {
+              "y": 2,
+              "events": 5,
+              "people": 100
+            }
+          },
+          {
+            "id": "a5",
+            "name": "a5",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,1],[2,1],[2,2],[1,2],[1,1]]
+              ]
+            },
+            "properties": {
+              "y": 3,
+              "events": 8,
+              "people": 130
+            }
+          },
+          {
+            "id": "a6",
+            "name": "a6",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,1],[3,1],[3,2],[2,2],[2,1]]
+              ]
+            },
+            "properties": {
+              "y": 4,
+              "events": 9,
+              "people": 95
+            }
+          },
+          {
+            "id": "a7",
+            "name": "a7",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,1],[4,1],[4,2],[3,2],[3,1]]
+              ]
+            },
+            "properties": {
+              "y": 5,
+              "events": 12,
+              "people": 105
+            }
+          },
+          {
+            "id": "a8",
+            "name": "a8",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,2],[1,2],[1,3],[0,3],[0,2]]
+              ]
+            },
+            "properties": {
+              "y": 3,
+              "events": 7,
+              "people": 120
+            }
+          },
+          {
+            "id": "a9",
+            "name": "a9",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,2],[2,2],[2,3],[1,3],[1,2]]
+              ]
+            },
+            "properties": {
+              "y": 5,
+              "events": 10,
+              "people": 100
+            }
+          },
+          {
+            "id": "a10",
+            "name": "a10",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,2],[3,2],[3,3],[2,3],[2,2]]
+              ]
+            },
+            "properties": {
+              "y": 6,
+              "events": 14,
+              "people": 110
+            }
+          },
+          {
+            "id": "a11",
+            "name": "a11",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,2],[4,2],[4,3],[3,3],[3,2]]
+              ]
+            },
+            "properties": {
+              "y": 7,
+              "events": 15,
+              "people": 90
+            }
+          },
+          {
+            "id": "a12",
+            "name": "a12",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,3],[1,3],[1,4],[0,4],[0,3]]
+              ]
+            },
+            "properties": {
+              "y": 4,
+              "events": 9,
+              "people": 100
+            }
+          },
+          {
+            "id": "a13",
+            "name": "a13",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,3],[2,3],[2,4],[1,4],[1,3]]
+              ]
+            },
+            "properties": {
+              "y": 6,
+              "events": 13,
+              "people": 105
+            }
+          },
+          {
+            "id": "a14",
+            "name": "a14",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,3],[3,3],[3,4],[2,4],[2,3]]
+              ]
+            },
+            "properties": {
+              "y": 8,
+              "events": 18,
+              "people": 115
+            }
+          },
+          {
+            "id": "a15",
+            "name": "a15",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,3],[4,3],[4,4],[3,4],[3,3]]
+              ]
+            },
+            "properties": {
+              "y": 9,
+              "events": 20,
+              "people": 100
+            }
+          },
+          {
+            "id": "a16",
+            "name": "a16",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[10,1],[11,1],[11,2],[10,2],[10,1]]
+              ]
+            },
+            "properties": {
+              "y": 2,
+              "events": 4,
+              "people": 80
+            }
+          }
+        ],
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "islands": "leave-out",
+          "shuffles": 999,
+          "seed": 20261208
+        }
+      },
+      {
+        "name": "An area in two parts, one with no value, a corner, and the gap and far square left out",
+        "features": [
+          {
+            "id": "g0",
+            "name": "g0",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,0],[1,0],[1,1],[0,1],[0,0]]
+              ]
+            },
+            "properties": {
+              "y": 5
+            }
+          },
+          {
+            "id": "g1",
+            "name": "g1",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,0],[2,0],[2,1],[1,1],[1,0]]
+              ]
+            },
+            "properties": {
+              "y": 1
+            }
+          },
+          {
+            "id": "g2",
+            "name": "g2",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,0],[3,0],[3,1],[2,1],[2,0]]
+              ]
+            },
+            "properties": {
+              "y": 4
+            }
+          },
+          {
+            "id": "g3",
+            "name": "g3",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,1],[1,1],[1,2],[0,2],[0,1]]
+              ]
+            },
+            "properties": {
+              "y": 2
+            }
+          },
+          {
+            "id": "g4",
+            "name": "g4",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,1],[2,1],[2,2],[1,2],[1,1]]
+              ]
+            },
+            "properties": {
+              "y": 8
+            }
+          },
+          {
+            "id": "g5",
+            "name": "g5",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,1],[3,1],[3,2],[2,2],[2,1]]
+              ]
+            },
+            "properties": {
+              "y": 3
+            }
+          },
+          {
+            "id": "g6",
+            "name": "g6",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,2],[1,2],[1,3],[0,3],[0,2]]
+              ]
+            },
+            "properties": {
+              "y": 7
+            }
+          },
+          {
+            "id": "g7",
+            "name": "g7",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,2],[2,2],[2,3],[1,3],[1,2]]
+              ]
+            },
+            "properties": {
+              "y": 6
+            }
+          },
+          {
+            "id": "g8",
+            "name": "g8",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[2,2],[3,2],[3,3],[2,3],[2,2]]
+              ]
+            },
+            "properties": {
+              "y": 9
+            }
+          },
+          {
+            "id": "p",
+            "name": "p",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[-1,0],[0,0],[0,1],[-1,1],[-1,0]]
+              ]
+            },
+            "properties": {
+              "y": 6
+            }
+          },
+          {
+            "id": "p",
+            "name": "p",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,2],[4,2],[4,3],[3,3],[3,2]]
+              ]
+            },
+            "properties": {
+              "y": 6
+            }
+          },
+          {
+            "id": "blank",
+            "name": "blank",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[1,3],[2,3],[2,4],[1,4],[1,3]]
+              ]
+            },
+            "properties": {
+              "y": null
+            }
+          },
+          {
+            "id": "corner",
+            "name": "corner",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[3,3],[4,3],[4,4],[3,4],[3,3]]
+              ]
+            },
+            "properties": {
+              "y": 2
+            }
+          },
+          {
+            "id": "gap",
+            "name": "gap",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[-1.000001,1],[-0.000001999999999946489,1],[-0.000001999999999946489,1.9999989999999999],[-1.000001,1.9999989999999999],[-1.000001,1]]
+              ]
+            },
+            "properties": {
+              "y": 4
+            }
+          },
+          {
+            "id": "far",
+            "name": "far",
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [[0,-1.5],[0.5,-1.5],[0.5,-1],[0,-1],[0,-1.5]]
+              ]
+            },
+            "properties": {
+              "y": 3
+            }
+          }
+        ],
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "islands": "leave-out",
+          "shuffles": 999,
+          "seed": 20261208
+        }
       }
     ]
   },
@@ -1901,7 +2383,7 @@
         "global": {
           "i": -0.0628220551378446,
           "expected": -0.08333333333333333,
-          "variance": 0.030731752849961148,
+          "variance": 0.030731752849961155,
           "z": 0.11700355545025438,
           "p": 0.9068571984678573,
           "pShuffled": 0.454,
@@ -2582,6 +3064,420 @@
             "quadrant": 2
           }
         ]
+      },
+      {
+        "name": "The grid and its island, the island left out",
+        "areas": 16,
+        "links": 84,
+        "islands": [],
+        "excluded": [
+          {
+            "name": "a16",
+            "why": "no shared border, and islands are left out"
+          }
+        ],
+        "neighbours": {
+          "a0": [
+            "a1",
+            "a4",
+            "a5"
+          ],
+          "a1": [
+            "a0",
+            "a2",
+            "a4",
+            "a5",
+            "a6"
+          ],
+          "a2": [
+            "a1",
+            "a3",
+            "a5",
+            "a6",
+            "a7"
+          ],
+          "a3": [
+            "a2",
+            "a6",
+            "a7"
+          ],
+          "a4": [
+            "a0",
+            "a1",
+            "a5",
+            "a8",
+            "a9"
+          ],
+          "a5": [
+            "a0",
+            "a1",
+            "a10",
+            "a2",
+            "a4",
+            "a6",
+            "a8",
+            "a9"
+          ],
+          "a6": [
+            "a1",
+            "a10",
+            "a11",
+            "a2",
+            "a3",
+            "a5",
+            "a7",
+            "a9"
+          ],
+          "a7": [
+            "a10",
+            "a11",
+            "a2",
+            "a3",
+            "a6"
+          ],
+          "a8": [
+            "a12",
+            "a13",
+            "a4",
+            "a5",
+            "a9"
+          ],
+          "a9": [
+            "a10",
+            "a12",
+            "a13",
+            "a14",
+            "a4",
+            "a5",
+            "a6",
+            "a8"
+          ],
+          "a10": [
+            "a11",
+            "a13",
+            "a14",
+            "a15",
+            "a5",
+            "a6",
+            "a7",
+            "a9"
+          ],
+          "a11": [
+            "a10",
+            "a14",
+            "a15",
+            "a6",
+            "a7"
+          ],
+          "a12": [
+            "a13",
+            "a8",
+            "a9"
+          ],
+          "a13": [
+            "a10",
+            "a12",
+            "a14",
+            "a8",
+            "a9"
+          ],
+          "a14": [
+            "a10",
+            "a11",
+            "a13",
+            "a15",
+            "a9"
+          ],
+          "a15": [
+            "a10",
+            "a11",
+            "a14"
+          ]
+        },
+        "global": {
+          "i": 0.6143603465851173,
+          "expected": -0.06666666666666667,
+          "variance": 0.01709007575059991,
+          "z": 5.209455647825479,
+          "p": 1.8939546762495339e-7,
+          "pShuffled": 0.001,
+          "meanShuffled": -0.06264279059895764,
+          "sdShuffled": 0.1266983223795519,
+          "zShuffled": 5.343426214878894
+        },
+        "local": [
+          {
+            "id": "a0",
+            "localI": 1.2643348623853208,
+            "p": 0.021,
+            "quadrant": 3
+          },
+          {
+            "id": "a1",
+            "localI": 0.860665137614679,
+            "p": 0.001,
+            "quadrant": 3
+          },
+          {
+            "id": "a2",
+            "localI": 0.4248853211009174,
+            "p": 0.117,
+            "quadrant": 3
+          },
+          {
+            "id": "a3",
+            "localI": 0.17870795107033638,
+            "p": 0.329,
+            "quadrant": 3
+          },
+          {
+            "id": "a4",
+            "localI": 0.6863532110091743,
+            "p": 0.028,
+            "quadrant": 3
+          },
+          {
+            "id": "a5",
+            "localI": 0.31536697247706413,
+            "p": 0.014,
+            "quadrant": 3
+          },
+          {
+            "id": "a6",
+            "localI": 0.01720183486238532,
+            "p": 0.344,
+            "quadrant": 3
+          },
+          {
+            "id": "a7",
+            "localI": 0.0028669724770642086,
+            "p": 0.544,
+            "quadrant": 1
+          },
+          {
+            "id": "a8",
+            "localI": 0.09461009174311927,
+            "p": 0.35,
+            "quadrant": 3
+          },
+          {
+            "id": "a9",
+            "localI": 0.014334862385321086,
+            "p": 0.449,
+            "quadrant": 1
+          },
+          {
+            "id": "a10",
+            "localI": 0.4472477064220182,
+            "p": 0.003,
+            "quadrant": 1
+          },
+          {
+            "id": "a11",
+            "localI": 0.9753440366972476,
+            "p": 0.008,
+            "quadrant": 1
+          },
+          {
+            "id": "a12",
+            "localI": -0.020068807339449525,
+            "p": 0.448,
+            "quadrant": 2
+          },
+          {
+            "id": "a13",
+            "localI": 0.24598623853211002,
+            "p": 0.191,
+            "quadrant": 1
+          },
+          {
+            "id": "a14",
+            "localI": 1.47993119266055,
+            "p": 0.002,
+            "quadrant": 1
+          },
+          {
+            "id": "a15",
+            "localI": 2.2276376146788985,
+            "p": 0.003,
+            "quadrant": 1
+          }
+        ]
+      },
+      {
+        "name": "An area in two parts, one with no value, a corner, and the gap and far square left out",
+        "areas": 11,
+        "links": 52,
+        "islands": [],
+        "excluded": [
+          {
+            "name": "blank",
+            "why": "no y"
+          },
+          {
+            "name": "gap",
+            "why": "no shared border, and islands are left out"
+          },
+          {
+            "name": "far",
+            "why": "no shared border, and islands are left out"
+          }
+        ],
+        "neighbours": {
+          "g0": [
+            "g1",
+            "g3",
+            "g4",
+            "p"
+          ],
+          "g1": [
+            "g0",
+            "g2",
+            "g3",
+            "g4",
+            "g5"
+          ],
+          "g2": [
+            "g1",
+            "g4",
+            "g5"
+          ],
+          "g3": [
+            "g0",
+            "g1",
+            "g4",
+            "g6",
+            "g7",
+            "p"
+          ],
+          "g4": [
+            "g0",
+            "g1",
+            "g2",
+            "g3",
+            "g5",
+            "g6",
+            "g7",
+            "g8"
+          ],
+          "g5": [
+            "g1",
+            "g2",
+            "g4",
+            "g7",
+            "g8",
+            "p"
+          ],
+          "g6": [
+            "g3",
+            "g4",
+            "g7"
+          ],
+          "g7": [
+            "g3",
+            "g4",
+            "g5",
+            "g6",
+            "g8"
+          ],
+          "g8": [
+            "corner",
+            "g4",
+            "g5",
+            "g7",
+            "p"
+          ],
+          "p": [
+            "corner",
+            "g0",
+            "g3",
+            "g5",
+            "g8"
+          ],
+          "corner": [
+            "g8",
+            "p"
+          ]
+        },
+        "global": {
+          "i": -0.10281766753698868,
+          "expected": -0.1,
+          "variance": 0.023433909772474275,
+          "z": -0.01840633710447727,
+          "p": 0.9853146571349652,
+          "pShuffled": 0.458,
+          "meanShuffled": -0.1038958998162653,
+          "sdShuffled": 0.1519287934025941,
+          "zShuffled": 0.007096958088908365
+        },
+        "local": [
+          {
+            "id": "g0",
+            "localI": -0.014835034417279834,
+            "p": 0.338,
+            "quadrant": 4
+          },
+          {
+            "id": "g1",
+            "localI": 0.22929029195347742,
+            "p": 0.194,
+            "quadrant": 3
+          },
+          {
+            "id": "g2",
+            "localI": 0.09613102302397343,
+            "p": 0.329,
+            "quadrant": 3
+          },
+          {
+            "id": "g3",
+            "localI": -0.27593164016140503,
+            "p": 0.322,
+            "quadrant": 2
+          },
+          {
+            "id": "g4",
+            "localI": -0.08826845478281518,
+            "p": 0.491,
+            "quadrant": 4
+          },
+          {
+            "id": "g5",
+            "localI": -0.22153651396471236,
+            "p": 0.21,
+            "quadrant": 2
+          },
+          {
+            "id": "g6",
+            "localI": 0.16140517446000466,
+            "p": 0.344,
+            "quadrant": 1
+          },
+          {
+            "id": "g7",
+            "localI": 0.1666271065748872,
+            "p": 0.117,
+            "quadrant": 1
+          },
+          {
+            "id": "g8",
+            "localI": 0.1091858533111796,
+            "p": 0.251,
+            "quadrant": 1
+          },
+          {
+            "id": "p",
+            "localI": -0.10491336339900309,
+            "p": 0.326,
+            "quadrant": 4
+          },
+          {
+            "id": "corner",
+            "localI": -1.0853311179681935,
+            "p": 0.123,
+            "quadrant": 2
+          }
+        ]
       }
     ]
   },
@@ -2589,6 +3485,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "5cc31c5ea1e1814a0de34dcb2c4162b686d18b47bbdf2e28d3d126281ae1eebb"
+    "value": "00d286c4a1b3565399fe622506e7ef28e4ed61df008cbe416308600b5354c88e"
   }
 }

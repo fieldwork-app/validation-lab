@@ -20,7 +20,8 @@ How each figure is recomputed, by other authors:
 
 - **Neighbours**: libpysal `Queen.from_dataframe` on the layer dissolved by id; each island joined to its
   `KNN.from_dataframe(k=1)` nearest both ways, here. libpysal's `attach_islands` is run beside it, and where it joins
-  an island one way only, that is listed as a finding about libpysal.
+  an island one way only, that is listed as a finding about libpysal. Where a case leaves islands out, libpysal's own
+  islands are taken out of the layer and Queen is built again on the rest.
 - **I, E[I], each local I and quadrant**: esda `Moran`, `Moran_Local`, `Moran_Rate` and `Moran_Local_Rate`
   (`adjusted=True`, esda's `assuncao_rate`).
 - **V[I], z and p by formula**: esda's `VI_rand`, `z_rand` and `p_rand` (two-tailed, esda's default), on the same
@@ -49,6 +50,10 @@ exact where the orderings can be listed.
 
 **Amended 2026-12-11, for release 0.4.0** (Fieldwork 0.226): the layer's z and p by formula are compared with esda's,
 and the shuffles' p is read from `pShuffled`. Criteria 4 to 6 added before the run.
+
+**Amended 2026-12-19, for release 0.5.0** (Fieldwork 0.235): an island can be left out instead of joined to its
+nearest. Two cases added, the grid with its island left out and the layer with a gap and a far square left out, under
+the same six criteria, unchanged. Before the reference knew the rule, both disagreed: it had joined the islands.
 
 Criteria, fixed before running:
 
@@ -203,6 +208,17 @@ def reference_case(case):
     gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
     w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
     islands = sorted(w.islands)
+    if o.get("islands", "nearest") == "leave-out" and islands:
+        # ISLANDS LEFT OUT (Fieldwork's Spatial autocorrelation 0.5.0): libpysal's own islands taken out of the layer,
+        # and Queen built again on what is left, so none is joined to anything.
+        excluded += islands
+        kept = [k for k in kept if k[0] not in set(islands)]
+        ids = [k[0] for k in kept]
+        gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
+        w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
+        islands = sorted(w.islands)
+    elif o.get("islands", "nearest") != "nearest":
+        raise ValueError(f"an island rule this check does not know: {o['islands']!r}")
     attach_finding = None
     if islands:
         knn = KNN.from_dataframe(gdf, k=1, use_index=True, silence_warnings=True)
