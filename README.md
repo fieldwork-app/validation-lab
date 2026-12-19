@@ -21,6 +21,19 @@ repository holds the notebooks, the fixtures and the machine-readable results.
 
 A notebook that reused the implementation under test would measure nothing.
 
+**Five of these are checked, and fail the build.** `python scripts/check_charter.py` runs first in CI, before
+anything is installed, and decides: that the lab recomputes in Python and no other language computes an answer; that
+no Fieldwork code is imported here; that every fixture is verified by its declared digest before comparison; that the
+tolerance is stated in the notebook before the comparison runs; and that a check which broke never reports what a
+check that was skipped reports. It prints its known gaps, each dated and reasoned, and fails on anything not among
+them -- so a shortfall stays visible and a new one stops the build.
+
+Until 19 December 2026 every rule here was prose, and prose does not fail a build: nine checks had been calling R for
+weeks against the third line of this README, each returning the same "not available" that a correctly skipped check
+returns, so the violation looked exactly like conformance. Three rules still rest on a human reading -- whether a
+check recomputes from `declaredParameters` and `input` *only*, whether the two sides share a numerical module in
+substance, and whether a disagreement was published rather than tuned away.
+
 ## Where things stand, 26 November 2026
 
 - **51 notebooks**, one per check, plus `00-kernel-check`. Each validates; none teaches. Lessons about what a widget's
