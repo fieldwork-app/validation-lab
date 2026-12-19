@@ -1,6 +1,5 @@
 """Check 76: Genetic distance (Tamura-Nei 1993, p-distance, SNP, and WHO 2009 SDRM site masking),
-checked independently in Python, verified for cluster component parity with NetworkX, and checked
-and, for the clustering, NetworkX.
+checked independently in Python, and for the clustering, verified for component parity with NetworkX.
 
 Fieldwork's Genetic distance widget, on main since release 0.232.0 (`src/genetic-distance.ts`, Experiment
 259), computes pairwise Tamura-Nei 1993 (TN93; Mol Biol Evol 10:512-526), SNP, and p-distance over aligned

@@ -92,12 +92,6 @@ def greenland_robins(tables, level):
     return rr, rr * math.exp(-z * se), rr * math.exp(z * se)
 
 
-def near6(a, b):
-    if a is None or b is None:
-        return a is None and b is None
-    return abs(a - b) <= 1e-6 * max(1.0, abs(b))
-
-
 def stratum_cells(rows, case):
     """Each stratum's a, b, c, d, counted here from the rows: one per row in a line list, the row's value otherwise."""
     d = case["declared"]

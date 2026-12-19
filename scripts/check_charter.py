@@ -8,7 +8,7 @@ Run from the repository root:
 
 README's "The rules that make it worth running" has held the lab's charter since it was written. Every rule in it was
 prose, and prose does not fail a build. On 2026-12-19 nine checks were found to have been calling R for weeks --
-against a rule the README states in its third line and `check_65_metafor.py` stated outright -- and nothing had
+against a rule the README states in its third line and `check_65_pool_binomial_normal.py` stated outright -- and nothing had
 noticed, because nothing was looking. Fieldwork enforces its own rules with about ten validators; this repository had
 one check, `run_notebooks.py`, and it verifies only that notebooks execute and that `agrees` matches what was
 recorded. This script is the missing half.
@@ -81,8 +81,9 @@ KNOWN_GAPS = {
 # data), and verifies the pinned digest either way. Nothing is computed outside Python there. What the charter forbids
 # is another language computing an answer, and that is what these names are.
 SPAWNS = {"subprocess.run", "subprocess.call", "subprocess.check_call", "subprocess.check_output",
-          "subprocess.Popen", "subprocess.getoutput", "os.system", "os.popen", "os.execv", "os.execvp",
-          "os.spawnv", "os.spawnvp", "shutil.which"}
+          "subprocess.Popen", "subprocess.getoutput", "subprocess.getstatusoutput", "os.system", "os.popen",
+          "os.execv", "os.execvp", "os.execl", "os.execlp", "os.spawnv", "os.spawnvp", "os.spawnl", "os.spawnlp",
+          "os.posix_spawn", "os.posix_spawnp", "shutil.which"}
 LANGUAGE_RUNTIMES = {"rscript", "r", "node", "nodejs", "deno", "bun", "julia", "perl", "ruby", "php", "scala",
                      "stata", "matlab", "octave", "sas", "java", "dotnet", "osascript"}
 FOREIGN_SUFFIXES = {".r", ".R", ".js", ".mjs", ".ts", ".rb", ".pl", ".jl", ".do", ".sas", ".m"}
@@ -203,7 +204,9 @@ def python_only(result: Result) -> None:
             continue
         if path.suffix in FOREIGN_SUFFIXES:
             found.append(f"{path.relative_to(ROOT)}: a {path.suffix} source file in content/checks/")
-    for path in check_modules():
+    # EVERY PYTHON FILE UNDER content/checks/, not only check_*.py (Gemini, PR #19): a helper module is imported by
+    # the checks and runs in them, so a runtime it spawns computes their answer as surely as one spawned in a check.
+    for path in sorted(p for p in CHECKS.rglob("*.py") if "__pycache__" not in p.parts):
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"))
         except SyntaxError as error:
@@ -212,24 +215,46 @@ def python_only(result: Result) -> None:
         # ARGV[0] OF A SPAWNING CALL, AND NOTHING ELSE. Walking every string inside every call flagged
         # open(path, "r") and a graph's "node" key: thirteen false alarms across four checks. What spawns a program
         # is a known, short list of functions, and what it spawns is the first thing handed to it.
+        # NAMES AS IMPORTED (Gemini, PR #19): `import subprocess as sp` and `from subprocess import run` are the same
+        # functions under other names, so each local name is read back to the module and function it stands for.
+        aliases = {}
         for node in ast.walk(tree):
-            if not isinstance(node, ast.Call) or not node.args:
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    aliases[a.asname or a.name] = a.name
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                for a in node.names:
+                    aliases[a.asname or a.name] = f"{node.module}.{a.name}"
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
                 continue
             func = node.func
-            name = (f"{getattr(func.value, 'id', '')}.{func.attr}" if isinstance(func, ast.Attribute)
-                    else getattr(func, "id", ""))
+            if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
+                name = f"{aliases.get(func.value.id, func.value.id)}.{func.attr}"
+            elif isinstance(func, ast.Name):
+                name = aliases.get(func.id, func.id)
+            else:
+                continue
             if name not in SPAWNS:
                 continue
-            argv0 = node.args[0]
-            if isinstance(argv0, (ast.List, ast.Tuple)) and argv0.elts:
-                argv0 = argv0.elts[0]
-            if isinstance(argv0, ast.Constant) and isinstance(argv0.value, str):
-                word = argv0.value.strip().split("/")[-1].split("\\")[-1].lower()
-                if word.removesuffix(".exe") in LANGUAGE_RUNTIMES:
-                    found.append(f"{path.name}: {name} spawns {argv0.value!r}, another language's runtime")
-            elif not isinstance(argv0, ast.Constant):
+            # WHAT IS SPAWNED: the first argument, or `args=` where there is none.
+            given = node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == "args"), None)
+            if given is None:
+                continue
+            if isinstance(given, (ast.List, ast.Tuple)) and given.elts:
+                given = given.elts[0]
+            if isinstance(given, ast.Constant) and isinstance(given.value, str):
+                # A COMMAND STRING IS READ WORD BY WORD (Gemini, PR #19): os.system, os.popen, getoutput and
+                # shell=True take a whole command line, "Rscript /tmp/foo.R" or "cd x && Rscript foo.R", whose
+                # basename had been read as "foo.r". Each word's own basename is compared, so a runtime anywhere in
+                # the line is found.
+                words = [w.split("/")[-1].split("\\")[-1].lower().removesuffix(".exe")
+                         for w in re.split(r"[\s;&|()]+", given.value) if w]
+                if any(w in LANGUAGE_RUNTIMES for w in words):
+                    found.append(f"{path.name}: {name} spawns {given.value!r}, another language's runtime")
+            elif not isinstance(given, ast.Constant):
                 found.append(f"{path.name}: {name} spawns a program this script cannot read from the source; "
-                             f"say in a comment what it is and why Python cannot do it")
+                             f"write what it spawns as a string literal, so this rule can read it")
         if re.search(r"\bsubprocess\b", path.read_text(encoding="utf-8")):
             noted.append(path.name)
     result.rule("python-only", "the lab recomputes in Python; no other language computes an answer", found)
@@ -435,6 +460,9 @@ def _criterion(recorded: dict) -> str:
     return json.dumps(stated, sort_keys=True) if stated is not None else ""
 
 
+TOLERANCE_NAME = re.compile(r"TOL|REL|ABS|EPS|MARGIN|THRESHOLD")
+
+
 def _tolerances(source: str | None) -> dict[str, str]:
     """A check module's top-level numeric constants: where a tolerance lives when it is not in the criterion text."""
     if not source:
@@ -443,14 +471,29 @@ def _tolerances(source: str | None) -> dict[str, str]:
         tree = ast.parse(source)
     except SyntaxError:
         return {}
+    # AS THE CHECKS DECLARE THEM (Gemini, PR #19): one name, `REL, ABS = 1e-9, 1e-12` with names and values in
+    # step, `LIMIT: float = 0.5`, and `TOLERANCE = {"coefficient": 1e-6}`, whose string keys are names, not values.
+    def numeric(value: ast.AST) -> bool:
+        if isinstance(value, ast.Dict):
+            return bool(value.values) and all(numeric(v) for v in value.values)
+        literals = [n for n in ast.walk(value) if isinstance(n, ast.Constant)]
+        return bool(literals) and all(isinstance(n.value, (int, float)) and not isinstance(n.value, bool)
+                                      for n in literals)
     found = {}
     for node in tree.body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
-                and node.targets[0].id.isupper():
-            literals = [n for n in ast.walk(node.value) if isinstance(n, ast.Constant)]
-            if literals and all(isinstance(n.value, (int, float)) and not isinstance(n.value, bool)
-                                for n in literals):
-                found[node.targets[0].id] = ast.unparse(node.value)
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target, value = node.targets[0], node.value
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            target, value = node.target, node.value
+        else:
+            continue
+        if isinstance(target, ast.Tuple) and isinstance(value, ast.Tuple) and len(target.elts) == len(value.elts):
+            pairs = list(zip(target.elts, value.elts))
+        else:
+            pairs = [(target, value)]
+        for name, part in pairs:
+            if isinstance(name, ast.Name) and name.id.isupper() and numeric(part):
+                found[name.id] = ast.unparse(part)
     return found
 
 
@@ -515,9 +558,12 @@ def disagreements_stand(result: Result) -> None:
             found.append(f"{name}: {was - now} disagreement(s) became agreement in the same change that moved "
                          f"{'; '.join(moved)}")
     result.rule("disagreements-stand", "a disagreement is never tuned away, nor its result deleted", found)
-    # WHERE THIS RULE IS BLIND, SAID EVERY RUN. A result with no criterion field, written by a module with no numeric
-    # top-level constant, keeps its tolerance somewhere this rule cannot see -- an inline literal -- so tuning it
-    # would pass. Deleting it is still caught. Worth reading first among these: any that records a disagreement now.
+    # WHERE THIS RULE IS BLIND, SAID EVERY RUN. A result with no criterion field, written by a module with no
+    # top-level constant named as a tolerance, keeps its tolerance somewhere this rule cannot see -- an inline
+    # literal -- so tuning it would pass. Deleting it is still caught. Worth reading first among these: any that
+    # records a disagreement now. NAMED AS A TOLERANCE (Gemini, PR #19): any numeric constant had counted, so
+    # check 73's CLOSE_M, a radius it reports by, and check 76's HXB2 gene coordinates hid two results that keep
+    # their tolerances inline. The comparison above still reads every constant; only this note asks for the name.
     blind = []
     for path in sorted((CONTENT / "results").glob("check-*.json")):
         number = re.match(r"check-(\d+)", path.name)
@@ -526,12 +572,13 @@ def disagreements_stand(result: Result) -> None:
         except json.JSONDecodeError:
             continue
         modules = sorted(CHECKS.glob(f"check_{number.group(1)}_*.py")) if number else []
-        if not _criterion(recorded) and not any(_tolerances(m.read_text(encoding="utf-8")) for m in modules):
+        named = [k for m in modules for k in _tolerances(m.read_text(encoding="utf-8")) if TOLERANCE_NAME.search(k)]
+        if not _criterion(recorded) and not named:
             blind.append(path.name + (" (records a disagreement now)" if _disagreements(recorded) else ""))
     if blind:
         result.notes.append(f"{len(blind)} result(s) keep their tolerance where the tuning rule cannot see it -- no "
-                            f"criterion field, and no numeric constant in the module: {', '.join(blind)}. Giving "
-                            f"each a criterion field, or its tolerance a named constant, closes it.")
+                            f"criterion field, and no constant in the module named as a tolerance: {', '.join(blind)}. Giving "
+                            f"each a criterion field, or its tolerance a constant named as one (TOL, REL, ABS, EPS, MARGIN, THRESHOLD), closes it.")
 
 
 def main() -> int:
