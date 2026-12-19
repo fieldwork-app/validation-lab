@@ -38,12 +38,6 @@
    "maskedSites": 0,
    "linkCount": 1,
    "maxAbsError": 2.1619196086120063e-09,
-   "ape": {
-    "status": "answered",
-    "version": "5.8.1",
-    "sitesAsked": 200,
-    "maxAbsError": 2.1619196086120063e-09
-   },
    "agrees": true
   },
   {
@@ -53,12 +47,6 @@
    "maskedSites": 0,
    "linkCount": 1,
    "maxAbsError": 0.0,
-   "ape": {
-    "status": "answered",
-    "version": "5.8.1",
-    "sitesAsked": 200,
-    "maxAbsError": 0.0
-   },
    "agrees": true
   },
   {
@@ -68,12 +56,6 @@
    "maskedSites": 0,
    "linkCount": 1,
    "maxAbsError": 0.0,
-   "ape": {
-    "status": "answered",
-    "version": "5.8.1",
-    "sitesAsked": 200,
-    "maxAbsError": 0.0
-   },
    "agrees": true
   },
   {
@@ -110,12 +92,6 @@
    "maskedSites": 0,
    "linkCount": 1,
    "maxAbsError": 0.0,
-   "ape": {
-    "status": "answered",
-    "version": "5.8.1",
-    "sitesAsked": 1302,
-    "maxAbsError": 0.0
-   },
    "agrees": true
   },
   {
@@ -125,12 +101,6 @@
    "maskedSites": 129,
    "linkCount": 1,
    "maxAbsError": 0.0,
-   "ape": {
-    "status": "answered",
-    "version": "5.8.1",
-    "sitesAsked": 1173,
-    "maxAbsError": 0.0
-   },
    "agrees": true
   },
   {
@@ -151,10 +121,9 @@
  "divergences": [],
  "environment": {
   "python": "3.13.3",
-  "networkx": "3.6",
-  "ape": "5.8.1"
+  "networkx": "3.6"
  },
- "ranAt": "2026-12-16T21:38:03+00:00",
+ "ranAt": "2026-12-19T04:22:35+00:00",
  "notEstablished": [
   "A second opinion on the three ambiguity modes and on the gapped six-isolate cluster: ape is asked only about the five canonical-ACGT cases, so that a disagreement would be about the distance and not about whose ambiguity convention is whose.",
   "Anything from ape where R or the ape package is not installed on the runner: the per-case 'ape' block says which it was.",

@@ -1,14 +1,11 @@
 {
  "check": "65-pool-binomial-normal",
- "ranAt": "2026-12-09T11:44:18.625067+00:00",
+ "ranAt": "2026-12-19T04:10:16.066822+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
   "scipy": "1.18.1",
-  "numpy": "2.5.3",
-  "metafor": "4.8.0",
-  "lme4": "2.0.1",
-  "R": "R version 4.4.1 (2024-06-14)"
+  "numpy": "2.5.3"
  },
  "fixture": {
   "id": "pool-binomial-normal-001",
@@ -22,16 +19,10 @@
    "release": "0.2.0",
    "label": "Pool estimates across studies: the binomial-normal model",
    "implementation": "src/pool-estimates.ts#poolEstimates; kernel/src/pool.rs#binomial_normal"
-  },
-  "metaforMadeFrom": {
-   "algorithm": "sha256-canonical-json",
-   "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-   "value": "0d7e73bf92c06560743e70ae2f841e7dbab42d30d4d3237594d9aa353612b692"
   }
  },
  "criterion": {
   "scipy": "within 0.0001 relative (1e-06 absolute near 0)",
-  "metafor": "within 0.0001 relative, or, for a figure resting on the fit that agrees with scipy, Fieldwork's log likelihood by quad above metafor's; the likelihood ratio test never excused; made from this fixture",
   "studies": "the same studies left out, the same groups pooled, the same groups too small to pool",
   "exact": "the degrees of freedom, studies less one"
  },
@@ -132,72 +123,6 @@
      "fieldwork": 0.023389681898708926,
      "reference": 0.023389681898708922,
      "agrees": true
-    },
-    {
-     "what": "all: logit, against metafor",
-     "fieldwork": -2.0214005270197934,
-     "reference": -2.0213968417344,
-     "agrees": true
-    },
-    {
-     "what": "all: proportion, against metafor",
-     "fieldwork": 0.11697425103307395,
-     "reference": 0.1169746316914406,
-     "agrees": true
-    },
-    {
-     "what": "all: se, against metafor",
-     "fieldwork": 0.26565320983010376,
-     "reference": 0.265643540908606,
-     "agrees": true
-    },
-    {
-     "what": "all: lower, against metafor",
-     "fieldwork": -2.5420712506642587,
-     "reference": -2.54204861464096,
-     "agrees": true
-    },
-    {
-     "what": "all: upper, against metafor",
-     "fieldwork": -1.500729803375328,
-     "reference": -1.50074506882784,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionLower, against metafor",
-     "fieldwork": -2.7199286283700363,
-     "reference": -2.71990502640235,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionUpper, against metafor",
-     "fieldwork": -1.32287242566955,
-     "reference": -1.32288865706645,
-     "agrees": true
-    },
-    {
-     "what": "all: tau2, against metafor",
-     "fieldwork": 0.056448218251716746,
-     "reference": 0.0564461121512665,
-     "agrees": true
-    },
-    {
-     "what": "all: i2, against metafor",
-     "fieldwork": 0.2768677965857156,
-     "reference": 0.27686032653628,
-     "agrees": true
-    },
-    {
-     "what": "all: lrt, against metafor",
-     "fieldwork": 11.300181616648729,
-     "reference": 11.3001816163814,
-     "agrees": true
-    },
-    {
-     "what": "all: lrtP, against metafor",
-     "fieldwork": 0.023389681898708926,
-     "reference": 0.0233896819013656,
-     "agrees": true
     }
    ],
    "agrees": true
@@ -297,72 +222,6 @@
      "what": "all: lrtP, against scipy",
      "fieldwork": 0.023389681898708926,
      "reference": 0.023389681898708922,
-     "agrees": true
-    },
-    {
-     "what": "all: logit, against metafor",
-     "fieldwork": -2.0214005270197934,
-     "reference": -2.0213968417344,
-     "agrees": true
-    },
-    {
-     "what": "all: proportion, against metafor",
-     "fieldwork": 0.11697425103307395,
-     "reference": 0.1169746316914406,
-     "agrees": true
-    },
-    {
-     "what": "all: se, against metafor",
-     "fieldwork": 0.26565320983010376,
-     "reference": 0.265643540908606,
-     "agrees": true
-    },
-    {
-     "what": "all: lower, against metafor",
-     "fieldwork": -2.7589720811326672,
-     "reference": -2.75894155061751,
-     "agrees": true
-    },
-    {
-     "what": "all: upper, against metafor",
-     "fieldwork": -1.2838289729069197,
-     "reference": -1.28385213285129,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionLower, against metafor",
-     "fieldwork": -3.010921223897352,
-     "reference": -3.01088932504503,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionUpper, against metafor",
-     "fieldwork": -1.031879830142235,
-     "reference": -1.03190435842378,
-     "agrees": true
-    },
-    {
-     "what": "all: tau2, against metafor",
-     "fieldwork": 0.056448218251716746,
-     "reference": 0.0564461121512665,
-     "agrees": true
-    },
-    {
-     "what": "all: i2, against metafor",
-     "fieldwork": 0.2768677965857156,
-     "reference": 0.27686032653628,
-     "agrees": true
-    },
-    {
-     "what": "all: lrt, against metafor",
-     "fieldwork": 11.300181616648729,
-     "reference": 11.3001816163814,
-     "agrees": true
-    },
-    {
-     "what": "all: lrtP, against metafor",
-     "fieldwork": 0.023389681898708926,
-     "reference": 0.0233896819013656,
      "agrees": true
     }
    ],
@@ -484,72 +343,6 @@
      "agrees": true
     },
     {
-     "what": "east: logit, against metafor",
-     "fieldwork": -1.633113287738778,
-     "reference": -1.63311038776932,
-     "agrees": true
-    },
-    {
-     "what": "east: proportion, against metafor",
-     "fieldwork": 0.16340431825470908,
-     "reference": 0.16340471469062723,
-     "agrees": true
-    },
-    {
-     "what": "east: se, against metafor",
-     "fieldwork": 0.23757006261773164,
-     "reference": 0.237566477703314,
-     "agrees": true
-    },
-    {
-     "what": "east: lower, against metafor",
-     "fieldwork": -2.0987420542744575,
-     "reference": -2.09873212800185,
-     "agrees": true
-    },
-    {
-     "what": "east: upper, against metafor",
-     "fieldwork": -1.1674845212030984,
-     "reference": -1.16748864753679,
-     "agrees": true
-    },
-    {
-     "what": "east: predictionLower, against metafor",
-     "fieldwork": -2.5504192690988123,
-     "reference": -2.55039861633417,
-     "agrees": true
-    },
-    {
-     "what": "east: predictionUpper, against metafor",
-     "fieldwork": -0.7158073063787438,
-     "reference": -0.715822159204477,
-     "agrees": true
-    },
-    {
-     "what": "east: tau2, against metafor",
-     "fieldwork": 0.16260492286117723,
-     "reference": 0.162598147849882,
-     "agrees": true
-    },
-    {
-     "what": "east: i2, against metafor",
-     "fieldwork": 0.7612267638928191,
-     "reference": 0.761219190511863,
-     "agrees": true
-    },
-    {
-     "what": "east: lrt, against metafor",
-     "fieldwork": 17.3760467102627,
-     "reference": 17.3760467102628,
-     "agrees": true
-    },
-    {
-     "what": "east: lrtP, against metafor",
-     "fieldwork": 0.0005913981424543154,
-     "reference": 0.00059139814245428,
-     "agrees": true
-    },
-    {
      "what": "west: degrees of freedom",
      "fieldwork": 4,
      "reference": 4,
@@ -619,87 +412,6 @@
      "what": "west: lrtP, against scipy",
      "fieldwork": 1.0092225443570083e-53,
      "reference": 1.0092225443570083e-53,
-     "agrees": true
-    },
-    {
-     "what": "west: logit, against metafor",
-     "fieldwork": -1.099957775905526,
-     "reference": -1.10266459501723,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: proportion, against metafor",
-     "fieldwork": 0.24974780601197885,
-     "reference": 0.24924096256128897,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: se, against metafor",
-     "fieldwork": 1.62222158329731,
-     "reference": 1.6162943931809,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: lower, against metafor",
-     "fieldwork": -4.279453654111796,
-     "reference": -4.27054339406581,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: upper, against metafor",
-     "fieldwork": 2.079538102300745,
-     "reference": 2.06521420403135,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: predictionLower, against metafor",
-     "fieldwork": -8.639916491766671,
-     "reference": -8.61490711047651,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: predictionUpper, against metafor",
-     "fieldwork": 6.440000939955652,
-     "reference": 6.40957792044204,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: tau2, against metafor",
-     "fieldwork": 12.16771689587287,
-     "reference": 12.0783102699585,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: i2, against metafor",
-     "fieldwork": 0.9837642099339508,
-     "reference": 0.983645994065082,
-     "agrees": true,
-     "note": "metafor short of the maximum: its log likelihood -118.4601979261, Fieldwork's -118.4601573580"
-    },
-    {
-     "what": "west: lrt, against metafor",
-     "fieldwork": 253.75782696012527,
-     "reference": 253.757826959852,
-     "agrees": true
-    },
-    {
-     "what": "west: lrtP, against metafor",
-     "fieldwork": 1.0092225443570083e-53,
-     "reference": 1.00922254449376e-53,
-     "agrees": true
-    },
-    {
-     "what": "west: log likelihood by quad, Fieldwork against metafor",
-     "fieldwork": -118.46015735799378,
-     "reference": -118.46019792605648,
      "agrees": true
     }
    ],
@@ -801,72 +513,6 @@
      "fieldwork": 0.05173944509115755,
      "reference": 0.05173944509115764,
      "agrees": true
-    },
-    {
-     "what": "all: logit, against metafor",
-     "fieldwork": -2.3025850929940455,
-     "reference": -2.30258509299219,
-     "agrees": true
-    },
-    {
-     "what": "all: proportion, against metafor",
-     "fieldwork": 0.09090909090909093,
-     "reference": 0.09090909090924426,
-     "agrees": true
-    },
-    {
-     "what": "all: se, against metafor",
-     "fieldwork": 0.27080128015453203,
-     "reference": 0.270801280154326,
-     "agrees": true
-    },
-    {
-     "what": "all: lower, against metafor",
-     "fieldwork": -2.8333458490642696,
-     "reference": -2.83334584906201,
-     "agrees": true
-    },
-    {
-     "what": "all: upper, against metafor",
-     "fieldwork": -1.7718243369238214,
-     "reference": -1.77182433692237,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionLower, against metafor",
-     "fieldwork": -2.8333458490642696,
-     "reference": -2.83334584906201,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionUpper, against metafor",
-     "fieldwork": -1.7718243369238214,
-     "reference": -1.77182433692237,
-     "agrees": true
-    },
-    {
-     "what": "all: tau2, against metafor",
-     "fieldwork": 0,
-     "reference": 0,
-     "agrees": true
-    },
-    {
-     "what": "all: i2, against metafor",
-     "fieldwork": 0,
-     "reference": 0,
-     "agrees": true
-    },
-    {
-     "what": "all: lrt, against metafor",
-     "fieldwork": 7.738388985073897,
-     "reference": 7.73838898455523,
-     "agrees": true
-    },
-    {
-     "what": "all: lrtP, against metafor",
-     "fieldwork": 0.05173944509115755,
-     "reference": 0.0517394451031733,
-     "agrees": true
     }
    ],
    "agrees": true
@@ -967,13 +613,6 @@
      "fieldwork": 1,
      "reference": 1.0,
      "agrees": true
-    },
-    {
-     "what": "all: metafor cannot fit",
-     "fieldwork": -2.1972245773362196,
-     "reference": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details).",
-     "agrees": true,
-     "note": "only scipy is the reference here"
     }
    ],
    "agrees": true
@@ -1074,82 +713,16 @@
      "fieldwork": 0.013344764492176826,
      "reference": 0.013344764492176961,
      "agrees": true
-    },
-    {
-     "what": "all: logit, against metafor",
-     "fieldwork": -1.525877125084043,
-     "reference": -1.52587701653809,
-     "agrees": true
-    },
-    {
-     "what": "all: proportion, against metafor",
-     "fieldwork": 0.1785977126326706,
-     "reference": 0.1785977285564243,
-     "agrees": true
-    },
-    {
-     "what": "all: se, against metafor",
-     "fieldwork": 0.34386311714674433,
-     "reference": 0.343860715733168,
-     "agrees": true
-    },
-    {
-     "what": "all: lower, against metafor",
-     "fieldwork": -5.895072292769799,
-     "reference": -5.8950416713713,
-     "agrees": true
-    },
-    {
-     "what": "all: upper, against metafor",
-     "fieldwork": 2.8433180426017115,
-     "reference": 2.84328763829511,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionLower, against metafor",
-     "fieldwork": -8.143327830205743,
-     "reference": -8.14327512628391,
-     "agrees": true
-    },
-    {
-     "what": "all: predictionUpper, against metafor",
-     "fieldwork": 5.091573580037638,
-     "reference": 5.09152109320772,
-     "agrees": true
-    },
-    {
-     "what": "all: tau2, against metafor",
-     "fieldwork": 0.15299565608609023,
-     "reference": 0.152992996031309,
-     "agrees": true
-    },
-    {
-     "what": "all: i2, against metafor",
-     "fieldwork": 0.6433371060102053,
-     "reference": 0.643333116561658,
-     "agrees": true
-    },
-    {
-     "what": "all: lrt, against metafor",
-     "fieldwork": 6.122821371688872,
-     "reference": 6.12282137168884,
-     "agrees": true
-    },
-    {
-     "what": "all: lrtP, against metafor",
-     "fieldwork": 0.013344764492176826,
-     "reference": 0.0133447644921772,
-     "agrees": true
     }
    ],
    "agrees": true
   }
  ],
  "notEstablished": [
-  "That the method is right. Agreement means Fieldwork, scipy and metafor give the same numbers on these cases; the semantics they share are not tested by their agreeing.",
+  "That the method is right. Agreement means Fieldwork and scipy give the same numbers on these cases; the semantics they share are not tested by their agreeing.",
   "That the interval covers the true proportion at its stated rate, which is measured by simulation, not run here.",
   "That the binomial-normal model suits a review: the reviewer's judgement.",
-  "metafor live: the lab runs Python, so metafor's figures are held, made by check_65_metafor.R from the fixture whose integrity they record."
+  "A reading by metafor. Its rma.glmm figures were compared here until 2026-12-19 and agreed on every case it could fit; the lab now validates in Python alone, and that agreement stands as a dated record in this notebook rather than as a figure recomputed each run."
  ],
  "agrees": true
 }

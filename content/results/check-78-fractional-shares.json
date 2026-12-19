@@ -1,6 +1,6 @@
 {
  "check": "78-fractional-shares",
- "ranAt": "2026-12-17T10:13:59.187921+00:00",
+ "ranAt": "2026-12-19T04:14:28.616828+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -53,12 +53,6 @@
    "agrees": true
   }
  ],
- "bibliometrix": {
-  "status": "ran",
-  "version": "5.2.1",
-  "authors": 130010,
-  "agrees": true
- },
  "invariants": [
   {
    "what": "the author shares add back to the works naming an author",
@@ -79,8 +73,8 @@
   "That the source named the authors or the countries correctly: the source's question, not the arithmetic's.",
   "Which line differs, where a digest does not match: a digest says whether all agree.",
   "That 1/k is the right way to share a work out: the design declares that, and this check only holds it to it.",
-  "That VOSviewer would compute the same: it is not run here. bibliometrix is, where R and the package are installed, and the result's environment says which answered.",
-  "Who is who. Two authors sharing a name are one key in all three tallies, and an organisation named as an author is a key like any other.",
+  "That VOSviewer would compute the same: it is not run here. Nor bibliometrix, which agreed on every author up to 2026-12-19, when the lab settled that it validates in Python.",
+  "Who is who. Two authors sharing a name are one key in both tallies, and an organisation named as an author is a key like any other.",
   "The institutions, which have no mart of their own yet.",
   "That an authorship's position is Fieldwork's: it is the row's place in the source's own order, which both sides read from the same list. A reordering of the source would move both the same way."
  ]

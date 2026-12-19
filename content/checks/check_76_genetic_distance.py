@@ -1,6 +1,6 @@
 """Check 76: Genetic distance (Tamura-Nei 1993, p-distance, SNP, and WHO 2009 SDRM site masking),
 checked independently in Python, verified for cluster component parity with NetworkX, and checked
-against R's ape::dist.dna where R + ape are installed.
+and, for the clustering, NetworkX.
 
 Fieldwork's Genetic distance widget, on main since release 0.232.0 (`src/genetic-distance.ts`, Experiment
 259), computes pairwise Tamura-Nei 1993 (TN93; Mol Biol Evol 10:512-526), SNP, and p-distance over aligned
@@ -13,13 +13,15 @@ Criteria, fixed before running:
 2. The WHO 2009 SDRM mask covers exactly 43 codons (129 nt) and eliminates convergent K103N + M184V distance.
 3. Connected components on the 6 projected Steegen et al. 2016 isolates at TN93 <= 0.015 match NetworkX
    (3 disjoint pairs).
-4. R's ape::dist.dna, given the same sequences, returns the same distance to within 1e-7 for every case where
-   it is being asked the same question: the five whose sequences are canonical ACGT, with any masked column
-   deleted before it is asked. The three IUPAC cases and the Steegen cluster carry ambiguity codes or gaps,
-   where ape's treatment is its own and a disagreement would say nothing about Fieldwork.
+**ape, until 2026-12-19.** A fourth criterion asked R's `ape::dist.dna` for the same distance within 1e-7, on the
+five cases whose sequences are canonical ACGT with any masked column deleted first, and it agreed on all five each
+time it was asked, last at ape 5.8.1. The three IUPAC cases and the gapped Steegen cluster were never asked of it,
+ambiguity being handled its own way there. It was taken out when the lab settled that it validates in Python: ape
+cannot answer in the browser kernel the lab publishes to, so no reader of the published notebook saw it, while TN93 is
+written out above from Tamura and Nei's 1993 paper -- a stronger claim than calling a package, since a formula written
+from the source can catch a slip the package shares. The agreement stands as a dated record here.
 
-What this cannot establish: a second opinion on the three ambiguity modes or on the gapped Steegen cluster,
-which ape is not asked about; `hivtrace` CLI runs; epidemiological transmission directionality (genetic links
+What this cannot establish: `hivtrace` CLI runs; epidemiological transmission directionality (genetic links
 are not proven transmission).
 
 Design record: fieldwork docs/experiments/259-genomic-epidemiology-phase-b.md.
@@ -28,10 +30,7 @@ import json
 import math
 import pathlib
 import platform
-import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 
 import networkx as nx
@@ -41,7 +40,6 @@ from .fixtures import load_fixture
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "genetic-distance-001.json"
 RESULT = HERE.parent / "results" / "check-76-genetic-distance.json"
-R_HELPER = HERE / "r_genetic_distance.R"
 
 # THE WHO 2009 SURVEILLANCE DRUG RESISTANCE MUTATIONS, written out here from Bennett et al., PLoS ONE
 # 2009;4(3):e4724, Tables 1 and 2 (open access), not read from Fieldwork. Each is the mutation as the paper
@@ -87,33 +85,6 @@ def who_2009_sdrm_offsets(window_start_1based, window_length):
                     offsets.add(offset)
     return offsets
 
-
-def ape_second_opinion(sequences, metric):
-    """Ask R's ape::dist.dna for pairwise distances on canonical ACGT unmasked pairs when R + ape are available."""
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "R is not available in the browser kernel"}
-    rscript = shutil.which("Rscript")
-    if not rscript:
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
-        json.dump({"metric": metric, "sequences": sequences}, tf)
-        tpath = pathlib.Path(tf.name)
-    try:
-        proc = subprocess.run([rscript, str(R_HELPER), str(tpath)], capture_output=True, text=True, check=False)
-    finally:
-        tpath.unlink(missing_ok=True)
-    if proc.returncode == 3:
-        return {"status": "not available", "reason": proc.stdout.strip() or proc.stderr.strip() or "ape/jsonlite not installed"}
-    if proc.returncode != 0:
-        return {"status": "failed", "reason": (proc.stderr or proc.stdout).strip()[:300]}
-    pairs, version = {}, None
-    for line in proc.stdout.strip().splitlines():
-        if line.startswith("#ape\t"):
-            version = line.split("\t", 1)[1].strip()
-            continue
-        a, b, raw = line.split("\t")
-        pairs[(a, b)] = None if raw == "NA" else float(raw)
-    return {"status": "answered", "version": version, "pairs": pairs}
 
 IUPAC = {
     "A": ("A",), "C": ("C",), "G": ("G",), "T": ("T",), "U": ("T",),
@@ -232,33 +203,6 @@ def run(fixture_path=FIXTURE):
             comps = sorted(len(c) for c in nx.connected_components(G))
             extra["networkxComponentSizes"] = comps
             ok = ok and comps == [2, 2, 2]
-        # R ape::dist.dna second opinion, asked of every case where ape is being asked the same question.
-        # Canonical ACGT means no ambiguity code is present, so the ambiguity mode cannot change the answer;
-        # a masked site is deleted from the columns handed to ape, which is what masking it does here.
-        # The three ambiguity cases and the Steegen cluster carry IUPAC codes or gaps, where ape's own
-        # treatment is its own and a disagreement would say nothing about Fieldwork.
-        if all(set(s["sequence"].upper()) <= set("ACGT") for s in seqs):
-            asked = [{"id": s["id"],
-                      "sequence": "".join(ch for i, ch in enumerate(s["sequence"]) if i not in masked_set)}
-                     for s in seqs]
-            r_op = ape_second_opinion(asked, inp["metric"])
-            if r_op["status"] == "answered":
-                ape_err = 0.0
-                for lk in out["links"]:
-                    key = (lk["source"], lk["target"])
-                    val = r_op["pairs"].get(key, r_op["pairs"].get((key[1], key[0])))
-                    if val is None:
-                        ok = False
-                        continue
-                    err = abs(lk["distance"] - val)
-                    ape_err = max(ape_err, err)  # recorded whether or not it is within tolerance,
-                    if err > 1e-7:               # so a divergence says how far apart the two are
-                        ok = False
-                ape_version = r_op["version"]
-                extra["ape"] = {"status": "answered", "version": ape_version,
-                                "sitesAsked": len(asked[0]["sequence"]), "maxAbsError": ape_err}
-            else:
-                extra["ape"] = r_op
         entry = {"name": inp["name"], "metric": inp["metric"], "ambiguityMode": inp["ambiguityMode"],
                  "maskedSites": out["maskedSites"], "linkCount": len(out["links"]), "maxAbsError": max_err,
                  **extra, "agrees": ok}

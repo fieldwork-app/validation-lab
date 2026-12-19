@@ -52,7 +52,7 @@ osmnx==2.2.0
 # record "not available" rather than failing.
 biopython==1.89
 
-# Check 78's R reference: bibliometrix::biblioAnalysis tallies each author's works and AuthorsFrac, the same works
-# shared out 1/k, by other authors than Fieldwork and than this repository's pandas. It is an R package, not a pip
-# one, so it is not pinned here -- install it in R with install.packages("bibliometrix"). The check records the
-# version that answered and reports "not available" where R or the package is absent, as the browser kernel is.
+# No R is pinned here, and none is asked for. Nine checks consulted an R package until 2026-12-19 -- epiR, metafor,
+# ape, bibliometrix and base R through jsonlite -- and none of them could answer in the browser kernel this lab
+# publishes to, so no reader ever saw one. The lab recomputes in Python; see README, "The lab runs Python, and R is
+# no longer asked", and fieldwork/docs/audits/r-oracles-retired-from-the-lab.md.

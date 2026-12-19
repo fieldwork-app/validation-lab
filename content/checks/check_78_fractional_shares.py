@@ -40,8 +40,14 @@ Criteria, fixed before running:
 
 What this cannot establish: that the source named the authors or the countries correctly, which is the source's
 question and not the arithmetic's; which line differs, where a digest does not match; that `1/k` is the right way to
-share a work out, which is a choice the design declares and this check only holds it to; and that bibliometrix or
-VOSviewer would compute the same, which is not run here.
+share a work out, which is a choice the design declares and this check only holds it to; and that VOSviewer would
+compute the same, which is not run here.
+
+**bibliometrix, until 2026-12-19.** `bibliometrix::biblioAnalysis` was asked for the same two tallies -- `Authors` and
+`AuthorsFrac` -- and agreed on every author each time it was asked, last at bibliometrix 5.2.1. It was taken out when
+the lab settled that it validates in Python: bibliometrix cannot answer in the browser kernel the lab publishes to, so
+no reader of the published notebook saw it, and pandas computes both tallies in front of the reader. The agreement
+stands as a dated record here.
 
 Design record: fieldwork/docs/experiments/261-bibliometric-study-design.md
 """
@@ -50,8 +56,6 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import platform
-import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -114,35 +118,6 @@ def share_lines(frame: pd.DataFrame, keys: list[str]) -> list[str]:
     return ["\t".join([*(str(row[k]) for k in keys), f"{row['share']:.9f}"]) for _, row in frame.iterrows()]
 
 
-def bibliometrix_shares(frame: pd.DataFrame) -> dict:
-    """Each author's works and fractional total by bibliometrix, where R and the package are installed.
-
-    biblioAnalysis computes both tallies from the AU column alone: `Authors` is each author's number of works and
-    `AuthorsFrac` the same works shared out, 1/k for a work listing k. One work a line is written to it, its authors
-    joined by ";" in the source's order -- no author name in this corpus holds a ";" or a tab, which is checked here
-    before the hand-off rather than assumed.
-    """
-    rscript = shutil.which("Rscript")
-    if not rscript:
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    broken = [a for a in frame["author"].unique() if ";" in a or "\t" in a or "\n" in a]
-    if broken:
-        return {"status": "not available", "reason": f"{len(broken)} author names hold the separator, so the hand-off would mis-split them"}
-    works = frame.groupby("work", sort=False)["author"].apply(lambda names: ";".join(names))
-    out = subprocess.run([rscript, str(HERE / "bibliometrix_author_shares.R")], input="\n".join(works),
-                         capture_output=True, text=True)
-    if out.returncode != 0:
-        return {"status": "not available", "reason": (out.stderr or "").strip()[-400:] or "Rscript failed"}
-    shares = {}
-    for line in out.stdout.splitlines():
-        if not line.strip():
-            continue
-        author, whole, shared = line.rsplit("\t", 2)
-        shares[author] = (int(whole), float(shared))
-    version = subprocess.run([rscript, "-e", 'cat(as.character(packageVersion("bibliometrix")))'],
-                             capture_output=True, text=True).stdout.strip()
-    return {"status": "ran", "version": version, "shares": shares}
-
 
 def close(a: float, b: float) -> bool:
     return abs(float(a) - float(b)) <= TOLERANCE
@@ -183,7 +158,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     by_author = authors.groupby("author")["share"].agg(["size", "sum"])
     mine = {a: (int(r["size"]), float(r["sum"])) for a, r in by_author.iterrows()}
     said_authors = said["authors"].get("byAuthor")
-    bibliometrix = {"status": "not asked"}
     if said_authors:
         author_digest = digest([f"{a}\t{w}\t{f:.9f}" for a, (w, f) in mine.items()])
         if said_authors["authors"] != len(mine) or author_digest != said_authors["lines"]:
@@ -195,28 +169,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             if ours is None or ours[0] != row["works_full"] or not close(ours[1], row["works_fractional"]):
                 divergences.append({"what": f"the author {row['author']}", "fieldwork": [row["works_full"], row["works_fractional"]],
                                     "pandas": list(ours) if ours else None})
-        # R'S OWN TALLY of the same two quantities, where it is installed.
-        bibliometrix = bibliometrix_shares(frame)
-        if bibliometrix.get("status") == "ran":
-            theirs = bibliometrix.pop("shares")
-            bibliometrix["authors"] = len(theirs)
-            if len(theirs) != said_authors["authors"]:
-                divergences.append({"what": "the number of authors bibliometrix tallies",
-                                    "fieldwork": said_authors["authors"], "bibliometrix": len(theirs)})
-            off = []
-            for row in said_authors["top"]:
-                r_said = theirs.get(row["author"])
-                if r_said is None or r_said[0] != row["works_full"] or not close(r_said[1], row["works_fractional"]):
-                    off.append({"what": f"the author {row['author']}, by bibliometrix",
-                                "fieldwork": [row["works_full"], row["works_fractional"]], "bibliometrix": list(r_said) if r_said else None})
-            # Every author, not only the twenty-five: the same digest, written from R's tally.
-            r_digest = digest([f"{a}\t{w}\t{f:.9f}" for a, (w, f) in theirs.items()])
-            if r_digest != said_authors["lines"]:
-                off.append({"what": "every author's works and fractional total, by bibliometrix",
-                            "fieldwork": said_authors["lines"], "bibliometrix": r_digest})
-            bibliometrix["agrees"] = not off
-            divergences.extend(off)
-
     # THE INVARIANT BOTH MARTS CLAIM, from the input and not from Fieldwork's sentence: the shares add back to the
     # number of works that name at least one author, and to the number that name at least one country.
     with_authors = frame["work"].nunique()
@@ -251,7 +203,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                       "countries": "every country's full count exactly and its fractional total to 1e-9",
                       "invariant": "the shares add back to the number of works naming at least one author, and at least one country"},
         "cases": cases,
-        "bibliometrix": bibliometrix,
         "invariants": invariants,
         "agrees": not divergences,
         "divergences": divergences,
@@ -259,9 +210,9 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "That the source named the authors or the countries correctly: the source's question, not the arithmetic's.",
             "Which line differs, where a digest does not match: a digest says whether all agree.",
             "That 1/k is the right way to share a work out: the design declares that, and this check only holds it to it.",
-            "That VOSviewer would compute the same: it is not run here. bibliometrix is, where R and the package are "
-            "installed, and the result's environment says which answered.",
-            "Who is who. Two authors sharing a name are one key in all three tallies, and an organisation named as an "
+            "That VOSviewer would compute the same: it is not run here. Nor bibliometrix, which agreed on every "
+            "author up to 2026-12-19, when the lab settled that it validates in Python.",
+            "Who is who. Two authors sharing a name are one key in both tallies, and an organisation named as an "
             "author is a key like any other.",
             "The institutions, which have no mart of their own yet.",
             "That an authorship's position is Fieldwork's: it is the row's place in the source's own order, which both "

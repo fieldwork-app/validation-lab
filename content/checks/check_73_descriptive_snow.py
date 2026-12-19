@@ -1,4 +1,4 @@
-"""Check 73: Snow's deaths at each address, overall and by the nearest pump on foot, against networkx, pyproj, numpy and R.
+"""Check 73: Snow's deaths at each address, overall and by the nearest pump on foot, against networkx, pyproj and numpy.
 
 Fieldwork's "Where were the deaths?" (Snow, Soho 1854) describes the deaths at each of the 250 addresses twice: overall,
 and grouped by each address's nearest pump along the streets. The fixture holds the addresses, the pumps and the street
@@ -12,7 +12,7 @@ specification and not as Fieldwork's code:
 - D2: networkx's Dijkstra over the streets' stated lengths, each street in the direction the network lists it; where a
   pair of junctions is listed twice, the shorter.
 - The nearest pump: the least D1 + D2 + D3.
-- The two tables: check 72's numpy and R, on records made from the assignment found here, not from Fieldwork's. Since
+- The two tables: check 72's numpy, on records made from the assignment found here, not from Fieldwork's. Since
   Descriptive statistics 0.2.0 that includes the mode and the values tied as mode. The deaths at an address have a mode
   of 1; the distance to the nearest pump has none at all, every address being a different walk, so the rule that leaves
   both empty where nothing repeats is exercised here.
@@ -37,7 +37,7 @@ import networkx as nx
 import numpy as np
 from pyproj import Geod
 
-from .check_72_descriptive_hagelloch import expected, r_opinion, same
+from .check_72_descriptive_hagelloch import expected, same
 from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -93,19 +93,9 @@ def compare_step(records, request, made):
     got = {key(r): r["value"] for r in made["table"]["rows"]}
     missing, extra = sorted(set(want) - set(got)), sorted(set(got) - set(want))
     wrong = [{"row": list(k), "fieldwork": got[k], "here": want[k]} for k in want if k in got and not same(got[k], want[k])]
-    r = r_opinion(records, columns, group_by)
     entry = {"id": request["id"], "by": by, "rows": len(got), "missing": [list(k) for k in missing],
-             "extra": [list(k) for k in extra], "wrong": wrong, "r": {"status": r["status"]}}
-    if r["status"] == "answered":
-        rows = {k: v for k, v in r["rows"].items() if by or k[3] == "All"}
-        compared = [k for k in rows if k in got]
-        entry["r"].update({"compared": len(compared),
-                           "wrong": [{"row": list(k), "fieldwork": got[k], "r": rows[k]} for k in compared if not same(got[k], rows[k])],
-                           "notInFieldwork": [list(k) for k in rows if k not in got]})
-    elif "reason" in r:
-        entry["r"]["reason"] = r["reason"]
-    entry["agrees"] = not missing and not extra and not wrong and r["status"] != "failed" and \
-        (r["status"] != "answered" or (not entry["r"]["wrong"] and not entry["r"]["notInFieldwork"]))
+             "extra": [list(k) for k in extra], "wrong": wrong}
+    entry["agrees"] = not missing and not extra and not wrong
     return entry
 
 
@@ -149,4 +139,4 @@ if __name__ == "__main__":
     print("  assignment:", a["addresses"], "addresses;", len(a["otherPump"]), "to another pump; largest difference",
           a["largestDifferenceM"], "; close calls", len(a["closeCalls"]["addresses"]), "same pump", a["closeCalls"]["samePump"])
     for s in rep["steps"]:
-        print(" ", s["id"], s["rows"], "rows; agrees", s["agrees"], "; R:", {k: v for k, v in s["r"].items() if k != "wrong"})
+        print(" ", s["id"], s["rows"], "rows; agrees", s["agrees"])

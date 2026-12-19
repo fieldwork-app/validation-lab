@@ -60,40 +60,6 @@
      },
      "maxAbsError": 8.673617379884035e-19,
      "maxRootDistance": 0.007299999999999999
-    },
-    "ape": {
-     "apeVersion": "5.8.1",
-     "tipCount": 8,
-     "internalNodes": 7,
-     "totalNodes": 15,
-     "rooted": true,
-     "rootChildren": 2,
-     "hasBranchLengths": true,
-     "tips": {
-      "EBOV 01": 0.0036,
-      "EBOV_02": 0.004200000000000001,
-      "EBOV_03": 0.004699999999999999,
-      "EBOV_04": 0.0051,
-      "EBOV_05": 0.0056,
-      "EBOV_06": 0.006,
-      "EBOV_07": 0.0068000000000000005,
-      "EBOV_08": 0.007299999999999999
-     },
-     "maxRootDistance": 0.007299999999999999,
-     "status": "answered",
-     "labelConvention": {
-      "keptAsRead": [
-       "EBOV_02",
-       "EBOV_03",
-       "EBOV_04",
-       "EBOV_05",
-       "EBOV_06",
-       "EBOV_07",
-       "EBOV_08"
-      ],
-      "note": "An unquoted underscore stands for a blank in Newick. Fieldwork converts it; this reader keeps it. Distances below are matched on the converted label."
-     },
-     "maxAbsError": 8.673617379884035e-19
     }
    },
    "agrees": true
@@ -128,16 +94,6 @@
      "rootChildren": 2,
      "hasBranchLengths": false,
      "missingBranchLengthCount": 6
-    },
-    "ape": {
-     "apeVersion": "5.8.1",
-     "tipCount": 4,
-     "internalNodes": 3,
-     "totalNodes": 7,
-     "rooted": true,
-     "rootChildren": 2,
-     "hasBranchLengths": false,
-     "status": "answered"
     }
    },
    "agrees": true
@@ -168,22 +124,6 @@
       "C": 0.3
      },
      "maxRootDistance": 0.3
-    },
-    "ape": {
-     "apeVersion": "5.8.1",
-     "tipCount": 3,
-     "internalNodes": 1,
-     "totalNodes": 4,
-     "rooted": false,
-     "rootChildren": 3,
-     "hasBranchLengths": true,
-     "tips": {
-      "A": 0.1,
-      "B": 0.2,
-      "C": 0.3
-     },
-     "maxRootDistance": 0.3,
-     "status": "answered"
     }
    },
    "agrees": true
@@ -194,10 +134,9 @@
   "python": "3.13.3",
   "networkx": "3.6",
   "scipy": "1.18.1",
-  "biopython": "1.89",
-  "ape": "5.8.1"
+  "biopython": "1.89"
  },
- "ranAt": "2026-12-16T22:09:22+00:00",
+ "ranAt": "2026-12-19T04:22:36+00:00",
  "notEstablished": [
   "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is checked against NetworkX and SciPy only.",
   "Anything about the two readers where they are not installed: the result's environment names the ones that answered.",

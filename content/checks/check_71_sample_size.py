@@ -1,4 +1,4 @@
-"""Check 71: Study design's sample sizes against formulas written here, statsmodels and epiR.
+"""Check 71: Study design's sample sizes against formulas written here and statsmodels.
 
 Study design 0.9.0 (Fieldwork, 2026-12-15) works out how many to study: a survey's proportion, two groups compared,
 and cases and controls. The formulas are those the fixture declares; here each is written again from its source with
@@ -14,19 +14,22 @@ scipy's normal quantile, which R's qnorm matches:
 Criteria, fixed before running:
 
 1. Every group size, total and per cluster equal exactly to the formulas here.
-2. **Other opinions:** statsmodels' `samplesize_proportions_2indep_onetail` for Fleiss without correction (its ratio
-   is the second group over the first), equal after rounding up. Where R is installed, epiR (Stevenson and others),
-   asked for its unrounded sizes, which must agree within 1e-9 relative: `epi.sscohortc` for two groups (its r is the
-   exposed over the unexposed, so it is given 1/r), Fleiss without correction; and `epi.sscc` for cases and controls,
-   with one control a case only. At more than one, epi.sscc weights the controls' variance by r where Fleiss weights
-   the cases' (read in epiR 2.0.91's code), so the two differ by design: recorded, not a divergence. Rounded, epiR
-   rounds the second group up and multiplies it by r, keeping the ratio exact; Fieldwork rounds each group up. For a
-   survey with no clusters and a design effect of 1, `epi.sssimpleestb` with an absolute error, equal after rounding
-   up: it corrects with N - 1 (Cochran) where Kish's form has N, and the unrounded gap is recorded.
+2. **Another opinion:** statsmodels' `samplesize_proportions_2indep_onetail` for Fleiss without correction (its ratio
+   is the second group over the first), equal after rounding up.
 
 History: the first run, 2026-12-15, found Fieldwork rounding a survey's corrected size to the nearest whole number,
 as the program its formulas came from does: 1,511.38 at 99.99% became 1,511, one fewer than the margin needs, where
-epiR gives 1,512. Fieldwork now rounds up, once, at the end.
+epiR gives 1,512. Fieldwork now rounds up, once, at the end. **That finding is epiR's, and it is why this check was
+worth asking an epidemiological package at all.**
+
+**epiR, until 2026-12-19.** Criterion 2 also asked epiR for its unrounded sizes within 1e-9 relative --
+`epi.sscohortc` for two groups, `epi.sscc` for cases and controls, `epi.sssimpleestb` for a survey -- and it agreed on
+every case it was asked, last at epiR 2.0.91, bar two differences of design that were recorded rather than counted:
+at more than one control a case, `epi.sscc` weights the controls' variance by r where Fleiss weights the cases'; and
+for a survey `epi.sssimpleestb` corrects with N - 1 (Cochran) where Kish's form has N. It was taken out when the lab
+settled that it validates in Python: epiR cannot answer in the browser kernel the lab publishes to, so no reader of
+the published notebook saw it, while the formulas above are written here from their own sources -- which can catch a
+slip a package shares. The two design differences are no longer measured each run and stand as this record.
 
 **Asks that have no answer.** Since 2026-12-16 Study design refuses three asks it used to answer with a number, and the
 fixture records the refusal for each (PR #60 review). Three are arithmetic and are checked as such: a power at or below
@@ -47,11 +50,8 @@ Design record: fieldwork TODO, 0.232 item 8.
 """
 import json
 import math
-import os
 import pathlib
 import platform
-import shutil
-import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -128,25 +128,6 @@ def close(a, b):
     return all(abs(x - y) <= 1e-9 * max(1.0, abs(y)) for x, y in zip(a, b))
 
 
-def epir(args):
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "the browser kernel has no R"}
-    if not shutil.which("Rscript"):
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    try:
-        out = subprocess.run(["Rscript", str(HERE / "epir_sample_size.R"), *[str(a) for a in args]], capture_output=True,
-                             text=True, timeout=120, env={**os.environ, "LANGUAGE": "en"})
-    except subprocess.TimeoutExpired:
-        return {"status": "failed", "reason": "epir_sample_size.R took longer than 120 s"}
-    if out.returncode == 3:
-        return {"status": "not available", "reason": out.stdout.strip()}
-    if out.returncode != 0:
-        err = [line.strip() for line in out.stderr.splitlines() if line.strip()]
-        return {"status": "failed", "reason": " ".join(err[-3:]) or f"exit {out.returncode}"}
-    words = out.stdout.split()
-    return {"status": "answered", "values": [float(w) for w in words[:-1]], "epiR": words[-1]}
-
-
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     divergences, surveys, groups = [], [], []
@@ -157,15 +138,6 @@ def run(fixture_path=FIXTURE):
         entry = {"inputs": i, "fieldwork": {"total": got["total"], "perCluster": got["perCluster"],
                                             "beyondPopulation": bool(got.get("beyondPopulation"))},
                  "here": want, "agrees": ok}
-        if i["clusters"] == 1 and i["designEffect"] == 1:
-            op = epir(["survey", i["population"], i["expectedPercent"] / 100, i["marginPercent"] / 100, i["confidencePercent"] / 100])
-            entry["epiR"] = op
-            if op["status"] == "answered":
-                entry["agreesWithEpiR"] = math.ceil(op["values"][0]) == got["total"]
-                entry["unroundedGap"] = op["values"][0] - want["unrounded"]
-                ok = ok and entry["agreesWithEpiR"]
-            elif op["status"] == "failed":
-                ok = False
         entry["agrees"] = ok
         surveys.append(entry)
         if not ok:
@@ -181,26 +153,6 @@ def run(fixture_path=FIXTURE):
         entry = {"kind": kind, "inputs": i, "fieldwork": got["methods"], "here": want, "statsmodelsFleissFirst": sm,
                  "agreesWithStatsmodels": sm == fleiss["first"]}
         ok = ok and entry["agreesWithStatsmodels"]
-        if kind == "two-groups":
-            op = epir(["cohort", p1, p0, power, 1 / r, conf])
-            entry["epiR"] = op
-            if op["status"] == "answered":
-                entry["agreesWithEpiR"] = close(op["values"][:2], fleiss["unrounded"])
-                ok = ok and entry["agreesWithEpiR"]
-            elif op["status"] == "failed":
-                ok = False
-        else:
-            op = epir(["casecontrol", i["effect"]["value"] if i["effect"]["kind"] == "odds ratio" else p1 * (1 - p0) / (p0 * (1 - p1)), p0, power, r, conf])
-            entry["epiR"] = op
-            if op["status"] == "answered":
-                same = close(op["values"][:2], fleiss["unrounded"])
-                if r == 1:
-                    entry["agreesWithEpiR"] = same
-                    ok = ok and same
-                else:
-                    entry["epiRWeightsControls"] = {"epiR": op["values"][:2], "fleiss": fleiss["unrounded"], "same": same}
-            elif op["status"] == "failed":
-                ok = False
         entry["agrees"] = ok
         groups.append(entry)
         if not ok:

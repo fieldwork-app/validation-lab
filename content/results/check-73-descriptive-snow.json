@@ -54,12 +54,6 @@
    "missing": [],
    "extra": [],
    "wrong": [],
-   "r": {
-    "status": "answered",
-    "compared": 11,
-    "wrong": [],
-    "notInFieldwork": []
-   },
    "agrees": true
   },
   {
@@ -69,12 +63,6 @@
    "missing": [],
    "extra": [],
    "wrong": [],
-   "r": {
-    "status": "answered",
-    "compared": 110,
-    "wrong": [],
-    "notInFieldwork": []
-   },
    "agrees": true
   }
  ],
@@ -83,7 +71,7 @@
   "numpy": "2.5.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-16T12:09:53+00:00",
+ "ranAt": "2026-12-19T04:22:30+00:00",
  "notEstablished": [
   "That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
   "A tie for the mode: neither column here has two values level at the top.",

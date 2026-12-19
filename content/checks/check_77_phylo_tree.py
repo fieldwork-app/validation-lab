@@ -1,6 +1,6 @@
 """Check 77: Phylogenetic tree import (Newick and Nextstrain Auspice v2 JSON) and root-to-tip distances,
 checked against independent graph shortest paths in NetworkX, molecular-clock slope in SciPy, and the same
-Newick strings read by Bio.Phylo and by R's ape::read.tree.
+Newick strings read by Bio.Phylo.
 
 Fieldwork's Tree input widget, on main since release 0.232.0 (`src/phylo-tree.ts`, Experiment 259), parses
 Newick and Auspice v2 JSON trees, distinguishes rooted vs unrooted (trifurcating root) and cladogram vs
@@ -11,9 +11,16 @@ Criteria, fixed before running:
    within 1e-7 absolute, and every tip's node depth matches unweighted shortest path length exactly.
 2. Rooted vs unrooted (`rooted`) and branch-length presence (`hasBranchLengths`) match on the cladogram
    and trifurcating unrooted test trees.
-3. Bio.Phylo and ape::read.tree, given the same three Newick strings, report the same tip count, node total,
-   rootedness, branch-length presence and root-to-tip distances. Where a reader is not installed its opinion
-   says so and the check is unaffected: a question that could not be asked is not an answer.
+3. Bio.Phylo, given the same three Newick strings, reports the same tip count, node total, rootedness,
+   branch-length presence and root-to-tip distances. Where it is not installed its opinion says so and the check is
+   unaffected: a question that could not be asked is not an answer.
+
+   **ape, until 2026-12-19.** `ape::read.tree` was asked the same five quantities and agreed on all three trees each
+   time, last at ape 5.8.1, and it was ape's own `is.rooted` that answered the rootedness criterion rather than this
+   file restating the rule. It was taken out when the lab settled that it validates in Python: ape cannot answer in
+   the browser kernel the lab publishes to, so no reader of the published notebook saw it. Rootedness is now read
+   from the root's own degree, three children at the root being what unrooted means in Newick -- which is Bio.Phylo's
+   basis too, and is recorded here as the narrower claim it is.
 4. Molecular clock regression (`scipy.stats.linregress` of root-to-tip vs `num_date` on the Auspice tree)
    is finite and positive, matching the tree's dated divergence.
 
@@ -26,10 +33,7 @@ import json
 import pathlib
 import platform
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 from datetime import datetime, timezone
 from io import StringIO
 
@@ -42,7 +46,6 @@ from .fixtures import load_fixture
 HERE = pathlib.Path(__file__).resolve().parent
 FIXTURE = HERE.parent / "fixtures" / "phylo-tree-001.json"
 RESULT = HERE.parent / "results" / "check-77-phylo-tree.json"
-R_HELPER = HERE / "r_phylo_tree.R"
 
 
 def biopython_tree(newick):
@@ -66,32 +69,6 @@ def biopython_tree(newick):
     return op
 
 
-def ape_second_opinion(newick):
-    """Ask R's ape::read.tree to read the same Newick string, when R + ape are available."""
-    if sys.platform == "emscripten":
-        return {"status": "not available", "reason": "R is not available in the browser kernel"}
-    rscript = shutil.which("Rscript")
-    if not rscript:
-        return {"status": "not available", "reason": "Rscript is not installed"}
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
-        json.dump({"newick": newick}, tf)
-        tpath = pathlib.Path(tf.name)
-    try:
-        proc = subprocess.run([rscript, str(R_HELPER), str(tpath)], capture_output=True, text=True, check=False)
-    finally:
-        tpath.unlink(missing_ok=True)
-    if proc.returncode == 3:
-        return {"status": "not available", "reason": proc.stdout.strip() or "ape/jsonlite not installed"}
-    if proc.returncode != 0:
-        return {"status": "failed", "reason": (proc.stderr or proc.stdout).strip()[:300]}
-    op = json.loads(proc.stdout)
-    # ape keeps the Newick quoting around a label with a space in it; Fieldwork and Bio.Phylo both drop it.
-    if "tips" in op:
-        op["tips"] = {name.strip("'"): value for name, value in op["tips"].items()}
-    op["status"] = "answered"
-    return op
-
-
 def newick_label(name):
     """The label a Newick string carries, by the format's own convention.
 
@@ -112,7 +89,7 @@ def outside_opinions(newick, summary, tips=()):
     """
     opinions, ok = {}, True
     want_tips = {t["tip_id"]: t["root_to_tip"] for t in tips}
-    for name, op in (("biopython", biopython_tree(newick)), ("ape", ape_second_opinion(newick))):
+    for name, op in (("biopython", biopython_tree(newick)),):
         opinions[name] = op
         if op["status"] != "answered":
             continue
@@ -364,9 +341,7 @@ def run(fixture_path=FIXTURE):
         "divergences": divergences,
         "environment": {"python": platform.python_version(), "networkx": nx.__version__, "scipy": scipy.__version__,
                         **({"biopython": nwk_opinions["biopython"]["version"]}
-                           if nwk_opinions["biopython"]["status"] == "answered" else {}),
-                        **({"ape": nwk_opinions["ape"]["apeVersion"]}
-                           if nwk_opinions["ape"]["status"] == "answered" else {})},
+                           if nwk_opinions["biopython"]["status"] == "answered" else {})},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
             "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is "
