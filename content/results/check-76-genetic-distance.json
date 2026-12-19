@@ -123,10 +123,9 @@
   "python": "3.13.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-19T04:22:35+00:00",
+ "ranAt": "2026-12-19T05:40:31+00:00",
  "notEstablished": [
-  "A second opinion on the three ambiguity modes and on the gapped six-isolate cluster: ape is asked only about the five canonical-ACGT cases, so that a disagreement would be about the distance and not about whose ambiguity convention is whose.",
-  "Anything from ape where R or the ape package is not installed on the runner: the per-case 'ape' block says which it was.",
+  "A second implementation of the three ambiguity modes: each is written out here once, from the convention the fixture declares, so a misreading of that convention would be shared.",
   "That genetic closeness proves direct transmission or direction of spread."
  ]
 }

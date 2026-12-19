@@ -13,13 +13,6 @@ Criteria, fixed before running:
 2. The WHO 2009 SDRM mask covers exactly 43 codons (129 nt) and eliminates convergent K103N + M184V distance.
 3. Connected components on the 6 projected Steegen et al. 2016 isolates at TN93 <= 0.015 match NetworkX
    (3 disjoint pairs).
-**ape, until 2026-12-19.** A fourth criterion asked R's `ape::dist.dna` for the same distance within 1e-7, on the
-five cases whose sequences are canonical ACGT with any masked column deleted first, and it agreed on all five each
-time it was asked, last at ape 5.8.1. The three IUPAC cases and the gapped Steegen cluster were never asked of it,
-ambiguity being handled its own way there. It was taken out when the lab settled that it validates in Python: ape
-cannot answer in the browser kernel the lab publishes to, so no reader of the published notebook saw it, while TN93 is
-written out above from Tamura and Nei's 1993 paper -- a stronger claim than calling a package, since a formula written
-from the source can catch a slip the package shares. The agreement stands as a dated record here.
 
 What this cannot establish: `hivtrace` CLI runs; epidemiological transmission directionality (genetic links
 are not proven transmission).
@@ -150,7 +143,6 @@ def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     sdrm_indices = set(fixture["input"]["sdrmMaskIndices0Based"])
     divergences, cases = [], []
-    ape_version = None
     if len(sdrm_indices) != 129:
         divergences.append({"what": "sdrm-mask-size", "got": len(sdrm_indices), "expected": 129})
     # THE MASK ITSELF, not only its size: every masked case is a window of this length that begins at HXB2
@@ -228,15 +220,11 @@ def run(fixture_path=FIXTURE):
         },
         "cases": cases,
         "divergences": divergences,
-        "environment": {"python": platform.python_version(), "networkx": nx.__version__,
-                        **({"ape": ape_version} if ape_version else {})},
+        "environment": {"python": platform.python_version(), "networkx": nx.__version__},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
-            "A second opinion on the three ambiguity modes and on the gapped six-isolate cluster: ape is asked "
-            "only about the five canonical-ACGT cases, so that a disagreement would be about the distance and "
-            "not about whose ambiguity convention is whose.",
-            "Anything from ape where R or the ape package is not installed on the runner: the per-case 'ape' "
-            "block says which it was.",
+            "A second implementation of the three ambiguity modes: each is written out here once, from the "
+            "convention the fixture declares, so a misreading of that convention would be shared.",
             "That genetic closeness proves direct transmission or direction of spread.",
         ],
     }

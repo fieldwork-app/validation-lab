@@ -5,7 +5,7 @@ numbers, and complications, of categories, by gender and by school class. Here e
 the fixture's records:
 
 - numbers: n, not recorded, the mean, the sample standard deviation (n - 1), the median, the mode and the values tied
-  as mode, the lower and upper quartiles by Hyndman and Fan's type 7 (numpy's "linear", R's quantile type 7), the
+  as mode, the lower and upper quartiles by Hyndman and Fan's type 7 (numpy's "linear"), the
   minimum and the maximum. The mode is the smallest of the values that occur most often and "values tied as mode" how
   many occur that often, 1 where it is unique; where nothing repeats neither has a value. Descriptive statistics 0.2.0
   added the two (2026-12-16), and this is the first time they have been checked against anything;
@@ -16,12 +16,6 @@ Criteria, fixed before running:
 
 1. The same rows, keyed by column, kind, value, group and statistic, no more and no fewer.
 2. Every count exactly equal; every other figure within 1e-9 relative of numpy's.
-**Base R, until 2026-12-19.** A third criterion asked R's `mean`, `sd`, `median`, `quantile(type = 7)`, `min`, `max`
-and `table` for every figure, within 1e-9 relative, and it agreed on every figure each time it was asked. It was taken
-out when the lab settled that it validates in Python: R cannot answer in the browser kernel the lab publishes to, so
-no reader of the published notebook saw it, and numpy computes the same quantities -- its "linear" quantile *is*
-Hyndman and Fan's type 7, the same estimator R's default uses, so the two were never independent in the way two
-separate implementations are. The agreement stands as a dated record here.
 
 What this cannot establish: a tie for the mode - every group of Hagelloch's ages has a single most common value, so
 the smallest-of-the-tied rule is not exercised here, and only Fieldwork's own unit tests exercise it; check 73's

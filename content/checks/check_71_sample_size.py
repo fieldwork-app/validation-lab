@@ -2,7 +2,7 @@
 
 Study design 0.9.0 (Fieldwork, 2026-12-15) works out how many to study: a survey's proportion, two groups compared,
 and cases and controls. The formulas are those the fixture declares; here each is written again from its source with
-scipy's normal quantile, which R's qnorm matches:
+scipy's normal quantile:
 
 - a survey's proportion (Kish): n0 = z^2 p(100-p)/e^2, n = n0/(1+n0/N), then ceil(deff n / k) in each of k
   clusters;
@@ -18,18 +18,8 @@ Criteria, fixed before running:
    is the second group over the first), equal after rounding up.
 
 History: the first run, 2026-12-15, found Fieldwork rounding a survey's corrected size to the nearest whole number,
-as the program its formulas came from does: 1,511.38 at 99.99% became 1,511, one fewer than the margin needs, where
-epiR gives 1,512. Fieldwork now rounds up, once, at the end. **That finding is epiR's, and it is why this check was
-worth asking an epidemiological package at all.**
-
-**epiR, until 2026-12-19.** Criterion 2 also asked epiR for its unrounded sizes within 1e-9 relative --
-`epi.sscohortc` for two groups, `epi.sscc` for cases and controls, `epi.sssimpleestb` for a survey -- and it agreed on
-every case it was asked, last at epiR 2.0.91, bar two differences of design that were recorded rather than counted:
-at more than one control a case, `epi.sscc` weights the controls' variance by r where Fleiss weights the cases'; and
-for a survey `epi.sssimpleestb` corrects with N - 1 (Cochran) where Kish's form has N. It was taken out when the lab
-settled that it validates in Python: epiR cannot answer in the browser kernel the lab publishes to, so no reader of
-the published notebook saw it, while the formulas above are written here from their own sources -- which can catch a
-slip a package shares. The two design differences are no longer measured each run and stand as this record.
+as the program its formulas came from does: 1,511.38 at 99.99% became 1,511, one fewer than the margin needs. Fieldwork
+now rounds up, once, at the end.
 
 **Asks that have no answer.** Since 2026-12-16 Study design refuses three asks it used to answer with a number, and the
 fixture records the refusal for each (PR #60 review). Three are arithmetic and are checked as such: a power at or below

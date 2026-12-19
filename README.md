@@ -94,38 +94,16 @@ Headlessly in CPython, which is faster for iterating but **is not the browser ke
 
 Either way the recorded report names the runtime, so a CPython result is never mistaken for a Pyodide one.
 
-### The lab runs Python, and R is no longer asked
+### The lab runs Python only
 
-**Nine checks asked an R package until 19 December 2026** -- 58, 70 and 71 asked `epiR`, 72 and 73 base R through
-`jsonlite`, 76 and 77 `ape`, 78 `bibliometrix`, and 65 held `metafor`'s figures in a recorded JSON. All of it is
-gone, and the reason is the first line of this README: the lab recomputes Fieldwork's results **in Python**.
+Until 19 December 2026 ten checks also consulted R: 58, 70 and 71 asked `epiR`, 72 and 73 base R, 76 and 77 `ape`,
+78 `bibliometrix`, and 65 and 53 held figures recorded from `metafor` and `surveillance`. All of it is gone. Python
+already computed every quantity, and wrote out from its source whatever no library offered, so R was a third or
+fourth opinion and never the reference. No reader saw it either: the browser kernel this lab publishes to cannot run
+R. Running R in the browser would cost 226 MB of packages for five of them, and one cannot be installed at all.
 
-Three facts settled it.
-
-- **No check needed R.** Every one of the nine already computed the same quantities in Python -- `scipy`,
-  `statsmodels`, `numpy`, `networkx`, `pandas`, `Bio.Phylo` -- and where no library offered a quantity the check
-  wrote it out from the published source: TN93 from Tamura and Nei (1993) in 76, the Mantel-Haenszel risk ratio's
-  variance from Greenland and Robins (1985) in 58, Kish, Kelsey and Fleiss in 71, Wilson (1927) in 70. A formula
-  written from its source is a stronger independent reading than a second package, because it can catch a slip the
-  package shares. R was the third or fourth opinion everywhere and the reference nowhere.
-- **No reader ever saw an R answer.** This lab publishes to a JupyterLite browser kernel, which cannot spawn a
-  subprocess, so every R arm opened with `if sys.platform == "emscripten"` and returned *the browser kernel has no
-  R*. R answered only on a maintainer's machine.
-- **Putting R in the browser is possible and costly.** r-wasm's repository does carry WebAssembly builds of all five
-  packages, and webR's runtime is about 11.6 MB; but the packages themselves come to **226 MB** for the five
-  (`epiR` 94 MB over 78 packages, `bibliometrix` 190 MB over 194), and `bibliometrix` cannot be installed at all,
-  its `pubmedR` and `rentrez` dependencies needing an `XML` build the repository does not serve. For the settings
-  this lab is built for, that is not a price worth asking a reader to pay for a corroborating opinion.
-
-**What each package established is kept.** Every notebook that asked one carries a dated record of what it agreed on,
-at which version, and -- where it found something -- what it found. Two of those findings are the reason R was worth
-asking at all: `epiR` caught Fieldwork rounding a survey's sample size down (check 71), and `metafor` showed its own
-quadrature stopping short of the maximum where `scipy` and Fieldwork did not (check 65).
-
-**And what was given up is written down too.** Check 58 lost two things Python does not replace: `epiR` was the only
-reading of Greenland and Robins' variance by a different route, and `metafor` was the only reading of Breslow-Day's
-stratum rule that was not by construction. Both are recorded in that notebook's *What this does not show*, with the
-fault that now passes.
+What R agreed on, what it found and what was given up are recorded in Fieldwork's
+`docs/audits/r-oracles-retired-from-the-lab.md`. The checks and notebooks here describe what they compute now.
 
 ### Biopython in two places
 

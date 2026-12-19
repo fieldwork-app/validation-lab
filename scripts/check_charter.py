@@ -59,14 +59,6 @@ KNOWN_GAPS = {
         ),
     },
     "fixtures-declare-sections": {
-        "detect-unusual-counts-001.json": (
-            "2026-12-19: 'rReference' holds R's figures for made-up-40 -- surveillance 1.25.0 on R 4.4.1, run "
-            "2026-11-21 -- and check_53's fifth comparison reads them as a third reading of the same days. Held, not "
-            "run, so it breaks no Python-only rule; but the R retirement of the same day removed check 65's held "
-            "metafor figures and never saw these, because it searched content/checks and not the fixtures. Clearing "
-            "it is the practitioner's decision: retire the fifth comparison as check 65's was, or declare held "
-            "figures a fixture section with the versions that made them."
-        ),
         "rate-ratio-snow-001.json": (
             "2026-12-19: a fixture from before the schema -- 'id' where every other fixture says fixtureId, and no "
             "schema, declaredParameters or integrity at all. The same debt as check_27's entry under "
@@ -179,6 +171,10 @@ class Result:
         gaps = KNOWN_GAPS.get(key, {}) if gaps is None else gaps
         live = [v for v in violations if v.split(":")[0].strip() not in gaps]
         listed = [v for v in violations if v.split(":")[0].strip() in gaps]
+        # A LISTED ITEM THAT NO LONGER OCCURS FAILS TOO. Left in place it is an exemption waiting: were the thing to
+        # come back, it would pass without anyone having decided that it may. Clearing a gap means deleting its entry.
+        found = {v.split(":")[0].strip() for v in violations}
+        live += [f"{name}: listed, but no longer found -- delete its entry" for name in gaps if name not in found]
         self.rules.append((key, bullet, live, listed, gaps, label))
 
     @property

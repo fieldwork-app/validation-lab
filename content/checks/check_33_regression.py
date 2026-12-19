@@ -25,7 +25,7 @@ Criteria, fixed before running:
 2. **Model-based standard errors** agree below 1e-6.
 3. **Profile limits** agree below 1e-4 (each is a root found by bisection on both sides).
 4. **HAC standard errors** agree below 1e-6 with statsmodels' Newey-West at 14 lags without small-sample correction,
-   on the stratum fixed-effects model. And the ozone coefficient and HAC standard error equal the authors' archived R
+   on the stratum fixed-effects model. And the ozone coefficient and HAC standard error equal the authors' archived
    result below 1e-9.
 5. **Rows**: the same number used.
 
@@ -79,7 +79,7 @@ def kind_of(errors_text: str) -> str:
     return "profile" if errors_text.startswith("likelihood-ratio") else "hac" if errors_text.startswith("HAC") else "wald"
 
 
-# Fieldwork names terms as R does: `galiamelo_apr21`, `age_group710-14`. patsy names them `C(galiamelo_apr2)[T.1]`.
+# Fieldwork names a term by its column and level run together: `galiamelo_apr21`, `age_group710-14`. patsy names them `C(galiamelo_apr2)[T.1]`.
 def patsy_name(term: str, column: str, kind: str) -> str:
     if kind == "categorical":
         return f"C({column})[T.{term[len(column):]}]"
@@ -89,7 +89,7 @@ def patsy_name(term: str, column: str, kind: str) -> str:
 # ---- Salmonella ----------------------------------------------------------------------------------------------------
 
 def _profile_limit(y, X, j, beta_hat, deviance_hat, direction):
-    """Where the deviance, refitted with coefficient j held at b, has risen by z^2 -- R's confint() for a GLM."""
+    """Where the deviance, refitted with coefficient j held at b, has risen by z^2 -- the profile-likelihood interval."""
     others = numpy.delete(X, j, axis=1)
     target = deviance_hat + Z * Z
 
@@ -238,7 +238,7 @@ def run() -> dict:
                       "se": f"relative difference below {TOLERANCE['se']}",
                       "profile": f"both limits, relative difference below {TOLERANCE['profile']}",
                       "hac": f"relative difference below {TOLERANCE['hac']}, Newey-West 14 lags without correction",
-                      "authors": f"the authors' archived R coefficient and HAC standard error, below {TOLERANCE['authors']}"},
+                      "authors": f"the authors' archived coefficient and HAC standard error, below {TOLERANCE['authors']}"},
         "comparisons": comparisons,
         "notEstablished": [
             "That either model is well specified, or that an adjusted estimate is causal.",
@@ -266,7 +266,7 @@ def main() -> int:
             if not t["agrees"]:
                 print(f"       {t['term']}: {t['checks']}  coef {t['coefficient']}  se {t['se']}" + (f"  profile {t.get('profile')}" if 'profile' in t else ''))
         if "authorsArchivedR" in c:
-            print(f"     authors' R: {c['authorsArchivedR']}")
+            print(f"     authors': {c['authorsArchivedR']}")
     print("AGREES" if result["agrees"] else "DIVERGES")
     return 0 if result["agrees"] else 1
 

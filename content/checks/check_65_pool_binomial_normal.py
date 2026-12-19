@@ -18,18 +18,6 @@ Criteria, fixed before running:
 - The pooled proportion is the pooled logit's inverse, and the degrees of freedom are the studies less one, exactly.
 - The same studies left out, the same groups pooled, and the same groups said to be too small to pool.
 
-**metafor, until 2026-12-19.** `rma.glmm(measure = "PLO", method = "ML")` through lme4 was a second reference, its
-figures recorded by a helper into a JSON beside this file and compared within 1e-4 relative. It agreed on every case
-it could fit, at metafor 4.8.0 and lme4 2.0.1 under R 4.4.1, with one standing allowance: where a figure resting on
-the fit differed by more while Fieldwork agreed with scipy and Fieldwork's log likelihood by quad was above metafor's,
-the difference was metafor stopping short of the maximum rather than Fieldwork missing it -- so on this model scipy
-was already the better of the two references, and the likelihood ratio test, which rests on the counts alone, was
-never excused. The held figures were taken out when the lab settled that it validates in Python. They cost nothing at
-run time, which made this the closest call of the nine; what decided it is that scipy computes the whole fit
-independently -- the integral by quad, the maximum by optimize, the standard error from the observed information --
-so metafor was corroborating a reference that was already stronger on the same cases. The agreement stands as a dated
-record here.
-
 What this cannot establish: that the binomial-normal model is the right one for a review, which is the reviewer's
 judgement; the coverage of its interval, a property measured by simulation, which this does not run.
 
@@ -203,10 +191,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                            "cases; the semantics they share are not tested by their agreeing.",
                            "That the interval covers the true proportion at its stated rate, which is measured by simulation, "
                            "not run here.",
-                           "That the binomial-normal model suits a review: the reviewer's judgement.",
-                           "A reading by metafor. Its rma.glmm figures were compared here until 2026-12-19 and agreed on "
-                           "every case it could fit; the lab now validates in Python alone, and that agreement stands as a "
-                           "dated record in this notebook rather than as a figure recomputed each run."],
+                           "That the binomial-normal model suits a review: the reviewer's judgement."],
         "agrees": all(c["agrees"] for c in cases),
     }
 

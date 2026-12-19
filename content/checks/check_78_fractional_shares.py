@@ -43,12 +43,6 @@ question and not the arithmetic's; which line differs, where a digest does not m
 share a work out, which is a choice the design declares and this check only holds it to; and that VOSviewer would
 compute the same, which is not run here.
 
-**bibliometrix, until 2026-12-19.** `bibliometrix::biblioAnalysis` was asked for the same two tallies -- `Authors` and
-`AuthorsFrac` -- and agreed on every author each time it was asked, last at bibliometrix 5.2.1. It was taken out when
-the lab settled that it validates in Python: bibliometrix cannot answer in the browser kernel the lab publishes to, so
-no reader of the published notebook saw it, and pandas computes both tallies in front of the reader. The agreement
-stands as a dated record here.
-
 Design record: fieldwork/docs/experiments/261-bibliometric-study-design.md
 """
 from __future__ import annotations
@@ -210,8 +204,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "That the source named the authors or the countries correctly: the source's question, not the arithmetic's.",
             "Which line differs, where a digest does not match: a digest says whether all agree.",
             "That 1/k is the right way to share a work out: the design declares that, and this check only holds it to it.",
-            "That VOSviewer would compute the same: it is not run here. Nor bibliometrix, which agreed on every "
-            "author up to 2026-12-19, when the lab settled that it validates in Python.",
+            "That VOSviewer would compute the same: it is not run here.",
             "Who is who. Two authors sharing a name are one key in both tallies, and an organisation named as an "
             "author is a key like any other.",
             "The institutions, which have no mart of their own yet.",

@@ -1,6 +1,6 @@
 {
  "check": "65-pool-binomial-normal",
- "ranAt": "2026-12-19T04:10:16.066822+00:00",
+ "ranAt": "2026-12-19T05:36:48.679998+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -721,8 +721,7 @@
  "notEstablished": [
   "That the method is right. Agreement means Fieldwork and scipy give the same numbers on these cases; the semantics they share are not tested by their agreeing.",
   "That the interval covers the true proportion at its stated rate, which is measured by simulation, not run here.",
-  "That the binomial-normal model suits a review: the reviewer's judgement.",
-  "A reading by metafor. Its rma.glmm figures were compared here until 2026-12-19 and agreed on every case it could fit; the lab now validates in Python alone, and that agreement stands as a dated record in this notebook rather than as a figure recomputed each run."
+  "That the binomial-normal model suits a review: the reviewer's judgement."
  ],
  "agrees": true
 }

@@ -1,6 +1,6 @@
 {
  "check": "58-two-by-two-strata",
- "ranAt": "2026-12-19T04:10:13.263325+00:00",
+ "ranAt": "2026-12-19T05:36:44.995258+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -28,10 +28,10 @@
  },
  "strataRules": {
   "mantelHaenszel": "every stratum with someone in each group; a stratum with an empty group adds 0 to every sum, so the rule changes nothing it can compute (see each case's strataRules)",
-  "breslowDay": "only strata that also hold a case and a non-case, and at least two of them. Stated by the SAS/STAT User's Guide, PROC FREQ, Breslow-Day Test: 'The summation does not include any table with a zero row or column.' metafor's rma.mh, read on 2026-12-13, sets aside the same strata in its own code. No published paper stating it was found from an open source"
+  "breslowDay": "only strata that also hold a case and a non-case, and at least two of them. Stated by the SAS/STAT User's Guide, PROC FREQ, Breslow-Day Test: 'The summation does not include any table with a zero row or column.' The degrees of freedom count only the strata kept, which no published paper was found to state from an open source"
  },
  "byConstruction": [
-  "Breslow-Day and Breslow-Day-Tarone against statsmodels: the rule choosing their strata was written in this check (lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps. Until 2026-12-19 metafor, given every stratum, was the comparison that was not by construction; since the lab settled that it validates in Python, no reading of the rule itself is recomputed here."
+  "Breslow-Day and Breslow-Day-Tarone against statsmodels: the rule choosing their strata was written in this check (lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps, so no reading of the rule itself is computed here."
  ],
  "cases": [
   {
@@ -750,8 +750,8 @@
  ],
  "divergences": [],
  "notEstablished": [
-  "A misreading of Greenland and Robins shared by Fieldwork and by the formula written here, which is the same variance. metafor shared it too and agreed, up to 2026-12-19.",
-  "That Breslow-Day's stratum rule is right for a stratum this fixture does not hold, such as one with cases and non-cases but nobody unexposed. Nor is the rule itself read independently any more: statsmodels is given only the strata the rule keeps, so that comparison is by construction, and metafor's independent reading of it ended on 2026-12-19. The rule rests on the SAS/STAT User's Guide and on metafor's code as read on 2026-12-13.",
+  "A misreading of Greenland and Robins shared by Fieldwork and by the formula written here, which is the same variance, taken from the same paper.",
+  "That Breslow-Day's stratum rule is right for a stratum this fixture does not hold, such as one with cases and non-cases but nobody unexposed. Nor is the rule itself read independently: statsmodels is given only the strata the rule keeps, so that comparison is by construction. That strata without a comparison are left out rests on the SAS/STAT User's Guide; how the degrees of freedom count is this check's choice.",
   "That the strata named are the right ones to adjust for: the practitioner's judgement."
  ],
  "agrees": true

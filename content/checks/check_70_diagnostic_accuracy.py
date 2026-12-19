@@ -16,7 +16,7 @@ Here each is computed again from the fixture's four cells:
   `proportion_confint(method="beta")`;
 - the Wilson interval (Wilson, 1927), written here from the paper's formula, with no continuity correction, at
   z = 1.96, the value Fieldwork's kernel uses for 95%; and statsmodels' `proportion_confint(method="wilson")`, which
-  takes z = qnorm(0.975) = 1.959964..., recorded beside it;
+  takes the exact quantile, z = 1.959964..., recorded beside it;
 - which method each denominator should take, by the rule declared in the fixture.
 
 Criteria, fixed before running:
@@ -24,16 +24,10 @@ Criteria, fixed before running:
 1. Each value within 1e-12 of a/(a+c) and the like; a denominator of 0 gives no value, and Fieldwork says why.
 2. Each interval's method the one the rule names for its denominator.
 3. Each exact bound within 1e-9 relative of statsmodels' and of scipy's. Each Wilson bound within 1e-9 relative of
-   the formula at z = 1.96, and within 1e-6 absolute of statsmodels' at z = qnorm(0.975): THE KERNEL ROUNDS z TO 1.96
+   the formula at z = 1.96, and within 1e-6 absolute of statsmodels' at the exact quantile: THE KERNEL ROUNDS z TO 1.96
    (found by this check's first run, 2026-12-15), as the program its frequency tables are checked against does, so its
-   Wilson bounds differ from R's and statsmodels' in the seventh decimal. Recorded for each Wilson bound as
+   Wilson bounds differ from statsmodels' in the seventh decimal. Recorded for each Wilson bound as
    `zRounding`; whether the kernel should take the exact quantile is the practitioner's decision.
-**epiR, until 2026-12-19.** A fourth criterion asked epiR's `epi.tests(method = "exact")` (Stevenson and others) for
-every measure with an exact interval, within 1e-6 relative, and it agreed on every case each time it was asked, last
-at epiR 2.0.91. It was taken out when the lab settled that it validates in Python: epiR could not answer in the
-browser kernel the lab publishes to, so no reader of the published notebook ever saw its opinion, and statsmodels'
-`proportion_confint(method="beta")` and scipy's beta distribution already compute the same exact interval, by other
-authors, in front of the reader. The agreement stands as a dated record here, not as a figure recomputed each run.
 
 What this cannot establish: that the rows and columns were named the right way round, which is the practitioner's
 declaration; whether the predictive values should be reported, which follows how people were enrolled and is the

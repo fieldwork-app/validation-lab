@@ -4,8 +4,7 @@ Fieldwork experiment 228: Detect unusual counts holds each period of a series of
 series' own past, by EARS C1, C2 or C3 (Hutwagner and others, J Urban Health 2003, open at PubMed Central), CUSUM
 (Page, Biometrika 1954) or EWMA (Roberts, Technometrics 1959). The fixture is Fieldwork's own output on four series:
 
-- **made-up-40**: 40 made-up days with five days of excess (days 25 to 29), the series Fieldwork's unit test holds to
-  R's `surveillance` 1.25.0; R's values travel with it, so this check is a third reading of the same days.
+- **made-up-40**: 40 made-up days with five days of excess (days 25 to 29).
 - **syndromic-gi-2026**: the gastrointestinal visits per day in the syndromic worked example, by the syndrome each visit
   was generated as, 175 days with a seeded outbreak, 13 to 22 April.
 - **seasonal-weekly**: three made-up years of weekly counts with a winter peak each year: what a method without a
@@ -21,17 +20,16 @@ Criteria, fixed before running:
 
 1. **The same periods computed**: a value where Fieldwork has one, none where it has none, for every measure.
 2. **The same numbers**: expected, threshold, statistic and limit within 1e-6 of each other, relative where above 1:
-   Fieldwork's normal quantile refines an approximation and agrees with scipy's to about 1e-7.
+   Fieldwork's normal quantile is Wichura's AS 241 and gives scipy's to the last digit (3.090232306167813 at 0.999).
 3. **The same signals**, except on a period whose statistic lies within that tolerance of its limit, which is
    listed and not counted against.
 4. **The same refusals**: where Fieldwork will not compute (a baseline whose mean is 0 for CUSUM, one that does not vary
    for EWMA), neither does this.
-5. **Against R**, on made-up-40, read from R's recorded values: EARS C1 and C2 thresholds within 1e-6, CUSUM's the same;
-   EARS C3 is reported, not judged, because R leaves the current day out of C3 and the paper does not.
 
 What this cannot establish: that a signal is an outbreak, or that any α, h or L suits a surveillance system. Both
-sides compute the same statistic from the same declared baseline; neither says what it means. Nor does it check a
-seasonal baseline (Farrington), which Fieldwork does not have.
+sides compute the same statistic from the same declared baseline; neither says what it means. Nor does it check the
+three seasonal methods Fieldwork added after release 0.3.0 -- Farrington flexible, Farrington with Noufaily's
+settings, and the CDC's historical limits: the fixture runs five of the widget's eight methods.
 
 Design record: fieldwork/docs/experiments/228-detect-unusual-counts.md
 """
@@ -203,36 +201,10 @@ def compare(series: dict, run: dict) -> dict:
             "largestRelativeDifference": largest, "atTheLimit": near, "differs": differs}
 
 
-def against_r(series: dict, r: dict) -> dict:
-    """made-up-40 read a third time, from R's recorded values: R watches the last periods of the series, as many as it
-    gives values for (`range` counts them from 1); `upper` its bound, `alarm` its signal. C3 is reported, not judged.
-    Signals are named by their period."""
-    out = {}
-    for method, key in (("ears-c1", "C1"), ("ears-c2", "C2"), ("ears-c3", "C3"), ("cusum", "cusum")):
-        settings = {"method": method, **({"baselinePeriods": 7} if method == "cusum" else {})}
-        here = compute(series["counts"], settings)
-        rec = r[key]
-        first = len(series["counts"]) - len(rec["upper"])
-        days = list(range(first + 1, len(series["counts"]) + 1))
-        diff = [abs(here[d - 1]["threshold"] - u) for d, u in zip(days, rec["upper"])
-                if here[d - 1]["threshold"] is not None and u is not None]
-        days_here = [d for d in days if here[d - 1]["signal"]]
-        days_r = [d for d, a in zip(days, rec["alarm"]) if a]
-        largest = max(diff) if diff else None
-        name = lambda ds: [series["periods"][d - 1] for d in ds]
-        out[method] = {"largestThresholdDifference": largest, "signals": {"here": name(days_here), "R": name(days_r)},
-                       "judged": method != "ears-c3"}
-        if method != "ears-c3":
-            out[method]["agrees"] = days_here == days_r and (largest or 0) <= TOLERANCE
-    return out
-
-
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     results = [compare(series, r) for series in fixture["series"] for r in series["runs"]]
-    made_up = next(s for s in fixture["series"] if s["id"] == "made-up-40")
-    r = against_r(made_up, fixture["rReference"])
-    agrees = all(x["agrees"] for x in results) and all(v["agrees"] for v in r.values() if v["judged"])
+    agrees = all(x["agrees"] for x in results)
     report = {
         "check": "53-detect-unusual-counts",
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -240,16 +212,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                     "operation": fixture["operation"]},
         "agrees": agrees,
         "criteria": ["the same periods computed", f"the same numbers, within {TOLERANCE}",
-                     "the same signals, except at the limit, listed", "the same refusals",
-                     "against R on made-up-40: C1, C2 thresholds and CUSUM; C3 reported"],
+                     "the same signals, except at the limit, listed", "the same refusals"],
         "runs": results,
-        "againstR": r,
         "series": [{"id": s["id"], "periods": len(s["counts"]), "total": sum(s["counts"]), "about": s["description"]}
                    for s in fixture["series"]],
         "notEstablished": [
             "That a signal is an outbreak: both sides compute the same statistic from the same baseline.",
             "That any alpha, h or L suits a surveillance system: they are decisions about false alarms.",
-            "A seasonal baseline (Farrington, or a GLM): Fieldwork has none, and seasonal-weekly shows what follows.",
+            "The seasonal methods: Farrington flexible, Farrington with Noufaily's settings and the CDC's historical "
+            "limits, which Fieldwork added after release 0.3.0. The fixture runs five of the widget's eight methods; "
+            "seasonal-weekly shows what the five without a seasonal baseline do with a season.",
             "Fieldwork's reading of a table into a series (periods put in order, a missing period counted as 0): the "
             "fixture carries the series as Fieldwork read them, so that step is checked by Fieldwork's own tests.",
         ],
@@ -268,4 +240,3 @@ if __name__ == "__main__":
     print("agrees:", out["agrees"])
     for x in out["runs"]:
         print(("  ok  " if x["agrees"] else "  NO  ") + x["run"], x.get("signals", ""), x["differs"][:3])
-    print(json.dumps(out["againstR"], indent=1))

@@ -1,6 +1,6 @@
 {
  "check": "64-regression-linear",
- "ranAt": "2026-12-09T11:48:35.634547+00:00",
+ "ranAt": "2026-12-19T05:36:45.773024+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,16 +11,23 @@
  },
  "fixture": {
   "id": "regression-linear-001",
-  "sha256": "7985db359a44e9abefccb78143a129dcd266452d11beff4de2b1657c774665e2",
+  "sha256": "5c043bd58130210e2746d330b841de0951c59e08057e7b87bef13f027a5c3f50",
   "application": {
    "name": "Fieldwork",
-   "version": "0.222.0"
+   "version": "0.234.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:regression",
-   "release": "0.11.0",
+   "release": "0.11.3",
    "label": "Regression: linear",
-   "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs"
+   "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
+   "computation": {
+    "files": [
+     "kernel/src/glm.rs",
+     "src/regression.ts"
+    ],
+    "sha256": "4c96ef7afd865830d5b994a6740ab009d05c0972fdea8a01841fa53a56156fae"
+   }
   }
  },
  "criterion": {

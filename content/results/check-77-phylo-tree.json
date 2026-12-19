@@ -71,7 +71,7 @@
    "clockSlopePerYear": 0.0068606913062992,
    "clockR2": 0.7029333997626932,
    "outside": {
-    "reason": "Auspice v2 JSON is not Newick: neither Bio.Phylo nor ape reads it"
+    "reason": "Auspice v2 JSON is not Newick: Bio.Phylo does not read it"
    },
    "agrees": true
   },
@@ -136,10 +136,10 @@
   "scipy": "1.18.1",
   "biopython": "1.89"
  },
- "ranAt": "2026-12-19T04:22:36+00:00",
+ "ranAt": "2026-12-19T05:40:33+00:00",
  "notEstablished": [
-  "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is checked against NetworkX and SciPy only.",
-  "Anything about the two readers where they are not installed: the result's environment names the ones that answered.",
+  "A second reading of the Auspice v2 JSON. Bio.Phylo reads Newick; the Auspice tree is checked against NetworkX and SciPy only.",
+  "Anything from Bio.Phylo where it is not installed: the result's environment says whether it answered.",
   "Phylogenetic tree inference (out of scope for Fieldwork)."
  ]
 }

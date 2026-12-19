@@ -25,20 +25,6 @@ Criteria, fixed before running:
 2. **Each estimate, bound, statistic and p** within 1e-9 relative of statsmodels and scipy, over the strata the two
    stratum rules below keep.
 3. **The risk ratio's interval** within 1e-9 relative of the formula written here.
-**epiR and metafor, until 2026-12-19.** A fourth criterion gave epiR's `epi.2by2` (Stevenson and others) and
-metafor's `rma.mh` (Viechtbauer) every stratum with no rule applied, for the Mantel-Haenszel risk ratio and its
-interval, and metafor also for Breslow-Day with and without Tarone's correction, each within 1e-6 relative. Both
-agreed on the three ordinary cases every time they were asked, last at epiR 2.0.91 and metafor 4.8.0; epiR errored in
-`zRRkoopman -> uniroot` on the two strata cases holding zero non-cases, which was recorded as its own limit rather
-than a divergence. They were taken out when the lab settled that it validates in Python: neither can answer in the
-browser kernel the lab publishes to, so no reader of the published notebook saw them.
-
-**What that costs, stated plainly.** Breslow-Day's stratum rule was first written in this check and Fieldwork then
-adopted it, and statsmodels is given only the strata the rule keeps -- so the statsmodels comparison tests the
-arithmetic and not the rule. metafor, given every stratum, was the one reading of that rule which was *not* by
-construction. Removing it does not change any figure or any criterion, and the arithmetic is still checked twice; but
-the stratum rule itself now rests on the SAS/STAT User's Guide and on metafor's code as read on 2026-12-13, not on a
-reading recomputed each run. That is a narrower claim and is recorded as one in `notEstablished`.
 
 THE TWO STRATUM RULES, and where they come from (added 2026-12-13, audit lab-checks-hardening, hardening-2):
 
@@ -49,17 +35,15 @@ THE TWO STRATUM RULES, and where they come from (added 2026-12-13, audit lab-che
   changes it (`strataRules` in the result).
 - **Breslow-Day reads only the strata that also hold a case and a non-case**, and needs two of them. The SAS/STAT
   User's Guide, PROC FREQ, Breslow-Day Test (open online), states the same: "The summation does not include any table
-  with a zero row or column." It does not say whether a left-out table counts in the degrees of freedom. metafor's
-  rma.mh, read in its code, sets aside the same strata and counts only those kept. No published paper stating the rule
-  was found from an open source.
+  with a zero row or column." It does not say whether a left-out table counts in the degrees of freedom: the check
+  counts only those kept. No published paper stating either was found from an open source.
 - **What agrees by construction.** The Breslow-Day rule was first written in this check (lab commit a42424f, its first
   run), and Fieldwork then adopted it. statsmodels is given only the strata the rule keeps. So Fieldwork's Breslow-Day
-  figures agree with statsmodels' by construction: that agreement tests the arithmetic, not the rule. Until
-  2026-12-19 metafor, given every stratum, was the reading that was not by construction; see above for what its
-  removal narrows.
+  figures agree with statsmodels' by construction: that agreement tests the arithmetic, not the rule, and nothing here
+  reads the rule independently.
 
-What this cannot establish: a misreading of Greenland and Robins shared by both sides, and by metafor, whose risk
-ratio's variance is the same formula; that the strata named are the right ones to adjust for, which is the
+What this cannot establish: a misreading of Greenland and Robins shared by both sides, which take the risk ratio's
+variance from the same paper; that the Breslow-Day stratum rule is right, its arithmetic alone being compared; that the strata named are the right ones to adjust for, which is the
 practitioner's judgement; how either rule should treat a stratum the fixture does not hold.
 
 Design record: fieldwork/docs/experiments/237-tests-inside-two-by-two.md
@@ -261,25 +245,23 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                               "so the rule changes nothing it can compute (see each case's strataRules)",
             "breslowDay": "only strata that also hold a case and a non-case, and at least two of them. Stated by the SAS/STAT "
                           "User's Guide, PROC FREQ, Breslow-Day Test: 'The summation does not include any table with a zero "
-                          "row or column.' metafor's rma.mh, read on 2026-12-13, sets aside the same strata in its own "
-                          "code. No published paper stating it was found from an open source",
+                          "row or column.' The degrees of freedom count only the strata kept, which no published paper "
+                          "was found to state from an open source",
         },
         "byConstruction": [
             "Breslow-Day and Breslow-Day-Tarone against statsmodels: the rule choosing their strata was written in this check "
-            "(lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps. Until "
-            "2026-12-19 metafor, given every stratum, was the comparison that was not by construction; since the lab "
-            "settled that it validates in Python, no reading of the rule itself is recomputed here.",
+            "(lab commit a42424f) and Fieldwork adopted it, and statsmodels is given only the strata it keeps, so no reading of the rule itself is "
+            "computed here.",
         ],
         "cases": cases,
         "divergences": divergences,
         "notEstablished": [
             "A misreading of Greenland and Robins shared by Fieldwork and by the formula written here, which is the "
-            "same variance. metafor shared it too and agreed, up to 2026-12-19.",
+            "same variance, taken from the same paper.",
             "That Breslow-Day's stratum rule is right for a stratum this fixture does not hold, such as one with cases and "
-            "non-cases but nobody unexposed. Nor is the rule itself read independently any more: statsmodels is given "
-            "only the strata the rule keeps, so that comparison is by construction, and metafor's independent reading "
-            "of it ended on 2026-12-19. The rule rests on the SAS/STAT User's Guide and on metafor's code as read on "
-            "2026-12-13.",
+            "non-cases but nobody unexposed. Nor is the rule itself read independently: statsmodels is given only "
+            "the strata the rule keeps, so that comparison is by construction. That strata without a comparison are left "
+            "out rests on the SAS/STAT User's Guide; how the degrees of freedom count is this check's choice.",
             "That the strata named are the right ones to adjust for: the practitioner's judgement.",
         ],
         "agrees": not divergences,

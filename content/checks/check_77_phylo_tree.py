@@ -15,12 +15,7 @@ Criteria, fixed before running:
    branch-length presence and root-to-tip distances. Where it is not installed its opinion says so and the check is
    unaffected: a question that could not be asked is not an answer.
 
-   **ape, until 2026-12-19.** `ape::read.tree` was asked the same five quantities and agreed on all three trees each
-   time, last at ape 5.8.1, and it was ape's own `is.rooted` that answered the rootedness criterion rather than this
-   file restating the rule. It was taken out when the lab settled that it validates in Python: ape cannot answer in
-   the browser kernel the lab publishes to, so no reader of the published notebook saw it. Rootedness is now read
-   from the root's own degree, three children at the root being what unrooted means in Newick -- which is Bio.Phylo's
-   basis too, and is recorded here as the narrower claim it is.
+   Rootedness is read from the root's own degree: three children at the root is what unrooted means in Newick.
 4. Molecular clock regression (`scipy.stats.linregress` of root-to-tip vs `num_date` on the Auspice tree)
    is finite and positive, matching the tree's dated divergence.
 
@@ -73,7 +68,7 @@ def newick_label(name):
     """The label a Newick string carries, by the format's own convention.
 
     Felsenstein's Newick description has an unquoted underscore stand for a blank, and the quotes around a
-    quoted label are not part of it. Fieldwork converts; ape and Bio.Phylo both keep the underscore as read.
+    quoted label are not part of it. Fieldwork converts; Bio.Phylo keeps the underscore as read.
     Tips are matched here on the converted label, so a distance is compared with the distance for the same
     tip, and the difference in convention is reported as itself.
     """
@@ -81,7 +76,7 @@ def newick_label(name):
 
 
 def outside_opinions(newick, summary, tips=()):
-    """Bio.Phylo's and ape::read.tree's reading of one Newick string, each compared with Fieldwork's own.
+    """Bio.Phylo's reading of one Newick string, compared with Fieldwork's own.
 
     Returns (opinions, ok). Where a package is not installed the opinion says so and ok is unaffected:
     a question that could not be asked is not an answer, and the recorded result names the runner that
@@ -93,10 +88,8 @@ def outside_opinions(newick, summary, tips=()):
         opinions[name] = op
         if op["status"] != "answered":
             continue
-        # ROOTEDNESS IS THE READER'S OWN VERDICT WHERE IT HAS ONE. ape::read.tree reports ape::is.rooted, which
-        # is what is compared here, so the criterion is answered by ape's rule and not by this file's restating
-        # of it. Bio.Phylo has no such call, so for it the root's own degree stands in -- three children at the
-        # root is what unrooted means in Newick.
+        # ROOTEDNESS: Bio.Phylo has no call that answers it, so the root's own degree stands in -- three children
+        # at the root is what unrooted means in Newick.
         read_here = {"tipCount": op["tipCount"], "totalNodes": op["totalNodes"],
                      "rooted": op.get("rooted", op["rootChildren"] <= 2),
                      "hasBranchLengths": op["hasBranchLengths"]}
@@ -331,7 +324,7 @@ def run(fixture_path=FIXTURE):
              "outside": nwk_opinions, "agrees": nwk_ok},
             {"name": "auspiceJson", "tips": len(want_aus), "maxAbsError": aus_err,
              "clockSlopePerYear": float(clock.slope), "clockR2": float(clock.rvalue ** 2),
-             "outside": {"reason": "Auspice v2 JSON is not Newick: neither Bio.Phylo nor ape reads it"},
+             "outside": {"reason": "Auspice v2 JSON is not Newick: Bio.Phylo does not read it"},
              "agrees": aus_ok},
             {"name": "cladogram", "tips": len(tips_cla), "readHere": clado_want,
              "outside": clado_opinions, "agrees": clado_ok},
@@ -344,10 +337,10 @@ def run(fixture_path=FIXTURE):
                            if nwk_opinions["biopython"]["status"] == "answered" else {})},
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "notEstablished": [
-            "A second reading of the Auspice v2 JSON. Bio.Phylo and ape read Newick; the Auspice tree is "
+            "A second reading of the Auspice v2 JSON. Bio.Phylo reads Newick; the Auspice tree is "
             "checked against NetworkX and SciPy only.",
-            "Anything about the two readers where they are not installed: the result's environment names the "
-            "ones that answered.",
+            "Anything from Bio.Phylo where it is not installed: the result's environment says whether it "
+            "answered.",
             "Phylogenetic tree inference (out of scope for Fieldwork).",
         ],
     }
