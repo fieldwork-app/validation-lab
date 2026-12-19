@@ -42,16 +42,7 @@
     "total": 384,
     "unrounded": 383.99837052914086
    },
-   "agrees": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     383.99875438082387
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
-   "unroundedGap": 0.0003838516830114713
+   "agrees": true
   },
   {
    "inputs": {
@@ -72,16 +63,7 @@
     "total": 1512,
     "unrounded": 1511.3827848043857
    },
-   "agrees": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     1511.384293906324
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
-   "unroundedGap": 0.0015091019383817184
+   "agrees": true
   },
   {
    "inputs": {
@@ -123,16 +105,7 @@
     "total": 289,
     "unrounded": 288.6596479036666
    },
-   "agrees": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     288.90387609124707
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
-   "unroundedGap": 0.24422818758046105
+   "agrees": true
   },
   {
    "inputs": {
@@ -174,16 +147,7 @@
     "total": 14,
     "unrounded": 13.76410789678173
    },
-   "agrees": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     13.828491935081036
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
-   "unroundedGap": 0.0643840382993055
+   "agrees": true
   },
   {
    "inputs": {
@@ -275,15 +239,6 @@
    ],
    "statsmodelsFleissFirst": 12,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     11.611258704927113,
-     11.611258704927113
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -352,15 +307,6 @@
    ],
    "statsmodelsFleissFirst": 205,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     204.66003393270782,
-     409.32006786541564
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -429,15 +375,6 @@
    ],
    "statsmodelsFleissFirst": 266,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     265.8559859362434,
-     265.8559859362434
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -506,15 +443,6 @@
    ],
    "statsmodelsFleissFirst": 530,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     529.0184171667771,
-     1587.0552515003315
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -583,15 +511,6 @@
    ],
    "statsmodelsFleissFirst": 193,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     192.89780210784127,
-     96.44890105392064
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -660,15 +579,6 @@
    ],
    "statsmodelsFleissFirst": 16,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     15.270423704518665,
-     15.270423704518665
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   },
   {
@@ -737,25 +647,6 @@
    ],
    "statsmodelsFleissFirst": 47,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     48.6340212361057,
-     97.2680424722114
-    ],
-    "epiR": "2.0.91"
-   },
-   "epiRWeightsControls": {
-    "epiR": [
-     48.6340212361057,
-     97.2680424722114
-    ],
-    "fleiss": [
-     46.16327168188782,
-     92.32654336377564
-    ],
-    "same": false
-   },
    "agrees": true
   },
   {
@@ -824,25 +715,6 @@
    ],
    "statsmodelsFleissFirst": 211,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     175.87569459171195,
-     703.5027783668478
-    ],
-    "epiR": "2.0.91"
-   },
-   "epiRWeightsControls": {
-    "epiR": [
-     175.87569459171195,
-     703.5027783668478
-    ],
-    "fleiss": [
-     210.79690342012142,
-     843.1876136804857
-    ],
-    "same": false
-   },
    "agrees": true
   },
   {
@@ -911,15 +783,6 @@
    ],
    "statsmodelsFleissFirst": 385,
    "agreesWithStatsmodels": true,
-   "epiR": {
-    "status": "answered",
-    "values": [
-     384.4342877512084,
-     384.4342877512084
-    ],
-    "epiR": "2.0.91"
-   },
-   "agreesWithEpiR": true,
    "agrees": true
   }
  ],
@@ -1024,7 +887,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-16T12:09:51+00:00",
+ "ranAt": "2026-12-19T05:40:26+00:00",
  "notEstablished": [
   "That the inputs are right for the study: they are the practitioner's assumptions, each carried into the receipt.",
   "A matched design, a cluster-randomised one, or a test's sensitivity: none is offered.",

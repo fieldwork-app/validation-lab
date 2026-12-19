@@ -1,21 +1,28 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-linear-001",
-  "exportedAt": "2026-12-09T03:35:16.607Z",
+  "exportedAt": "2026-12-19T05:36:02.925Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.222.0"
+    "version": "0.234.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.11.0",
+    "release": "0.11.3",
     "label": "Regression: linear",
-    "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs"
+    "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
+    "computation": {
+      "files": [
+        "kernel/src/glm.rs",
+        "src/regression.ts"
+      ],
+      "sha256": "4c96ef7afd865830d5b994a6740ab009d05c0972fdea8a01841fa53a56156fae"
+    }
   },
   "source": "Rows made up for this check, written in this builder.",
   "declaredParameters": {
     "level": 95,
-    "semantics": "Linear regression (Gaussian, identity link) by IRLS, which is ordinary least squares. The residual variance is RSS/(n-p); each coefficient plus or minus t on n-p degrees of freedom times its standard error; p two-sided on the same t. Log-likelihood -n/2 (log(2 pi RSS/n) + 1). A categorical term against its first value in sorted order; a spline as R's bs(z, df = 4). A row missing any column the model reads is left out and has no fitted value.",
+    "semantics": "Linear regression (Gaussian, identity link) by IRLS, which is ordinary least squares. The residual variance is RSS/(n-p); each coefficient plus or minus t on n-p degrees of freedom times its standard error; p two-sided on the same t. Log-likelihood -n/2 (log(2 pi RSS/n) + 1). A categorical term against its first value in sorted order; a spline as a cubic B-spline basis, bs(z, df = 4). A row missing any column the model reads is left out and has no fitted value.",
     "equivalentTo": "statsmodels: smf.ols('y ~ x + C(g) + bs(z, df=4)', data).fit()"
   },
   "input": {
@@ -641,6 +648,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "7985db359a44e9abefccb78143a129dcd266452d11beff4de2b1657c774665e2"
+    "value": "5c043bd58130210e2746d330b841de0951c59e08057e7b87bef13f027a5c3f50"
   }
 }

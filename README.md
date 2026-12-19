@@ -12,7 +12,8 @@ repository holds the notebooks, the fixtures and the machine-readable results.
 
 - The lab does not import or re-execute Fieldwork's JavaScript.
 - Fieldwork does not call, embed or depend on the lab.
-- Neither side shares a numerical module with the other.
+- Neither side shares a numerical module with the other -- and where a library is shared after all, H3 and HDF5
+  today, the check says so and states what it cannot establish.
 - A notebook recomputes from a fixture's `declaredParameters` and `input` only.
   Fieldwork's intermediate values are deliberately absent from fixtures.
 - Every fixture is identified by SHA-256 and verified before comparison.
@@ -20,6 +21,26 @@ repository holds the notebooks, the fixtures and the machine-readable results.
 - Disagreements are published with both values, never tuned away.
 
 A notebook that reused the implementation under test would measure nothing.
+
+**The gate.** `python scripts/check_charter.py` runs first in CI, before anything is installed, and fails the build
+on: another language computing an answer; Fieldwork code imported here; a library both sides compute with that is
+not declared, with its cost, in the script's `SHARED_UPSTREAMS`; a fixture carrying a section no fixture declares; a
+fixture not verified by its declared digest; a notebook that runs its comparison before stating its tolerance; a
+disagreement turning to agreement in the same change that moved its tolerance, or a result that recorded one being
+deleted; and a check that broke reporting what a skipped check reports. It prints its known gaps, each dated and
+reasoned, and fails on anything not among them -- so a shortfall stays visible and a new one stops the build.
+
+Until 19 December 2026 every rule here was prose, and prose does not fail a build: nine checks had been calling R for
+weeks against the third line of this README, each returning the same "not available" that a correctly skipped check
+returns, so the violation looked exactly like conformance.
+
+**What the gate cannot decide, and why.** That a check recomputes from `declaredParameters` and `input` *only* does not
+show in the code: a check's input often sits inside the fixture's `output`, and handing Fieldwork's output to an
+oracle is right when the oracle *measures* it -- shapely's area of the polygon Fieldwork drew -- and wrong only when
+it *produces the expected value* from it. The dataflow is the same; only the intent differs. The gate checks the door
+instead: no fixture carries an undeclared section a second answer could arrive through. Nor can it tell when a
+criterion was reworded to fit a result without a number moving, or see tuning in six results that keep their
+tolerance as an inline literal; it names those six on every run. These stay with the reviewer.
 
 ## Where things stand, 26 November 2026
 
@@ -73,19 +94,16 @@ Headlessly in CPython, which is faster for iterating but **is not the browser ke
 
 Either way the recorded report names the runtime, so a CPython result is never mistaken for a Pyodide one.
 
-### The checks that ask R
+### The lab runs Python only
 
-Six checks run R, through a helper script in `content/checks/*.R`: 58, 70 and 71 ask `epiR`, 72 asks base R,
-and 76 and 77 ask `ape`. (Check 65 is different: `metafor`'s figures are held in `check_65_metafor.json` with
-the versions that made them, rather than run again.) R is not in `requirements-checks.txt`, because pip cannot
-install it:
+Until 19 December 2026 ten checks also consulted R: 58, 70 and 71 asked `epiR`, 72 and 73 base R, 76 and 77 `ape`,
+78 `bibliometrix`, and 65 and 53 held figures recorded from `metafor` and `surveillance`. All of it is gone. Python
+already computed every quantity, and wrote out from its source whatever no library offered, so R was a third or
+fourth opinion and never the reference. No reader saw it either: the browser kernel this lab publishes to cannot run
+R. Running R in the browser would cost 226 MB of packages for five of them, and one cannot be installed at all.
 
-    Rscript -e 'install.packages(c("epiR", "ape", "jsonlite"), repos = "https://cloud.r-project.org")'
-
-Where `Rscript` or a package is missing, the helper exits with status 3 and the check records `not available`
-with the reason, against that case, rather than failing or passing quietly. The publishing runner has no R, so
-a result recorded there says `not available` where a local run says `answered`. Nothing in R runs in the
-browser kernel.
+What R agreed on, what it found and what was given up are recorded in Fieldwork's
+`docs/audits/r-oracles-retired-from-the-lab.md`. The checks and notebooks here describe what they compute now.
 
 ### Biopython in two places
 
