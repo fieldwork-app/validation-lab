@@ -56,6 +56,29 @@ jobs:
       # run. A broken notebook now blocks publishing rather than being published.
       - name: Install the check environment
         run: pip install -r requirements-checks.txt
+      # R, BECAUSE SEVEN CHECKS ASK IT AND THIS RUNNER HAD NONE (`lab-3`, Fieldwork's biostatistics audit of
+      # 2026-12-17, scheduled as 0.235 item 1). Checks 58, 70, 71, 72, 76, 77 and 78 shell to `Rscript`; with no R
+      # each helper exited 3, each check recorded "not available" against every case, and the build went green. The
+      # lab is where "agrees" is established for Fieldwork, so a regression that broke agreement with `epiR`, `ape`
+      # or base R while agreeing with a Python formula passed unseen here. The README said so outright and nothing
+      # read it.
+      #
+      # `use-public-rspm` serves Ubuntu binaries from Posit's public package manager. On CRAN source this step is
+      # roughly twenty minutes, nearly all of it `bibliometrix`'s dependency tree compiling; on binaries it is a
+      # download. The packages are the five the helpers ask for by `requireNamespace`, no more.
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Install the R packages the checks ask for
+        run: >
+          Rscript -e 'install.packages(c("epiR", "metafor", "jsonlite", "ape", "bibliometrix"))'
+      # AND A GATE, so the install cannot go quiet again. Removing, renaming or breaking the step above would put the
+      # seven arms back to "not available" and back to passing, which is the whole of the defect; this fails instead.
+      # It establishes that each oracle CAN answer, not that a check asked it -- the notebooks' own `agrees: False`
+      # rule below does that, and the two together close both halves.
+      - name: Every oracle the checks ask for can answer here
+        run: python scripts/check_oracles.py --require r
       - name: Execute every notebook
         run: python scripts/run_notebooks.py
       - name: Build the JupyterLite site

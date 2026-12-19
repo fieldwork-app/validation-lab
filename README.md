@@ -75,17 +75,23 @@ Either way the recorded report names the runtime, so a CPython result is never m
 
 ### The checks that ask R
 
-Six checks run R, through a helper script in `content/checks/*.R`: 58, 70 and 71 ask `epiR`, 72 asks base R,
-and 76 and 77 ask `ape`. (Check 65 is different: `metafor`'s figures are held in `check_65_metafor.json` with
-the versions that made them, rather than run again.) R is not in `requirements-checks.txt`, because pip cannot
-install it:
+Seven checks run R while they run, through a helper script in `content/checks/*.R`: 58 asks `epiR` and
+`metafor`, 70 and 71 ask `epiR`, 72 asks base R through `jsonlite`, 76 and 77 ask `ape`, and 78 asks
+`bibliometrix`. (Check 65 is different: `metafor`'s figures are held in `check_65_metafor.json` with the
+versions that made them, rather than run again — so it is not one of the seven.) R is not in
+`requirements-checks.txt`, because pip cannot install it:
 
-    Rscript -e 'install.packages(c("epiR", "ape", "jsonlite"), repos = "https://cloud.r-project.org")'
+    Rscript -e 'install.packages(c("epiR", "metafor", "jsonlite", "ape", "bibliometrix"), repos = "https://cloud.r-project.org")'
 
 Where `Rscript` or a package is missing, the helper exits with status 3 and the check records `not available`
-with the reason, against that case, rather than failing or passing quietly. The publishing runner has no R, so
-a result recorded there says `not available` where a local run says `answered`. Nothing in R runs in the
-browser kernel.
+with the reason, against that case, rather than failing or passing quietly. That is right for a machine without
+R and was wrong for the runner: **until 2026-12-19 `pages.yml` installed no R**, so all seven arms recorded
+`not available` and the build went green, and a regression that broke agreement with `epiR`, `ape` or base R
+while agreeing with a Python formula passed unseen. This passage said as much and nothing read it (`lab-3`,
+Fieldwork's biostatistics audit of 2026-12-17). The runner now installs R and the five packages, and
+`scripts/check_oracles.py --require r` fails the build if any of them cannot answer, so the arms cannot go
+quiet again without something failing. Nothing in R runs in the browser kernel, where `not available` stays
+the honest answer.
 
 ### Biopython in two places
 
