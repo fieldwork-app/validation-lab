@@ -14,6 +14,7 @@ The rules Fieldwork states, read here as the specification (the fixture's declar
 - The point is carried that bearing and distance by the direct geodesic problem on WGS84.
 - The displacement band is the least, lower-median and greatest geodesic distance from each original to its own move.
 - nearerOriginals counts originals strictly nearer a moved point than its own; k is that plus one.
+- With the draw unset, the distance is drawn even over the distance; no moved point carries a field pointing back.
 
 How each figure is recomputed, by other authors:
 
@@ -25,8 +26,10 @@ How each figure is recomputed, by other authors:
 Criteria, fixed before running: each moved point within 1e-6 m of pyproj's move of the same draw; every own distance
 inside [inner, outer] and within 1e-6 m of the distance drawn; the band within 1e-6 m of the one recomputed; the
 declared model not rejected by Kolmogorov-Smirnov at 0.01 (the other model's p recorded, not judged); a changed seed
-giving a different draw; and every count of nearer originals, the count with k = 1 and the median k equal to the brute
-force exactly, with any original within 1e-6 m of a moved point's own distance reported as a near tie.
+moving every point; the draw unset moving every point where the distance draw does; no moved point carrying its
+original's id or property values; every count of nearer originals, the count with k = 1 and the median k equal to the
+brute force exactly; and no near tie, an original within 1e-6 m of a moved point's own distance, where strict < could
+flip between geodesic implementations.
 
 What this cannot establish: that the masking protects anyone (a seed published with the output undoes it, and k counts
 points, not the people around them); that the area draw is the right choice for a study; or anything about points
@@ -89,6 +92,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         cases.append({"name": "the cases", "figures": [{"what": "cases in the fixture", "fieldwork": 0,
                       "reference": "at least 1", "agrees": False}], "agrees": False})
     seen_draws = {}
+    seen_exact = {}
     for c in fixture["output"]["cases"]:
         figures = []
 
@@ -101,6 +105,13 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("one moved point per original", len(moved), n, len(moved) == n)
         ids = [m["id"] for m in moved]
         add("moved points named in input order", ids[:2], ["moved-1", "moved-2"], ids == [f"moved-{i + 1}" for i in range(n)])
+        # NOTHING POINTS BACK (Gemini's review of PR #23): read from the moved points as the widget wrote them -- no moved
+        # point's id or property value is its original's id or one of its original's property values.
+        back = [m["id"] for m, p in zip(moved, points)
+                if m["id"] == p["id"] or ({str(v) for v in (m.get("properties") or {}).values()}
+                                          & ({p["id"]} | {str(v) for v in (p.get("properties") or {}).values()}))]
+        add("no moved point carries its original's id or property values", back[:10], [],
+            "properties" in moved[0] and back == [])
         lon1 = np.array([m["coordinates"][0] for m in moved], dtype=float)
         lat1 = np.array([m["coordinates"][1] for m in moved], dtype=float)
         # THE REDRAW: the declared generator, bearing then distance, carried by pyproj's direct geodesic.
@@ -134,9 +145,17 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         # declared-model p is the same under both draws, and the other model's p is what tells them apart.
         # A CHANGED SEED, A CHANGED DRAW: the seed drives the moves rather than decorating them.
         key = (inner, outer, draw)
+        # THE DRAW UNSET is the distance draw (Gemini's review of PR #23): a workflow saved before 0.7.0 moves where it did.
+        if "radialDraw" not in o:
+            same_as = seen_exact.get((inner, outer, seed, "distance"))
+            identical = same_as is not None and bool(np.array_equal(same_as[0], lon1) and np.array_equal(same_as[1], lat1))
+            add("with the draw unset, every point where the distance draw at the same seed puts it", identical, True, identical)
+        seen_exact[(inner, outer, seed, draw)] = (lon1, lat1)
+        # EVERY POINT, in metres (Gemini's review of PR #23): allclose in degrees would pass if one point of 250 moved.
         if key in seen_draws and seen_draws[key][0] != seed:
-            same = bool(np.allclose(seen_draws[key][1], lon1) and np.allclose(seen_draws[key][2], lat1))
-            add(f"another seed ({seen_draws[key][0]}) moves the points elsewhere", same, False, not same)
+            _, _, shift = GEOD.inv(seen_draws[key][1], seen_draws[key][2], lon1, lat1)
+            moved_all = int(np.sum(shift > METRES_TOL))
+            add(f"another seed ({seen_draws[key][0]}) moves every point elsewhere", moved_all, n, moved_all == n)
         seen_draws.setdefault(key, (seed, lon1, lat1))
         # EACH MOVED POINT'S NEARER ORIGINALS, by brute force: every original from every moved point.
         counts, ties = [], 0
@@ -149,7 +168,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         wrong = [i + 1 for i, (a, b) in enumerate(zip(given, counts)) if a != b]
         add("each moved point's count of nearer originals, against brute force", wrong[:10], [],
             len(given) == n and wrong == [])
-        add("near ties (an original within 1e-6 m of the moved point's own distance)", ties, 0, True)
+        # NO NEAR TIES (Gemini's review of PR #23): within 1e-6 m, strict < could flip between geodesic implementations.
+        add("near ties (an original within 1e-6 m of the moved point's own distance)", ties, 0, ties == 0)
         k = sorted(x + 1 for x in counts)
         reference_k = {"ownNearest": sum(1 for x in k if x == 1), "median": lower_median(k), "count": n}
         add("moved points whose own original is nearest, and the median k", c["spatialK"], reference_k,
@@ -167,7 +187,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "criterion": {"moves": f"each moved point within {METRES_TOL} m of pyproj's WGS84 move of the redrawn bearing and distance",
                       "band": f"every own distance in [inner, outer] and within {METRES_TOL} m of the distance drawn; the band within {METRES_TOL} m",
                       "distribution": f"Kolmogorov-Smirnov against the declared model not below {KS_ALPHA}; the other model's p recorded",
-                      "seed": "a changed seed moves the points elsewhere",
+                      "seed": "a changed seed moves every point; the draw unset is the distance draw",
+                      "backReference": "no moved point carries its original's id or property values",
                       "k": "each count of strictly nearer originals, the count with k = 1 and the median k equal to brute force over every pair"},
         "cases": cases,
         "agrees": bool(cases) and all(c["agrees"] for c in cases),
