@@ -93,7 +93,8 @@ def term(kinds, column):
 def coefficient_name(fieldwork_term, kinds):
     """statsmodels' name for one of Fieldwork's terms: `sexM:age60+` is `C(sex)[T.M]:C(age)[T.60+]`."""
     def one(part):
-        for column, kind in kinds.items():
+        # LONGEST COLUMN FIRST (Gemini's review of PR #21): `age` must not claim a term of `age_group`.
+        for column, kind in sorted(kinds.items(), key=lambda kv: -len(kv[0])):
             if kind == "categorical" and part.startswith(column) and part != column:
                 return f"C({column})[T.{part[len(column):]}]"
         if part in kinds:
@@ -114,9 +115,9 @@ def compare(add, e, b, se, p, ratio, z):
         add(f"{e['term']}: p", e["p"], p, close(e["p"], p, LOOSE))
 
 
-def counts(add, c, used):
-    add("rows used", c["rows"]["used"], int(used.sum()), c["rows"]["used"] == int(used.sum()))
-    add("rows left out", c["rows"]["leftOut"], int((~used).sum()), c["rows"]["leftOut"] == int((~used).sum()))
+def counts(add, c, used, prefix=""):
+    add(f"{prefix}rows used", c["rows"]["used"], int(used.sum()), c["rows"]["used"] == int(used.sum()))
+    add(f"{prefix}rows left out", c["rows"]["leftOut"], int((~used).sum()), c["rows"]["leftOut"] == int((~used).sum()))
 
 
 def interaction_case(c, rows, z):
@@ -144,19 +145,24 @@ def interaction_case(c, rows, z):
     add("terms reported", reported, expected, reported == expected)
     ratio = params["family"] != "linear"
     cov = fit.cov_params()
+    # A LINEAR MODEL'S p AND INTERVAL ARE ON STUDENT'S t, the others' on the normal, within a level as for any term
+    # (Gemini's review of PR #21: src/regression.ts takes the residual degrees of freedom for both).
+    linear = params["family"] == "linear"
+    crit = stats.t.ppf(1 - (1 - c["level"] / 100) / 2, fit.df_resid) if linear else z
+    tail = (lambda w: 2 * stats.t.sf(abs(w), fit.df_resid)) if linear else (lambda w: 2 * stats.norm.sf(abs(w)))
     for e in plain:
         name = coefficient_name(e["term"], kinds)
-        # A linear model's p and interval are on Student's t, the others' on the normal: each as statsmodels gives it.
-        q = stats.t.ppf(1 - (1 - c["level"] / 100) / 2, fit.df_resid) if params["family"] == "linear" else z
-        compare(add, e, float(fit.params[name]), float(fit.bse[name]), float(fit.pvalues[name]), ratio, q)
+        compare(add, e, float(fit.params[name]), float(fit.bse[name]), float(fit.pvalues[name]), ratio, crit)
     # WITHIN EACH LEVEL: from statsmodels' own coefficients and covariance, by the rule stated.
     within = [e for e in c["estimates"] if e.get("within")]
     if kinds[m] == "categorical":
         levels = sorted(set(data[m]))
         add("levels with a within estimate", sorted(e["within"]["modifierLevel"] for e in within), levels,
             sorted(e["within"]["modifierLevel"] for e in within) == levels)
-        xname = coefficient_name(params["exposure"]["column"] if kinds[x] == "numeric" else plain[0]["term"], kinds)
         for e in within:
+            # THE EXPOSURE TERM EACH ROW IS FOR, from its own name (`sexM | age=60+`), so an exposure of three or more
+            # levels, one row per pair of levels, is read as well as one of two.
+            xname = coefficient_name(e["term"].split(" | ")[0], kinds)
             level = e["within"]["modifierLevel"]
             joint = f"{xname}:C({m})[T.{level}]"
             if joint in fit.params.index:
@@ -164,7 +170,7 @@ def interaction_case(c, rows, z):
                 v = float(cov.loc[xname, xname] + cov.loc[joint, joint] + 2 * cov.loc[xname, joint])
             else:
                 b, v = float(fit.params[xname]), float(cov.loc[xname, xname])
-            compare(add, e, b, math.sqrt(v), None, ratio, z)
+            compare(add, e, b, math.sqrt(v), float(tail(b / math.sqrt(v))), ratio, crit)
     else:
         add("no within estimates for a numeric modifier", len(within), 0, len(within) == 0)
     return {"name": c["note"], "formula": formula, "figures": figures, "agrees": all(f["agrees"] for f in figures)}
@@ -224,7 +230,7 @@ def negbin_case(c, tables, z):
     return {"name": c["note"], "formula": formula, "figures": figures, "agrees": all(f["agrees"] for f in figures)}
 
 
-def multiplicity_case(c, rows):
+def multiplicity_case(c, rows, z):
     params = c["params"]
     method = {"holm": "holm", "fdr": "fdr_bh"}[params["multiplicity"]]
     figures = []
@@ -239,7 +245,11 @@ def multiplicity_case(c, rows):
         formula = f"{params['outcome']} ~ {' + '.join([mdl['column'], *[term(kinds, t['column']) for t in params['adjust']]])}"
         fit = smf.glm(formula, data, family=sm.families.Poisson(), offset=data[params["offset"]]).fit()
         e = next(x for x in mdl["estimates"] if x["column"] == mdl["column"])
-        add(f"{mdl['column']}: p", e["p"], float(fit.pvalues[mdl["column"]]), close(e["p"], float(fit.pvalues[mdl["column"]]), LOOSE))
+        # EACH MODEL AS FITTED, ITS INTERVAL NOT ADJUSTED (Gemini's review of PR #21): rows, coefficient, error, the
+        # 95% Wald limits and p, as for a model fitted alone.
+        counts(add, mdl, used, f"{mdl['column']}: ")
+        compare(add, {**e, "term": mdl["column"]}, float(fit.params[mdl["column"]]), float(fit.bse[mdl["column"]]),
+                float(fit.pvalues[mdl["column"]]), True, z)
         others = [x["term"] for x in mdl["estimates"] if x["column"] != mdl["column"] and "q" in x]
         add(f"{mdl['column']}: no q on a term adjusted for", others, [], others == [])
         ours.append(e["p"])
@@ -267,7 +277,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                           "fieldwork": 0, "reference": "at least 1", "agrees": False}], "agrees": False})
     cases += [interaction_case(c, tables["synthetic"]["rows"], z) for c in out.get("interaction", [])]
     cases += [negbin_case(c, tables, z) for c in out.get("negbin", [])]
-    cases += [multiplicity_case(c, tables["synthetic"]["rows"]) for c in out.get("multiplicity", [])]
+    cases += [multiplicity_case(c, tables["synthetic"]["rows"], z) for c in out.get("multiplicity", [])]
     return {
         "check": "79-regression-counts",
         "ranAt": datetime.now(timezone.utc).isoformat(),

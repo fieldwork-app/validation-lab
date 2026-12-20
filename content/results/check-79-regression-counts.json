@@ -1,6 +1,6 @@
 {
  "check": "79-regression-counts",
- "ranAt": "2026-12-20T16:05:39.760227+00:00",
+ "ranAt": "2026-12-20T16:55:24.371367+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -275,6 +275,12 @@
      "agrees": true
     },
     {
+     "what": "temp | zone=coast: p",
+     "fieldwork": 1.2161351118870756e-44,
+     "reference": 1.216134997812613e-44,
+     "agrees": true
+    },
+    {
      "what": "temp | zone=hills: coefficient",
      "fieldwork": 0.03398962726551665,
      "reference": 0.033989627265499645,
@@ -299,6 +305,12 @@
      "agrees": true
     },
     {
+     "what": "temp | zone=hills: p",
+     "fieldwork": 3.3132201618930965e-14,
+     "reference": 3.313220446696026e-14,
+     "agrees": true
+    },
+    {
      "what": "temp | zone=plain: coefficient",
      "fieldwork": 0.12712427236781226,
      "reference": 0.1271242723678374,
@@ -320,6 +332,12 @@
      "what": "temp | zone=plain: upper",
      "fieldwork": 1.1506359497399927,
      "reference": 1.1506359497390266,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: p",
+     "fieldwork": 1.3981337661029058e-79,
+     "reference": 1.3981337185073205e-79,
      "agrees": true
     }
    ],
@@ -560,6 +578,12 @@
      "agrees": true
     },
     {
+     "what": "sexM | age=40-59: p",
+     "fieldwork": 0.2249745945468262,
+     "reference": 0.2249745768582071,
+     "agrees": true
+    },
+    {
      "what": "sexM | age=60+: coefficient",
      "fieldwork": -0.9852836033602634,
      "reference": -0.9852836033602642,
@@ -584,6 +608,12 @@
      "agrees": true
     },
     {
+     "what": "sexM | age=60+: p",
+     "fieldwork": 0.030739226379834728,
+     "reference": 0.030739190332788033,
+     "agrees": true
+    },
+    {
      "what": "sexM | age=<40: coefficient",
      "fieldwork": 0.851617521531717,
      "reference": 0.8516175215317183,
@@ -605,6 +635,12 @@
      "what": "sexM | age=<40: upper",
      "fieldwork": 6.163663892737202,
      "reference": 6.163663842734378,
+     "agrees": true
+    },
+    {
+     "what": "sexM | age=<40: p",
+     "fieldwork": 0.08434653490151889,
+     "reference": 0.08434653645117354,
      "agrees": true
     }
    ],
@@ -1041,6 +1077,42 @@
    "formula": "multipletests(p, method='holm')",
    "figures": [
     {
+     "what": "temp: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "temp: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "temp: coefficient",
+     "fieldwork": 0.06887161230577107,
+     "reference": 0.06887161230583477,
+     "agrees": true
+    },
+    {
+     "what": "temp: se",
+     "fieldwork": 0.0031837127004458125,
+     "reference": 0.003183711740038145,
+     "agrees": true
+    },
+    {
+     "what": "temp: lower",
+     "fieldwork": 1.0646346089192142,
+     "reference": 1.0646346109233125,
+     "agrees": true
+    },
+    {
+     "what": "temp: upper",
+     "fieldwork": 1.0780044220178508,
+     "reference": 1.0780044199887224,
+     "agrees": true
+    },
+    {
      "what": "temp: p",
      "fieldwork": 8.886795124281935e-104,
      "reference": 8.885538354802862e-104,
@@ -1050,6 +1122,42 @@
      "what": "temp: no q on a term adjusted for",
      "fieldwork": [],
      "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "dose: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "dose: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "dose: coefficient",
+     "fieldwork": -0.0022252663496408072,
+     "reference": -0.002225266349613002,
+     "agrees": true
+    },
+    {
+     "what": "dose: se",
+     "fieldwork": 0.002960318624500712,
+     "reference": 0.0029603186245012758,
+     "agrees": true
+    },
+    {
+     "what": "dose: lower",
+     "fieldwork": 0.9920047491725205,
+     "reference": 0.9920047491725469,
+     "agrees": true
+    },
+    {
+     "what": "dose: upper",
+     "fieldwork": 1.0035832561043885,
+     "reference": 1.0035832561044176,
      "agrees": true
     },
     {
@@ -1065,6 +1173,42 @@
      "agrees": true
     },
     {
+     "what": "weight: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "weight: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "weight: coefficient",
+     "fieldwork": -0.0014796962716865103,
+     "reference": -0.0014796962716585593,
+     "agrees": true
+    },
+    {
+     "what": "weight: se",
+     "fieldwork": 0.0009404505353479613,
+     "reference": 0.0009404505353481327,
+     "agrees": true
+    },
+    {
+     "what": "weight: lower",
+     "fieldwork": 0.9966825694227908,
+     "reference": 0.9966825694228183,
+     "agrees": true
+    },
+    {
+     "what": "weight: upper",
+     "fieldwork": 1.000363619000204,
+     "reference": 1.0003636190002325,
+     "agrees": true
+    },
+    {
      "what": "weight: p",
      "fieldwork": 0.11562834212489805,
      "reference": 0.11562834328875275,
@@ -1074,6 +1218,42 @@
      "what": "weight: no q on a term adjusted for",
      "fieldwork": [],
      "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "bp: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "bp: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "bp: coefficient",
+     "fieldwork": -0.0004926235348765028,
+     "reference": -0.0004926235348743022,
+     "agrees": true
+    },
+    {
+     "what": "bp: se",
+     "fieldwork": 0.0004931010882877501,
+     "reference": 0.0004931010882879966,
+     "agrees": true
+    },
+    {
+     "what": "bp: lower",
+     "fieldwork": 0.9985419800367434,
+     "reference": 0.9985419800367452,
+     "agrees": true
+    },
+    {
+     "what": "bp: upper",
+     "fieldwork": 1.0004739491173131,
+     "reference": 1.0004739491173158,
      "agrees": true
     },
     {
@@ -1144,6 +1324,42 @@
    "formula": "multipletests(p, method='fdr_bh')",
    "figures": [
     {
+     "what": "temp: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "temp: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "temp: coefficient",
+     "fieldwork": 0.06887161230577107,
+     "reference": 0.06887161230583477,
+     "agrees": true
+    },
+    {
+     "what": "temp: se",
+     "fieldwork": 0.0031837127004458125,
+     "reference": 0.003183711740038145,
+     "agrees": true
+    },
+    {
+     "what": "temp: lower",
+     "fieldwork": 1.0646346089192142,
+     "reference": 1.0646346109233125,
+     "agrees": true
+    },
+    {
+     "what": "temp: upper",
+     "fieldwork": 1.0780044220178508,
+     "reference": 1.0780044199887224,
+     "agrees": true
+    },
+    {
      "what": "temp: p",
      "fieldwork": 8.886795124281935e-104,
      "reference": 8.885538354802862e-104,
@@ -1153,6 +1369,42 @@
      "what": "temp: no q on a term adjusted for",
      "fieldwork": [],
      "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "dose: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "dose: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "dose: coefficient",
+     "fieldwork": -0.0022252663496408072,
+     "reference": -0.002225266349613002,
+     "agrees": true
+    },
+    {
+     "what": "dose: se",
+     "fieldwork": 0.002960318624500712,
+     "reference": 0.0029603186245012758,
+     "agrees": true
+    },
+    {
+     "what": "dose: lower",
+     "fieldwork": 0.9920047491725205,
+     "reference": 0.9920047491725469,
+     "agrees": true
+    },
+    {
+     "what": "dose: upper",
+     "fieldwork": 1.0035832561043885,
+     "reference": 1.0035832561044176,
      "agrees": true
     },
     {
@@ -1168,6 +1420,42 @@
      "agrees": true
     },
     {
+     "what": "weight: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "weight: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "weight: coefficient",
+     "fieldwork": -0.0014796962716865103,
+     "reference": -0.0014796962716585593,
+     "agrees": true
+    },
+    {
+     "what": "weight: se",
+     "fieldwork": 0.0009404505353479613,
+     "reference": 0.0009404505353481327,
+     "agrees": true
+    },
+    {
+     "what": "weight: lower",
+     "fieldwork": 0.9966825694227908,
+     "reference": 0.9966825694228183,
+     "agrees": true
+    },
+    {
+     "what": "weight: upper",
+     "fieldwork": 1.000363619000204,
+     "reference": 1.0003636190002325,
+     "agrees": true
+    },
+    {
      "what": "weight: p",
      "fieldwork": 0.11562834212489805,
      "reference": 0.11562834328875275,
@@ -1177,6 +1465,42 @@
      "what": "weight: no q on a term adjusted for",
      "fieldwork": [],
      "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "bp: rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "bp: rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "bp: coefficient",
+     "fieldwork": -0.0004926235348765028,
+     "reference": -0.0004926235348743022,
+     "agrees": true
+    },
+    {
+     "what": "bp: se",
+     "fieldwork": 0.0004931010882877501,
+     "reference": 0.0004931010882879966,
+     "agrees": true
+    },
+    {
+     "what": "bp: lower",
+     "fieldwork": 0.9985419800367434,
+     "reference": 0.9985419800367452,
+     "agrees": true
+    },
+    {
+     "what": "bp: upper",
+     "fieldwork": 1.0004739491173131,
+     "reference": 1.0004739491173158,
      "agrees": true
     },
     {
