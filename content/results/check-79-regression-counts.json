@@ -1,6 +1,6 @@
 {
  "check": "79-regression-counts",
- "ranAt": "2026-12-20T16:55:24.371367+00:00",
+ "ranAt": "2026-12-20T17:23:18.066153+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -237,16 +237,34 @@
      "agrees": true
     },
     {
-     "what": "levels with a within estimate",
+     "what": "a within estimate for each exposure term at each modifier level",
      "fieldwork": [
-      "coast",
-      "hills",
-      "plain"
+      [
+       "temp",
+       "coast"
+      ],
+      [
+       "temp",
+       "hills"
+      ],
+      [
+       "temp",
+       "plain"
+      ]
      ],
      "reference": [
-      "coast",
-      "hills",
-      "plain"
+      [
+       "temp",
+       "coast"
+      ],
+      [
+       "temp",
+       "hills"
+      ],
+      [
+       "temp",
+       "plain"
+      ]
      ],
      "agrees": true
     },
@@ -540,16 +558,34 @@
      "agrees": true
     },
     {
-     "what": "levels with a within estimate",
+     "what": "a within estimate for each exposure term at each modifier level",
      "fieldwork": [
-      "40-59",
-      "60+",
-      "<40"
+      [
+       "sexM",
+       "40-59"
+      ],
+      [
+       "sexM",
+       "60+"
+      ],
+      [
+       "sexM",
+       "<40"
+      ]
      ],
      "reference": [
-      "40-59",
-      "60+",
-      "<40"
+      [
+       "sexM",
+       "40-59"
+      ],
+      [
+       "sexM",
+       "60+"
+      ],
+      [
+       "sexM",
+       "<40"
+      ]
      ],
      "agrees": true
     },

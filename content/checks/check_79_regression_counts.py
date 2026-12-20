@@ -157,8 +157,12 @@ def interaction_case(c, rows, z):
     within = [e for e in c["estimates"] if e.get("within")]
     if kinds[m] == "categorical":
         levels = sorted(set(data[m]))
-        add("levels with a within estimate", sorted(e["within"]["modifierLevel"] for e in within), levels,
-            sorted(e["within"]["modifierLevel"] for e in within) == levels)
+        # ONE ROW PER PAIR OF EXPOSURE TERM AND MODIFIER LEVEL (Gemini's second review of PR #21): an exposure of k
+        # levels has k - 1 terms, so (k - 1) x levels rows; a numeric exposure or one of two levels, one per level.
+        exposure_terms = [e["term"] for e in plain if e["column"] == x and not e.get("interaction")]
+        pairs = sorted((e["term"].split(" | ")[0], e["within"]["modifierLevel"]) for e in within)
+        expected_pairs = sorted((t, l) for t in exposure_terms for l in levels)
+        add("a within estimate for each exposure term at each modifier level", pairs, expected_pairs, pairs == expected_pairs)
         for e in within:
             # THE EXPOSURE TERM EACH ROW IS FOR, from its own name (`sexM | age=60+`), so an exposure of three or more
             # levels, one row per pair of levels, is read as well as one of two.
