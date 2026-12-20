@@ -1,0 +1,370 @@
+{
+ "check": "80-local-q",
+ "ranAt": "2026-12-20T18:06:28.531213+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "statsmodels": "0.15.0",
+  "esda": "2.10.0",
+  "libpysal": "4.15.1",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "spatial-autocorrelation-q-001",
+  "sha256": "60267702f2f4f82b6aa3933f9369310ef00819daab4da995b3d1ffd88074499e",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.235.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:spatial_autocorrelation",
+   "release": "0.6.1",
+   "label": "Spatial autocorrelation: each area's p adjusted, and the label read from q",
+   "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/moran.rs; kernel/src/multiplicity.rs",
+   "computation": {
+    "files": [
+     "kernel/src/moran.rs",
+     "kernel/src/multiplicity.rs",
+     "src/spatial-autocorrelation.ts"
+    ],
+    "sha256": "2693c6ec602783ad5633dd6eafd8e5c46fe26e30641fb8fd066310078be6d293"
+   }
+  }
+ },
+ "criterion": {
+  "q": "within 1e-12 of multipletests on Fieldwork's p; with none, q is p",
+  "labelled": "under Benjamini and Hochberg, the areas below esda's fdr cutoff exactly",
+  "labels": "each quadrant as esda's Moran_Local; each label the quadrant's word exactly where q < 0.05",
+  "floor": "no p below 1 / (shuffles + 1)"
+ },
+ "cases": [
+  {
+   "name": "Unadjusted, 999 shuffles",
+   "method": "none",
+   "shuffles": 999,
+   "labelled": 28,
+   "figures": [
+    {
+     "what": "the layer is the 8 by 8 lattice libpysal builds",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": 64,
+     "reference": 64,
+     "agrees": true
+    },
+    {
+     "what": "no p below 1 / (shuffles + 1)",
+     "fieldwork": 0.001,
+     "reference": 0.001,
+     "agrees": true
+    },
+    {
+     "what": "with none, q is p",
+     "fieldwork": "q",
+     "reference": "p",
+     "agrees": true
+    },
+    {
+     "what": "each quadrant, against esda's Moran_Local",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Holm, 999 shuffles",
+   "method": "holm",
+   "shuffles": 999,
+   "labelled": 0,
+   "figures": [
+    {
+     "what": "the layer is the 8 by 8 lattice libpysal builds",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": 64,
+     "reference": 64,
+     "agrees": true
+    },
+    {
+     "what": "no p below 1 / (shuffles + 1)",
+     "fieldwork": 0.001,
+     "reference": 0.001,
+     "agrees": true
+    },
+    {
+     "what": "each q against multipletests on the same p",
+     "fieldwork": "worst 0.0e+00",
+     "reference": "within 1e-12",
+     "agrees": true
+    },
+    {
+     "what": "each quadrant, against esda's Moran_Local",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Holm, 9,999 shuffles",
+   "method": "holm",
+   "shuffles": 9999,
+   "labelled": 5,
+   "figures": [
+    {
+     "what": "the layer is the 8 by 8 lattice libpysal builds",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": 64,
+     "reference": 64,
+     "agrees": true
+    },
+    {
+     "what": "no p below 1 / (shuffles + 1)",
+     "fieldwork": 0.0001,
+     "reference": 0.0001,
+     "agrees": true
+    },
+    {
+     "what": "each q against multipletests on the same p",
+     "fieldwork": "worst 0.0e+00",
+     "reference": "within 1e-12",
+     "agrees": true
+    },
+    {
+     "what": "each quadrant, against esda's Moran_Local",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Benjamini-Hochberg, 999 shuffles",
+   "method": "fdr",
+   "shuffles": 999,
+   "labelled": 19,
+   "figures": [
+    {
+     "what": "the layer is the 8 by 8 lattice libpysal builds",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": 64,
+     "reference": 64,
+     "agrees": true
+    },
+    {
+     "what": "no p below 1 / (shuffles + 1)",
+     "fieldwork": 0.001,
+     "reference": 0.001,
+     "agrees": true
+    },
+    {
+     "what": "each q against multipletests on the same p",
+     "fieldwork": "worst 0.0e+00",
+     "reference": "within 1e-12",
+     "agrees": true
+    },
+    {
+     "what": "areas labelled, against those below esda's fdr cutoff (0.014844)",
+     "fieldwork": [
+      "s0",
+      "s1",
+      "s10",
+      "s11",
+      "s14",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s2",
+      "s25",
+      "s3",
+      "s44",
+      "s46",
+      "s48",
+      "s50",
+      "s58",
+      "s8",
+      "s9"
+     ],
+     "reference": [
+      "s0",
+      "s1",
+      "s10",
+      "s11",
+      "s14",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s2",
+      "s25",
+      "s3",
+      "s44",
+      "s46",
+      "s48",
+      "s50",
+      "s58",
+      "s8",
+      "s9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each quadrant, against esda's Moran_Local",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Benjamini-Hochberg, 9,999 shuffles",
+   "method": "fdr",
+   "shuffles": 9999,
+   "labelled": 21,
+   "figures": [
+    {
+     "what": "the layer is the 8 by 8 lattice libpysal builds",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested",
+     "fieldwork": 64,
+     "reference": 64,
+     "agrees": true
+    },
+    {
+     "what": "no p below 1 / (shuffles + 1)",
+     "fieldwork": 0.0001,
+     "reference": 0.0001,
+     "agrees": true
+    },
+    {
+     "what": "each q against multipletests on the same p",
+     "fieldwork": "worst 0.0e+00",
+     "reference": "within 1e-12",
+     "agrees": true
+    },
+    {
+     "what": "areas labelled, against those below esda's fdr cutoff (0.016406)",
+     "fieldwork": [
+      "s0",
+      "s1",
+      "s10",
+      "s11",
+      "s14",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s2",
+      "s25",
+      "s3",
+      "s30",
+      "s44",
+      "s46",
+      "s48",
+      "s50",
+      "s54",
+      "s58",
+      "s8",
+      "s9"
+     ],
+     "reference": [
+      "s0",
+      "s1",
+      "s10",
+      "s11",
+      "s14",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s2",
+      "s25",
+      "s3",
+      "s30",
+      "s44",
+      "s46",
+      "s48",
+      "s50",
+      "s54",
+      "s58",
+      "s8",
+      "s9"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each quadrant, against esda's Moran_Local",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "agrees": true,
+ "notEstablished": [
+  "That the local p are right: check 63 holds them against an exact count. Here they are taken as given.",
+  "That the areas of a layer are the right family to adjust over, which is the analyst's to judge.",
+  "Anything about a real map: the layer is made up.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}

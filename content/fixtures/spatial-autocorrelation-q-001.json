@@ -1,0 +1,3520 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "spatial-autocorrelation-q-001",
+  "exportedAt": "2026-12-20T18:05:31.435Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.235.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:spatial_autocorrelation",
+    "release": "0.6.1",
+    "label": "Spatial autocorrelation: each area's p adjusted, and the label read from q",
+    "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/moran.rs; kernel/src/multiplicity.rs",
+    "computation": {
+      "files": [
+        "kernel/src/moran.rs",
+        "kernel/src/multiplicity.rs",
+        "src/spatial-autocorrelation.ts"
+      ],
+      "sha256": "2693c6ec602783ad5633dd6eafd8e5c46fe26e30641fb8fd066310078be6d293"
+    }
+  },
+  "declaredParameters": {
+    "significance": 0.05,
+    "labels": [
+      {
+        "quadrant": 1,
+        "label": "High among high"
+      },
+      {
+        "quadrant": 2,
+        "label": "Low among high"
+      },
+      {
+        "quadrant": 3,
+        "label": "Low among low"
+      },
+      {
+        "quadrant": 4,
+        "label": "High among low"
+      }
+    ],
+    "unlabelled": "Not distinguishable from chance",
+    "semantics": "Each area's local p is its permutation p over the shuffles, never below 1 / (shuffles + 1). Adjusted over the areas tested: Holm's step-down (the running maximum of (m - k + 1) p_(k), at most 1) or Benjamini and Hochberg's step-up (the running minimum of m p_(k) / k from the largest, at most 1); with none, q is p. An area is labelled by its quadrant (1 High among high, 2 Low among high, 3 Low among low, 4 High among low) where q < significance, and Not distinguishable from chance otherwise.",
+    "equivalentTo": "statsmodels: multipletests(p, method='holm' | 'fdr_bh')[1]; esda: fdr(p, 0.05) is the largest p at or below which Benjamini and Hochberg reject"
+  },
+  "source": "A layer made up for this check, written in this builder.",
+  "input": {
+    "features": [
+      {
+        "id": "s0",
+        "name": "s0",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,0],[1,0],[1,1],[0,1],[0,0]]
+          ]
+        },
+        "properties": {
+          "y": 7.77
+        }
+      },
+      {
+        "id": "s1",
+        "name": "s1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,0],[2,0],[2,1],[1,1],[1,0]]
+          ]
+        },
+        "properties": {
+          "y": 5.26
+        }
+      },
+      {
+        "id": "s2",
+        "name": "s2",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,0],[3,0],[3,1],[2,1],[2,0]]
+          ]
+        },
+        "properties": {
+          "y": 8.37
+        }
+      },
+      {
+        "id": "s3",
+        "name": "s3",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,0],[4,0],[4,1],[3,1],[3,0]]
+          ]
+        },
+        "properties": {
+          "y": 4.15
+        }
+      },
+      {
+        "id": "s4",
+        "name": "s4",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,0],[5,0],[5,1],[4,1],[4,0]]
+          ]
+        },
+        "properties": {
+          "y": 2.49
+        }
+      },
+      {
+        "id": "s5",
+        "name": "s5",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,0],[6,0],[6,1],[5,1],[5,0]]
+          ]
+        },
+        "properties": {
+          "y": 0.19
+        }
+      },
+      {
+        "id": "s6",
+        "name": "s6",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,0],[7,0],[7,1],[6,1],[6,0]]
+          ]
+        },
+        "properties": {
+          "y": -0.87
+        }
+      },
+      {
+        "id": "s7",
+        "name": "s7",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,0],[8,0],[8,1],[7,1],[7,0]]
+          ]
+        },
+        "properties": {
+          "y": -0.78
+        }
+      },
+      {
+        "id": "s8",
+        "name": "s8",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,1],[1,1],[1,2],[0,2],[0,1]]
+          ]
+        },
+        "properties": {
+          "y": 9.46
+        }
+      },
+      {
+        "id": "s9",
+        "name": "s9",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,1],[2,1],[2,2],[1,2],[1,1]]
+          ]
+        },
+        "properties": {
+          "y": 7.6
+        }
+      },
+      {
+        "id": "s10",
+        "name": "s10",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,1],[3,1],[3,2],[2,2],[2,1]]
+          ]
+        },
+        "properties": {
+          "y": 8.66
+        }
+      },
+      {
+        "id": "s11",
+        "name": "s11",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,1],[4,1],[4,2],[3,2],[3,1]]
+          ]
+        },
+        "properties": {
+          "y": 5.13
+        }
+      },
+      {
+        "id": "s12",
+        "name": "s12",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,1],[5,1],[5,2],[4,2],[4,1]]
+          ]
+        },
+        "properties": {
+          "y": 5.03
+        }
+      },
+      {
+        "id": "s13",
+        "name": "s13",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,1],[6,1],[6,2],[5,2],[5,1]]
+          ]
+        },
+        "properties": {
+          "y": -1.31
+        }
+      },
+      {
+        "id": "s14",
+        "name": "s14",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,1],[7,1],[7,2],[6,2],[6,1]]
+          ]
+        },
+        "properties": {
+          "y": 1.76
+        }
+      },
+      {
+        "id": "s15",
+        "name": "s15",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,1],[8,1],[8,2],[7,2],[7,1]]
+          ]
+        },
+        "properties": {
+          "y": 0.82
+        }
+      },
+      {
+        "id": "s16",
+        "name": "s16",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,2],[1,2],[1,3],[0,3],[0,2]]
+          ]
+        },
+        "properties": {
+          "y": 9.37
+        }
+      },
+      {
+        "id": "s17",
+        "name": "s17",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,2],[2,2],[2,3],[1,3],[1,2]]
+          ]
+        },
+        "properties": {
+          "y": 5.46
+        }
+      },
+      {
+        "id": "s18",
+        "name": "s18",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,2],[3,2],[3,3],[2,3],[2,2]]
+          ]
+        },
+        "properties": {
+          "y": 9.77
+        }
+      },
+      {
+        "id": "s19",
+        "name": "s19",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,2],[4,2],[4,3],[3,3],[3,2]]
+          ]
+        },
+        "properties": {
+          "y": 2.95
+        }
+      },
+      {
+        "id": "s20",
+        "name": "s20",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,2],[5,2],[5,3],[4,3],[4,2]]
+          ]
+        },
+        "properties": {
+          "y": 0.09
+        }
+      },
+      {
+        "id": "s21",
+        "name": "s21",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,2],[6,2],[6,3],[5,3],[5,2]]
+          ]
+        },
+        "properties": {
+          "y": -1.01
+        }
+      },
+      {
+        "id": "s22",
+        "name": "s22",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,2],[7,2],[7,3],[6,3],[6,2]]
+          ]
+        },
+        "properties": {
+          "y": 2.13
+        }
+      },
+      {
+        "id": "s23",
+        "name": "s23",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,2],[8,2],[8,3],[7,3],[7,2]]
+          ]
+        },
+        "properties": {
+          "y": -2.18
+        }
+      },
+      {
+        "id": "s24",
+        "name": "s24",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,3],[1,3],[1,4],[0,4],[0,3]]
+          ]
+        },
+        "properties": {
+          "y": 6.15
+        }
+      },
+      {
+        "id": "s25",
+        "name": "s25",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,3],[2,3],[2,4],[1,4],[1,3]]
+          ]
+        },
+        "properties": {
+          "y": 2.53
+        }
+      },
+      {
+        "id": "s26",
+        "name": "s26",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,3],[3,3],[3,4],[2,4],[2,3]]
+          ]
+        },
+        "properties": {
+          "y": 5.75
+        }
+      },
+      {
+        "id": "s27",
+        "name": "s27",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,3],[4,3],[4,4],[3,4],[3,3]]
+          ]
+        },
+        "properties": {
+          "y": 2.04
+        }
+      },
+      {
+        "id": "s28",
+        "name": "s28",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,3],[5,3],[5,4],[4,4],[4,3]]
+          ]
+        },
+        "properties": {
+          "y": 4.15
+        }
+      },
+      {
+        "id": "s29",
+        "name": "s29",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,3],[6,3],[6,4],[5,4],[5,3]]
+          ]
+        },
+        "properties": {
+          "y": 2.76
+        }
+      },
+      {
+        "id": "s30",
+        "name": "s30",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,3],[7,3],[7,4],[6,4],[6,3]]
+          ]
+        },
+        "properties": {
+          "y": 0.48
+        }
+      },
+      {
+        "id": "s31",
+        "name": "s31",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,3],[8,3],[8,4],[7,4],[7,3]]
+          ]
+        },
+        "properties": {
+          "y": -1.19
+        }
+      },
+      {
+        "id": "s32",
+        "name": "s32",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,4],[1,4],[1,5],[0,5],[0,4]]
+          ]
+        },
+        "properties": {
+          "y": 2.49
+        }
+      },
+      {
+        "id": "s33",
+        "name": "s33",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,4],[2,4],[2,5],[1,5],[1,4]]
+          ]
+        },
+        "properties": {
+          "y": -0.97
+        }
+      },
+      {
+        "id": "s34",
+        "name": "s34",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,4],[3,4],[3,5],[2,5],[2,4]]
+          ]
+        },
+        "properties": {
+          "y": 3.09
+        }
+      },
+      {
+        "id": "s35",
+        "name": "s35",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,4],[4,4],[4,5],[3,5],[3,4]]
+          ]
+        },
+        "properties": {
+          "y": 0.95
+        }
+      },
+      {
+        "id": "s36",
+        "name": "s36",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,4],[5,4],[5,5],[4,5],[4,4]]
+          ]
+        },
+        "properties": {
+          "y": 1.1
+        }
+      },
+      {
+        "id": "s37",
+        "name": "s37",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,4],[6,4],[6,5],[5,5],[5,4]]
+          ]
+        },
+        "properties": {
+          "y": -0.24
+        }
+      },
+      {
+        "id": "s38",
+        "name": "s38",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,4],[7,4],[7,5],[6,5],[6,4]]
+          ]
+        },
+        "properties": {
+          "y": -0.97
+        }
+      },
+      {
+        "id": "s39",
+        "name": "s39",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,4],[8,4],[8,5],[7,5],[7,4]]
+          ]
+        },
+        "properties": {
+          "y": -0.79
+        }
+      },
+      {
+        "id": "s40",
+        "name": "s40",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,5],[1,5],[1,6],[0,6],[0,5]]
+          ]
+        },
+        "properties": {
+          "y": 1.59
+        }
+      },
+      {
+        "id": "s41",
+        "name": "s41",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,5],[2,5],[2,6],[1,6],[1,5]]
+          ]
+        },
+        "properties": {
+          "y": -1.71
+        }
+      },
+      {
+        "id": "s42",
+        "name": "s42",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,5],[3,5],[3,6],[2,6],[2,5]]
+          ]
+        },
+        "properties": {
+          "y": 0.79
+        }
+      },
+      {
+        "id": "s43",
+        "name": "s43",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,5],[4,5],[4,6],[3,6],[3,5]]
+          ]
+        },
+        "properties": {
+          "y": 0.36
+        }
+      },
+      {
+        "id": "s44",
+        "name": "s44",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,5],[5,5],[5,6],[4,6],[4,5]]
+          ]
+        },
+        "properties": {
+          "y": 2.96
+        }
+      },
+      {
+        "id": "s45",
+        "name": "s45",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,5],[6,5],[6,6],[5,6],[5,5]]
+          ]
+        },
+        "properties": {
+          "y": -1.95
+        }
+      },
+      {
+        "id": "s46",
+        "name": "s46",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,5],[7,5],[7,6],[6,6],[6,5]]
+          ]
+        },
+        "properties": {
+          "y": 1.61
+        }
+      },
+      {
+        "id": "s47",
+        "name": "s47",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,5],[8,5],[8,6],[7,6],[7,5]]
+          ]
+        },
+        "properties": {
+          "y": 0.8
+        }
+      },
+      {
+        "id": "s48",
+        "name": "s48",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,6],[1,6],[1,7],[0,7],[0,6]]
+          ]
+        },
+        "properties": {
+          "y": 2.33
+        }
+      },
+      {
+        "id": "s49",
+        "name": "s49",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,6],[2,6],[2,7],[1,7],[1,6]]
+          ]
+        },
+        "properties": {
+          "y": -2.84
+        }
+      },
+      {
+        "id": "s50",
+        "name": "s50",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,6],[3,6],[3,7],[2,7],[2,6]]
+          ]
+        },
+        "properties": {
+          "y": 2.73
+        }
+      },
+      {
+        "id": "s51",
+        "name": "s51",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,6],[4,6],[4,7],[3,7],[3,6]]
+          ]
+        },
+        "properties": {
+          "y": -1.32
+        }
+      },
+      {
+        "id": "s52",
+        "name": "s52",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,6],[5,6],[5,7],[4,7],[4,6]]
+          ]
+        },
+        "properties": {
+          "y": -1.77
+        }
+      },
+      {
+        "id": "s53",
+        "name": "s53",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,6],[6,6],[6,7],[5,7],[5,6]]
+          ]
+        },
+        "properties": {
+          "y": -1.59
+        }
+      },
+      {
+        "id": "s54",
+        "name": "s54",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,6],[7,6],[7,7],[6,7],[6,6]]
+          ]
+        },
+        "properties": {
+          "y": 2
+        }
+      },
+      {
+        "id": "s55",
+        "name": "s55",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,6],[8,6],[8,7],[7,7],[7,6]]
+          ]
+        },
+        "properties": {
+          "y": -2.2
+        }
+      },
+      {
+        "id": "s56",
+        "name": "s56",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[0,7],[1,7],[1,8],[0,8],[0,7]]
+          ]
+        },
+        "properties": {
+          "y": 1.82
+        }
+      },
+      {
+        "id": "s57",
+        "name": "s57",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[1,7],[2,7],[2,8],[1,8],[1,7]]
+          ]
+        },
+        "properties": {
+          "y": -2.58
+        }
+      },
+      {
+        "id": "s58",
+        "name": "s58",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[2,7],[3,7],[3,8],[2,8],[2,7]]
+          ]
+        },
+        "properties": {
+          "y": 1.42
+        }
+      },
+      {
+        "id": "s59",
+        "name": "s59",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[3,7],[4,7],[4,8],[3,8],[3,7]]
+          ]
+        },
+        "properties": {
+          "y": -0.59
+        }
+      },
+      {
+        "id": "s60",
+        "name": "s60",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[4,7],[5,7],[5,8],[4,8],[4,7]]
+          ]
+        },
+        "properties": {
+          "y": 3.01
+        }
+      },
+      {
+        "id": "s61",
+        "name": "s61",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[5,7],[6,7],[6,8],[5,8],[5,7]]
+          ]
+        },
+        "properties": {
+          "y": 2.4
+        }
+      },
+      {
+        "id": "s62",
+        "name": "s62",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[6,7],[7,7],[7,8],[6,8],[6,7]]
+          ]
+        },
+        "properties": {
+          "y": 0.4
+        }
+      },
+      {
+        "id": "s63",
+        "name": "s63",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[7,7],[8,7],[8,8],[7,8],[7,7]]
+          ]
+        },
+        "properties": {
+          "y": -1.2
+        }
+      }
+    ],
+    "seed": 20261220
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "Unadjusted, 999 shuffles",
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 999,
+          "seed": 20261220,
+          "multiplicity": "none"
+        },
+        "areas": 64,
+        "local": [
+          {
+            "id": "s0",
+            "localI": 3.0159802846992156,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s1",
+            "localI": 2.0087062298638063,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s2",
+            "localI": 2.5523131406635797,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s3",
+            "localI": 0.8308708582968733,
+            "p": 0.005,
+            "q": 0.005,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s4",
+            "localI": 0.03619076519484656,
+            "p": 0.282,
+            "q": 0.282,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s5",
+            "localI": 0.0854027521417266,
+            "p": 0.363,
+            "q": 0.363,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s6",
+            "localI": 0.47633374346334845,
+            "p": 0.087,
+            "q": 0.087,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s7",
+            "localI": 0.3501018123327483,
+            "p": 0.262,
+            "q": 0.262,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s8",
+            "localI": 3.644030789474975,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s9",
+            "localI": 3.2341181157170285,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s10",
+            "localI": 2.620803397686997,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s11",
+            "localI": 0.9749786916155165,
+            "p": 0.005,
+            "q": 0.005,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s12",
+            "localI": -0.10294782843900031,
+            "p": 0.42,
+            "q": 0.42,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s13",
+            "localI": 0.2178345789253165,
+            "p": 0.23,
+            "q": 0.23,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s14",
+            "localI": 0.03902112111909187,
+            "p": 0.006,
+            "q": 0.006,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s15",
+            "localI": 0.20282587792276,
+            "p": 0.074,
+            "q": 0.074,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s16",
+            "localI": 3.005101915075705,
+            "p": 0.003,
+            "q": 0.003,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s17",
+            "localI": 1.8116111569311284,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s18",
+            "localI": 2.2648420120347836,
+            "p": 0.006,
+            "q": 0.006,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s19",
+            "localI": 0.29828156583496357,
+            "p": 0.006,
+            "q": 0.006,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s20",
+            "localI": -0.09186093469220197,
+            "p": 0.295,
+            "q": 0.295,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s21",
+            "localI": 0.01468940096405666,
+            "p": 0.5,
+            "q": 0.5,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s22",
+            "localI": -0.034497314783806,
+            "p": 0.036,
+            "q": 0.036,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s23",
+            "localI": 0.4412648712018689,
+            "p": 0.21,
+            "q": 0.21,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s24",
+            "localI": 0.7272730471810395,
+            "p": 0.112,
+            "q": 0.112,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s25",
+            "localI": 0.1777421522668497,
+            "p": 0.003,
+            "q": 0.003,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s26",
+            "localI": 0.4616385632736006,
+            "p": 0.134,
+            "q": 0.134,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s27",
+            "localI": 0.014613366978641025,
+            "p": 0.069,
+            "q": 0.069,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s28",
+            "localI": -0.1786186872942488,
+            "p": 0.241,
+            "q": 0.241,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s29",
+            "localI": -0.09438873412472362,
+            "p": 0.135,
+            "q": 0.135,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s30",
+            "localI": 0.29164363361691376,
+            "p": 0.024,
+            "q": 0.024,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s31",
+            "localI": 0.6488808768906781,
+            "p": 0.045,
+            "q": 0.045,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s32",
+            "localI": -0.021815452084492513,
+            "p": 0.419,
+            "q": 0.419,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s33",
+            "localI": -0.1766603897587682,
+            "p": 0.287,
+            "q": 0.287,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s34",
+            "localI": -0.07809768139017037,
+            "p": 0.273,
+            "q": 0.273,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s35",
+            "localI": -0.05495363412616234,
+            "p": 0.307,
+            "q": 0.307,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s36",
+            "localI": 0.044228677760784485,
+            "p": 0.287,
+            "q": 0.287,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s37",
+            "localI": 0.1376466585369909,
+            "p": 0.251,
+            "q": 0.251,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s38",
+            "localI": 0.4798853607117571,
+            "p": 0.045,
+            "q": 0.045,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s39",
+            "localI": 0.46020252004316164,
+            "p": 0.09,
+            "q": 0.09,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s40",
+            "localI": 0.06827710704020744,
+            "p": 0.057,
+            "q": 0.057,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s41",
+            "localI": 0.27038728614927077,
+            "p": 0.233,
+            "q": 0.233,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s42",
+            "localI": 0.2056419600273277,
+            "p": 0.038,
+            "q": 0.038,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s43",
+            "localI": 0.12963383351310076,
+            "p": 0.215,
+            "q": 0.215,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s44",
+            "localI": -0.23965124085009612,
+            "p": 0.004,
+            "q": 0.004,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s45",
+            "localI": 0.5674828664416155,
+            "p": 0.044,
+            "q": 0.044,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s46",
+            "localI": 0.07914890174420697,
+            "p": 0.004,
+            "q": 0.004,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s47",
+            "localI": 0.2152344186467713,
+            "p": 0.065,
+            "q": 0.065,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s48",
+            "localI": -0.0985977882272193,
+            "p": 0.014,
+            "q": 0.014,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s49",
+            "localI": 0.5125280913465295,
+            "p": 0.118,
+            "q": 0.118,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s50",
+            "localI": -0.20433630130760333,
+            "p": 0.001,
+            "q": 0.001,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s51",
+            "localI": 0.2529831068876522,
+            "p": 0.211,
+            "q": 0.211,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s52",
+            "localI": 0.5333710453412936,
+            "p": 0.061,
+            "q": 0.061,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s53",
+            "localI": 0.2843113678595837,
+            "p": 0.197,
+            "q": 0.197,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s54",
+            "localI": -0.012319376642696406,
+            "p": 0.016,
+            "q": 0.016,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s55",
+            "localI": 0.47376654226456827,
+            "p": 0.181,
+            "q": 0.181,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s56",
+            "localI": 0.03328619348918487,
+            "p": 0.039,
+            "q": 0.039,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s57",
+            "localI": 0.36002801607049345,
+            "p": 0.273,
+            "q": 0.273,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s58",
+            "localI": 0.13959669150883927,
+            "p": 0.01,
+            "q": 0.01,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s59",
+            "localI": 0.2676090079953262,
+            "p": 0.21,
+            "q": 0.21,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s60",
+            "localI": -0.25305121331997465,
+            "p": 0.02,
+            "q": 0.02,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s61",
+            "localI": -0.06625852869587909,
+            "p": 0.145,
+            "q": 0.145,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s62",
+            "localI": 0.2977544042156947,
+            "p": 0.067,
+            "q": 0.067,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s63",
+            "localI": 0.5527552303921999,
+            "p": 0.15,
+            "q": 0.15,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          }
+        ]
+      },
+      {
+        "name": "Holm, 999 shuffles",
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 999,
+          "seed": 20261220,
+          "multiplicity": "holm"
+        },
+        "areas": 64,
+        "local": [
+          {
+            "id": "s0",
+            "localI": 3.0159802846992156,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s1",
+            "localI": 2.0087062298638063,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s2",
+            "localI": 2.5523131406635797,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s3",
+            "localI": 0.8308708582968733,
+            "p": 0.005,
+            "q": 0.26,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s4",
+            "localI": 0.03619076519484656,
+            "p": 0.282,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s5",
+            "localI": 0.0854027521417266,
+            "p": 0.363,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s6",
+            "localI": 0.47633374346334845,
+            "p": 0.087,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s7",
+            "localI": 0.3501018123327483,
+            "p": 0.262,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s8",
+            "localI": 3.644030789474975,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s9",
+            "localI": 3.2341181157170285,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s10",
+            "localI": 2.620803397686997,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s11",
+            "localI": 0.9749786916155165,
+            "p": 0.005,
+            "q": 0.26,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s12",
+            "localI": -0.10294782843900031,
+            "p": 0.42,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s13",
+            "localI": 0.2178345789253165,
+            "p": 0.23,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s14",
+            "localI": 0.03902112111909187,
+            "p": 0.006,
+            "q": 0.3,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s15",
+            "localI": 0.20282587792276,
+            "p": 0.074,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s16",
+            "localI": 3.005101915075705,
+            "p": 0.003,
+            "q": 0.168,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s17",
+            "localI": 1.8116111569311284,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s18",
+            "localI": 2.2648420120347836,
+            "p": 0.006,
+            "q": 0.3,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s19",
+            "localI": 0.29828156583496357,
+            "p": 0.006,
+            "q": 0.3,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s20",
+            "localI": -0.09186093469220197,
+            "p": 0.295,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s21",
+            "localI": 0.01468940096405666,
+            "p": 0.5,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s22",
+            "localI": -0.034497314783806,
+            "p": 0.036,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s23",
+            "localI": 0.4412648712018689,
+            "p": 0.21,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s24",
+            "localI": 0.7272730471810395,
+            "p": 0.112,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s25",
+            "localI": 0.1777421522668497,
+            "p": 0.003,
+            "q": 0.168,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s26",
+            "localI": 0.4616385632736006,
+            "p": 0.134,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s27",
+            "localI": 0.014613366978641025,
+            "p": 0.069,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s28",
+            "localI": -0.1786186872942488,
+            "p": 0.241,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s29",
+            "localI": -0.09438873412472362,
+            "p": 0.135,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s30",
+            "localI": 0.29164363361691376,
+            "p": 0.024,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s31",
+            "localI": 0.6488808768906781,
+            "p": 0.045,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s32",
+            "localI": -0.021815452084492513,
+            "p": 0.419,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s33",
+            "localI": -0.1766603897587682,
+            "p": 0.287,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s34",
+            "localI": -0.07809768139017037,
+            "p": 0.273,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s35",
+            "localI": -0.05495363412616234,
+            "p": 0.307,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s36",
+            "localI": 0.044228677760784485,
+            "p": 0.287,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s37",
+            "localI": 0.1376466585369909,
+            "p": 0.251,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s38",
+            "localI": 0.4798853607117571,
+            "p": 0.045,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s39",
+            "localI": 0.46020252004316164,
+            "p": 0.09,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s40",
+            "localI": 0.06827710704020744,
+            "p": 0.057,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s41",
+            "localI": 0.27038728614927077,
+            "p": 0.233,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s42",
+            "localI": 0.2056419600273277,
+            "p": 0.038,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s43",
+            "localI": 0.12963383351310076,
+            "p": 0.215,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s44",
+            "localI": -0.23965124085009612,
+            "p": 0.004,
+            "q": 0.216,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s45",
+            "localI": 0.5674828664416155,
+            "p": 0.044,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s46",
+            "localI": 0.07914890174420697,
+            "p": 0.004,
+            "q": 0.216,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s47",
+            "localI": 0.2152344186467713,
+            "p": 0.065,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s48",
+            "localI": -0.0985977882272193,
+            "p": 0.014,
+            "q": 0.644,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s49",
+            "localI": 0.5125280913465295,
+            "p": 0.118,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s50",
+            "localI": -0.20433630130760333,
+            "p": 0.001,
+            "q": 0.064,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s51",
+            "localI": 0.2529831068876522,
+            "p": 0.211,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s52",
+            "localI": 0.5333710453412936,
+            "p": 0.061,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s53",
+            "localI": 0.2843113678595837,
+            "p": 0.197,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s54",
+            "localI": -0.012319376642696406,
+            "p": 0.016,
+            "q": 0.72,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s55",
+            "localI": 0.47376654226456827,
+            "p": 0.181,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s56",
+            "localI": 0.03328619348918487,
+            "p": 0.039,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s57",
+            "localI": 0.36002801607049345,
+            "p": 0.273,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s58",
+            "localI": 0.13959669150883927,
+            "p": 0.01,
+            "q": 0.47000000000000003,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s59",
+            "localI": 0.2676090079953262,
+            "p": 0.21,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s60",
+            "localI": -0.25305121331997465,
+            "p": 0.02,
+            "q": 0.88,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s61",
+            "localI": -0.06625852869587909,
+            "p": 0.145,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s62",
+            "localI": 0.2977544042156947,
+            "p": 0.067,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s63",
+            "localI": 0.5527552303921999,
+            "p": 0.15,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          }
+        ]
+      },
+      {
+        "name": "Holm, 9,999 shuffles",
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 9999,
+          "seed": 20261220,
+          "multiplicity": "holm"
+        },
+        "areas": 64,
+        "local": [
+          {
+            "id": "s0",
+            "localI": 3.0159802846992156,
+            "p": 0.0028,
+            "q": 0.1512,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s1",
+            "localI": 2.0087062298638063,
+            "p": 0.0001,
+            "q": 0.0064,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s2",
+            "localI": 2.5523131406635797,
+            "p": 0.0013,
+            "q": 0.0754,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s3",
+            "localI": 0.8308708582968733,
+            "p": 0.004,
+            "q": 0.20400000000000001,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s4",
+            "localI": 0.03619076519484656,
+            "p": 0.2947,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s5",
+            "localI": 0.0854027521417266,
+            "p": 0.3715,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s6",
+            "localI": 0.47633374346334845,
+            "p": 0.0848,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s7",
+            "localI": 0.3501018123327483,
+            "p": 0.2439,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s8",
+            "localI": 3.644030789474975,
+            "p": 0.0001,
+            "q": 0.0064,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s9",
+            "localI": 3.2341181157170285,
+            "p": 0.0001,
+            "q": 0.0064,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s10",
+            "localI": 2.620803397686997,
+            "p": 0.0003,
+            "q": 0.018,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s11",
+            "localI": 0.9749786916155165,
+            "p": 0.0022,
+            "q": 0.12100000000000001,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s12",
+            "localI": -0.10294782843900031,
+            "p": 0.4088,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s13",
+            "localI": 0.2178345789253165,
+            "p": 0.2507,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s14",
+            "localI": 0.03902112111909187,
+            "p": 0.0096,
+            "q": 0.45119999999999993,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s15",
+            "localI": 0.20282587792276,
+            "p": 0.0771,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s16",
+            "localI": 3.005101915075705,
+            "p": 0.0011,
+            "q": 0.0649,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s17",
+            "localI": 1.8116111569311284,
+            "p": 0.0001,
+            "q": 0.0064,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s18",
+            "localI": 2.2648420120347836,
+            "p": 0.0018,
+            "q": 0.1008,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s19",
+            "localI": 0.29828156583496357,
+            "p": 0.0041,
+            "q": 0.20500000000000002,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s20",
+            "localI": -0.09186093469220197,
+            "p": 0.3221,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s21",
+            "localI": 0.01468940096405666,
+            "p": 0.4751,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s22",
+            "localI": -0.034497314783806,
+            "p": 0.0313,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s23",
+            "localI": 0.4412648712018689,
+            "p": 0.2022,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s24",
+            "localI": 0.7272730471810395,
+            "p": 0.0966,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s25",
+            "localI": 0.1777421522668497,
+            "p": 0.0033,
+            "q": 0.1749,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s26",
+            "localI": 0.4616385632736006,
+            "p": 0.1095,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s27",
+            "localI": 0.014613366978641025,
+            "p": 0.0788,
+            "q": 1,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s28",
+            "localI": -0.1786186872942488,
+            "p": 0.2284,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s29",
+            "localI": -0.09438873412472362,
+            "p": 0.1285,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s30",
+            "localI": 0.29164363361691376,
+            "p": 0.0127,
+            "q": 0.5841999999999999,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s31",
+            "localI": 0.6488808768906781,
+            "p": 0.0412,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s32",
+            "localI": -0.021815452084492513,
+            "p": 0.404,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s33",
+            "localI": -0.1766603897587682,
+            "p": 0.2901,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s34",
+            "localI": -0.07809768139017037,
+            "p": 0.2701,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s35",
+            "localI": -0.05495363412616234,
+            "p": 0.2928,
+            "q": 1,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s36",
+            "localI": 0.044228677760784485,
+            "p": 0.3077,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s37",
+            "localI": 0.1376466585369909,
+            "p": 0.2672,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s38",
+            "localI": 0.4798853607117571,
+            "p": 0.0363,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s39",
+            "localI": 0.46020252004316164,
+            "p": 0.0861,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s40",
+            "localI": 0.06827710704020744,
+            "p": 0.0629,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s41",
+            "localI": 0.27038728614927077,
+            "p": 0.2254,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s42",
+            "localI": 0.2056419600273277,
+            "p": 0.0295,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s43",
+            "localI": 0.12963383351310076,
+            "p": 0.2093,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s44",
+            "localI": -0.23965124085009612,
+            "p": 0.0059,
+            "q": 0.28909999999999997,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s45",
+            "localI": 0.5674828664416155,
+            "p": 0.0614,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s46",
+            "localI": 0.07914890174420697,
+            "p": 0.0039,
+            "q": 0.20279999999999998,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s47",
+            "localI": 0.2152344186467713,
+            "p": 0.0678,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s48",
+            "localI": -0.0985977882272193,
+            "p": 0.0153,
+            "q": 0.6885,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s49",
+            "localI": 0.5125280913465295,
+            "p": 0.1329,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s50",
+            "localI": -0.20433630130760333,
+            "p": 0.0017,
+            "q": 0.0969,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s51",
+            "localI": 0.2529831068876522,
+            "p": 0.2192,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s52",
+            "localI": 0.5333710453412936,
+            "p": 0.0659,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s53",
+            "localI": 0.2843113678595837,
+            "p": 0.2035,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s54",
+            "localI": -0.012319376642696406,
+            "p": 0.0155,
+            "q": 0.6885,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s55",
+            "localI": 0.47376654226456827,
+            "p": 0.1915,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s56",
+            "localI": 0.03328619348918487,
+            "p": 0.0373,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s57",
+            "localI": 0.36002801607049345,
+            "p": 0.2752,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s58",
+            "localI": 0.13959669150883927,
+            "p": 0.0088,
+            "q": 0.4224,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s59",
+            "localI": 0.2676090079953262,
+            "p": 0.2204,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s60",
+            "localI": -0.25305121331997465,
+            "p": 0.0232,
+            "q": 0.9975999999999999,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s61",
+            "localI": -0.06625852869587909,
+            "p": 0.1342,
+            "q": 1,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s62",
+            "localI": 0.2977544042156947,
+            "p": 0.0617,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s63",
+            "localI": 0.5527552303921999,
+            "p": 0.1562,
+            "q": 1,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          }
+        ]
+      },
+      {
+        "name": "Benjamini-Hochberg, 999 shuffles",
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 999,
+          "seed": 20261220,
+          "multiplicity": "fdr"
+        },
+        "areas": 64,
+        "local": [
+          {
+            "id": "s0",
+            "localI": 3.0159802846992156,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s1",
+            "localI": 2.0087062298638063,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s2",
+            "localI": 2.5523131406635797,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s3",
+            "localI": 0.8308708582968733,
+            "p": 0.005,
+            "q": 0.02258823529411765,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s4",
+            "localI": 0.03619076519484656,
+            "p": 0.282,
+            "q": 0.31668965517241376,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s5",
+            "localI": 0.0854027521417266,
+            "p": 0.363,
+            "q": 0.3808524590163934,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s6",
+            "localI": 0.47633374346334845,
+            "p": 0.087,
+            "q": 0.15908571428571427,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s7",
+            "localI": 0.3501018123327483,
+            "p": 0.262,
+            "q": 0.31637735849056603,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s8",
+            "localI": 3.644030789474975,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s9",
+            "localI": 3.2341181157170285,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s10",
+            "localI": 2.620803397686997,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s11",
+            "localI": 0.9749786916155165,
+            "p": 0.005,
+            "q": 0.02258823529411765,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s12",
+            "localI": -0.10294782843900031,
+            "p": 0.42,
+            "q": 0.42666666666666664,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s13",
+            "localI": 0.2178345789253165,
+            "p": 0.23,
+            "q": 0.29824,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s14",
+            "localI": 0.03902112111909187,
+            "p": 0.006,
+            "q": 0.02258823529411765,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s15",
+            "localI": 0.20282587792276,
+            "p": 0.074,
+            "q": 0.13929411764705882,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s16",
+            "localI": 3.005101915075705,
+            "p": 0.003,
+            "q": 0.019200000000000002,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s17",
+            "localI": 1.8116111569311284,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s18",
+            "localI": 2.2648420120347836,
+            "p": 0.006,
+            "q": 0.02258823529411765,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s19",
+            "localI": 0.29828156583496357,
+            "p": 0.006,
+            "q": 0.02258823529411765,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s20",
+            "localI": -0.09186093469220197,
+            "p": 0.295,
+            "q": 0.32,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s21",
+            "localI": 0.01468940096405666,
+            "p": 0.5,
+            "q": 0.5,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s22",
+            "localI": -0.034497314783806,
+            "p": 0.036,
+            "q": 0.09984,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s23",
+            "localI": 0.4412648712018689,
+            "p": 0.21,
+            "q": 0.2866666666666667,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s24",
+            "localI": 0.7272730471810395,
+            "p": 0.112,
+            "q": 0.19372972972972974,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s25",
+            "localI": 0.1777421522668497,
+            "p": 0.003,
+            "q": 0.019200000000000002,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s26",
+            "localI": 0.4616385632736006,
+            "p": 0.134,
+            "q": 0.21600000000000003,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s27",
+            "localI": 0.014613366978641025,
+            "p": 0.069,
+            "q": 0.13381818181818184,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s28",
+            "localI": -0.1786186872942488,
+            "p": 0.241,
+            "q": 0.3024313725490196,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s29",
+            "localI": -0.09438873412472362,
+            "p": 0.135,
+            "q": 0.21600000000000003,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s30",
+            "localI": 0.29164363361691376,
+            "p": 0.024,
+            "q": 0.06981818181818182,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s31",
+            "localI": 0.6488808768906781,
+            "p": 0.045,
+            "q": 0.10285714285714286,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s32",
+            "localI": -0.021815452084492513,
+            "p": 0.419,
+            "q": 0.42666666666666664,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s33",
+            "localI": -0.1766603897587682,
+            "p": 0.287,
+            "q": 0.31668965517241376,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s34",
+            "localI": -0.07809768139017037,
+            "p": 0.273,
+            "q": 0.31668965517241376,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s35",
+            "localI": -0.05495363412616234,
+            "p": 0.307,
+            "q": 0.3274666666666667,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s36",
+            "localI": 0.044228677760784485,
+            "p": 0.287,
+            "q": 0.31668965517241376,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s37",
+            "localI": 0.1376466585369909,
+            "p": 0.251,
+            "q": 0.3089230769230769,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s38",
+            "localI": 0.4798853607117571,
+            "p": 0.045,
+            "q": 0.10285714285714286,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s39",
+            "localI": 0.46020252004316164,
+            "p": 0.09,
+            "q": 0.16,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s40",
+            "localI": 0.06827710704020744,
+            "p": 0.057,
+            "q": 0.12579310344827588,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s41",
+            "localI": 0.27038728614927077,
+            "p": 0.233,
+            "q": 0.29824,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s42",
+            "localI": 0.2056419600273277,
+            "p": 0.038,
+            "q": 0.09984,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s43",
+            "localI": 0.12963383351310076,
+            "p": 0.215,
+            "q": 0.2866666666666667,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s44",
+            "localI": -0.23965124085009612,
+            "p": 0.004,
+            "q": 0.021333333333333333,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s45",
+            "localI": 0.5674828664416155,
+            "p": 0.044,
+            "q": 0.10285714285714286,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s46",
+            "localI": 0.07914890174420697,
+            "p": 0.004,
+            "q": 0.021333333333333333,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s47",
+            "localI": 0.2152344186467713,
+            "p": 0.065,
+            "q": 0.13381818181818184,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s48",
+            "localI": -0.0985977882272193,
+            "p": 0.014,
+            "q": 0.04715789473684211,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s49",
+            "localI": 0.5125280913465295,
+            "p": 0.118,
+            "q": 0.19873684210526316,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s50",
+            "localI": -0.20433630130760333,
+            "p": 0.001,
+            "q": 0.008,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s51",
+            "localI": 0.2529831068876522,
+            "p": 0.211,
+            "q": 0.2866666666666667,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s52",
+            "localI": 0.5333710453412936,
+            "p": 0.061,
+            "q": 0.13013333333333332,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s53",
+            "localI": 0.2843113678595837,
+            "p": 0.197,
+            "q": 0.28654545454545455,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s54",
+            "localI": -0.012319376642696406,
+            "p": 0.016,
+            "q": 0.0512,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s55",
+            "localI": 0.47376654226456827,
+            "p": 0.181,
+            "q": 0.2693953488372093,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s56",
+            "localI": 0.03328619348918487,
+            "p": 0.039,
+            "q": 0.09984,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s57",
+            "localI": 0.36002801607049345,
+            "p": 0.273,
+            "q": 0.31668965517241376,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s58",
+            "localI": 0.13959669150883927,
+            "p": 0.01,
+            "q": 0.035555555555555556,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s59",
+            "localI": 0.2676090079953262,
+            "p": 0.21,
+            "q": 0.2866666666666667,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s60",
+            "localI": -0.25305121331997465,
+            "p": 0.02,
+            "q": 0.06095238095238095,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s61",
+            "localI": -0.06625852869587909,
+            "p": 0.145,
+            "q": 0.22634146341463413,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s62",
+            "localI": 0.2977544042156947,
+            "p": 0.067,
+            "q": 0.13381818181818184,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s63",
+            "localI": 0.5527552303921999,
+            "p": 0.15,
+            "q": 0.22857142857142856,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          }
+        ]
+      },
+      {
+        "name": "Benjamini-Hochberg, 9,999 shuffles",
+        "options": {
+          "measure": "value",
+          "valueField": "y",
+          "shuffles": 9999,
+          "seed": 20261220,
+          "multiplicity": "fdr"
+        },
+        "areas": 64,
+        "local": [
+          {
+            "id": "s0",
+            "localI": 3.0159802846992156,
+            "p": 0.0028,
+            "q": 0.016290909090909092,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s1",
+            "localI": 2.0087062298638063,
+            "p": 0.0001,
+            "q": 0.0016,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s2",
+            "localI": 2.5523131406635797,
+            "p": 0.0013,
+            "q": 0.011885714285714286,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s3",
+            "localI": 0.8308708582968733,
+            "p": 0.004,
+            "q": 0.017493333333333336,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s4",
+            "localI": 0.03619076519484656,
+            "p": 0.2947,
+            "q": 0.32518620689655175,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s5",
+            "localI": 0.0854027521417266,
+            "p": 0.3715,
+            "q": 0.38977049180327866,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s6",
+            "localI": 0.47633374346334845,
+            "p": 0.0848,
+            "q": 0.15306666666666666,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s7",
+            "localI": 0.3501018123327483,
+            "p": 0.2439,
+            "q": 0.30607058823529415,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s8",
+            "localI": 3.644030789474975,
+            "p": 0.0001,
+            "q": 0.0016,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s9",
+            "localI": 3.2341181157170285,
+            "p": 0.0001,
+            "q": 0.0016,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s10",
+            "localI": 2.620803397686997,
+            "p": 0.0003,
+            "q": 0.0038399999999999997,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s11",
+            "localI": 0.9749786916155165,
+            "p": 0.0022,
+            "q": 0.01408,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s12",
+            "localI": -0.10294782843900031,
+            "p": 0.4088,
+            "q": 0.4152888888888889,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s13",
+            "localI": 0.2178345789253165,
+            "p": 0.2507,
+            "q": 0.3085538461538461,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s14",
+            "localI": 0.03902112111909187,
+            "p": 0.0096,
+            "q": 0.03413333333333333,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s15",
+            "localI": 0.20282587792276,
+            "p": 0.0771,
+            "q": 0.14832941176470588,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s16",
+            "localI": 3.005101915075705,
+            "p": 0.0011,
+            "q": 0.011733333333333333,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s17",
+            "localI": 1.8116111569311284,
+            "p": 0.0001,
+            "q": 0.0016,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s18",
+            "localI": 2.2648420120347836,
+            "p": 0.0018,
+            "q": 0.012799999999999999,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s19",
+            "localI": 0.29828156583496357,
+            "p": 0.0041,
+            "q": 0.017493333333333336,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s20",
+            "localI": -0.09186093469220197,
+            "p": 0.3221,
+            "q": 0.34357333333333334,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s21",
+            "localI": 0.01468940096405666,
+            "p": 0.4751,
+            "q": 0.4751,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s22",
+            "localI": -0.034497314783806,
+            "p": 0.0313,
+            "q": 0.08346666666666668,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s23",
+            "localI": 0.4412648712018689,
+            "p": 0.2022,
+            "q": 0.2894222222222222,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s24",
+            "localI": 0.7272730471810395,
+            "p": 0.0966,
+            "q": 0.1670918918918919,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s25",
+            "localI": 0.1777421522668497,
+            "p": 0.0033,
+            "q": 0.017493333333333336,
+            "quadrant": 1,
+            "cluster": "High among high"
+          },
+          {
+            "id": "s26",
+            "localI": 0.4616385632736006,
+            "p": 0.1095,
+            "q": 0.18442105263157896,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s27",
+            "localI": 0.014613366978641025,
+            "p": 0.0788,
+            "q": 0.14832941176470588,
+            "quadrant": 1,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s28",
+            "localI": -0.1786186872942488,
+            "p": 0.2284,
+            "q": 0.292352,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s29",
+            "localI": -0.09438873412472362,
+            "p": 0.1285,
+            "q": 0.2094829268292683,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s30",
+            "localI": 0.29164363361691376,
+            "p": 0.0127,
+            "q": 0.04277894736842105,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s31",
+            "localI": 0.6488808768906781,
+            "p": 0.0412,
+            "q": 0.09765925925925927,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s32",
+            "localI": -0.021815452084492513,
+            "p": 0.404,
+            "q": 0.4152888888888889,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s33",
+            "localI": -0.1766603897587682,
+            "p": 0.2901,
+            "q": 0.32518620689655175,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s34",
+            "localI": -0.07809768139017037,
+            "p": 0.2701,
+            "q": 0.3201185185185185,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s35",
+            "localI": -0.05495363412616234,
+            "p": 0.2928,
+            "q": 0.32518620689655175,
+            "quadrant": 2,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s36",
+            "localI": 0.044228677760784485,
+            "p": 0.3077,
+            "q": 0.33377627118644065,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s37",
+            "localI": 0.1376466585369909,
+            "p": 0.2672,
+            "q": 0.3201185185185185,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s38",
+            "localI": 0.4798853607117571,
+            "p": 0.0363,
+            "q": 0.09181538461538462,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s39",
+            "localI": 0.46020252004316164,
+            "p": 0.0861,
+            "q": 0.15306666666666666,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s40",
+            "localI": 0.06827710704020744,
+            "p": 0.0629,
+            "q": 0.13418666666666665,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s41",
+            "localI": 0.27038728614927077,
+            "p": 0.2254,
+            "q": 0.292352,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s42",
+            "localI": 0.2056419600273277,
+            "p": 0.0295,
+            "q": 0.08208695652173913,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s43",
+            "localI": 0.12963383351310076,
+            "p": 0.2093,
+            "q": 0.2912,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s44",
+            "localI": -0.23965124085009612,
+            "p": 0.0059,
+            "q": 0.0236,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s45",
+            "localI": 0.5674828664416155,
+            "p": 0.0614,
+            "q": 0.13418666666666665,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s46",
+            "localI": 0.07914890174420697,
+            "p": 0.0039,
+            "q": 0.017493333333333336,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s47",
+            "localI": 0.2152344186467713,
+            "p": 0.0678,
+            "q": 0.1356,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s48",
+            "localI": -0.0985977882272193,
+            "p": 0.0153,
+            "q": 0.04723809523809524,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s49",
+            "localI": 0.5125280913465295,
+            "p": 0.1329,
+            "q": 0.2094829268292683,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s50",
+            "localI": -0.20433630130760333,
+            "p": 0.0017,
+            "q": 0.012799999999999999,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s51",
+            "localI": 0.2529831068876522,
+            "p": 0.2192,
+            "q": 0.292352,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s52",
+            "localI": 0.5333710453412936,
+            "p": 0.0659,
+            "q": 0.1356,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s53",
+            "localI": 0.2843113678595837,
+            "p": 0.2035,
+            "q": 0.2894222222222222,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s54",
+            "localI": -0.012319376642696406,
+            "p": 0.0155,
+            "q": 0.04723809523809524,
+            "quadrant": 4,
+            "cluster": "High among low"
+          },
+          {
+            "id": "s55",
+            "localI": 0.47376654226456827,
+            "p": 0.1915,
+            "q": 0.2850232558139535,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s56",
+            "localI": 0.03328619348918487,
+            "p": 0.0373,
+            "q": 0.09181538461538462,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s57",
+            "localI": 0.36002801607049345,
+            "p": 0.2752,
+            "q": 0.3202327272727273,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s58",
+            "localI": 0.13959669150883927,
+            "p": 0.0088,
+            "q": 0.033129411764705886,
+            "quadrant": 3,
+            "cluster": "Low among low"
+          },
+          {
+            "id": "s59",
+            "localI": 0.2676090079953262,
+            "p": 0.2204,
+            "q": 0.292352,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s60",
+            "localI": -0.25305121331997465,
+            "p": 0.0232,
+            "q": 0.06749090909090909,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s61",
+            "localI": -0.06625852869587909,
+            "p": 0.1342,
+            "q": 0.2094829268292683,
+            "quadrant": 4,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s62",
+            "localI": 0.2977544042156947,
+            "p": 0.0617,
+            "q": 0.13418666666666665,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          },
+          {
+            "id": "s63",
+            "localI": 0.5527552303921999,
+            "p": 0.1562,
+            "q": 0.23801904761904763,
+            "quadrant": 3,
+            "cluster": "Not distinguishable from chance"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "60267702f2f4f82b6aa3933f9369310ef00819daab4da995b3d1ffd88074499e"
+  }
+}
