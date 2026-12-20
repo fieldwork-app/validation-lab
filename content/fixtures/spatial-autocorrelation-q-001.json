@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-q-001",
-  "exportedAt": "2026-12-20T18:05:31.435Z",
+  "exportedAt": "2026-12-20T18:25:37.117Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.235.0"
@@ -42,7 +42,7 @@
     ],
     "unlabelled": "Not distinguishable from chance",
     "semantics": "Each area's local p is its permutation p over the shuffles, never below 1 / (shuffles + 1). Adjusted over the areas tested: Holm's step-down (the running maximum of (m - k + 1) p_(k), at most 1) or Benjamini and Hochberg's step-up (the running minimum of m p_(k) / k from the largest, at most 1); with none, q is p. An area is labelled by its quadrant (1 High among high, 2 Low among high, 3 Low among low, 4 High among low) where q < significance, and Not distinguishable from chance otherwise.",
-    "equivalentTo": "statsmodels: multipletests(p, method='holm' | 'fdr_bh')[1]; esda: fdr(p, 0.05) is the largest p at or below which Benjamini and Hochberg reject"
+    "equivalentTo": "statsmodels: multipletests(p, method='holm' | 'fdr_bh')[1]; esda: fdr(p, 0.05) is Benjamini and Hochberg's step-up threshold k alpha / m at the largest rank k with p_(k) < k alpha / m (alpha / m where there is none), and an area is rejected where its p is strictly below it"
   },
   "source": "A layer made up for this check, written in this builder.",
   "input": {
@@ -3515,6 +3515,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "60267702f2f4f82b6aa3933f9369310ef00819daab4da995b3d1ffd88074499e"
+    "value": "ec9459ca8094c9386c04daf9b59b0fe6c8345eab7c694aef13c0e90b478b1b95"
   }
 }

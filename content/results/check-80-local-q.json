@@ -1,6 +1,6 @@
 {
  "check": "80-local-q",
- "ranAt": "2026-12-20T18:06:28.531213+00:00",
+ "ranAt": "2026-12-20T18:25:57.488913+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "spatial-autocorrelation-q-001",
-  "sha256": "60267702f2f4f82b6aa3933f9369310ef00819daab4da995b3d1ffd88074499e",
+  "sha256": "ec9459ca8094c9386c04daf9b59b0fe6c8345eab7c694aef13c0e90b478b1b95",
   "application": {
    "name": "Fieldwork",
    "version": "0.235.0"
@@ -51,7 +51,13 @@
      "agrees": true
     },
     {
-     "what": "areas tested",
+     "what": "each area once, in the layer's order",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested, as the case counts them",
      "fieldwork": 64,
      "reference": 64,
      "agrees": true
@@ -75,7 +81,7 @@
      "agrees": true
     },
     {
-     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "what": "each label: esda's quadrant where the reference q < 0.05, otherwise none",
      "fieldwork": [],
      "reference": [],
      "agrees": true
@@ -96,7 +102,13 @@
      "agrees": true
     },
     {
-     "what": "areas tested",
+     "what": "each area once, in the layer's order",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested, as the case counts them",
      "fieldwork": 64,
      "reference": 64,
      "agrees": true
@@ -120,7 +132,7 @@
      "agrees": true
     },
     {
-     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "what": "each label: esda's quadrant where the reference q < 0.05, otherwise none",
      "fieldwork": [],
      "reference": [],
      "agrees": true
@@ -141,7 +153,13 @@
      "agrees": true
     },
     {
-     "what": "areas tested",
+     "what": "each area once, in the layer's order",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested, as the case counts them",
      "fieldwork": 64,
      "reference": 64,
      "agrees": true
@@ -165,7 +183,7 @@
      "agrees": true
     },
     {
-     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "what": "each label: esda's quadrant where the reference q < 0.05, otherwise none",
      "fieldwork": [],
      "reference": [],
      "agrees": true
@@ -186,7 +204,13 @@
      "agrees": true
     },
     {
-     "what": "areas tested",
+     "what": "each area once, in the layer's order",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested, as the case counts them",
      "fieldwork": 64,
      "reference": 64,
      "agrees": true
@@ -256,7 +280,7 @@
      "agrees": true
     },
     {
-     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "what": "each label: esda's quadrant where the reference q < 0.05, otherwise none",
      "fieldwork": [],
      "reference": [],
      "agrees": true
@@ -277,7 +301,13 @@
      "agrees": true
     },
     {
-     "what": "areas tested",
+     "what": "each area once, in the layer's order",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "areas tested, as the case counts them",
      "fieldwork": 64,
      "reference": 64,
      "agrees": true
@@ -351,7 +381,7 @@
      "agrees": true
     },
     {
-     "what": "each label: its quadrant's word where q < 0.05, otherwise none",
+     "what": "each label: esda's quadrant where the reference q < 0.05, otherwise none",
      "fieldwork": [],
      "reference": [],
      "agrees": true

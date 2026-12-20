@@ -78,27 +78,33 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         add("the layer is the 8 by 8 lattice libpysal builds", lattice_ok, True, lattice_ok)
         method, shuffles = c["options"]["multiplicity"], c["options"]["shuffles"]
         areas = c["local"]
-        add("areas tested", len(areas), len(features), len(areas) == len(features))
+        # EVERY AREA ONCE, IN THE LAYER'S ORDER, and the case's own count (Gemini's review of PR #22).
+        ids = [a["id"] for a in areas]
+        add("each area once, in the layer's order", ids == order, True, ids == order)
+        add("areas tested, as the case counts them", c["areas"], len(features), c["areas"] == len(features))
         p = np.array([a["p"] for a in areas])
         q = np.array([a["q"] for a in areas])
         floor = 1 / (shuffles + 1)
         add("no p below 1 / (shuffles + 1)", float(p.min()), floor, bool(p.min() >= floor - 1e-15))
         if method == "none":
+            reference = p
             add("with none, q is p", "q", "p", bool(np.array_equal(p, q)))
         else:
             reference = multipletests(p, method={"holm": "holm", "fdr": "fdr_bh"}[method])[1]
             worst = float(np.max(np.abs(q - reference)))
             add("each q against multipletests on the same p", f"worst {worst:.1e}", f"within {Q_TOL}", worst <= Q_TOL)
-        labelled = sorted(a["id"] for a in areas if a["q"] < significance)
+        # THE LABELS FIELDWORK GAVE, read from its labels, not from its q (Gemini's review of PR #22).
+        labelled = sorted(a["id"] for a in areas if a["cluster"] != unlabelled)
         if method == "fdr":
             cutoff = float(esda.fdr(p, significance))
             below = sorted(a["id"] for a in areas if a["p"] < cutoff)
             add(f"areas labelled, against those below esda's fdr cutoff ({cutoff:.6f})", labelled, below, labelled == below)
         wrong_quadrant = [a["id"] for a in areas if a["quadrant"] != quadrant[a["id"]]]
         add("each quadrant, against esda's Moran_Local", wrong_quadrant, [], wrong_quadrant == [])
-        wrong_label = [a["id"] for a in areas
-                       if a["cluster"] != (words[quadrant[a["id"]]] if a["q"] < significance else unlabelled)]
-        add("each label: its quadrant's word where q < 0.05, otherwise none", wrong_label, [], wrong_label == [])
+        # EACH LABEL FROM THE REFERENCE: esda's quadrant, where statsmodels' q (or p, unadjusted) is below 0.05.
+        wrong_label = [a["id"] for a, r in zip(areas, reference)
+                       if a["cluster"] != (words[quadrant[a["id"]]] if r < significance else unlabelled)]
+        add("each label: esda's quadrant where the reference q < 0.05, otherwise none", wrong_label, [], wrong_label == [])
         cases.append({"name": c["name"], "method": method, "shuffles": shuffles, "labelled": len(labelled),
                       "figures": figures, "agrees": all(f["agrees"] for f in figures)})
     return {
