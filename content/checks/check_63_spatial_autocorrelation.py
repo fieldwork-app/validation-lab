@@ -7,7 +7,8 @@ The rules Fieldwork states, read here as the specification:
 
 - Parts with one id are one area; an area with no value is left out.
 - Neighbours share a vertex, coordinates compared exactly (queen contiguity). An area that shares none is joined to its
-  nearest by centroid, both ways. Weights are row standardised.
+  nearest by centroid, both ways, or, where the case asks (since 0.5.0), left out before the neighbours are built.
+  Weights are row standardised.
 - Global I = n/S0 * sum(z * Wz) / sum(z^2), with E[I] = -1/(n-1). Local I_i = (n-1) z_i lag_i / sum(z^2), z standardised
   by the population standard deviation; quadrant 1 HH, 2 LH, 3 LL, 4 HL.
 - By rate, each area's rate standardised first as Assuncao and Reis (1999).
@@ -20,7 +21,8 @@ How each figure is recomputed, by other authors:
 
 - **Neighbours**: libpysal `Queen.from_dataframe` on the layer dissolved by id; each island joined to its
   `KNN.from_dataframe(k=1)` nearest both ways, here. libpysal's `attach_islands` is run beside it, and where it joins
-  an island one way only, that is listed as a finding about libpysal.
+  an island one way only, that is listed as a finding about libpysal. Where a case leaves islands out, libpysal's own
+  islands are taken out of the layer and Queen is built again on the rest.
 - **I, E[I], each local I and quadrant**: esda `Moran`, `Moran_Local`, `Moran_Rate` and `Moran_Local_Rate`
   (`adjusted=True`, esda's `assuncao_rate`).
 - **V[I], z and p by formula**: esda's `VI_rand`, `z_rand` and `p_rand` (two-tailed, esda's default), on the same
@@ -50,9 +52,17 @@ exact where the orderings can be listed.
 **Amended 2026-12-11, for release 0.4.0** (Fieldwork 0.226): the layer's z and p by formula are compared with esda's,
 and the shuffles' p is read from `pShuffled`. Criteria 4 to 6 added before the run.
 
+**Amended 2026-12-19, for release 0.5.0** (Fieldwork 0.235): an island can be left out instead of joined to its
+nearest. Two cases added, the grid with its island left out and the layer with a gap and a far square left out, under
+the same six criteria, unchanged. Before the reference knew the rule, both disagreed: it had joined the islands. After
+Gemini's review of PR #20, the same day: an eighth case, the 6 by 6 grid with islands left out where it has none, which
+the reference had refused as a rule it did not know; and criterion 1 now also compares why each area was left out,
+stated here before the run.
+
 Criteria, fixed before running:
 
-1. The same areas left out, the same islands, and the same neighbours area by area, exactly.
+1. The same areas left out, each for the same reason (no usable value, or an island left out; since 2026-12-19), the
+   same islands, and the same neighbours area by area, exactly.
 2. I, E[I], each local I: within 1e-12 relative (1e-12 absolute near 0). Each quadrant exactly.
 3. Each p within 4 standard errors of a 999-draw estimate of the reference p, plus 2/1000 for the discreteness of p:
    |p_fw - p_ref| <= 4 * sqrt(p_ref (1 - p_ref) / 999) + 0.002.
@@ -177,6 +187,12 @@ def number(x):
         return None
 
 
+# Fieldwork's reason for an island left out, as Spatial autocorrelation 0.5.0 words it. The other reasons these layers
+# meet ("no y", and by rate a population of 0 or negative events) are an area without a usable value. An area with no
+# outline is left out too, and no layer here has one, so this check does not read that reason.
+ISLAND_LEFT_OUT = "no shared border, and islands are left out"
+
+
 def reference_case(case):
     o = case["options"]
     by_id = {}
@@ -188,13 +204,13 @@ def reference_case(case):
         if o["measure"] == "rate":
             e, b = number(props.get(o["eventsField"])), number(props.get(o["populationField"]))
             if e is None or b is None or not b > 0 or e < 0:
-                excluded.append(fid)
+                excluded.append((fid, "no value"))
                 continue
             kept.append((fid, unary_union([shape(p["geometry"]) for p in parts]), e, b))
         elif o["measure"] == "value":
             y = number(props.get(o["valueField"]))
             if y is None:
-                excluded.append(fid)
+                excluded.append((fid, "no value"))
                 continue
             kept.append((fid, unary_union([shape(p["geometry"]) for p in parts]), y, None))
         else:
@@ -203,6 +219,19 @@ def reference_case(case):
     gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
     w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
     islands = sorted(w.islands)
+    rule = o.get("islands", "nearest")
+    if rule not in ("nearest", "leave-out"):
+        raise ValueError(f"an island rule this check does not know: {rule!r}")
+    if rule == "leave-out" and islands:
+        # ISLANDS LEFT OUT (Fieldwork's Spatial autocorrelation 0.5.0): libpysal's own islands taken out of the layer,
+        # and Queen built again on what is left, so none is joined to anything. A layer with none is left as it is
+        # (Gemini, PR #20: it had been refused as a rule this check did not know).
+        excluded += [(i, "island") for i in islands]
+        kept = [k for k in kept if k[0] not in set(islands)]
+        ids = [k[0] for k in kept]
+        gdf = gpd.GeoDataFrame({"id": ids}, geometry=[k[1] for k in kept], index=ids)
+        w = Queen.from_dataframe(gdf, use_index=True, silence_warnings=True)
+        islands = sorted(w.islands)
     attach_finding = None
     if islands:
         knn = KNN.from_dataframe(gdf, k=1, use_index=True, silence_warnings=True)
@@ -240,7 +269,7 @@ def reference_case(case):
     exact_global = exact_global_p(list(z), neighbours, ids)
     exact = {fid: exact_local_p(list(z), index[fid], len(neighbours[fid]), sum(z[index[j]] for j in neighbours[fid]))
              for fid in ids}
-    return {"ids": ids, "excluded": sorted(excluded), "islands": islands, "neighbours": neighbours, "exact": exact,
+    return {"ids": ids, "excluded": sorted(i for i, _ in excluded), "why": sorted(excluded), "islands": islands, "neighbours": neighbours, "exact": exact,
             "attachIslands": attach_finding,
             "links": int(sum(len(v) for v in neighbours.values())),
             "global": {"i": float(g.I), "expected": float(g.EI), "p": float(g.p_sim), "exact": exact_global,
@@ -267,6 +296,10 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
 
         left = sorted(e["name"] for e in out["excluded"])
         add("areas left out", left, ref["excluded"], left == ref["excluded"])
+        # WHY EACH WAS LEFT OUT (Gemini, PR #20): an island left out has a value, and is drawn for that reason, so an
+        # area left out under the wrong reason would be a wrong label even with the right set of areas.
+        why = sorted((e["name"], "island" if e["why"] == ISLAND_LEFT_OUT else "no value") for e in out["excluded"])
+        add("why each was left out", why, ref["why"], why == ref["why"])
         add("islands", sorted(out["islands"]), ref["islands"], sorted(out["islands"]) == ref["islands"])
         add("neighbour links", out["links"], ref["links"], out["links"] == ref["links"])
         add("areas with neighbour lists", sorted(out["neighbours"]), sorted(ref["ids"]),
@@ -325,7 +358,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                         "libpysal": libpysal.__version__, "geopandas": gpd.__version__, "numpy": np.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                     "operation": fixture["operation"]},
-        "criterion": {"neighbours": "the same areas left out, islands and neighbour lists, exactly",
+        "criterion": {"neighbours": "the same areas left out, each for the same reason, islands and neighbour lists, exactly",
                       "statistics": f"I, E[I], V[I] and each local I within {REL} relative ({ABS} absolute near 0); z by formula within "
                                       f"1e-11; each quadrant exactly",
                         "pByFormula": f"two-tailed p within {P_NORMAL_REL} relative of esda's p_rand (Fieldwork's erfc fit)",
@@ -350,7 +383,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "That queen contiguity, row standardisation or rate adjustment suit any particular layer, or that a "
             "labelled cluster means anything.",
             "That the normal curve suits a small layer: the z and p by formula agree with esda's, but ArcGIS asks for "
-            "30 or more features, and four of these five layers have fewer (17, 17, 13 and 4 areas).",
+            "30 or more features, and six of these eight cases have fewer (17, 17, 13, 4, 16 and 11 areas).",
         ],
         "agrees": bool(cases) and all(c["agrees"] for c in cases),
     }
