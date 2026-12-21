@@ -1,0 +1,894 @@
+{
+ "check": "81-donut-geomask",
+ "ranAt": "2026-12-20T23:27:44.959884+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "pyproj": "3.8.0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "donut-geomask-001",
+  "sha256": "a59c895f48aa13757ac1c2ecc7dc73e6ec01960f78dff926761a848c988100a0",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.235.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:donut_geomask",
+   "release": "0.8.0",
+   "label": "Move points in a donut: the seeded draw, and each moved point’s spatial k",
+   "implementation": "src/geoprivacy.ts#moveDonut; src/geoprivacy.ts#spatialK; kernel/src/donut.rs",
+   "computation": {
+    "files": [
+     "kernel/src/donut.rs",
+     "src/geoprivacy.ts"
+    ],
+    "sha256": "909ee284b4d56782b4605fa7aaa883df4261efcae7df25a54abbd0807c455cc5"
+   }
+  }
+ },
+ "criterion": {
+  "moves": "each moved point within 1e-06 m of pyproj's WGS84 move of the redrawn bearing and distance",
+  "band": "every own distance in [inner, outer] and within 1e-06 m of the distance drawn; the band within 1e-06 m",
+  "distribution": "Kolmogorov-Smirnov against the declared model not below 0.01; the other model's p recorded",
+  "seed": "a changed seed moves every point; the draw unset is the distance draw",
+  "backReference": "no moved point carries its original's id or property values",
+  "k": "each count of strictly nearer originals, the count with k = 1 and the median k equal to brute force over every pair"
+ },
+ "cases": [
+  {
+   "name": "50-500 m, seed 7, even over the distance",
+   "draw": "distance",
+   "ks": {
+    "declared": 0.8217,
+    "area": 1.465e-13
+   },
+   "spatialK": {
+    "ownNearest": 2,
+    "median": 71,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 3.0e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 500] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.2e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 50.34381236085296,
+      "median": 266.67826265348555,
+      "maximum": 499.53837391243985
+     },
+     "reference": {
+      "minimum": 50.343812359597464,
+      "median": 266.67826265429306,
+      "maximum": 499.5383739125484
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the distance",
+     "fieldwork": 0.8217,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 2,
+      "median": 71,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 2,
+      "median": 71,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "50-500 m, seed 7, even over the ring’s area",
+   "draw": "area",
+   "ks": {
+    "declared": 0.8217,
+    "distance": 2.962e-09
+   },
+   "spatialK": {
+    "ownNearest": 1,
+    "median": 92,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 3.5e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 500] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.3e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 51.8565019941795,
+      "median": 348.8166344365402,
+      "maximum": 499.74604115740135
+     },
+     "reference": {
+      "minimum": 51.85650199312891,
+      "median": 348.8166344362355,
+      "maximum": 499.74604115732683
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the area",
+     "fieldwork": 0.8217,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 1,
+      "median": 92,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 1,
+      "median": 92,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "50-500 m, seed 20261218, even over the distance",
+   "draw": "distance",
+   "ks": {
+    "declared": 0.1044,
+    "area": 1.12e-15
+   },
+   "spatialK": {
+    "ownNearest": 1,
+    "median": 78,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 3.1e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 500] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.1e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 51.458492013540244,
+      "median": 251.70311850892693,
+      "maximum": 492.9418908200291
+     },
+     "reference": {
+      "minimum": 51.45849201291212,
+      "median": 251.70311850895266,
+      "maximum": 492.94189082018687
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the distance",
+     "fieldwork": 0.1044,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "another seed (7) moves every point elsewhere",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 1,
+      "median": 78,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 1,
+      "median": 78,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "0-100 m, seed 7, even over the distance",
+   "draw": "distance",
+   "ks": {
+    "declared": 0.8217,
+    "area": 5.253e-19
+   },
+   "spatialK": {
+    "ownNearest": 29,
+    "median": 12,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 2.0e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [0, 100] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.0e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 0.0764027479060685,
+      "median": 48.15072503446527,
+      "maximum": 99.89741642461424
+     },
+     "reference": {
+      "minimum": 0.07640274714262889,
+      "median": 48.150725034209074,
+      "maximum": 99.89741642494091
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the distance",
+     "fieldwork": 0.8217,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 29,
+      "median": 12,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 29,
+      "median": 12,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "0-100 m, seed 7, even over the ring’s area",
+   "draw": "area",
+   "ks": {
+    "declared": 0.8217,
+    "distance": 1.098e-14
+   },
+   "spatialK": {
+    "ownNearest": 11,
+    "median": 22,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 2.4e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [0, 100] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 1.8e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 2.764104684190488,
+      "median": 69.39072346786666,
+      "maximum": 99.94869505156119
+     },
+     "reference": {
+      "minimum": 2.7641046834530867,
+      "median": 69.39072346765491,
+      "maximum": 99.94869505146498
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the area",
+     "fieldwork": 0.8217,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 11,
+      "median": 22,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 11,
+      "median": 22,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "50-125 m, seed 42, even over the distance",
+   "draw": "distance",
+   "ks": {
+    "declared": 0.8814,
+    "area": 0.0003323
+   },
+   "spatialK": {
+    "ownNearest": 4,
+    "median": 31,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 2.4e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 125] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.0e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 50.63685742256801,
+      "median": 88.19251203695883,
+      "maximum": 124.94841364699438
+     },
+     "reference": {
+      "minimum": 50.63685742264248,
+      "median": 88.1925120378435,
+      "maximum": 124.94841364619205
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the distance",
+     "fieldwork": 0.8814,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 4,
+      "median": 31,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 4,
+      "median": 31,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "50-125 m, seed 42, even over the ring’s area",
+   "draw": "area",
+   "ks": {
+    "declared": 0.8814,
+    "distance": 0.001334
+   },
+   "spatialK": {
+    "ownNearest": 3,
+    "median": 35,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 2.5e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 125] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 1.9e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 51.102348761070445,
+      "median": 95.83156894396699,
+      "maximum": 124.96388433546197
+     },
+     "reference": {
+      "minimum": 51.1023487608664,
+      "median": 95.83156894452901,
+      "maximum": 124.96388433587931
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the area",
+     "fieldwork": 0.8814,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 3,
+      "median": 35,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 3,
+      "median": 35,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "50-500 m, seed 7, the draw unset",
+   "draw": "distance",
+   "ks": {
+    "declared": 0.8217,
+    "area": 1.465e-13
+   },
+   "spatialK": {
+    "ownNearest": 2,
+    "median": 71,
+    "count": 250
+   },
+   "figures": [
+    {
+     "what": "one moved point per original",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "moved points named in input order",
+     "fieldwork": [
+      "moved-1",
+      "moved-2"
+     ],
+     "reference": [
+      "moved-1",
+      "moved-2"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no moved point carries its original's id or property values",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "each moved point against pyproj's move of the same draw",
+     "fieldwork": "worst 3.0e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "own distances inside [50, 500] m",
+     "fieldwork": 250,
+     "reference": 250,
+     "agrees": true
+    },
+    {
+     "what": "each own distance against the distance drawn",
+     "fieldwork": "worst 2.2e-09 m",
+     "reference": "within 1e-06 m",
+     "agrees": true
+    },
+    {
+     "what": "the displacement band (least, lower median, greatest)",
+     "fieldwork": {
+      "minimum": 50.34381236085296,
+      "median": 266.67826265348555,
+      "maximum": 499.53837391243985
+     },
+     "reference": {
+      "minimum": 50.343812359597464,
+      "median": 266.67826265429306,
+      "maximum": 499.5383739125484
+     },
+     "agrees": true
+    },
+    {
+     "what": "Kolmogorov-Smirnov p against the declared model, even over the distance",
+     "fieldwork": 0.8217,
+     "reference": "not below 0.01",
+     "agrees": true
+    },
+    {
+     "what": "with the draw unset, every point where the distance draw at the same seed puts it",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "each moved point's count of nearer originals, against brute force",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    },
+    {
+     "what": "near ties (an original within 1e-6 m of the moved point's own distance)",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "moved points whose own original is nearest, and the median k",
+     "fieldwork": {
+      "ownNearest": 2,
+      "median": 71,
+      "count": 250
+     },
+     "reference": {
+      "ownNearest": 2,
+      "median": 71,
+      "count": 250
+     },
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "agrees": true,
+ "notEstablished": [
+  "That the masking protects anyone: the seed is published with the output, which undoes it, and k counts points, not the people living around them.",
+  "That the area draw is the right choice for a study, which is the analyst's to judge.",
+  "Anything about points moved into water or across a border, which the widget does not yet prevent.",
+  "A Kolmogorov-Smirnov p above 0.01 fails to reject a model; it does not prove the draw follows it. The redraw is the proof; the test only shows the two agree in shape.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
