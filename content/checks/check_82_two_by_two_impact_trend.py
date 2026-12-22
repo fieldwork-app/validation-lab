@@ -91,18 +91,23 @@ def impact_case(fixture, c):
     add("the four cells", f["cells"], [a, b, cc, d], f["cells"] == [a, b, cc, d])
     share = a / (a + cc)
     add("cases exposed, a/(a+c)", f["casesExposed"], share, near(f["casesExposed"], share))
-    t = Table2x2(np.array([[a, b], [cc, d]], dtype=float))
+    # No half added to a zero cell, which Fieldwork refuses (PR #24's review), and the level the step declares.
+    t = Table2x2(np.array([[a, b], [cc, d]], dtype=float), shift_zeros=False)
+    alpha = 1 - req.get("level", 95) / 100
     if c["design"] == "case-control":
         name, R = "odds ratio", t.oddsratio
-        L, U = t.oddsratio_confint(alpha=0.05, method="normal")
+        L, U = t.oddsratio_confint(alpha=alpha, method="normal")
     else:
         name, R = "risk ratio", t.riskratio
-        L, U = t.riskratio_confint(alpha=0.05, method="normal")
+        L, U = t.riskratio_confint(alpha=alpha, method="normal")
     ratio = f["ratio"]
     add(f"the {name}", ratio["value"], R, near(ratio["value"], R))
     add(f"the {name}'s bounds", [ratio["lower"], ratio["upper"]], [L, U], near(ratio["lower"], L) and near(ratio["upper"], U))
     expected = {}
-    if R > 1:
+    if c["design"] is None:
+        # No design declared: the share alone, no fraction, and the reason said.
+        add("no design: a reason given", bool(f.get("unavailable")), True, bool(f.get("unavailable")))
+    elif R > 1:
         af = lambda r: (r - 1) / r
         expected["attributable fraction among the exposed"] = (af(R), af(L), af(U))
         expected["population attributable fraction"] = (share * af(R), None, None)
@@ -147,11 +152,13 @@ def trend_case(fixture, c):
     given = [(l["score"], l["cases"], l["nonCases"]) for l in f["levels"]]
     add("each level's score, cases and non-cases, in order of score", given, levels, given == levels)
     s0, a0, b0 = levels[0]
-    ors = [None if b0 * cs == 0 or a0 == 0 else (cs * b0) / (ns * a0) if ns else None for _, cs, ns in levels]
+    # (a_k b_0) / (b_k a_0): none where a divisor is 0; a level with no cases has an odds ratio of 0 (PR #24's review).
+    ors = [None if a0 == 0 or b0 == 0 or ns == 0 else (cs * b0) / (ns * a0) for _, cs, ns in levels]
     add("each level's odds ratio against the lowest", [l["oddsRatio"] for l in f["levels"]], ors,
         all(near(x, y) for x, y in zip([l["oddsRatio"] for l in f["levels"]], ors)))
     table = np.array([[cs, ns] for _, cs, ns in levels], dtype=float)
-    lbl = Table(table).test_ordinal_association(row_scores=np.array([s for s, _, _ in levels], dtype=float),
+    # No half added to a zero cell here either: with it, a level of no cases moved the statistic (44.25 to 43.66).
+    lbl = Table(table, shift_zeros=False).test_ordinal_association(row_scores=np.array([s for s, _, _ in levels], dtype=float),
                                                 col_scores=np.array([1.0, 0.0]))
     by_statsmodels = float(lbl.zscore) ** 2
     by_mantel = mantel_extension(levels)
@@ -192,6 +199,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "An interval for the population attributable fraction, which Fieldwork does not compute.",
             "That a level's score is the right one, which is the practitioner's.",
             "Anything about matched data: the endometrial trend here reads the 126 subjects unmatched.",
+            "A level whose reference has a zero cell. No case here has one.",
             "Pyodide: this run is CPython unless the result says otherwise.",
         ],
     }

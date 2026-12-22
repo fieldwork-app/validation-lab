@@ -1,6 +1,6 @@
 {
  "check": "82-two-by-two-impact-trend",
- "ranAt": "2026-12-22T17:48:57.736793+00:00",
+ "ranAt": "2026-12-22T20:38:26.733824+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,7 +10,7 @@
  },
  "fixture": {
   "id": "two-by-two-impact-001",
-  "sha256": "812acef8a173a518fdf104d943b3e142a0a86ecb25cd9f237fd0b8c9ada3365c",
+  "sha256": "6d537218829adf61c837614dc8b2dbae2e74b8a8db7d0e7d629ba8e220a05a17",
   "application": {
    "name": "Fieldwork",
    "version": "0.236.0"
@@ -90,7 +90,7 @@
      ],
      "reference": [
       0.7373449710268265,
-      1.5685839355808895
+      1.5685839355808893
      ],
      "agrees": true
     },
@@ -116,7 +116,7 @@
      "reference": [
       0.07015457788347207,
       -0.3562172921684136,
-      0.36248231457905844
+      0.36248231457905833
      ],
      "agrees": true
     },
@@ -190,8 +190,8 @@
       1.3882780494408786
      ],
      "reference": [
-      0.6741760080101761,
-      1.3882780494408786
+      0.6741760080101762,
+      1.3882780494408784
      ],
      "agrees": true
     },
@@ -214,8 +214,8 @@
      ],
      "reference": [
       0.032558139534883734,
-      -0.3882780494408786,
-      0.3258239919898239
+      -0.3882780494408784,
+      0.3258239919898238
      ],
      "agrees": true
     }
@@ -342,7 +342,7 @@
      ],
      "reference": [
       0.7506853263502045,
-      1.551138844808032
+      1.5511388448080319
      ],
      "agrees": true
     },
@@ -368,7 +368,7 @@
      "reference": [
       0.07328605200945645,
       -0.33211608765812883,
-      0.35531238654283115
+      0.3553123865428311
      ],
      "agrees": true
     },
@@ -631,7 +631,7 @@
      ],
      "reference": [
       0.7987859559411756,
-      1.6351344678320527
+      1.6351344678320525
      ],
      "agrees": true
     },
@@ -657,7 +657,7 @@
      "reference": [
       0.12499999999999994,
       -0.2518998269339155,
-      0.3884295024825374
+      0.38842950248253727
      ],
      "agrees": true
     },
@@ -731,8 +731,8 @@
       2.1861032857404488
      ],
      "reference": [
-      0.2977698184520652,
-      2.186103285740449
+      0.2977698184520653,
+      2.1861032857404488
      ],
      "agrees": true
     },
@@ -755,8 +755,8 @@
      ],
      "reference": [
       0.19318181818181812,
-      -1.1861032857404492,
-      0.7022301815479348
+      -1.1861032857404488,
+      0.7022301815479347
      ],
      "agrees": true
     }
@@ -816,8 +816,8 @@
       1.4388114651267858
      ],
      "reference": [
-      0.6933583484218241,
-      1.4388114651267858
+      0.6933583484218242,
+      1.4388114651267856
      ],
      "agrees": true
     },
@@ -840,8 +840,8 @@
      ],
      "reference": [
       0.0011947431302270495,
-      -0.4388114651267858,
-      0.3066416515781759
+      -0.4388114651267856,
+      0.3066416515781758
      ],
      "agrees": true
     }
@@ -901,8 +901,8 @@
       1.274250066858468
      ],
      "reference": [
-      0.5499485085458681,
-      1.2742500668584682
+      0.5499485085458682,
+      1.274250066858468
      ],
      "agrees": true
     },
@@ -925,8 +925,8 @@
      ],
      "reference": [
       0.16287878787878796,
-      -0.2742500668584682,
-      0.4500514914541319
+      -0.274250066858468,
+      0.4500514914541318
      ],
      "agrees": true
     }
@@ -1089,7 +1089,7 @@
       16.02933665893073
      ],
      "reference": [
-      1.9383398355386061,
+      1.9383398355386066,
       16.02933665893073
      ],
      "agrees": true
@@ -1115,7 +1115,7 @@
      ],
      "reference": [
       0.8205980066445183,
-      0.48409459390688825,
+      0.48409459390688836,
       0.937614386591422
      ],
      "agrees": true
@@ -1190,7 +1190,7 @@
       1.0178773579794622
      ],
      "reference": [
-      0.5065897339858679,
+      0.506589733985868,
       1.0178773579794622
      ],
      "agrees": true
@@ -1215,7 +1215,7 @@
      "reference": [
       0.28191489361702127,
       -0.017877357979462216,
-      0.49341026601413207
+      0.49341026601413196
      ],
      "agrees": true
     }
@@ -1276,8 +1276,8 @@
       1.9888468812835125
      ],
      "reference": [
-      0.6031366700721762,
-      1.9888468812835127
+      0.6031366700721763,
+      1.9888468812835125
      ],
      "agrees": true
     },
@@ -1302,8 +1302,8 @@
      ],
      "reference": [
       0.08695652173913034,
-      -0.6579990068923051,
-      0.49719608411752403
+      -0.6579990068923048,
+      0.497196084117524
      ],
      "agrees": true
     },
@@ -1479,8 +1479,8 @@
       0.5015092052791407
      ],
      "reference": [
-      0.07975925382613056,
-      0.5015092052791408
+      0.0797592538261306,
+      0.5015092052791407
      ],
      "agrees": true
     },
@@ -1503,9 +1503,165 @@
      ],
      "reference": [
       0.8,
-      0.4984907947208592,
+      0.49849079472085933,
       0.9202407461738694
      ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "a protective exposure, case-control",
+   "kind": "impact",
+   "design": "case-control",
+   "cells": [
+    20,
+    60,
+    80,
+    40
+   ],
+   "ratio": {
+    "odds ratio": 0.16666666666666666
+   },
+   "casesExposed": 0.2,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.8333333333333334
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      20,
+      60,
+      80,
+      40
+     ],
+     "reference": [
+      20,
+      60,
+      80,
+      40
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.2,
+     "reference": 0.2,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio's bounds",
+     "fieldwork": [
+      0.08853696547713175,
+      0.3137421485825884
+     ],
+     "reference": [
+      0.08853696547713183,
+      0.3137421485825886
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.8333333333333334,
+      0.6862578514174116,
+      0.9114630345228683
+     ],
+     "reference": [
+      0.8333333333333334,
+      0.6862578514174114,
+      0.9114630345228681
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Ice cream (vanilla), no design declared",
+   "kind": "impact",
+   "design": null,
+   "cells": [
+    43,
+    11,
+    3,
+    18
+   ],
+   "ratio": {
+    "risk ratio": 5.574074074074074
+   },
+   "casesExposed": 0.9347826086956522,
+   "fractions": {},
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "reference": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.9347826086956522,
+     "reference": 0.9347826086956522,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 5.574074074074074,
+     "reference": 5.574074074074074,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "reference": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no design: a reason given",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [],
+     "reference": [],
      "agrees": true
     }
    ],
@@ -2020,6 +2176,125 @@
     }
    ],
    "agrees": true
+  },
+  {
+   "name": "scores unevenly spaced, out of order, one level with no cases",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     10,
+     90
+    ],
+    [
+     1.5,
+     0,
+     50
+    ],
+    [
+     4,
+     30,
+     70
+    ],
+    [
+     10,
+     45,
+     55
+    ]
+   ],
+   "chiSquare": 44.25286646344146,
+   "p": 2.8858151290423203e-11,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1.5,
+       0,
+       50
+      ],
+      [
+       4,
+       30,
+       70
+      ],
+      [
+       10,
+       45,
+       55
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1.5,
+       0,
+       50
+      ],
+      [
+       4,
+       30,
+       70
+      ],
+      [
+       10,
+       45,
+       55
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      0,
+      3.857142857142857,
+      7.363636363636363
+     ],
+     "reference": [
+      1.0,
+      0.0,
+      3.857142857142857,
+      7.363636363636363
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 44.25286646344146,
+     "reference": 44.25286646344146,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 44.25286646344146,
+     "reference": 44.25286646344146,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 2.8858151290423107e-11,
+     "reference": 2.8858151290423203e-11,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 2.8858151290423107e-11,
+     "reference": 2.885815129042312e-11,
+     "agrees": true
+    }
+   ],
+   "agrees": true
   }
  ],
  "agrees": true,
@@ -2029,6 +2304,7 @@
   "An interval for the population attributable fraction, which Fieldwork does not compute.",
   "That a level's score is the right one, which is the practitioner's.",
   "Anything about matched data: the endometrial trend here reads the 126 subjects unmatched.",
+  "A level whose reference has a zero cell. No case here has one.",
   "Pyodide: this run is CPython unless the result says otherwise."
  ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-impact-001",
-  "exportedAt": "2026-12-22T17:47:48.628Z",
+  "exportedAt": "2026-12-22T20:37:52.814Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -20936,6 +20936,36 @@
         "value": 75
       }
     ],
+    "a protective exposure, case-control": [
+      {
+        "key": {
+          "e": "Y",
+          "o": "case"
+        },
+        "value": 20
+      },
+      {
+        "key": {
+          "e": "Y",
+          "o": "control"
+        },
+        "value": 60
+      },
+      {
+        "key": {
+          "e": "N",
+          "o": "case"
+        },
+        "value": 80
+      },
+      {
+        "key": {
+          "e": "N",
+          "o": "control"
+        },
+        "value": 40
+      }
+    ],
     "the kernel's reference rows": [
       {
         "key": {
@@ -20992,6 +21022,64 @@
           "o": "well"
         },
         "value": 60
+      }
+    ],
+    "scores unevenly spaced, out of order, one level with no cases": [
+      {
+        "key": {
+          "s": "0",
+          "o": "ill"
+        },
+        "value": 10
+      },
+      {
+        "key": {
+          "s": "0",
+          "o": "well"
+        },
+        "value": 90
+      },
+      {
+        "key": {
+          "s": "1",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "1",
+          "o": "well"
+        },
+        "value": 50
+      },
+      {
+        "key": {
+          "s": "2",
+          "o": "ill"
+        },
+        "value": 30
+      },
+      {
+        "key": {
+          "s": "2",
+          "o": "well"
+        },
+        "value": 70
+      },
+      {
+        "key": {
+          "s": "3",
+          "o": "ill"
+        },
+        "value": 45
+      },
+      {
+        "key": {
+          "s": "3",
+          "o": "well"
+        },
+        "value": 55
       }
     ]
   },
@@ -21110,7 +21198,8 @@
             "upper": 1.426920462914072
           },
           "casesExposed": 0.5,
-          "measures": []
+          "measures": [],
+          "unavailable": "The risk ratio is 1, so there is no excess to attribute and nothing prevented."
         }
       },
       {
@@ -21662,6 +21751,77 @@
         }
       },
       {
+        "name": "a protective exposure, case-control",
+        "kind": "impact",
+        "source": "written here",
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "control",
+          "level": 95
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            60,
+            80,
+            40
+          ],
+          "ratio": {
+            "name": "odds ratio",
+            "value": 0.16666666666666666,
+            "lower": 0.08853696547713175,
+            "upper": 0.3137421485825884
+          },
+          "casesExposed": 0.2,
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.8333333333333334,
+              "lower": 0.6862578514174116,
+              "upper": 0.9114630345228683
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Ice cream (vanilla), no design declared",
+        "kind": "impact",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "design": null,
+        "declared": {
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true,
+          "exposureColumn": "Ice cream (vanilla)"
+        },
+        "fieldwork": {
+          "cells": [
+            43,
+            11,
+            3,
+            18
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 5.574074074074074,
+            "lower": 1.9383398355386066,
+            "upper": 16.02933665893073
+          },
+          "casesExposed": 0.9347826086956522,
+          "measures": [],
+          "unavailable": "No study design is connected, so the ratio is not read as a cause and no fraction is attributed to it."
+        }
+      },
+      {
         "name": "Endometrial: duration of use, dur 0 to 4",
         "kind": "trend",
         "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
@@ -21949,6 +22109,72 @@
           "chiSquare": 26.599999999999998,
           "p": 2.5024375340965457e-7
         }
+      },
+      {
+        "name": "scores unevenly spaced, out of order, one level with no cases",
+        "kind": "trend",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "s",
+          "exposed": "3",
+          "unexposed": "0",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "trendScores": [
+            {
+              "value": "3",
+              "score": 10
+            },
+            {
+              "value": "0",
+              "score": 0
+            },
+            {
+              "value": "2",
+              "score": 4
+            },
+            {
+              "value": "1",
+              "score": 1.5
+            }
+          ]
+        },
+        "fieldwork": {
+          "levels": [
+            {
+              "value": "0",
+              "score": 0,
+              "cases": 10,
+              "nonCases": 90,
+              "oddsRatio": 1
+            },
+            {
+              "value": "1",
+              "score": 1.5,
+              "cases": 0,
+              "nonCases": 50,
+              "oddsRatio": 0
+            },
+            {
+              "value": "2",
+              "score": 4,
+              "cases": 30,
+              "nonCases": 70,
+              "oddsRatio": 3.857142857142857
+            },
+            {
+              "value": "3",
+              "score": 10,
+              "cases": 45,
+              "nonCases": 55,
+              "oddsRatio": 7.363636363636363
+            }
+          ],
+          "chiSquare": 44.25286646344146,
+          "p": 2.8858151290423107e-11
+        }
       }
     ]
   },
@@ -21956,6 +22182,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "812acef8a173a518fdf104d943b3e142a0a86ecb25cd9f237fd0b8c9ada3365c"
+    "value": "6d537218829adf61c837614dc8b2dbae2e74b8a8db7d0e7d629ba8e220a05a17"
   }
 }
