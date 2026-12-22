@@ -1,0 +1,47 @@
+{
+  "check": "83-rate-unresolved",
+  "ranAt": "2026-12-22T21:27:26.951129+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "fixture": {
+    "id": "rate-unresolved-001",
+    "sha256": "7094e1956c2c5d492f267526982c399aca81fb616c6f8b48e3d2c257fd3e356b",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:rate",
+      "release": "0.10.0",
+      "label": "Rate with a denominator: the proportion among the outcomes known, synthetic counts",
+      "implementation": "src/rate.ts#computeRate",
+      "computation": {
+        "files": [
+          "src/rate.ts"
+        ],
+        "sha256": "cd54ae76280b1ffb377617d2df00b00562f0b300df3a301f5b3757d8c77fe438"
+      }
+    }
+  },
+  "criterion": {
+    "counts": "each group's unresolved and known counts equal pandas' sums, blank where pandas' is",
+    "figures": "within 1e-12 relative; none exactly where the rules give none",
+    "intervals": "within 1e-09 on the proportion's scale of statsmodels' proportion_confint (beta at 95% below 300, wilson at z = 1.96 from 300)",
+    "changedAfterFirstRun": "The first criterion compared Wilson at the exact quantile within 1e-6 on the per-100 scale; five intervals differed by about 7e-7 on the proportion's scale, the z gap check 70 measured. The reference now uses z = 1.96 and the tolerance is 1e-9 on the proportion's scale."
+  },
+  "figuresCompared": 26,
+  "intervalsCompared": 11,
+  "divergences": [],
+  "notEstablished": [
+    "That the unresolved column counts what it says: the practitioner declares it.",
+    "Which of the two figures is nearer the final one: no count can say while outcomes are pending.",
+    "Anything on real outbreak data: the counts are synthetic.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}
