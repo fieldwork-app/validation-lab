@@ -1,6 +1,6 @@
 {
   "check": "83-rate-unresolved",
-  "ranAt": "2026-12-22T19:46:00.417929+00:00",
+  "ranAt": "2026-12-22T21:27:26.951129+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,7 +10,7 @@
   },
   "fixture": {
     "id": "rate-unresolved-001",
-    "sha256": "8800e2860a4ef946b1a95c20faca91e4bb344181d6ef8c570a5c8d2a205da545",
+    "sha256": "7094e1956c2c5d492f267526982c399aca81fb616c6f8b48e3d2c257fd3e356b",
     "application": {
       "name": "Fieldwork",
       "version": "0.236.0"
@@ -34,13 +34,14 @@
     "intervals": "within 1e-09 on the proportion's scale of statsmodels' proportion_confint (beta at 95% below 300, wilson at z = 1.96 from 300)",
     "changedAfterFirstRun": "The first criterion compared Wilson at the exact quantile within 1e-6 on the per-100 scale; five intervals differed by about 7e-7 on the proportion's scale, the z gap check 70 measured. The reference now uses z = 1.96 and the tolerance is 1e-9 on the proportion's scale."
   },
-  "figuresCompared": 23,
-  "intervalsCompared": 9,
+  "figuresCompared": 26,
+  "intervalsCompared": 11,
   "divergences": [],
   "notEstablished": [
     "That the unresolved column counts what it says: the practitioner declares it.",
     "Which of the two figures is nearer the final one: no count can say while outcomes are pending.",
-    "Anything on real outbreak data: the counts are synthetic."
+    "Anything on real outbreak data: the counts are synthetic.",
+    "Pyodide: this run is CPython unless the result says otherwise."
   ],
   "agrees": true
 }

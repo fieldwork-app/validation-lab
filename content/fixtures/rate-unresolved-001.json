@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-unresolved-001",
-  "exportedAt": "2026-12-22T19:44:43.002Z",
+  "exportedAt": "2026-12-22T21:27:11.872Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -62,8 +62,14 @@
       },
       {
         "district": "C",
-        "deaths": 10,
-        "cases": 50,
+        "deaths": 5,
+        "cases": 20,
+        "in hospital": 4
+      },
+      {
+        "district": "C",
+        "deaths": 5,
+        "cases": 30,
         "in hospital": ""
       },
       {
@@ -95,6 +101,12 @@
         "deaths": 0,
         "cases": 30,
         "in hospital": 5
+      },
+      {
+        "district": "I",
+        "deaths": 40,
+        "cases": 350,
+        "in hospital": 100
       }
     ]
   },
@@ -187,9 +199,20 @@
             "known": 25,
             "rate": 0
           }
+        },
+        {
+          "group": "I",
+          "numerator": 40,
+          "denominator": 350,
+          "rate": 11.428571428571429,
+          "resolved": {
+            "unresolved": 100,
+            "known": 250,
+            "rate": 16
+          }
         }
       ],
-      "overall": 14.067439409905164,
+      "overall": 13.656583629893237,
       "resolvedOverall": {
         "unresolved": null,
         "known": null,
@@ -297,9 +320,23 @@
             "upper": 13.718517153071257,
             "intervalMethod": "exact (Clopper-Pearson)"
           }
+        },
+        {
+          "group": "I",
+          "numerator": 40,
+          "denominator": 350,
+          "rate": 11.428571428571429,
+          "resolved": {
+            "unresolved": 100,
+            "known": 250,
+            "rate": 16,
+            "lower": 11.683337575795322,
+            "upper": 21.14376354551894,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
         }
       ],
-      "overall": 14.067439409905164,
+      "overall": 13.656583629893237,
       "resolvedOverall": {
         "unresolved": null,
         "known": null,
@@ -396,15 +433,29 @@
             "upper": 13.718517153071257,
             "intervalMethod": "exact (Clopper-Pearson)"
           }
+        },
+        {
+          "group": "I",
+          "numerator": 40,
+          "denominator": 350,
+          "rate": 11.428571428571429,
+          "resolved": {
+            "unresolved": 100,
+            "known": 250,
+            "rate": 16,
+            "lower": 11.683337575795322,
+            "upper": 21.14376354551894,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
         }
       ],
-      "overall": 13.906926406926406,
+      "overall": 13.512283894449501,
       "resolvedOverall": {
-        "unresolved": 331,
-        "known": 1517,
-        "rate": 16.941331575477918,
-        "lower": 15.13768892456282,
-        "upper": 18.911984624608902,
+        "unresolved": 431,
+        "known": 1767,
+        "rate": 16.808149405772497,
+        "lower": 15.136994060855613,
+        "upper": 18.623315161606744,
         "intervalMethod": "Wilson score"
       }
     }
@@ -413,6 +464,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "8800e2860a4ef946b1a95c20faca91e4bb344181d6ef8c570a5c8d2a205da545"
+    "value": "7094e1956c2c5d492f267526982c399aca81fb616c6f8b48e3d2c257fd3e356b"
   }
 }

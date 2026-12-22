@@ -61,7 +61,12 @@ def close(a, b):
     return a is not None and b is not None and abs(a - b) <= REL * max(abs(b), 1e-300)
 
 
-def expected(n, d, u, m, minimum, interval):
+def base_rate(n, d, m, minimum):
+    """The rate over every case, as before: none below the minimum denominator or over a zero denominator."""
+    return None if d == 0 or d < minimum else n / d * m
+
+
+def expected(n, d, u, m, minimum, interval, exact_below, level):
     """The figure among the outcomes known, from the stated rules; None where they give none."""
     if d == 0 or d < minimum:
         return "no rate"
@@ -72,14 +77,17 @@ def expected(n, d, u, m, minimum, interval):
         return {"unresolved": u, "known": None if n > known else known, "rate": None}
     figure = {"unresolved": u, "known": known, "rate": n / known * m}
     if interval:
-        method = "beta" if known < 300 else "wilson"
-        lower, upper = proportion_confint(n, known, alpha=0.05 if method == "beta" else ALPHA_196, method=method)
+        method = "beta" if known < exact_below else "wilson"
+        lower, upper = proportion_confint(n, known, alpha=1 - level / 100 if method == "beta" else ALPHA_196, method=method)
         figure.update(lower=lower * m, upper=upper * m,
                       method="exact (Clopper-Pearson)" if method == "beta" else "Wilson score")
     return figure
 
 
-def compare(where, got, want, interval, divergences, counted):
+def compare(where, got, want, interval, divergences, counted, rate_got="unchecked", rate_want=None):
+    if rate_got != "unchecked" and not ((rate_got is None and rate_want is None) or close(rate_got, rate_want)):
+        divergences.append({"where": where, "fieldwork": {"rate": rate_got}, "reference": {"rate": rate_want,
+                            "rule": "the rate over every case is kept beside the figure among the outcomes known"}})
     if want == "no rate":
         if got is not None:
             divergences.append({"where": where, "fieldwork": got, "reference": "no figure: below the minimum"})
@@ -87,6 +95,10 @@ def compare(where, got, want, interval, divergences, counted):
     counted["figures"] += 1
     same = got is not None and got["unresolved"] == want["unresolved"] and got["known"] == want["known"] and (
         (got["rate"] is None and want["rate"] is None) or close(got["rate"], want["rate"]))
+    if same and want["rate"] is None:
+        same = bool(got.get("reason"))  # no figure is never given without saying why
+    if same and (not interval or want["rate"] is None):
+        same = "lower" not in got and "upper" not in got  # no bounds where there is no interval to give
     if same and interval and want["rate"] is not None:
         counted["intervals"] += 1
         m = counted["multiplier"]
@@ -102,17 +114,25 @@ def scenario(name, records, out, declared, interval, divergences, counted):
                              declared["groupBy"])
     frame[held] = pd.to_numeric(frame[held].replace("", None))
     # min_count = the group's length: one blank makes the sum blank, as the rule says.
-    sums = frame.groupby(group).agg(n=(num, "sum"), d=(den, "sum"), size=(held, "size"),
+    sums = frame.groupby(group).agg(n=(num, "sum"), d=(den, "sum"),
                                     u=(held, lambda s: s.sum() if s.notna().all() else None))
     m, minimum = declared["multiplier"], declared["minimumDenominator"]
+    rule = (declared["exactBelow"], declared["intervalLevel"])
+    groups = {row["group"] for row in out["rows"]}
+    if groups != set(sums.index) or len(out["rows"]) != len(sums.index):
+        divergences.append({"where": f"{name} · the groups", "fieldwork": sorted(groups), "reference": sorted(sums.index)})
     for row in out["rows"]:
+        if row["group"] not in sums.index:
+            continue
         s = sums.loc[row["group"]]
         u = None if s["u"] is None or (isinstance(s["u"], float) and math.isnan(s["u"])) else float(s["u"])
-        compare(f"{name} · {row['group']}", row["resolved"], expected(float(s["n"]), float(s["d"]), u, m, minimum, interval),
-                interval, divergences, counted)
+        n, d = float(s["n"]), float(s["d"])
+        compare(f"{name} · {row['group']}", row["resolved"], expected(n, d, u, m, minimum, interval, *rule),
+                interval, divergences, counted, rate_got=row["rate"], rate_want=base_rate(n, d, m, minimum))
     total_u = None if sums["u"].isna().any() else float(sums["u"].sum())
     compare(f"{name} · every group", out["resolvedOverall"],
-            expected(float(sums["n"].sum()), float(sums["d"].sum()), total_u, m, -1, interval), interval, divergences, counted)
+            expected(float(sums["n"].sum()), float(sums["d"].sum()), total_u, m, -1, interval, *rule), interval, divergences,
+            counted)
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
@@ -138,7 +158,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "divergences": divergences,
         "notEstablished": ["That the unresolved column counts what it says: the practitioner declares it.",
                            "Which of the two figures is nearer the final one: no count can say while outcomes are pending.",
-                           "Anything on real outbreak data: the counts are synthetic."],
+                           "Anything on real outbreak data: the counts are synthetic.",
+                           "Pyodide: this run is CPython unless the result says otherwise."],
         "agrees": not divergences,
     }
 
