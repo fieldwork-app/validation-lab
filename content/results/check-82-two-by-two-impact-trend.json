@@ -1,0 +1,2310 @@
+{
+ "check": "82-two-by-two-impact-trend",
+ "ranAt": "2026-12-22T20:38:26.733824+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "statsmodels": "0.15.0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.3"
+ },
+ "fixture": {
+  "id": "two-by-two-impact-001",
+  "sha256": "6d537218829adf61c837614dc8b2dbae2e74b8a8db7d0e7d629ba8e220a05a17",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.236.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:two_by_two",
+   "release": "0.11.0",
+   "label": "Two-by-two table: impact measures and the chi-square for trend",
+   "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#trendOf; kernel/src/lib.rs#trend_chi_square",
+   "computation": {
+    "files": [
+     "kernel/src/lib.rs",
+     "src/two-by-two-impact.ts"
+    ],
+    "sha256": "4fdba1a1b7f727b19cc42f67e72fa2cd01f99fb6f72c9181b3ea9efa1db7c5da"
+   }
+  }
+ },
+ "criterion": {
+  "cells": "every cell and level count equal, counted again from the fixture's rows",
+  "figures": "every ratio, bound, fraction, chi-square and p within 1e-09 relative (absolute below 1)",
+  "reported": "the attributable pair where R > 1, the prevented fraction where R < 1, none at 1"
+ },
+ "cases": [
+  {
+   "name": "Oswego: Baked ham",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    29,
+    17,
+    17,
+    12
+   ],
+   "ratio": {
+    "risk ratio": 1.0754475703324808
+   },
+   "casesExposed": 0.6304347826086957,
+   "fractions": {
+    "attributable fraction among the exposed": 0.07015457788347207,
+    "population attributable fraction": 0.044227886056971526
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      29,
+      17,
+      17,
+      12
+     ],
+     "reference": [
+      29,
+      17,
+      17,
+      12
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.6304347826086957,
+     "reference": 0.6304347826086957,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.0754475703324808,
+     "reference": 1.0754475703324808,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.7373449710268265,
+      1.5685839355808893
+     ],
+     "reference": [
+      0.7373449710268265,
+      1.5685839355808893
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.07015457788347207,
+      -0.3562172921684136,
+      0.36248231457905833
+     ],
+     "reference": [
+      0.07015457788347207,
+      -0.3562172921684136,
+      0.36248231457905833
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.044227886056971526,
+      null,
+      null
+     ],
+     "reference": [
+      0.044227886056971526,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Spinach",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    26,
+    17,
+    20,
+    12
+   ],
+   "ratio": {
+    "risk ratio": 0.9674418604651163
+   },
+   "casesExposed": 0.5652173913043478,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.032558139534883734
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      26,
+      17,
+      20,
+      12
+     ],
+     "reference": [
+      26,
+      17,
+      20,
+      12
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.5652173913043478,
+     "reference": 0.5652173913043478,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.9674418604651163,
+     "reference": 0.9674418604651163,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.6741760080101762,
+      1.3882780494408786
+     ],
+     "reference": [
+      0.6741760080101762,
+      1.3882780494408784
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.032558139534883734,
+      -0.3882780494408786,
+      0.3258239919898238
+     ],
+     "reference": [
+      0.032558139534883734,
+      -0.3882780494408784,
+      0.3258239919898238
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Mashed potato",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    23,
+    14,
+    23,
+    14
+   ],
+   "ratio": {
+    "risk ratio": 1.0
+   },
+   "casesExposed": 0.5,
+   "fractions": {},
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      23,
+      14,
+      23,
+      14
+     ],
+     "reference": [
+      23,
+      14,
+      23,
+      14
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.5,
+     "reference": 0.5,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1,
+     "reference": 1.0,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.7008099091646562,
+      1.426920462914072
+     ],
+     "reference": [
+      0.7008099091646561,
+      1.4269204629140722
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Cabbage salad",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    18,
+    10,
+    28,
+    19
+   ],
+   "ratio": {
+    "risk ratio": 1.0790816326530615
+   },
+   "casesExposed": 0.391304347826087,
+   "fractions": {
+    "attributable fraction among the exposed": 0.07328605200945645,
+    "population attributable fraction": 0.028677150786309048
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      18,
+      10,
+      28,
+      19
+     ],
+     "reference": [
+      18,
+      10,
+      28,
+      19
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.391304347826087,
+     "reference": 0.391304347826087,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.0790816326530615,
+     "reference": 1.0790816326530615,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.7506853263502045,
+      1.5511388448080319
+     ],
+     "reference": [
+      0.7506853263502045,
+      1.5511388448080319
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.07328605200945645,
+      -0.33211608765812883,
+      0.3553123865428311
+     ],
+     "reference": [
+      0.07328605200945645,
+      -0.33211608765812883,
+      0.3553123865428311
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.028677150786309048,
+      null,
+      null
+     ],
+     "reference": [
+      0.028677150786309048,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Jello",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    16,
+    7,
+    30,
+    22
+   ],
+   "ratio": {
+    "risk ratio": 1.2057971014492754
+   },
+   "casesExposed": 0.34782608695652173,
+   "fractions": {
+    "attributable fraction among the exposed": 0.17067307692307698,
+    "population attributable fraction": 0.059364548494983294
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      16,
+      7,
+      30,
+      22
+     ],
+     "reference": [
+      16,
+      7,
+      30,
+      22
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.34782608695652173,
+     "reference": 0.34782608695652173,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.2057971014492754,
+     "reference": 1.2057971014492754,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.844024096265839,
+      1.7226364226993947
+     ],
+     "reference": [
+      0.8440240962658389,
+      1.7226364226993949
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.17067307692307698,
+      -0.18480029708184292,
+      0.4194944523273307
+     ],
+     "reference": [
+      0.17067307692307698,
+      -0.1848002970818431,
+      0.41949445232733074
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.059364548494983294,
+      null,
+      null
+     ],
+     "reference": [
+      0.059364548494983294,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Rolls",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    21,
+    16,
+    25,
+    13
+   ],
+   "ratio": {
+    "risk ratio": 0.8627027027027026
+   },
+   "casesExposed": 0.45652173913043476,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.13729729729729745
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      21,
+      16,
+      25,
+      13
+     ],
+     "reference": [
+      21,
+      16,
+      25,
+      13
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.45652173913043476,
+     "reference": 0.45652173913043476,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.8627027027027026,
+     "reference": 0.8627027027027026,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.600165542772879,
+      1.2400844437218828
+     ],
+     "reference": [
+      0.600165542772879,
+      1.240084443721883
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.13729729729729745,
+      -0.24008444372188276,
+      0.39983445722712097
+     ],
+     "reference": [
+      0.13729729729729745,
+      -0.24008444372188298,
+      0.39983445722712097
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Brown bread",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    18,
+    9,
+    28,
+    20
+   ],
+   "ratio": {
+    "risk ratio": 1.1428571428571428
+   },
+   "casesExposed": 0.391304347826087,
+   "fractions": {
+    "attributable fraction among the exposed": 0.12499999999999994,
+    "population attributable fraction": 0.04891304347826085
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      18,
+      9,
+      28,
+      20
+     ],
+     "reference": [
+      18,
+      9,
+      28,
+      20
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.391304347826087,
+     "reference": 0.391304347826087,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.1428571428571428,
+     "reference": 1.1428571428571428,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.7987859559411756,
+      1.6351344678320525
+     ],
+     "reference": [
+      0.7987859559411756,
+      1.6351344678320525
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.12499999999999994,
+      -0.2518998269339155,
+      0.38842950248253727
+     ],
+     "reference": [
+      0.12499999999999994,
+      -0.2518998269339155,
+      0.38842950248253727
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.04891304347826085,
+      null,
+      null
+     ],
+     "reference": [
+      0.04891304347826085,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Milk",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    2,
+    2,
+    44,
+    27
+   ],
+   "ratio": {
+    "risk ratio": 0.8068181818181819
+   },
+   "casesExposed": 0.043478260869565216,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.19318181818181812
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      2,
+      2,
+      44,
+      27
+     ],
+     "reference": [
+      2,
+      2,
+      44,
+      27
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.043478260869565216,
+     "reference": 0.043478260869565216,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.8068181818181819,
+     "reference": 0.8068181818181819,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.2977698184520653,
+      2.1861032857404488
+     ],
+     "reference": [
+      0.2977698184520653,
+      2.1861032857404488
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.19318181818181812,
+      -1.1861032857404488,
+      0.7022301815479347
+     ],
+     "reference": [
+      0.19318181818181812,
+      -1.1861032857404488,
+      0.7022301815479347
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Coffee",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    19,
+    12,
+    27,
+    17
+   ],
+   "ratio": {
+    "risk ratio": 0.998805256869773
+   },
+   "casesExposed": 0.41304347826086957,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.0011947431302270495
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      19,
+      12,
+      27,
+      17
+     ],
+     "reference": [
+      19,
+      12,
+      27,
+      17
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.41304347826086957,
+     "reference": 0.41304347826086957,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.998805256869773,
+     "reference": 0.998805256869773,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.6933583484218241,
+      1.4388114651267858
+     ],
+     "reference": [
+      0.6933583484218242,
+      1.4388114651267856
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.0011947431302270495,
+      -0.4388114651267858,
+      0.3066416515781759
+     ],
+     "reference": [
+      0.0011947431302270495,
+      -0.4388114651267856,
+      0.3066416515781758
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Water",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    13,
+    11,
+    33,
+    18
+   ],
+   "ratio": {
+    "risk ratio": 0.837121212121212
+   },
+   "casesExposed": 0.2826086956521739,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.16287878787878796
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      13,
+      11,
+      33,
+      18
+     ],
+     "reference": [
+      13,
+      11,
+      33,
+      18
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.2826086956521739,
+     "reference": 0.2826086956521739,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.837121212121212,
+     "reference": 0.837121212121212,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.5499485085458682,
+      1.274250066858468
+     ],
+     "reference": [
+      0.5499485085458682,
+      1.274250066858468
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.16287878787878796,
+      -0.274250066858468,
+      0.4500514914541318
+     ],
+     "reference": [
+      0.16287878787878796,
+      -0.274250066858468,
+      0.4500514914541318
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Cakes",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    27,
+    13,
+    19,
+    16
+   ],
+   "ratio": {
+    "risk ratio": 1.2434210526315792
+   },
+   "casesExposed": 0.5869565217391305,
+   "fractions": {
+    "attributable fraction among the exposed": 0.19576719576719592,
+    "population attributable fraction": 0.11490683229813675
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      27,
+      13,
+      19,
+      16
+     ],
+     "reference": [
+      27,
+      13,
+      19,
+      16
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.5869565217391305,
+     "reference": 0.5869565217391305,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.2434210526315792,
+     "reference": 1.2434210526315792,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.8568330765826181,
+      1.8044307069631969
+     ],
+     "reference": [
+      0.8568330765826181,
+      1.8044307069631969
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.19576719576719592,
+      -0.1670884648715792,
+      0.44580858874710116
+     ],
+     "reference": [
+      0.19576719576719592,
+      -0.1670884648715792,
+      0.44580858874710116
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.11490683229813675,
+      null,
+      null
+     ],
+     "reference": [
+      0.11490683229813675,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Ice cream (vanilla)",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    43,
+    11,
+    3,
+    18
+   ],
+   "ratio": {
+    "risk ratio": 5.574074074074074
+   },
+   "casesExposed": 0.9347826086956522,
+   "fractions": {
+    "attributable fraction among the exposed": 0.8205980066445183,
+    "population attributable fraction": 0.767080745341615
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "reference": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.9347826086956522,
+     "reference": 0.9347826086956522,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 5.574074074074074,
+     "reference": 5.574074074074074,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "reference": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.8205980066445183,
+      0.48409459390688836,
+      0.937614386591422
+     ],
+     "reference": [
+      0.8205980066445183,
+      0.48409459390688836,
+      0.937614386591422
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.767080745341615,
+      null,
+      null
+     ],
+     "reference": [
+      0.767080745341615,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Ice cream (chocolate)",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    25,
+    22,
+    20,
+    7
+   ],
+   "ratio": {
+    "risk ratio": 0.7180851063829787
+   },
+   "casesExposed": 0.5555555555555556,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.28191489361702127
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      25,
+      22,
+      20,
+      7
+     ],
+     "reference": [
+      25,
+      22,
+      20,
+      7
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.5555555555555556,
+     "reference": 0.5555555555555556,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.7180851063829787,
+     "reference": 0.7180851063829787,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.506589733985868,
+      1.0178773579794622
+     ],
+     "reference": [
+      0.506589733985868,
+      1.0178773579794622
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.28191489361702127,
+      -0.017877357979462216,
+      0.49341026601413196
+     ],
+     "reference": [
+      0.28191489361702127,
+      -0.017877357979462216,
+      0.49341026601413196
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Fruit salad",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    4,
+    2,
+    42,
+    27
+   ],
+   "ratio": {
+    "risk ratio": 1.0952380952380951
+   },
+   "casesExposed": 0.08695652173913043,
+   "fractions": {
+    "attributable fraction among the exposed": 0.08695652173913034,
+    "population attributable fraction": 0.007561436672967855
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      4,
+      2,
+      42,
+      27
+     ],
+     "reference": [
+      4,
+      2,
+      42,
+      27
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.08695652173913043,
+     "reference": 0.08695652173913043,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 1.0952380952380951,
+     "reference": 1.0952380952380951,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.6031366700721763,
+      1.9888468812835125
+     ],
+     "reference": [
+      0.6031366700721763,
+      1.9888468812835125
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.08695652173913034,
+      -0.6579990068923048,
+      0.497196084117524
+     ],
+     "reference": [
+      0.08695652173913034,
+      -0.6579990068923048,
+      0.497196084117524
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.007561436672967855,
+      null,
+      null
+     ],
+     "reference": [
+      0.007561436672967855,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Endometrial: oestrogen use, unmatched",
+   "kind": "impact",
+   "design": "case-control",
+   "cells": [
+    56,
+    30,
+    7,
+    33
+   ],
+   "ratio": {
+    "odds ratio": 8.8
+   },
+   "casesExposed": 0.8888888888888888,
+   "fractions": {
+    "attributable fraction among the exposed": 0.8863636363636364,
+    "population attributable fraction": 0.7878787878787878
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      56,
+      30,
+      7,
+      33
+     ],
+     "reference": [
+      56,
+      30,
+      7,
+      33
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.8888888888888888,
+     "reference": 0.8888888888888888,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio",
+     "fieldwork": 8.8,
+     "reference": 8.8,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio's bounds",
+     "fieldwork": [
+      3.4778061907584448,
+      22.266910734065892
+     ],
+     "reference": [
+      3.4778061907584448,
+      22.266910734065892
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "reference": [
+      "attributable fraction among the exposed",
+      "population attributable fraction"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "attributable fraction among the exposed",
+     "fieldwork": [
+      0.8863636363636364,
+      0.7124624130415046,
+      0.9550903126193383
+     ],
+     "reference": [
+      0.8863636363636364,
+      0.7124624130415046,
+      0.9550903126193383
+     ],
+     "agrees": true
+    },
+    {
+     "what": "population attributable fraction",
+     "fieldwork": [
+      0.7878787878787878,
+      null,
+      null
+     ],
+     "reference": [
+      0.7878787878787878,
+      null,
+      null
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "a protective exposure",
+   "kind": "impact",
+   "design": "cohort",
+   "cells": [
+    5,
+    95,
+    25,
+    75
+   ],
+   "ratio": {
+    "risk ratio": 0.2
+   },
+   "casesExposed": 0.16666666666666666,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.8
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      5,
+      95,
+      25,
+      75
+     ],
+     "reference": [
+      5,
+      95,
+      25,
+      75
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 0.2,
+     "reference": 0.2,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      0.0797592538261306,
+      0.5015092052791407
+     ],
+     "reference": [
+      0.0797592538261306,
+      0.5015092052791407
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.8,
+      0.49849079472085933,
+      0.9202407461738694
+     ],
+     "reference": [
+      0.8,
+      0.49849079472085933,
+      0.9202407461738694
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "a protective exposure, case-control",
+   "kind": "impact",
+   "design": "case-control",
+   "cells": [
+    20,
+    60,
+    80,
+    40
+   ],
+   "ratio": {
+    "odds ratio": 0.16666666666666666
+   },
+   "casesExposed": 0.2,
+   "fractions": {
+    "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)": 0.8333333333333334
+   },
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      20,
+      60,
+      80,
+      40
+     ],
+     "reference": [
+      20,
+      60,
+      80,
+      40
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.2,
+     "reference": 0.2,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio",
+     "fieldwork": 0.16666666666666666,
+     "reference": 0.16666666666666666,
+     "agrees": true
+    },
+    {
+     "what": "the odds ratio's bounds",
+     "fieldwork": [
+      0.08853696547713175,
+      0.3137421485825884
+     ],
+     "reference": [
+      0.08853696547713183,
+      0.3137421485825886
+     ],
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "reference": [
+      "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+     "fieldwork": [
+      0.8333333333333334,
+      0.6862578514174116,
+      0.9114630345228683
+     ],
+     "reference": [
+      0.8333333333333334,
+      0.6862578514174114,
+      0.9114630345228681
+     ],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Oswego: Ice cream (vanilla), no design declared",
+   "kind": "impact",
+   "design": null,
+   "cells": [
+    43,
+    11,
+    3,
+    18
+   ],
+   "ratio": {
+    "risk ratio": 5.574074074074074
+   },
+   "casesExposed": 0.9347826086956522,
+   "fractions": {},
+   "figures": [
+    {
+     "what": "the four cells",
+     "fieldwork": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "reference": [
+      43,
+      11,
+      3,
+      18
+     ],
+     "agrees": true
+    },
+    {
+     "what": "cases exposed, a/(a+c)",
+     "fieldwork": 0.9347826086956522,
+     "reference": 0.9347826086956522,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio",
+     "fieldwork": 5.574074074074074,
+     "reference": 5.574074074074074,
+     "agrees": true
+    },
+    {
+     "what": "the risk ratio's bounds",
+     "fieldwork": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "reference": [
+      1.9383398355386066,
+      16.02933665893073
+     ],
+     "agrees": true
+    },
+    {
+     "what": "no design: a reason given",
+     "fieldwork": true,
+     "reference": true,
+     "agrees": true
+    },
+    {
+     "what": "the fractions reported",
+     "fieldwork": [],
+     "reference": [],
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Endometrial: duration of use, dur 0 to 4",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     12,
+     39
+    ],
+    [
+     1,
+     6,
+     7
+    ],
+    [
+     2,
+     12,
+     3
+    ],
+    [
+     3,
+     10,
+     4
+    ],
+    [
+     4,
+     17,
+     9
+    ]
+   ],
+   "chiSquare": 17.72051184606001,
+   "p": 2.5585282614940846e-05,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       12,
+       39
+      ],
+      [
+       1,
+       6,
+       7
+      ],
+      [
+       2,
+       12,
+       3
+      ],
+      [
+       3,
+       10,
+       4
+      ],
+      [
+       4,
+       17,
+       9
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       12,
+       39
+      ],
+      [
+       1,
+       6,
+       7
+      ],
+      [
+       2,
+       12,
+       3
+      ],
+      [
+       3,
+       10,
+       4
+      ],
+      [
+       4,
+       17,
+       9
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      2.7857142857142856,
+      13,
+      8.125,
+      6.138888888888889
+     ],
+     "reference": [
+      1.0,
+      2.7857142857142856,
+      13.0,
+      8.125,
+      6.138888888888889
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 17.72051184606001,
+     "reference": 17.72051184606001,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 17.72051184606001,
+     "reference": 17.72051184606001,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 2.558528261494089e-05,
+     "reference": 2.5585282614940846e-05,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 2.558528261494089e-05,
+     "reference": 2.558528261494082e-05,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Endometrial: dose, cest 0 to 3",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     12,
+     39
+    ],
+    [
+     1,
+     16,
+     9
+    ],
+    [
+     2,
+     15,
+     11
+    ],
+    [
+     3,
+     16,
+     4
+    ]
+   ],
+   "chiSquare": 19.7052742706618,
+   "p": 9.035165445269859e-06,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       12,
+       39
+      ],
+      [
+       1,
+       16,
+       9
+      ],
+      [
+       2,
+       15,
+       11
+      ],
+      [
+       3,
+       16,
+       4
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       12,
+       39
+      ],
+      [
+       1,
+       16,
+       9
+      ],
+      [
+       2,
+       15,
+       11
+      ],
+      [
+       3,
+       16,
+       4
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      5.777777777777778,
+      4.431818181818182,
+      13
+     ],
+     "reference": [
+      1.0,
+      5.777777777777778,
+      4.431818181818182,
+      13.0
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 19.7052742706618,
+     "reference": 19.705274270661793,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 19.7052742706618,
+     "reference": 19.7052742706618,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 9.035165445269884e-06,
+     "reference": 9.035165445269859e-06,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 9.035165445269884e-06,
+     "reference": 9.035165445269888e-06,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "Sierra Leone: routine measles doses 0 to 4, against the laboratory result",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     108,
+     66
+    ],
+    [
+     1,
+     60,
+     25
+    ],
+    [
+     2,
+     13,
+     44
+    ],
+    [
+     3,
+     11,
+     8
+    ],
+    [
+     4,
+     4,
+     3
+    ]
+   ],
+   "chiSquare": 8.720026602463262,
+   "p": 0.003147334491004341,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       108,
+       66
+      ],
+      [
+       1,
+       60,
+       25
+      ],
+      [
+       2,
+       13,
+       44
+      ],
+      [
+       3,
+       11,
+       8
+      ],
+      [
+       4,
+       4,
+       3
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       108,
+       66
+      ],
+      [
+       1,
+       60,
+       25
+      ],
+      [
+       2,
+       13,
+       44
+      ],
+      [
+       3,
+       11,
+       8
+      ],
+      [
+       4,
+       4,
+       3
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      1.4666666666666666,
+      0.18055555555555555,
+      0.8402777777777778,
+      0.8148148148148148
+     ],
+     "reference": [
+      1.0,
+      1.4666666666666666,
+      0.18055555555555555,
+      0.8402777777777778,
+      0.8148148148148148
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 8.720026602463262,
+     "reference": 8.720026602463264,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 8.720026602463262,
+     "reference": 8.720026602463262,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 0.0031473344910043386,
+     "reference": 0.003147334491004341,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 0.0031473344910043386,
+     "reference": 0.0031473344910043386,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "the kernel's reference rows",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     10,
+     90
+    ],
+    [
+     1,
+     20,
+     80
+    ],
+    [
+     2,
+     30,
+     70
+    ],
+    [
+     3,
+     40,
+     60
+    ]
+   ],
+   "chiSquare": 26.599999999999998,
+   "p": 2.502437534096542e-07,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1,
+       20,
+       80
+      ],
+      [
+       2,
+       30,
+       70
+      ],
+      [
+       3,
+       40,
+       60
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1,
+       20,
+       80
+      ],
+      [
+       2,
+       30,
+       70
+      ],
+      [
+       3,
+       40,
+       60
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      2.25,
+      3.857142857142857,
+      6
+     ],
+     "reference": [
+      1.0,
+      2.25,
+      3.857142857142857,
+      6.0
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 26.599999999999998,
+     "reference": 26.599999999999994,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 26.599999999999998,
+     "reference": 26.599999999999998,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 2.5024375340965457e-07,
+     "reference": 2.502437534096542e-07,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 2.5024375340965457e-07,
+     "reference": 2.502437534096544e-07,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
+   "name": "scores unevenly spaced, out of order, one level with no cases",
+   "kind": "trend",
+   "levels": [
+    [
+     0,
+     10,
+     90
+    ],
+    [
+     1.5,
+     0,
+     50
+    ],
+    [
+     4,
+     30,
+     70
+    ],
+    [
+     10,
+     45,
+     55
+    ]
+   ],
+   "chiSquare": 44.25286646344146,
+   "p": 2.8858151290423203e-11,
+   "figures": [
+    {
+     "what": "each level's score, cases and non-cases, in order of score",
+     "fieldwork": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1.5,
+       0,
+       50
+      ],
+      [
+       4,
+       30,
+       70
+      ],
+      [
+       10,
+       45,
+       55
+      ]
+     ],
+     "reference": [
+      [
+       0,
+       10,
+       90
+      ],
+      [
+       1.5,
+       0,
+       50
+      ],
+      [
+       4,
+       30,
+       70
+      ],
+      [
+       10,
+       45,
+       55
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "each level's odds ratio against the lowest",
+     "fieldwork": [
+      1,
+      0,
+      3.857142857142857,
+      7.363636363636363
+     ],
+     "reference": [
+      1.0,
+      0.0,
+      3.857142857142857,
+      7.363636363636363
+     ],
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, statsmodels' linear-by-linear z squared",
+     "fieldwork": 44.25286646344146,
+     "reference": 44.25286646344146,
+     "agrees": true
+    },
+    {
+     "what": "chi-square for trend, Mantel's formula written here",
+     "fieldwork": 44.25286646344146,
+     "reference": 44.25286646344146,
+     "agrees": true
+    },
+    {
+     "what": "its p on one degree of freedom",
+     "fieldwork": 2.8858151290423107e-11,
+     "reference": 2.8858151290423203e-11,
+     "agrees": true
+    },
+    {
+     "what": "statsmodels' two-sided p, the same test",
+     "fieldwork": 2.8858151290423107e-11,
+     "reference": 2.885815129042312e-11,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  }
+ ],
+ "agrees": true,
+ "notEstablished": [
+  "That a fraction means anything causal: it rests on the design and on confounding no table shows.",
+  "A misreading of Miettinen (1974) shared by both sides, which take the formula from the same paper.",
+  "An interval for the population attributable fraction, which Fieldwork does not compute.",
+  "That a level's score is the right one, which is the practitioner's.",
+  "Anything about matched data: the endometrial trend here reads the 126 subjects unmatched.",
+  "A level whose reference has a zero cell. No case here has one.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
