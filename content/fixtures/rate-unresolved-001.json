@@ -1,0 +1,418 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "rate-unresolved-001",
+  "exportedAt": "2026-12-22T19:44:43.002Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.236.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:rate",
+    "release": "0.10.0",
+    "label": "Rate with a denominator: the proportion among the outcomes known, synthetic counts",
+    "implementation": "src/rate.ts#computeRate",
+    "computation": {
+      "files": [
+        "src/rate.ts"
+      ],
+      "sha256": "cd54ae76280b1ffb377617d2df00b00562f0b300df3a301f5b3757d8c77fe438"
+    }
+  },
+  "declaredParameters": {
+    "numeratorField": "deaths",
+    "denominatorField": "cases",
+    "groupBy": "district",
+    "unresolvedField": "in hospital",
+    "denominatorUnit": "people",
+    "rateKind": "proportion",
+    "multiplier": 100,
+    "minimumDenominator": 10,
+    "numeratorPeriod": "2025",
+    "denominatorVintage": "2025",
+    "intervalLevel": 95,
+    "exactBelow": 300,
+    "semantics": "Within each group, the summed numerator over the summed denominator, times the multiplier, as before. Where an unresolved count is named: the summed unresolved, blank in any record making the group's blank; the known count, the denominator less the unresolved; and the numerator over the known count, times the multiplier, unless the count is blank or negative, the numerator exceeds the known count, or the known count is 0. With the interval, the same 95% rule as the rate: exact (Clopper-Pearson) where the known count is below 300, Wilson score from 300. Over every group, the same from the sums, and none where any group's count is blank. A group below the minimum denominator has no rate and no such figure."
+  },
+  "source": "Synthetic counts made for this check: none of the worked examples carries resolved outcomes.",
+  "input": {
+    "records": [
+      {
+        "district": "A",
+        "deaths": 10,
+        "cases": 40,
+        "in hospital": 10
+      },
+      {
+        "district": "A",
+        "deaths": 20,
+        "cases": 60,
+        "in hospital": 30
+      },
+      {
+        "district": "B",
+        "deaths": 120,
+        "cases": 600,
+        "in hospital": 200
+      },
+      {
+        "district": "B",
+        "deaths": 30,
+        "cases": 150,
+        "in hospital": 50
+      },
+      {
+        "district": "C",
+        "deaths": 10,
+        "cases": 50,
+        "in hospital": ""
+      },
+      {
+        "district": "D",
+        "deaths": 30,
+        "cases": 50,
+        "in hospital": 25
+      },
+      {
+        "district": "E",
+        "deaths": 0,
+        "cases": 10,
+        "in hospital": 10
+      },
+      {
+        "district": "F",
+        "deaths": 2,
+        "cases": 8,
+        "in hospital": 1
+      },
+      {
+        "district": "G",
+        "deaths": 45,
+        "cases": 900,
+        "in hospital": 0
+      },
+      {
+        "district": "H",
+        "deaths": 0,
+        "cases": 30,
+        "in hospital": 5
+      }
+    ]
+  },
+  "output": {
+    "withoutInterval": {
+      "rows": [
+        {
+          "group": "A",
+          "numerator": 30,
+          "denominator": 100,
+          "rate": 30,
+          "resolved": {
+            "unresolved": 40,
+            "known": 60,
+            "rate": 50
+          }
+        },
+        {
+          "group": "B",
+          "numerator": 150,
+          "denominator": 750,
+          "rate": 20,
+          "resolved": {
+            "unresolved": 250,
+            "known": 500,
+            "rate": 30
+          }
+        },
+        {
+          "group": "C",
+          "numerator": 10,
+          "denominator": 50,
+          "rate": 20,
+          "resolved": {
+            "unresolved": null,
+            "known": null,
+            "rate": null,
+            "reason": "No \"in hospital\" count, so no proportion among the outcomes known: a blank is not read as zero."
+          }
+        },
+        {
+          "group": "D",
+          "numerator": 30,
+          "denominator": 50,
+          "rate": 60,
+          "resolved": {
+            "unresolved": 25,
+            "known": null,
+            "rate": null,
+            "reason": "30 in the numerator and 25 unresolved come to more than the 50 in the denominator: a case still unresolved cannot also be counted in the numerator."
+          }
+        },
+        {
+          "group": "E",
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 10,
+            "known": 0,
+            "rate": null,
+            "reason": "No case has a known outcome yet, so there is no proportion among them."
+          }
+        },
+        {
+          "group": "F",
+          "numerator": 2,
+          "denominator": 8,
+          "rate": null,
+          "resolved": null
+        },
+        {
+          "group": "G",
+          "numerator": 45,
+          "denominator": 900,
+          "rate": 5,
+          "resolved": {
+            "unresolved": 0,
+            "known": 900,
+            "rate": 5
+          }
+        },
+        {
+          "group": "H",
+          "numerator": 0,
+          "denominator": 30,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 5,
+            "known": 25,
+            "rate": 0
+          }
+        }
+      ],
+      "overall": 14.067439409905164,
+      "resolvedOverall": {
+        "unresolved": null,
+        "known": null,
+        "rate": null,
+        "reason": "Some groups have no \"in hospital\" count, so there is no proportion among the outcomes known over every group."
+      }
+    },
+    "withInterval": {
+      "rows": [
+        {
+          "group": "A",
+          "numerator": 30,
+          "denominator": 100,
+          "rate": 30,
+          "resolved": {
+            "unresolved": 40,
+            "known": 60,
+            "rate": 50,
+            "lower": 36.80620319424367,
+            "upper": 63.19379680575634,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
+        },
+        {
+          "group": "B",
+          "numerator": 150,
+          "denominator": 750,
+          "rate": 20,
+          "resolved": {
+            "unresolved": 250,
+            "known": 500,
+            "rate": 30,
+            "lower": 26.148125649400615,
+            "upper": 34.156859091835514,
+            "intervalMethod": "Wilson score"
+          }
+        },
+        {
+          "group": "C",
+          "numerator": 10,
+          "denominator": 50,
+          "rate": 20,
+          "resolved": {
+            "unresolved": null,
+            "known": null,
+            "rate": null,
+            "reason": "No \"in hospital\" count, so no proportion among the outcomes known: a blank is not read as zero."
+          }
+        },
+        {
+          "group": "D",
+          "numerator": 30,
+          "denominator": 50,
+          "rate": 60,
+          "resolved": {
+            "unresolved": 25,
+            "known": null,
+            "rate": null,
+            "reason": "30 in the numerator and 25 unresolved come to more than the 50 in the denominator: a case still unresolved cannot also be counted in the numerator."
+          }
+        },
+        {
+          "group": "E",
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 10,
+            "known": 0,
+            "rate": null,
+            "reason": "No case has a known outcome yet, so there is no proportion among them."
+          }
+        },
+        {
+          "group": "F",
+          "numerator": 2,
+          "denominator": 8,
+          "rate": null,
+          "resolved": null
+        },
+        {
+          "group": "G",
+          "numerator": 45,
+          "denominator": 900,
+          "rate": 5,
+          "resolved": {
+            "unresolved": 0,
+            "known": 900,
+            "rate": 5,
+            "lower": 3.757570698467494,
+            "upper": 6.624956505414249,
+            "intervalMethod": "Wilson score"
+          }
+        },
+        {
+          "group": "H",
+          "numerator": 0,
+          "denominator": 30,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 5,
+            "known": 25,
+            "rate": 0,
+            "lower": 0,
+            "upper": 13.718517153071257,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
+        }
+      ],
+      "overall": 14.067439409905164,
+      "resolvedOverall": {
+        "unresolved": null,
+        "known": null,
+        "rate": null,
+        "reason": "Some groups have no \"in hospital\" count, so there is no proportion among the outcomes known over every group."
+      }
+    },
+    "withoutBlank": {
+      "districtLeftOut": "C",
+      "rows": [
+        {
+          "group": "A",
+          "numerator": 30,
+          "denominator": 100,
+          "rate": 30,
+          "resolved": {
+            "unresolved": 40,
+            "known": 60,
+            "rate": 50,
+            "lower": 36.80620319424367,
+            "upper": 63.19379680575634,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
+        },
+        {
+          "group": "B",
+          "numerator": 150,
+          "denominator": 750,
+          "rate": 20,
+          "resolved": {
+            "unresolved": 250,
+            "known": 500,
+            "rate": 30,
+            "lower": 26.148125649400615,
+            "upper": 34.156859091835514,
+            "intervalMethod": "Wilson score"
+          }
+        },
+        {
+          "group": "D",
+          "numerator": 30,
+          "denominator": 50,
+          "rate": 60,
+          "resolved": {
+            "unresolved": 25,
+            "known": null,
+            "rate": null,
+            "reason": "30 in the numerator and 25 unresolved come to more than the 50 in the denominator: a case still unresolved cannot also be counted in the numerator."
+          }
+        },
+        {
+          "group": "E",
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 10,
+            "known": 0,
+            "rate": null,
+            "reason": "No case has a known outcome yet, so there is no proportion among them."
+          }
+        },
+        {
+          "group": "F",
+          "numerator": 2,
+          "denominator": 8,
+          "rate": null,
+          "resolved": null
+        },
+        {
+          "group": "G",
+          "numerator": 45,
+          "denominator": 900,
+          "rate": 5,
+          "resolved": {
+            "unresolved": 0,
+            "known": 900,
+            "rate": 5,
+            "lower": 3.757570698467494,
+            "upper": 6.624956505414249,
+            "intervalMethod": "Wilson score"
+          }
+        },
+        {
+          "group": "H",
+          "numerator": 0,
+          "denominator": 30,
+          "rate": 0,
+          "resolved": {
+            "unresolved": 5,
+            "known": 25,
+            "rate": 0,
+            "lower": 0,
+            "upper": 13.718517153071257,
+            "intervalMethod": "exact (Clopper-Pearson)"
+          }
+        }
+      ],
+      "overall": 13.906926406926406,
+      "resolvedOverall": {
+        "unresolved": 331,
+        "known": 1517,
+        "rate": 16.941331575477918,
+        "lower": 15.13768892456282,
+        "upper": 18.911984624608902,
+        "intervalMethod": "Wilson score"
+      }
+    }
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "8800e2860a4ef946b1a95c20faca91e4bb344181d6ef8c570a5c8d2a205da545"
+  }
+}
