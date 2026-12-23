@@ -1,21 +1,25 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "appraised-works-shares-001",
-  "exportedAt": "2026-12-17T10:11:19.005Z",
+  "exportedAt": "2026-12-23T19:13:38.886Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.233.0"
+    "version": "0.236.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:appraised_works_table",
-    "release": "0.5.0",
+    "release": "0.5.1",
     "label": "Appraised works table: a work counted whole or shared out, by author and by country",
     "implementation": "src/appraise-marts.ts#martTable",
     "computation": {
       "files": [
         "src/appraise-marts.ts"
       ],
-      "sha256": "35f295c958be02d15575d4312dba1e2d11cd1eec9f44f6aed0cd9f3bdd2337b4"
+      "reaches": {
+        "kernel": null,
+        "libraries": []
+      },
+      "sha256": "f36ab0671d98da8511a45025acf4641449c54b614b968d6d9eb9d73b62a9d719"
     }
   },
   "source": "The open-access epidemiology journals example (https://github.com/digital-twin-ph/example-2026-open-access-epi-journals, commit 2a3240db6e3f5d68b298395e8acdb079f00bb832, data/search.json.gz: OpenAlex, Crossref and Europe PMC, recorded 2026-11-30)",
@@ -158190,6 +158194,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "daf7f4a3168e62b3a24a281f98ba827afc6fb86e9b597731e0bb4660fa3edf0f"
+    "value": "497b3aeb39eb52c4bdefde0abe4f9f1aa651f0a79f525fbe57b2959b801ba83f"
   }
 }

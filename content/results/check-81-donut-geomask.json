@@ -1,6 +1,6 @@
 {
  "check": "81-donut-geomask",
- "ranAt": "2026-12-20T23:27:44.959884+00:00",
+ "ranAt": "2026-12-23T19:14:12.438889+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "donut-geomask-001",
-  "sha256": "a59c895f48aa13757ac1c2ecc7dc73e6ec01960f78dff926761a848c988100a0",
+  "sha256": "88b068312e90e30c990d48588a0c214d8696da7d4b549584fc791128d3e001c3",
   "application": {
    "name": "Fieldwork",
-   "version": "0.235.0"
+   "version": "0.236.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:donut_geomask",
-   "release": "0.8.0",
+   "release": "0.12.0",
    "label": "Move points in a donut: the seeded draw, and each moved point’s spatial k",
    "implementation": "src/geoprivacy.ts#moveDonut; src/geoprivacy.ts#spatialK; kernel/src/donut.rs",
    "computation": {
@@ -25,7 +25,13 @@
      "kernel/src/donut.rs",
      "src/geoprivacy.ts"
     ],
-    "sha256": "909ee284b4d56782b4605fa7aaa883df4261efcae7df25a54abbd0807c455cc5"
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "h3-js@4.5.0"
+     ]
+    },
+    "sha256": "ac2472e0af8ca46fd8d04a7556b015c0012bdc6ab292c76f25848406a467d2c6"
    }
   }
  },

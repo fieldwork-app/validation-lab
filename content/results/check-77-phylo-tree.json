@@ -2,25 +2,29 @@
  "check": "77-phylo-tree",
  "fixture": {
   "id": "phylo-tree-001",
-  "sha256": "6ff03c4ae3c2919d3be869519ce6fc489dd796421fa4b4be18bb0ef55784f905",
+  "sha256": "febf4f87c6d6e506bbfa85ad6c3543d0447a4cdebe0336960608219d76859bb8",
   "application": {
    "name": "Fieldwork",
-   "version": "0.232.0"
+   "version": "0.236.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:tree_input",
-   "release": "0.1.0",
+   "release": "0.2.0",
    "label": "Phylogenetic tree: Newick and Auspice v2 JSON parsing and root-to-tip distances",
    "implementation": "src/phylo-tree.ts#parseNewick, parseAuspiceJson, phyloTipTable",
    "computation": {
     "files": [
      "src/phylo-tree.ts"
     ],
-    "sha256": "675f156934d222cd7503cb721110cf8c3f56b4cf334656c9bc6f556dd13f121c"
+    "reaches": {
+     "kernel": null,
+     "libraries": []
+    },
+    "sha256": "7b2b48f88d4a739fb9ab5788393c7a09144bc713cc0234bc82b84e19e04f4b17"
    }
   }
  },
- "release": "0.1.0",
+ "release": "0.2.0",
  "agrees": true,
  "cases": [
   {
@@ -136,7 +140,7 @@
   "scipy": "1.18.1",
   "biopython": "1.89"
  },
- "ranAt": "2026-12-19T05:40:33+00:00",
+ "ranAt": "2026-12-23T19:16:27+00:00",
  "notEstablished": [
   "A second reading of the Auspice v2 JSON. Bio.Phylo reads Newick; the Auspice tree is checked against NetworkX and SciPy only.",
   "Anything from Bio.Phylo where it is not installed: the result's environment says whether it answered.",

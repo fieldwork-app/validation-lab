@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-counts-001",
-  "exportedAt": "2026-12-20T16:03:23.360Z",
+  "exportedAt": "2026-12-23T19:13:39.577Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.235.0"
+    "version": "0.236.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.17.1",
+    "release": "0.17.5",
     "label": "Regression: interaction, negative binomial, adjusted p",
     "implementation": "src/regression.ts#fitRegression; src/regression.ts#fitEachExposure; kernel/src/glm.rs; kernel/src/negbin.rs; kernel/src/multiplicity.rs",
     "computation": {
@@ -18,7 +18,11 @@
         "kernel/src/negbin.rs",
         "src/regression.ts"
       ],
-      "sha256": "a1ab7089cbb4cc7307371827f43d4babefd1faabc84f5ff0b009888ebfda86d4"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "5c40eca9a133af16ae9ce800f8063701aadad3847f2a45b37a50b2b7604bcebb"
     }
   },
   "source": "Three tables. synthetic: rows made up for Fieldwork's tests (tests/fixtures/interaction-reference.json). hagelloch: the 188 cases of Pfeilsticker's 1861 measles outbreak as the outbreaks R package (1.9.0) gives them, each child's secondary cases counted from infector. brazil: Sánchez-Marqués and Sánchez, DATASET_MULTIMODAL_V8, Zenodo doi:10.5281/zenodo.22029053, CC BY 4.0, as extracted to example-2024-brazil-dengue/data/dengue-rj-2024.csv; tempmed is InfoDengue's weekly mean air temperature.",
@@ -39624,6 +39628,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "690ce490c5de3de3de0fc0ae8bef9292bcc4d6161e378e8494584c1987a21068"
+    "value": "c4e376c1d119ae261467448eeaf6952741981b0a656dd8bd7b49ef8891b2ef30"
   }
 }
