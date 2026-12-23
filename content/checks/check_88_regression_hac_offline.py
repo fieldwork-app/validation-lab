@@ -43,7 +43,9 @@ Newey-West sum with statsmodels' own `S_hac_simple`, over the scores so placed. 
 closed, to statsmodels' own HAC fit within 1e-10. A first control, built on the IRLS covariance in place of
 statsmodels' inverse Hessian, missed it by 1e-7; the reference now uses statsmodels' own pieces. The tolerance was not
 changed.
-4. **Every term reported and no other**: the exposure and holiday; the spline's columns and the strata are not reported.
+4. **Each ratio and its bounds** within 1e-6 relative of exp(b) and exp(b -/+ z se) at the case's level, from
+   statsmodels' estimate and standard error. Added after review: a criterion added, none changed.
+5. **Every term reported and no other**: the exposure and holiday; the spline's columns and the strata are not reported.
 """
 import json
 import math
@@ -51,6 +53,7 @@ import pathlib
 import platform
 import sys
 from datetime import datetime, timezone
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -89,10 +92,12 @@ def reference(fixture):
     totals = used.groupby(params["strata"])[params["outcome"]].transform("sum")
     dropped = int(used.loc[totals == 0, params["strata"]].nunique())
     fitted_rows = used[totals > 0].reset_index(drop=True)
-    spline = next(a["column"] for a in params["adjust"] if a["as"] == "spline")
+    spline_term = next(a for a in params["adjust"] if a["as"] == "spline")
+    # The degrees of freedom as declared, 4 where none is, as Fieldwork reads them (`term.df ?? 4`).
+    spline, df = spline_term["column"], int(spline_term.get("df", 4))
     numeric = [params["exposure"]["column"], *[a["column"] for a in params["adjust"] if a["as"] == "numeric"]]
     # The spline's knots come from every used row, as Fieldwork's do, not only from the strata with events.
-    basis = patsy.dmatrix(f"bs({spline}, df=4) - 1", used, return_type="dataframe")
+    basis = patsy.dmatrix(f"bs({spline}, df={df}) - 1", used, return_type="dataframe")
     knots_from = patsy.build_design_matrices([basis.design_info], fitted_rows, return_type="dataframe")[0]
     design = pd.concat([fitted_rows[numeric], knots_from,
                         pd.get_dummies(fitted_rows[params["strata"]], prefix="s", dtype=float)], axis=1)
@@ -126,7 +131,7 @@ def reference(fixture):
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     plain, hac_se, control, counts, numeric = reference(fixture)
-    divergences, compared = [], {"coefficients": 0, "standardErrors": 0}
+    divergences, compared = [], {"coefficients": 0, "standardErrors": 0, "intervals": 0}
     for lag, worst in control.items():
         if worst >= 1e-10:
             divergences.append({"where": f"the reference's own control at {lag} lags", "fieldwork": None, "reference": worst})
@@ -158,6 +163,13 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                 divergences.append({"where": f"{where} · {e['term']} · coefficient", "fieldwork": e["coefficient"], "reference": b})
             if not (math.isfinite(e["se"]) and rel(e["se"], se) < REL):
                 divergences.append({"where": f"{where} · {e['term']} · standard error", "fieldwork": e["se"], "reference": se})
+            # THE RATIO AND ITS INTERVAL, from statsmodels' estimate and standard error: exp(b), and exp(b -/+ z se) at the
+            # case's level, Wald on the coefficient's scale.
+            z = NormalDist().inv_cdf(1 - (1 - case["level"] / 100) / 2)
+            compared["intervals"] += 1
+            for stat, want in (("ratio", math.exp(b)), ("lower", math.exp(b - z * se)), ("upper", math.exp(b + z * se))):
+                if not (e.get(stat) is not None and math.isfinite(e[stat]) and rel(e[stat], want) < REL):
+                    divergences.append({"where": f"{where} · {e['term']} · {stat}", "fieldwork": e.get(stat), "reference": want})
     return {
         "check": "88-regression-hac-offline",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -168,14 +180,16 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "criterion": {"rows": "the same rows used and left out, the same strata used and dropped",
                       "coefficients": f"within {REL} relative of statsmodels' Poisson GLM with one indicator per stratum",
                       "standardErrors": f"within {REL} relative: model-based against the inverse information, HAC against statsmodels' Newey-West sum at the case's lags without correction, the dropped stratum's rows in place at 0",
+                      "intervals": f"the ratio exp(b) and its bounds exp(b -/+ z se) at the case's level within {REL} relative, from statsmodels' b and se",
                       "terms": "the exposure and holiday, each once; no spline column or stratum"},
         "cases": len(fixture["output"]["cases"]), "coefficientsCompared": compared["coefficients"],
-        "standardErrorsCompared": compared["standardErrors"],
+        "standardErrorsCompared": compared["standardErrors"], "intervalsCompared": compared["intervals"],
         "referenceControl": {"maxRelativeDifference": control, "note": "the reference's Newey-West, with the gaps closed, against statsmodels' own HAC fit"},
         "divergences": divergences,
         "notEstablished": ["That HAC errors at any lag are right for these data: the lag is the analyst's choice, and 14 is New York's.",
                            "Check 33's figures on the New York data: this check holds the estimator, not that dataset.",
                            "The spline's own coefficients and the strata's: they are not reported, so not compared.",
+                           "Which rule for a dropped stratum is right: both are defensible, and this check holds Fieldwork to the rule it states.",
                            "That synthetic rows reach every condition real counts would: they were made to reach the rules stated.",
                            "Pyodide: this run is CPython unless the result says otherwise."],
         "agrees": not divergences,
@@ -185,7 +199,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
 if __name__ == "__main__":
     result = run()
     RESULT.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps({k: result[k] for k in ("check", "cases", "coefficientsCompared", "standardErrorsCompared", "agrees")}))
+    print(json.dumps({k: result[k] for k in ("check", "cases", "coefficientsCompared", "standardErrorsCompared", "intervalsCompared", "agrees")}))
     for d in result["divergences"]:
         print(d)
     sys.exit(0 if result["agrees"] else 1)
