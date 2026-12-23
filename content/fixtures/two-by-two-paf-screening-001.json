@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-paf-screening-001",
-  "exportedAt": "2026-12-23T06:10:07.703Z",
+  "exportedAt": "2026-12-23T22:46:49.979Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -15,7 +15,11 @@
       "files": [
         "src/two-by-two-impact.ts"
       ],
-      "sha256": "6a04a402adca32f68d36af5e35ac7106c1f348580af044174a168f730e8d97cc"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "ccf23d0482bee3f92f8cd4fdfe303cf8b8deec04bda05ef9cebc1057e81112a8"
     }
   },
   "declaredParameters": {
@@ -4163,6 +4167,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "617998018310f7d9fc80d693cee3be6c745dcadc01a346b094214a0d0f06e9cc"
+    "value": "09cdaa69071858fedba7860bf501d9e061cd94b0d33a1216d2e871c40beb1cd9"
   }
 }
