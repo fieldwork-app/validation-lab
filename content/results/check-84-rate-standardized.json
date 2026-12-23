@@ -1,0 +1,50 @@
+{
+  "check": "84-rate-standardized",
+  "ranAt": "2026-12-23T04:16:48.693860+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "scipy": "1.18.1"
+  },
+  "fixture": {
+    "id": "rate-standardized-001",
+    "sha256": "11d8ffa0d0538e8fef94c9e90e724cae14ffa65c176f149f6a059a9b393d9605",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:rate",
+      "release": "0.11.0",
+      "label": "Rate with a denominator: age standardization, direct and indirect",
+      "implementation": "src/rate.ts#computeRate; src/rate-standardize.ts#standardizedFigure; kernel/src/standardize.rs; kernel/src/lib.rs#regularized_gamma_q",
+      "computation": {
+        "files": [
+          "kernel/src/lib.rs",
+          "kernel/src/standardize.rs",
+          "src/rate-standardize.ts",
+          "src/rate.ts"
+        ],
+        "sha256": "30c5a0117efceccef051ea44525949ac6515f34a4636a0d742113348b824f14e"
+      }
+    }
+  },
+  "criterion": {
+    "groups": "every group pandas finds reported once, its crude rate within 1e-12 relative; none, and no standardized figure, below the minimum denominator",
+    "reference": "the Western Cape reference's people equal pandas' sums by stratum",
+    "figures": "within 1e-12 relative, observed and expected too; none exactly where the rules give none, with a reason",
+    "intervals": "within 1e-09 relative of Fay and Feuer's gamma bounds (direct) and the exact Poisson bounds (indirect), written here from the methods; none where the events are not whole, with a reason; none at all without the interval"
+  },
+  "scenarios": 9,
+  "figuresCompared": 55,
+  "intervalsCompared": 33,
+  "divergences": [],
+  "notEstablished": [
+    "That the reference suits the question: the practitioner chooses it.",
+    "That the strata are fine enough to remove the confounding by age.",
+    "Fay and Feuer's interval against an implementation other than the one written here from the paper: neither scipy nor statsmodels has one.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}
