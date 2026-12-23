@@ -1,0 +1,4168 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "two-by-two-paf-screening-001",
+  "exportedAt": "2026-12-23T06:10:07.703Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.236.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.11.0",
+    "label": "Two-by-two table: the population fraction's interval and the screening method",
+    "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#pafInterval; src/two-by-two-impact.ts#screeningMethod",
+    "computation": {
+      "files": [
+        "src/two-by-two-impact.ts"
+      ],
+      "sha256": "6a04a402adca32f68d36af5e35ac7106c1f348580af044174a168f730e8d97cc"
+    }
+  },
+  "declaredParameters": {
+    "intervalLevels": [
+      90,
+      95,
+      99
+    ],
+    "semantics": "The population attributable fraction, a/(a+c)(R-1)/R where R > 1, R the risk ratio a cohort reports or the odds ratio a case-control study reports, with its interval by the delta method on ln(1 - PAF): case-control, 1 - PAF = (c/m1)/(d/m0), the unexposed shares of cases and non-cases, each binomial; cohort, 1 - PAF = (c/m1)(N/n0), the exposed and unexposed groups binomial with their sizes fixed. Bounds 1 - exp(ln(1 - PAF) +/- z SE), none where a cell divided by is 0. The screening method (Farrington 1993), where a coverage is typed and the design is not diagnostic accuracy: VE = 1 - [PCV/(1 - PCV)][(1 - PPV)/PPV], PCV = a/(a+c), PPV the coverage, Wald's interval on logit PCV with PPV known; 100% with no interval where no case is vaccinated; none, with the reason, where no case is unvaccinated, there are no cases, or the coverage is not above 0 and below 100."
+  },
+  "source": "Oswego and Los Angeles endometrial worked examples at their pinned commits, and tables written here.",
+  "input": {
+    "oswego": [
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "Y",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "?",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "Y",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "?",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "Y",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "Y",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "N",
+          "Rolls": "Y",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "N",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "N",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "N",
+          "Baked ham": "N",
+          "Spinach": "N",
+          "Mashed potato": "N",
+          "Cabbage salad": "N",
+          "Jello": "N",
+          "Rolls": "N",
+          "Brown bread": "N",
+          "Milk": "N",
+          "Coffee": "N",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "N",
+          "Mashed potato": "Y",
+          "Cabbage salad": "N",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "Y",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "Y",
+          "Fruit salad": "N"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "Ill": "Y",
+          "Baked ham": "Y",
+          "Spinach": "Y",
+          "Mashed potato": "Y",
+          "Cabbage salad": "Y",
+          "Jello": "Y",
+          "Rolls": "Y",
+          "Brown bread": "Y",
+          "Milk": "N",
+          "Coffee": "Y",
+          "Water": "N",
+          "Cakes": "Y",
+          "Ice cream (vanilla)": "Y",
+          "Ice cream (chocolate)": "N",
+          "Fruit salad": "Y"
+        },
+        "value": 1
+      }
+    ],
+    "endometrial": [
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": ""
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": ""
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": ""
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": ""
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "3",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "1"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "1",
+          "cest": "2"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "No",
+          "dur": "0",
+          "cest": "0"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "1",
+          "est": "Yes",
+          "dur": "2",
+          "cest": "3"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "d": "0",
+          "est": "Yes",
+          "dur": "4",
+          "cest": "2"
+        },
+        "value": 1
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "Oswego: Baked ham, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Baked ham",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            29,
+            17,
+            17,
+            12
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.0754475703324808
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.07015457788347207,
+              "lower": -0.3562172921684136,
+              "upper": 0.36248231457905833
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.044227886056971526,
+              "lower": -0.21253502346951425,
+              "upper": 0.2466194245034996
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Spinach, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Spinach",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            26,
+            17,
+            20,
+            12
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.9674418604651163
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.032558139534883734,
+              "lower": -0.3882780494408786,
+              "upper": 0.3258239919898238
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Mashed potato, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Mashed potato",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            23,
+            14,
+            23,
+            14
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1
+          },
+          "measures": [],
+          "unavailable": "The risk ratio is 1, so there is no excess to attribute and nothing prevented."
+        }
+      },
+      {
+        "name": "Oswego: Cabbage salad, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Cabbage salad",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            18,
+            10,
+            28,
+            19
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.0790816326530615
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.07328605200945645,
+              "lower": -0.33211608765812883,
+              "upper": 0.3553123865428311
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.028677150786309048,
+              "lower": -0.1195197286227958,
+              "upper": 0.15725640800878715
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Jello, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Jello",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            16,
+            7,
+            30,
+            22
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.2057971014492754
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.17067307692307698,
+              "lower": -0.18480029708184292,
+              "upper": 0.4194944523273307
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.059364548494983294,
+              "lower": -0.06489392136470884,
+              "upper": 0.16912376446459332
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Rolls, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Rolls",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            21,
+            16,
+            25,
+            13
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.8627027027027026
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.13729729729729745,
+              "lower": -0.24008444372188276,
+              "upper": 0.39983445722712097
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Brown bread, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Brown bread",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            18,
+            9,
+            28,
+            20
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.1428571428571428
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.12499999999999994,
+              "lower": -0.2518998269339155,
+              "upper": 0.38842950248253727
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.04891304347826085,
+              "lower": -0.09418845288873334,
+              "upper": 0.17329926442043253
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Milk, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Milk",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            2,
+            2,
+            44,
+            27
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.8068181818181819
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.19318181818181812,
+              "lower": -1.1861032857404488,
+              "upper": 0.7022301815479347
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Coffee, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Coffee",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            19,
+            12,
+            27,
+            17
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.998805256869773
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.0011947431302270495,
+              "lower": -0.4388114651267858,
+              "upper": 0.3066416515781759
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Water, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Water",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            13,
+            11,
+            33,
+            18
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.837121212121212
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.16287878787878796,
+              "lower": -0.274250066858468,
+              "upper": 0.4500514914541318
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Cakes, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Cakes",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            27,
+            13,
+            19,
+            16
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.2434210526315792
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.19576719576719592,
+              "lower": -0.1670884648715792,
+              "upper": 0.44580858874710116
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.11490683229813675,
+              "lower": -0.10131807437602802,
+              "upper": 0.2886796886936023
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Ice cream (vanilla), cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Ice cream (vanilla)",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            43,
+            11,
+            3,
+            18
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 5.574074074074074
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8205980066445183,
+              "lower": 0.48409459390688836,
+              "upper": 0.937614386591422
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.767080745341615,
+              "lower": 0.3747838372724438,
+              "upper": 0.9132278043581894
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Ice cream (chocolate), cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Ice cream (chocolate)",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            25,
+            22,
+            20,
+            7
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.7180851063829787
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.28191489361702127,
+              "lower": -0.017877357979462216,
+              "upper": 0.49341026601413196
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Fruit salad, cohort, 95%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Fruit salad",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            4,
+            2,
+            42,
+            27
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1.0952380952380951
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.08695652173913034,
+              "lower": -0.6579990068923048,
+              "upper": 0.497196084117524
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.007561436672967855,
+              "lower": -0.04528192514431173,
+              "upper": 0.05773334610885639
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Ice cream (vanilla), cohort, 90%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Ice cream (vanilla)",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 90,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            43,
+            11,
+            3,
+            18
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 5.574074074074074
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8205980066445183,
+              "lower": 0.5646722318059059,
+              "upper": 0.9260670290952578
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.767080745341615,
+              "lower": 0.4665588522055105,
+              "upper": 0.8982992230447168
+            }
+          ]
+        }
+      },
+      {
+        "name": "Oswego: Ice cream (vanilla), cohort, 99%",
+        "source": "example-1940-oswego-church-supper at 55d074c10d3181400b24d6db20719246d356c586, data/oswego-line-list.csv",
+        "input": "oswego",
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "Ice cream (vanilla)",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "Ill",
+          "caseValue": "Y",
+          "nonCaseValue": "N",
+          "level": 99,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            43,
+            11,
+            3,
+            18
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 5.574074074074074
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8205980066445183,
+              "lower": 0.2810188269377034,
+              "upper": 0.9552351627194394
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.767080745341615,
+              "lower": 0.14733837769910918,
+              "upper": 0.9363740811457876
+            }
+          ]
+        }
+      },
+      {
+        "name": "Endometrial: oestrogen use, case-control, 90%",
+        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "input": "endometrial",
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "est",
+          "exposed": "Yes",
+          "unexposed": "No",
+          "outcomeColumn": "d",
+          "caseValue": "1",
+          "nonCaseValue": "0",
+          "level": 90,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            56,
+            30,
+            7,
+            33
+          ],
+          "ratio": {
+            "name": "odds ratio",
+            "value": 8.8
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8863636363636364,
+              "lower": 0.7523294430871608,
+              "upper": 0.9478612908152813
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.7878787878787878,
+              "lower": 0.6062539132814024,
+              "upper": 0.8857248106089
+            }
+          ]
+        }
+      },
+      {
+        "name": "Endometrial: oestrogen use, case-control, 95%",
+        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "input": "endometrial",
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "est",
+          "exposed": "Yes",
+          "unexposed": "No",
+          "outcomeColumn": "d",
+          "caseValue": "1",
+          "nonCaseValue": "0",
+          "level": 95,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            56,
+            30,
+            7,
+            33
+          ],
+          "ratio": {
+            "name": "odds ratio",
+            "value": 8.8
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8863636363636364,
+              "lower": 0.7124624130415046,
+              "upper": 0.9550903126193383
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.7878787878787878,
+              "lower": 0.5567190678694351,
+              "upper": 0.8984945993153632
+            }
+          ]
+        }
+      },
+      {
+        "name": "Endometrial: oestrogen use, case-control, 99%",
+        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "input": "endometrial",
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "est",
+          "exposed": "Yes",
+          "unexposed": "No",
+          "outcomeColumn": "d",
+          "caseValue": "1",
+          "nonCaseValue": "0",
+          "level": 99,
+          "rowsAreSubjects": true
+        },
+        "fieldwork": {
+          "cells": [
+            56,
+            30,
+            7,
+            33
+          ],
+          "ratio": {
+            "name": "odds ratio",
+            "value": 8.8
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8863636363636364,
+              "lower": 0.6150696878447424,
+              "upper": 0.9664530884351673
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.7878787878787878,
+              "lower": 0.441195141500218,
+              "upper": 0.9194792100545242
+            }
+          ]
+        }
+      },
+      {
+        "name": "no exposed non-case, cohort",
+        "source": "written here",
+        "input": [
+          10,
+          0,
+          5,
+          45
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95
+        },
+        "fieldwork": {
+          "cells": [
+            10,
+            0,
+            5,
+            45
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 10
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.9,
+              "lower": 0.7703141557674085,
+              "upper": 0.9564622711799623
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.6,
+              "lower": 0.3036683351076078,
+              "upper": 0.7702244374816337
+            }
+          ]
+        }
+      },
+      {
+        "name": "a larger case-control table",
+        "source": "written here",
+        "input": [
+          300,
+          100,
+          200,
+          400
+        ],
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95
+        },
+        "fieldwork": {
+          "cells": [
+            300,
+            100,
+            200,
+            400
+          ],
+          "ratio": {
+            "name": "odds ratio",
+            "value": 6
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8333333333333334,
+              "lower": 0.7788387124462137,
+              "upper": 0.8744003614510417
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.5,
+              "lower": 0.43852843516214646,
+              "upper": 0.5547414764054933
+            }
+          ]
+        }
+      },
+      {
+        "name": "no unexposed case, cohort",
+        "source": "written here",
+        "input": [
+          12,
+          8,
+          0,
+          30
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95
+        },
+        "fieldwork": {
+          "cells": [
+            12,
+            8,
+            0,
+            30
+          ],
+          "ratio": null,
+          "measures": [],
+          "unavailable": "No risk ratio or odds ratio is reported here, so no fraction is read from one."
+        }
+      },
+      {
+        "name": "no unexposed case, case-control",
+        "source": "written here",
+        "input": [
+          12,
+          8,
+          0,
+          30
+        ],
+        "design": "case-control",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95
+        },
+        "fieldwork": {
+          "cells": [
+            12,
+            8,
+            0,
+            30
+          ],
+          "ratio": null,
+          "measures": [],
+          "unavailable": "No risk ratio or odds ratio is reported here, so no fraction is read from one."
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 60%, 95%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 60
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.0869038196670977,
+              "upper": 0.48247490732686427
+            },
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 0.8333333333333333,
+              "lower": 0.7279497461888857,
+              "upper": 0.8978946816309018
+            }
+          ]
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 60%, 90%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 90,
+          "populationCoverage": 60
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.023966379820759665,
+              "upper": 0.45066555788827467
+            },
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 0.8333333333333333,
+              "lower": 0.748558787049851,
+              "upper": 0.8895257565302748
+            }
+          ]
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 60%, 99%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 99,
+          "populationCoverage": 60
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.22129838788018508,
+              "upper": 0.5394245946919372
+            },
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 0.8333333333333333,
+              "lower": 0.6826665430595809,
+              "upper": 0.9124650200908592
+            }
+          ]
+        }
+      },
+      {
+        "name": "screening: a 45, c 5, coverage 85%, 95%",
+        "source": "written here",
+        "input": [
+          45,
+          10,
+          5,
+          40
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 85
+        },
+        "fieldwork": {
+          "cells": [
+            45,
+            10,
+            5,
+            40
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 7.363636363636364
+          },
+          "measures": [
+            {
+              "name": "attributable fraction among the exposed",
+              "value": 0.8641975308641976,
+              "lower": 0.6867715338183362,
+              "upper": 0.9411218563619165
+            },
+            {
+              "name": "population attributable fraction",
+              "value": 0.7777777777777779,
+              "lower": 0.5285390922852572,
+              "upper": 0.8952559687530621
+            },
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": -0.5882352941176476,
+              "lower": -3.0010603154208013,
+              "upper": 0.3695442831094451
+            }
+          ]
+        }
+      },
+      {
+        "name": "screening: a 3, c 97, coverage 40%, 95%",
+        "source": "written here",
+        "input": [
+          3,
+          0,
+          97,
+          0
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 40
+        },
+        "fieldwork": {
+          "cells": [
+            3,
+            0,
+            97,
+            0
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 1
+          },
+          "measures": [
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 0.9536082474226805,
+              "lower": 0.8536394741688235,
+              "upper": 0.985295251605766
+            }
+          ],
+          "unavailable": "The risk ratio is 1, so there is no excess to attribute and nothing prevented."
+        }
+      },
+      {
+        "name": "screening: a 0, c 40, coverage 50%, 95%",
+        "source": "written here",
+        "input": [
+          0,
+          10,
+          40,
+          10
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 50
+        },
+        "fieldwork": {
+          "cells": [
+            0,
+            10,
+            40,
+            10
+          ],
+          "ratio": null,
+          "measures": [
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 1,
+              "lower": null,
+              "upper": null,
+              "intervalUnavailable": "No vaccinated case, so the estimate is 100% and its interval is not computed."
+            }
+          ],
+          "unavailable": "No risk ratio or odds ratio is reported here, so no fraction is read from one."
+        }
+      },
+      {
+        "name": "screening: a 40, c 0, coverage 50%, 95%",
+        "source": "written here",
+        "input": [
+          40,
+          10,
+          0,
+          10
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 50
+        },
+        "fieldwork": {
+          "cells": [
+            40,
+            10,
+            0,
+            10
+          ],
+          "ratio": null,
+          "measures": [],
+          "unavailable": "No risk ratio or odds ratio is reported here, so no fraction is read from one.",
+          "screeningUnavailable": "No screening-method estimate: every case is vaccinated, so the odds have no finite value."
+        }
+      },
+      {
+        "name": "screening: a 0, c 0, coverage 50%, 95%",
+        "source": "written here",
+        "input": [
+          0,
+          10,
+          0,
+          10
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 50
+        },
+        "fieldwork": {
+          "cells": [
+            0,
+            10,
+            0,
+            10
+          ],
+          "ratio": null,
+          "measures": [],
+          "unavailable": "There are no cases, so no share of them is exposed.",
+          "screeningUnavailable": "No screening-method estimate: there are no cases."
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 0%, 95%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 0
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.0869038196670977,
+              "upper": 0.48247490732686427
+            }
+          ],
+          "screeningUnavailable": "No screening-method estimate: the coverage must be above 0% and below 100%, not 0%."
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 100%, 95%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 100
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.0869038196670977,
+              "upper": 0.48247490732686427
+            }
+          ],
+          "screeningUnavailable": "No screening-method estimate: the coverage must be above 0% and below 100%, not 100%."
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage -5%, 95%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": -5
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.0869038196670977,
+              "upper": 0.48247490732686427
+            }
+          ],
+          "screeningUnavailable": "No screening-method estimate: the coverage must be above 0% and below 100%, not -5%."
+        }
+      },
+      {
+        "name": "screening: a 20, c 80, coverage 120%, 95%",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "cohort",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 120
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)",
+              "value": 0.25,
+              "lower": -0.0869038196670977,
+              "upper": 0.48247490732686427
+            }
+          ],
+          "screeningUnavailable": "No screening-method estimate: the coverage must be above 0% and below 100%, not 120%."
+        }
+      },
+      {
+        "name": "screening, no design declared",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": null,
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 60
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": {
+            "name": "risk ratio",
+            "value": 0.75
+          },
+          "measures": [
+            {
+              "name": "vaccine effectiveness, screening method",
+              "value": 0.8333333333333333,
+              "lower": 0.7279497461888857,
+              "upper": 0.8978946816309018
+            }
+          ],
+          "unavailable": "No study design is connected, so the ratio is not read as a cause and no fraction is attributed to it."
+        }
+      },
+      {
+        "name": "screening, a diagnostic-accuracy design",
+        "source": "written here",
+        "input": [
+          20,
+          30,
+          80,
+          70
+        ],
+        "design": "diagnostic-accuracy",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "Y",
+          "unexposed": "N",
+          "outcomeColumn": "o",
+          "caseValue": "case",
+          "nonCaseValue": "non-case",
+          "level": 95,
+          "populationCoverage": 60
+        },
+        "fieldwork": {
+          "cells": [
+            20,
+            30,
+            80,
+            70
+          ],
+          "ratio": null,
+          "measures": [],
+          "unavailable": "A test against its reference has no exposure to attribute cases to."
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "617998018310f7d9fc80d693cee3be6c745dcadc01a346b094214a0d0f06e9cc"
+  }
+}
