@@ -1,6 +1,6 @@
 {
  "check": "82-two-by-two-impact-trend",
- "ranAt": "2026-12-22T20:38:26.733824+00:00",
+ "ranAt": "2026-12-23T19:15:07.118122+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,7 +10,7 @@
  },
  "fixture": {
   "id": "two-by-two-impact-001",
-  "sha256": "6d537218829adf61c837614dc8b2dbae2e74b8a8db7d0e7d629ba8e220a05a17",
+  "sha256": "38d19b4b73f497e09fbe9903af1945508b29141cda89721a56592651bed87c43",
   "application": {
    "name": "Fieldwork",
    "version": "0.236.0"
@@ -25,7 +25,11 @@
      "kernel/src/lib.rs",
      "src/two-by-two-impact.ts"
     ],
-    "sha256": "4fdba1a1b7f727b19cc42f67e72fa2cd01f99fb6f72c9181b3ea9efa1db7c5da"
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "fccd127222307563498051a2e3c04ce73fe8b10f3b7e1af5b5c4c29f6269540c"
    }
   }
  },
@@ -124,13 +128,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.044227886056971526,
-      null,
-      null
+      -0.21253502346951425,
+      0.2466194245034996
      ],
      "reference": [
       0.044227886056971526,
-      null,
-      null
+      -0.21253502344278452,
+      0.24661942448689222
      ],
      "agrees": true
     }
@@ -376,13 +380,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.028677150786309048,
-      null,
-      null
+      -0.1195197286227958,
+      0.15725640800878715
      ],
      "reference": [
       0.028677150786309048,
-      null,
-      null
+      -0.11951972857757154,
+      0.15725640797474416
      ],
      "agrees": true
     }
@@ -478,13 +482,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.059364548494983294,
-      null,
-      null
+      -0.06489392136470884,
+      0.16912376446459332
      ],
      "reference": [
       0.059364548494983294,
-      null,
-      null
+      -0.06489392103458336,
+      0.16912376420701591
      ],
      "agrees": true
     }
@@ -665,13 +669,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.04891304347826085,
-      null,
-      null
+      -0.09418845288873334,
+      0.17329926442043253
      ],
      "reference": [
       0.04891304347826085,
-      null,
-      null
+      -0.09418845276824461,
+      0.1732992643293988
      ],
      "agrees": true
     }
@@ -1022,13 +1026,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.11490683229813675,
-      null,
-      null
+      -0.10131807437602802,
+      0.2886796886936023
      ],
      "reference": [
       0.11490683229813675,
-      null,
-      null
+      -0.10131807421648276,
+      0.2886796885905556
      ],
      "agrees": true
     }
@@ -1124,13 +1128,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.767080745341615,
-      null,
-      null
+      0.3747838372724438,
+      0.9132278043581894
      ],
      "reference": [
       0.767080745341615,
-      null,
-      null
+      0.374783837272446,
+      0.9132278043581892
      ],
      "agrees": true
     }
@@ -1311,13 +1315,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.007561436672967855,
-      null,
-      null
+      -0.04528192514431173,
+      0.05773334610885639
      ],
      "reference": [
       0.007561436672967855,
-      null,
-      null
+      -0.045281925075211005,
+      0.05773334604656588
      ],
      "agrees": true
     }
@@ -1413,13 +1417,13 @@
      "what": "population attributable fraction",
      "fieldwork": [
       0.7878787878787878,
-      null,
-      null
+      0.5567190678694351,
+      0.8984945993153632
      ],
      "reference": [
       0.7878787878787878,
-      null,
-      null
+      0.5567190678694349,
+      0.8984945993153632
      ],
      "agrees": true
     }
@@ -2301,7 +2305,7 @@
  "notEstablished": [
   "That a fraction means anything causal: it rests on the design and on confounding no table shows.",
   "A misreading of Miettinen (1974) shared by both sides, which take the formula from the same paper.",
-  "An interval for the population attributable fraction, which Fieldwork does not compute.",
+  "The population attributable fraction's interval independently of check 85, whose reference this check borrows.",
   "That a level's score is the right one, which is the practitioner's.",
   "Anything about matched data: the endometrial trend here reads the 126 subjects unmatched.",
   "A level whose reference has a zero cell. No case here has one.",

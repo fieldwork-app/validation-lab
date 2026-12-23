@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-impact-001",
-  "exportedAt": "2026-12-22T20:37:52.814Z",
+  "exportedAt": "2026-12-23T19:13:40.421Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -16,7 +16,11 @@
         "kernel/src/lib.rs",
         "src/two-by-two-impact.ts"
       ],
-      "sha256": "4fdba1a1b7f727b19cc42f67e72fa2cd01f99fb6f72c9181b3ea9efa1db7c5da"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "fccd127222307563498051a2e3c04ce73fe8b10f3b7e1af5b5c4c29f6269540c"
     }
   },
   "declaredParameters": {
@@ -21124,8 +21128,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.044227886056971526,
-              "lower": null,
-              "upper": null
+              "lower": -0.21253502346951425,
+              "upper": 0.2466194245034996
             }
           ]
         }
@@ -21241,8 +21245,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.028677150786309048,
-              "lower": null,
-              "upper": null
+              "lower": -0.1195197286227958,
+              "upper": 0.15725640800878715
             }
           ]
         }
@@ -21286,8 +21290,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.059364548494983294,
-              "lower": null,
-              "upper": null
+              "lower": -0.06489392136470884,
+              "upper": 0.16912376446459332
             }
           ]
         }
@@ -21370,8 +21374,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.04891304347826085,
-              "lower": null,
-              "upper": null
+              "lower": -0.09418845288873334,
+              "upper": 0.17329926442043253
             }
           ]
         }
@@ -21532,8 +21536,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.11490683229813675,
-              "lower": null,
-              "upper": null
+              "lower": -0.10131807437602802,
+              "upper": 0.2886796886936023
             }
           ]
         }
@@ -21577,8 +21581,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.767080745341615,
-              "lower": null,
-              "upper": null
+              "lower": 0.3747838372724438,
+              "upper": 0.9132278043581894
             }
           ]
         }
@@ -21661,8 +21665,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.007561436672967855,
-              "lower": null,
-              "upper": null
+              "lower": -0.04528192514431173,
+              "upper": 0.05773334610885639
             }
           ]
         }
@@ -21706,8 +21710,8 @@
             {
               "name": "population attributable fraction",
               "value": 0.7878787878787878,
-              "lower": null,
-              "upper": null
+              "lower": 0.5567190678694351,
+              "upper": 0.8984945993153632
             }
           ]
         }
@@ -22182,6 +22186,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "6d537218829adf61c837614dc8b2dbae2e74b8a8db7d0e7d629ba8e220a05a17"
+    "value": "38d19b4b73f497e09fbe9903af1945508b29141cda89721a56592651bed87c43"
   }
 }

@@ -7,7 +7,9 @@ the cells are counted again from the fixture's rows, and every figure recomputed
   a declared cohort design, the odds ratio with its log interval (Woolf) under a declared case-control design.
 - **The share of cases exposed**, a / (a + c); the **attributable fraction among the exposed**, (R - 1) / R, its bounds
   the ratio's carried through; the **population attributable fraction**, a/(a+c) x (R - 1) / R (Miettinen 1974, the
-  case-based form, which holds for a cohort's risk ratio and a case-control study's odds ratio alike); and, where R is
+  case-based form, which holds for a cohort's risk ratio and a case-control study's odds ratio alike), its bounds from
+  ln(1 - PAF) and its standard error as check 85 fits them in statsmodels (Two-by-two 0.11.0 gives them; this check was
+  written before, and its re-run of 2026-12-23 found its reference still without them); and, where R is
   below 1, the **prevented fraction among the exposed**, 1 - R, its bounds 1 - U and 1 - L. Written here from the
   formulas, not from Fieldwork's code.
 - **The chi-square for trend**: statsmodels' `Table.test_ordinal_association`, the linear-by-linear test with the
@@ -23,8 +25,8 @@ Criteria, fixed before running:
 3. **Which fractions are reported**: the attributable pair where R > 1, the prevented fraction where R < 1, none at 1.
 
 What this cannot establish: that a fraction means anything causal, which rests on the design and on confounding no table
-shows; a misreading of Miettinen shared by both sides, which take the formula from the same paper; an interval for the
-population fraction, which Fieldwork does not compute; that a level's score is the right one, which is the
+shows; a misreading of Miettinen shared by both sides, which take the formula from the same paper; the population
+fraction's interval independently of check 85, whose reference this check borrows; that a level's score is the right one, which is the
 practitioner's; anything about matched data, which the trend here reads unmatched.
 
 Design record: fieldwork/docs/audits/field_epidemiology_audit.md, fepi-2
@@ -42,6 +44,9 @@ import statsmodels
 from scipy.stats import chi2
 from statsmodels.stats.contingency_tables import Table, Table2x2
 
+from scipy.stats import norm
+
+from .check_85_two_by_two_paf_screening import log_one_minus_paf
 from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -110,7 +115,10 @@ def impact_case(fixture, c):
     elif R > 1:
         af = lambda r: (r - 1) / r
         expected["attributable fraction among the exposed"] = (af(R), af(L), af(U))
-        expected["population attributable fraction"] = (share * af(R), None, None)
+        centre, se = log_one_minus_paf([a, b, cc, d], c["design"])
+        z = norm.ppf(1 - alpha / 2)
+        expected["population attributable fraction"] = (share * af(R), 1 - math.exp(centre + z * se),
+                                                         1 - math.exp(centre - z * se))
     elif R < 1:
         expected["prevented fraction among the exposed (vaccine effectiveness where the exposure is vaccination)"] = (1 - R, 1 - U, 1 - L)
     given = {m["name"]: m for m in f["measures"]}
@@ -196,7 +204,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "notEstablished": [
             "That a fraction means anything causal: it rests on the design and on confounding no table shows.",
             "A misreading of Miettinen (1974) shared by both sides, which take the formula from the same paper.",
-            "An interval for the population attributable fraction, which Fieldwork does not compute.",
+            "The population attributable fraction's interval independently of check 85, whose reference this check borrows.",
             "That a level's score is the right one, which is the practitioner's.",
             "Anything about matched data: the endometrial trend here reads the 126 subjects unmatched.",
             "A level whose reference has a zero cell. No case here has one.",

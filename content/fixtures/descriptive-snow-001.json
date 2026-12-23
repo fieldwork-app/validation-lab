@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-snow-001",
-  "exportedAt": "2026-12-16T10:15:19.044Z",
+  "exportedAt": "2026-12-23T19:13:37.773Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.232.0"
+    "version": "0.236.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.2.0",
+    "release": "0.3.0",
     "label": "Descriptive statistics: deaths at each address, by the nearest pump on foot, Soho 1854",
     "implementation": "src/descriptive-statistics.ts#describeTable; src/street-routes.ts",
     "computation": {
@@ -16,7 +16,18 @@
         "src/descriptive-statistics.ts",
         "src/street-routes.ts"
       ],
-      "sha256": "ef7fcfe1d362da0a05ae4bcba182c42ae775f78403db48b6c927d743c418e74c"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": [
+          "@turf/jsts@2.7.2",
+          "fflate@0.8.3",
+          "pmtiles@4.5.0",
+          "proj4@2.23.0",
+          "terrio-js@0.11.0",
+          "vega-lite@6.5.0"
+        ]
+      },
+      "sha256": "4e34cac6f48c5fef1ebc1b7dc8308926aa7be254ede3185bf716b0e665143e8d"
     }
   },
   "declaredParameters": {
@@ -15621,6 +15632,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "0da2532c299b9cdf06654884effcd4af235f2b52a1bf6efd6b5be24a2479870c"
+    "value": "74d991064bc6b7dd4cb6d5ea885bf31d4ca830a18d06498dc863fd9253769571"
   }
 }

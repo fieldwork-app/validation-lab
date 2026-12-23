@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-001",
-  "exportedAt": "2026-12-19T15:28:50.273Z",
+  "exportedAt": "2026-12-23T19:13:36.629Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.234.0"
+    "version": "0.236.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:spatial_autocorrelation",
-    "release": "0.5.0",
+    "release": "0.6.1",
     "label": "Spatial autocorrelation: Moran's I and local Moran over areas",
     "implementation": "src/spatial-autocorrelation.ts#spatialAutocorrelation; kernel/src/neighbours.rs; kernel/src/moran.rs",
     "computation": {
@@ -17,7 +17,11 @@
         "kernel/src/neighbours.rs",
         "src/spatial-autocorrelation.ts"
       ],
-      "sha256": "2536654c4abe5afb2bbdd34d7c7e8ce04d7e84e64ba448080f84c98568ff75f9"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "b2273a5b092fd694f485ece576b1629a12f32d7de19c502c4101c6b0db67f4ee"
     }
   },
   "declaredParameters": {
@@ -4495,6 +4499,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e729fbcb91bcf47ef0632333e4217b21b417336b3ea11a68328c3ff378ad5d63"
+    "value": "5e654bcc6250d1c02e76ad0ed108991477d844c724aa636e897402c1dc26c574"
   }
 }
