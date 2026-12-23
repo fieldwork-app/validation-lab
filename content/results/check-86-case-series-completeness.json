@@ -1,6 +1,6 @@
 {
   "check": "86-case-series-completeness",
-  "ranAt": "2026-12-23T06:16:35.016402+00:00",
+  "ranAt": "2026-12-23T06:43:07.202455+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -8,7 +8,7 @@
   },
   "fixture": {
     "id": "case-series-completeness-001",
-    "sha256": "cadaaef5651c60846d0e0e7a5ef72d9e0749f791dd95fae548f8fa97dcb18f1c",
+    "sha256": "79ac10155835ef0f97f41e58d7db713745203f8d87d91637b29282e9f6fe3dc7",
     "application": {
       "name": "Fieldwork",
       "version": "0.236.0"

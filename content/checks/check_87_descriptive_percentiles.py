@@ -17,10 +17,10 @@ The lag is recomputed here from the two dates in each record, and must equal the
 Criteria, fixed before running:
 
 1. **Each record's lag** equals the days from its visit to its diagnosis arriving, blank where none arrived.
-2. **Each group** (and All) has n and not recorded equal to pandas' counts.
-3. **Each percentile** within 1e-12 relative of `numpy.percentile(..., method="linear")`, and of pandas' `quantile`;
+2. **Each group** given is one the records hold, every one of them and All, and has n and not recorded equal to pandas' counts.
+3. **Each percentile** within 1e-12 relative (absolute where below 1) of `numpy.percentile(..., method="linear")`, and of pandas' `quantile`;
    exactly the percentiles asked, in order, once each, by their names.
-4. **Each refusal** has a reason, for 0, 100, below 0, above 100 and not a number.
+4. **Each refusal** has a reason in words, and the refusals reach 0, 100, below 0, above 100 and not a number.
 """
 
 import json
@@ -67,6 +67,9 @@ def check_case(case: dict, divergences: list, counted: dict) -> None:
     asked = sorted(set(case["settings"]["percentiles"]))
     got = {(r["group"], r["statistic"]): r["value"] for r in case["fieldwork"]}
     groups = {"All": frame["value"], **{g: part["value"] for g, part in frame.groupby("group")}}
+    given = {r["group"] for r in case["fieldwork"]}
+    if given != set(groups):
+        divergences.append({"where": f"{name} · the groups", "fieldwork": sorted(given), "reference": sorted(groups)})
     for group, values in groups.items():
         recorded = values.dropna().astype(float)
         for stat, want in (("n", len(recorded)), ("not recorded", int(values.isna().sum()))):
@@ -94,12 +97,21 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     divergences, counted = [], {"lags": 0, "percentiles": 0, "refusals": 0}
     for case in fixture["output"]["cases"]:
         check_case(case, divergences, counted)
+    # Each class of percentile that must be refused: 0, 100, below 0, above 100, and not a number.
+    classes = {"zero": lambda p: p == 0, "hundred": lambda p: p == 100, "below 0": lambda p: p < 0,
+               "above 100": lambda p: p > 100, "not a number": math.isnan}
+    reached = set()
     for r in fixture["output"]["refused"]:
         counted["refusals"] += 1
         p = float(r["asked"])
+        reached |= {k for k, test in classes.items() if test(p)}
         should = math.isnan(p) or not (0 < p < 100)
-        if should != bool(r["refused"]):
+        if should and not (isinstance(r["refused"], str) and r["refused"].strip()):
+            divergences.append({"where": f"the percentile {r['asked']}", "fieldwork": r["refused"], "reference": "a reason, in words"})
+        elif should != bool(r["refused"]):
             divergences.append({"where": f"the percentile {r['asked']}", "fieldwork": r["refused"], "reference": "refused, with a reason" if should else "accepted"})
+    if reached != set(classes):
+        divergences.append({"where": "the refusals", "fieldwork": sorted(reached), "reference": sorted(classes)})
     return {
         "check": "87-descriptive-percentiles",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -108,7 +120,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": {"lag": "each record's lag equal to the days between its two dates, blank where no diagnosis arrived",
                       "counts": "n and not recorded equal to pandas' in each group and All",
-                      "percentiles": f"within {REL} relative of numpy.percentile (linear) and pandas quantile; exactly those asked, in order, once, by name",
+                      "percentiles": f"within {REL} relative (absolute below 1) of numpy.percentile (linear) and pandas quantile; exactly those asked, in order, once, by name",
                       "refusals": "a reason for 0, 100, below 0, above 100 and not a number"},
         "cases": len(fixture["output"]["cases"]), "lagsCompared": counted["lags"],
         "percentilesCompared": counted["percentiles"], "refusalsCompared": counted["refusals"],

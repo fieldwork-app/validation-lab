@@ -30,11 +30,12 @@ statsmodels and carries its own covariance through:
 Criteria, fixed before running:
 
 1. **The cells** of each table equal those counted here from the fixture's rows (line lists) or written (tables).
-2. **The fraction** within 1e-12 relative of Miettinen's formula with statsmodels' `Table2x2` ratio; present exactly
+2. **The fraction** within 1e-12 relative (absolute where below 1) of Miettinen's formula with statsmodels' `Table2x2` ratio; present exactly
    where the design is declared and the ratio is above 1.
-3. **Its bounds** within 1e-9 relative of the GLM reference above.
+3. **Its bounds** within 1e-9 relative (absolute where below 1) of the GLM reference above, with no statement that
+   none is available. Each measure given once.
 4. **The screening method** within 1e-12 relative, its bounds within 1e-9 of the offset GLM; present exactly where the
-   rules give one; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason.
+   rules give one, with no statement that none is available; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason.
 """
 
 import json
@@ -138,6 +139,8 @@ def check_case(case, inputs, divergences, counted):
         divergences.append({"where": f"{name} · the cells", "fieldwork": fw["cells"], "reference": cells})
         return
     measures = {m["name"]: m for m in fw["measures"]}
+    if len(measures) != len(fw["measures"]):
+        divergences.append({"where": f"{name} · the measures", "fieldwork": [m["name"] for m in fw["measures"]], "reference": "each measure once"})
     level, design = d["level"], case["design"]
     z = norm.ppf(1 - (1 - level / 100) / 2)
 
@@ -159,7 +162,7 @@ def check_case(case, inputs, divergences, counted):
             divergences.append({"where": f"{name} · {PAF}", "fieldwork": got, "reference": want})
         else:
             counted["intervals"] += 1
-            if not (close(got["lower"], lower, REL_INTERVAL) and close(got["upper"], upper, REL_INTERVAL)):
+            if got.get("intervalUnavailable") or not (close(got["lower"], lower, REL_INTERVAL) and close(got["upper"], upper, REL_INTERVAL)):
                 divergences.append({"where": f"{name} · {PAF} · the bounds", "fieldwork": [got["lower"], got["upper"]], "reference": [lower, upper]})
 
     # THE SCREENING METHOD.
@@ -181,20 +184,23 @@ def check_case(case, inputs, divergences, counted):
         counted["intervals"] += 1
         same = got is not None and close(got["value"], want["value"])
         same = same and close(got["lower"], want["lower"], REL_INTERVAL) and close(got["upper"], want["upper"], REL_INTERVAL)
+        same = same and not got.get("intervalUnavailable") and not fw.get("screeningUnavailable")
         if not same:
             divergences.append({"where": f"{name} · screening", "fieldwork": got, "reference": want})
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
-    # A saturated GLM has no residual degrees of freedom, and statsmodels warns as it estimates a scale the binomial
-    # fixes at 1; a log link at a share of 1 warns of its domain. Neither changes a coefficient or its covariance.
-    warnings.filterwarnings("ignore", module="statsmodels")
-    warnings.filterwarnings("ignore", message="The Log link function")
-    warnings.filterwarnings("ignore", category=RuntimeWarning)
     fixture, digest = load_fixture(fixture_path)
     divergences, counted = [], {"fractions": 0, "screenings": 0, "intervals": 0}
-    for case in fixture["output"]["cases"]:
-        check_case(case, fixture["input"], divergences, counted)
+    # A saturated GLM has no residual degrees of freedom, and statsmodels warns as it estimates a scale the binomial
+    # fixes at 1; a log link at a share of 1 warns of its domain. Neither changes a coefficient or its covariance. Quieted
+    # here only, so a later cell or check in the same kernel still sees its warnings.
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", module="statsmodels")
+        warnings.filterwarnings("ignore", message="The Log link function")
+        warnings.filterwarnings("ignore", category=RuntimeWarning)
+        for case in fixture["output"]["cases"]:
+            check_case(case, fixture["input"], divergences, counted)
     return {
         "check": "85-two-by-two-paf-screening",
         "ranAt": datetime.now(timezone.utc).isoformat(),
@@ -203,13 +209,14 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
                         "statsmodels": statsmodels.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": {"cells": "equal to those counted here from the fixture's rows, or written",
-                      "fraction": f"within {REL} relative of Miettinen's formula on statsmodels' Table2x2 ratio; present exactly where a declared design reports a ratio above 1",
-                      "fractionInterval": f"within {REL_INTERVAL} relative of the bounds from statsmodels' binomial log-link GLM of the design's sampling model",
-                      "screening": f"within {REL} relative, bounds within {REL_INTERVAL} of statsmodels' logit GLM with logit(coverage) as offset; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason"},
+                      "fraction": f"within {REL} relative (absolute below 1) of Miettinen's formula on statsmodels' Table2x2 ratio; present exactly where a declared design reports a ratio above 1",
+                      "fractionInterval": f"within {REL_INTERVAL} relative (absolute below 1) of the bounds from statsmodels' binomial log-link GLM of the design's sampling model",
+                      "screening": f"within {REL} relative, bounds within {REL_INTERVAL} (each absolute below 1) of statsmodels' logit GLM with logit(coverage) as offset; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason"},
         "cases": len(fixture["output"]["cases"]),
         "fractionsCompared": counted["fractions"], "screeningsCompared": counted["screenings"], "intervalsCompared": counted["intervals"],
         "divergences": divergences,
         "notEstablished": ["That the exposure caused the cases: the fraction reads the ratio as a cause, which the design licenses and the data do not prove.",
+                           "The cohort interval's sampling: it holds the exposed and unexposed group sizes fixed, two independent binomials; a cross-sectional study, where the share exposed is itself sampled, has a different variance (Walter 1975; Greenland and Drescher 1993).",
                            "The interval's coverage: both the delta method and Wald's interval are approximate, and neither is checked here against simulation.",
                            "That the typed coverage is right: the screening interval takes it as known, so a coverage measured with error makes the true interval wider.",
                            "Fieldwork's branch for a cell divided by being 0: a finite ratio above 1 already needs every such cell to be non-zero, so no table reaches it.",

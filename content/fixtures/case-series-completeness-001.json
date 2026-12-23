@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "case-series-completeness-001",
-  "exportedAt": "2026-12-23T06:13:01.973Z",
+  "exportedAt": "2026-12-23T06:40:18.264Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -241909,6 +241909,7 @@
             "B",
             "C",
             "D",
+            "E",
             "",
             " "
           ],
@@ -241968,7 +241969,7 @@
         ],
         "fieldwork": {
           "expectedFrom": "register",
-          "expectedUnits": 4,
+          "expectedUnits": 5,
           "target": 50,
           "notInRegister": [
             "X"
@@ -241978,49 +241979,53 @@
             {
               "key": "2026-03-01",
               "label": "Week beginning 2026-03-01",
-              "expected": 4,
+              "expected": 5,
               "reported": 3,
-              "completeness": 75,
+              "completeness": 60,
               "silent": [
-                "D"
+                "D",
+                "E"
               ],
               "belowTarget": false
             },
             {
               "key": "2026-03-08",
               "label": "Week beginning 2026-03-08",
-              "expected": 4,
+              "expected": 5,
               "reported": 1,
-              "completeness": 25,
+              "completeness": 20,
               "silent": [
                 "B",
                 "C",
-                "D"
+                "D",
+                "E"
               ],
               "belowTarget": true
             },
             {
               "key": "2026-03-15",
               "label": "Week beginning 2026-03-15",
-              "expected": 4,
+              "expected": 5,
               "reported": 0,
               "completeness": 0,
               "silent": [
                 "A",
                 "B",
                 "C",
-                "D"
+                "D",
+                "E"
               ],
               "belowTarget": true
             },
             {
               "key": "2026-03-22",
               "label": "Week beginning 2026-03-22",
-              "expected": 4,
+              "expected": 5,
               "reported": 3,
-              "completeness": 75,
+              "completeness": 60,
               "silent": [
-                "A"
+                "A",
+                "E"
               ],
               "belowTarget": false
             }
@@ -242349,6 +242354,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "cadaaef5651c60846d0e0e7a5ef72d9e0749f791dd95fae548f8fa97dcb18f1c"
+    "value": "79ac10155835ef0f97f41e58d7db713745203f8d87d91637b29282e9f6fe3dc7"
   }
 }

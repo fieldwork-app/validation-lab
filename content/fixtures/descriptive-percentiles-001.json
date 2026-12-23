@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-percentiles-001",
-  "exportedAt": "2026-12-23T06:15:14.845Z",
+  "exportedAt": "2026-12-23T06:40:18.824Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -145116,7 +145116,7 @@
         ]
       },
       {
-        "name": "edges: one value, two, a blank, negative, decimal and tied values",
+        "name": "edges: one value, two, a blank, negative, decimal and tied values, and a group with none recorded",
         "source": "written here",
         "settings": {
           "columns": [
@@ -145231,6 +145231,14 @@
           {
             "group": "tied",
             "value": 7
+          },
+          {
+            "group": "empty",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "value": null
           }
         ],
         "fieldwork": [
@@ -145242,7 +145250,7 @@
           {
             "group": "All",
             "statistic": "not recorded",
-            "value": 1
+            "value": 3
           },
           {
             "group": "All",
@@ -145758,6 +145766,81 @@
             "group": "tied",
             "statistic": "99.9th percentile",
             "value": 6.976000000000003
+          },
+          {
+            "group": "empty",
+            "statistic": "n",
+            "value": 0
+          },
+          {
+            "group": "empty",
+            "statistic": "not recorded",
+            "value": 2
+          },
+          {
+            "group": "empty",
+            "statistic": "mean",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "standard deviation",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "median",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "mode",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "values tied as mode",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "lower quartile",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "upper quartile",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "minimum",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "maximum",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "2.5th percentile",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "50th percentile",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "95th percentile",
+            "value": null
+          },
+          {
+            "group": "empty",
+            "statistic": "99.9th percentile",
+            "value": null
           }
         ]
       }
@@ -145789,6 +145872,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "5575db6fa33e0d3b413f3d114d6cf0e11f298126b6d6349526d031cb29aff1b5"
+    "value": "5fbaa3ce94ac108e81935f317bbcb1c2aa1fb13a7b4e786412b9eeba3a9b96e7"
   }
 }

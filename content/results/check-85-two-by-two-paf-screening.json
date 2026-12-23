@@ -1,6 +1,6 @@
 {
   "check": "85-two-by-two-paf-screening",
-  "ranAt": "2026-12-23T06:16:33.328184+00:00",
+  "ranAt": "2026-12-23T06:43:02.872918+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -30,9 +30,9 @@
   },
   "criterion": {
     "cells": "equal to those counted here from the fixture's rows, or written",
-    "fraction": "within 1e-12 relative of Miettinen's formula on statsmodels' Table2x2 ratio; present exactly where a declared design reports a ratio above 1",
-    "fractionInterval": "within 1e-09 relative of the bounds from statsmodels' binomial log-link GLM of the design's sampling model",
-    "screening": "within 1e-12 relative, bounds within 1e-09 of statsmodels' logit GLM with logit(coverage) as offset; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason"
+    "fraction": "within 1e-12 relative (absolute below 1) of Miettinen's formula on statsmodels' Table2x2 ratio; present exactly where a declared design reports a ratio above 1",
+    "fractionInterval": "within 1e-09 relative (absolute below 1) of the bounds from statsmodels' binomial log-link GLM of the design's sampling model",
+    "screening": "within 1e-12 relative, bounds within 1e-09 (each absolute below 1) of statsmodels' logit GLM with logit(coverage) as offset; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason"
   },
   "cases": 37,
   "fractionsCompared": 15,
@@ -41,6 +41,7 @@
   "divergences": [],
   "notEstablished": [
     "That the exposure caused the cases: the fraction reads the ratio as a cause, which the design licenses and the data do not prove.",
+    "The cohort interval's sampling: it holds the exposed and unexposed group sizes fixed, two independent binomials; a cross-sectional study, where the share exposed is itself sampled, has a different variance (Walter 1975; Greenland and Drescher 1993).",
     "The interval's coverage: both the delta method and Wald's interval are approximate, and neither is checked here against simulation.",
     "That the typed coverage is right: the screening interval takes it as known, so a coverage measured with error makes the true interval wider.",
     "Fieldwork's branch for a cell divided by being 0: a finite ratio above 1 already needs every such cell to be non-zero, so no table reaches it.",
