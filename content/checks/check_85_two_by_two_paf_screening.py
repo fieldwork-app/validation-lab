@@ -38,6 +38,7 @@ Criteria, fixed before running:
    rules give one, with no statement that none is available; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason.
 """
 
+import contextlib
 import json
 import warnings
 import math
@@ -98,6 +99,25 @@ def ratio_of(cells, design):
     return value if math.isfinite(value) and value > 0 else None
 
 
+@contextlib.contextmanager
+def quiet_fits():
+    """A saturated GLM has no residual degrees of freedom, and statsmodels warns as it estimates a scale the binomial
+    fixes at 1; a log link at a share of 1 warns of its domain. Neither changes a coefficient or its covariance. Quieted
+    around each fit only, so check 82, which borrows these fits, is quiet too, and a later cell or check in the same
+    kernel still sees its warnings."""
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", module="statsmodels")
+        warnings.filterwarnings("ignore", message="The Log link function")
+        warnings.filterwarnings("ignore", category=RuntimeWarning)
+        yield
+
+
+def fitted(endog, exog, family, **options):
+    """The GLM built and fitted inside quiet_fits: statsmodels warns of the log link's domain as the model is built."""
+    with quiet_fits():
+        return sm.GLM(endog, exog, family=family, **options).fit(tol=TOL, maxiter=500)
+
+
 def log_one_minus_paf(cells, design):
     """ln(1 - PAF) and its standard error, from statsmodels' fit of the design's sampling model."""
     a, b, c, d = cells
@@ -105,13 +125,13 @@ def log_one_minus_paf(cells, design):
         # The unexposed among cases (c of m1) and among non-cases (d of m0); log p = b0 + b1 * case.
         endog = np.array([[c, a], [d, b]], dtype=float)
         exog = np.array([[1.0, 1.0], [1.0, 0.0]])
-        fit = sm.GLM(endog, exog, family=sm.families.Binomial(link=sm.families.links.Log())).fit(tol=TOL, maxiter=500)
+        fit = fitted(endog, exog, sm.families.Binomial(link=sm.families.links.Log()))
         return fit.params[1], math.sqrt(fit.cov_params()[1, 1])
     # Cohort: the cases among the exposed (a of n1) and the unexposed (c of n0); log p = b0 + b1 * exposed.
     n1, n0 = a + b, c + d
     endog = np.array([[a, b], [c, d]], dtype=float)
     exog = np.array([[1.0, 1.0], [1.0, 0.0]])
-    fit = sm.GLM(endog, exog, family=sm.families.Binomial(link=sm.families.links.Log())).fit(tol=TOL, maxiter=500)
+    fit = fitted(endog, exog, sm.families.Binomial(link=sm.families.links.Log()))
     g = lambda beta: np.log(n1 + n0) + beta[0] - np.log(n1 * np.exp(beta[0] + beta[1]) + n0 * np.exp(beta[0]))
     h = 1e-30
     grad = np.array([(g(fit.params + 1j * h * np.eye(2)[k])).imag / h for k in range(2)])
@@ -126,8 +146,8 @@ def screening(cells, coverage, level):
         return {"value": 1.0, "noBounds": True}
     ppv = coverage / 100
     offset = math.log(ppv / (1 - ppv))
-    fit = sm.GLM(np.array([[a, c]], dtype=float), np.ones((1, 1)), family=sm.families.Binomial(),
-                 offset=np.array([offset])).fit(tol=TOL, maxiter=500)
+    fit = fitted(np.array([[a, c]], dtype=float), np.ones((1, 1)), sm.families.Binomial(),
+                 offset=np.array([offset]))
     lo, hi = fit.conf_int(alpha=1 - level / 100)[0]
     return {"value": 1 - math.exp(fit.params[0]), "lower": 1 - math.exp(hi), "upper": 1 - math.exp(lo)}
 
@@ -192,15 +212,8 @@ def check_case(case, inputs, divergences, counted):
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
     fixture, digest = load_fixture(fixture_path)
     divergences, counted = [], {"fractions": 0, "screenings": 0, "intervals": 0}
-    # A saturated GLM has no residual degrees of freedom, and statsmodels warns as it estimates a scale the binomial
-    # fixes at 1; a log link at a share of 1 warns of its domain. Neither changes a coefficient or its covariance. Quieted
-    # here only, so a later cell or check in the same kernel still sees its warnings.
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", module="statsmodels")
-        warnings.filterwarnings("ignore", message="The Log link function")
-        warnings.filterwarnings("ignore", category=RuntimeWarning)
-        for case in fixture["output"]["cases"]:
-            check_case(case, fixture["input"], divergences, counted)
+    for case in fixture["output"]["cases"]:
+        check_case(case, fixture["input"], divergences, counted)
     return {
         "check": "85-two-by-two-paf-screening",
         "ranAt": datetime.now(timezone.utc).isoformat(),
