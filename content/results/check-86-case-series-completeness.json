@@ -1,0 +1,47 @@
+{
+  "check": "86-case-series-completeness",
+  "ranAt": "2026-12-23T06:16:35.016402+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3"
+  },
+  "fixture": {
+    "id": "case-series-completeness-001",
+    "sha256": "cadaaef5651c60846d0e0e7a5ef72d9e0749f791dd95fae548f8fa97dcb18f1c",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:case_series",
+      "release": "0.17.0",
+      "label": "Cases by period: reporting completeness by period",
+      "implementation": "src/case-series.ts#caseSeriesFromTable; src/reporting-completeness.ts#reportingCompleteness; src/reporting-completeness.ts#registerUnits",
+      "computation": {
+        "files": [
+          "src/case-series.ts",
+          "src/reporting-completeness.ts"
+        ],
+        "sha256": "878cce1135669ca7896c0d900575bc8fcaf8b7987d79c9442ef646e8885ef1ef"
+      }
+    }
+  },
+  "criterion": {
+    "periods": "keys, labels and order equal to those pandas makes from the dates",
+    "each period": "expected and reporting counts and the silent units in order equal pandas'",
+    "completeness": "within 1e-12 relative; below the target exactly where pandas' is",
+    "units": "the expected units (how many, from where), those the register lacks, and the records with no unit equal pandas'"
+  },
+  "cases": 6,
+  "periodsCompared": 64,
+  "divergences": [],
+  "notEstablished": [
+    "That a record means a report: in a list of cases alone, a unit with no case in a period has no record either, and reads as silent.",
+    "That the register is right: the practitioner supplies it.",
+    "The order of the units where it would differ between JavaScript's localeCompare and Python's sort: these names sort the same in both.",
+    "Cases by period's counts themselves: check 22 holds the series to pandas.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}

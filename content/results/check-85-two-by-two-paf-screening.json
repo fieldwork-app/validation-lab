@@ -1,0 +1,50 @@
+{
+  "check": "85-two-by-two-paf-screening",
+  "ranAt": "2026-12-23T06:16:33.328184+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "fixture": {
+    "id": "two-by-two-paf-screening-001",
+    "sha256": "617998018310f7d9fc80d693cee3be6c745dcadc01a346b094214a0d0f06e9cc",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:two_by_two",
+      "release": "0.11.0",
+      "label": "Two-by-two table: the population fraction's interval and the screening method",
+      "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#pafInterval; src/two-by-two-impact.ts#screeningMethod",
+      "computation": {
+        "files": [
+          "src/two-by-two-impact.ts"
+        ],
+        "sha256": "6a04a402adca32f68d36af5e35ac7106c1f348580af044174a168f730e8d97cc"
+      }
+    }
+  },
+  "criterion": {
+    "cells": "equal to those counted here from the fixture's rows, or written",
+    "fraction": "within 1e-12 relative of Miettinen's formula on statsmodels' Table2x2 ratio; present exactly where a declared design reports a ratio above 1",
+    "fractionInterval": "within 1e-09 relative of the bounds from statsmodels' binomial log-link GLM of the design's sampling model",
+    "screening": "within 1e-12 relative, bounds within 1e-09 of statsmodels' logit GLM with logit(coverage) as offset; 100% with no bounds and a reason where no case is vaccinated; otherwise none, with a reason"
+  },
+  "cases": 37,
+  "fractionsCompared": 15,
+  "screeningsCompared": 13,
+  "intervalsCompared": 21,
+  "divergences": [],
+  "notEstablished": [
+    "That the exposure caused the cases: the fraction reads the ratio as a cause, which the design licenses and the data do not prove.",
+    "The interval's coverage: both the delta method and Wald's interval are approximate, and neither is checked here against simulation.",
+    "That the typed coverage is right: the screening interval takes it as known, so a coverage measured with error makes the true interval wider.",
+    "Fieldwork's branch for a cell divided by being 0: a finite ratio above 1 already needs every such cell to be non-zero, so no table reaches it.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}

@@ -1,0 +1,48 @@
+{
+  "check": "87-descriptive-percentiles",
+  "ranAt": "2026-12-23T06:16:35.383793+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "numpy": "2.5.3"
+  },
+  "fixture": {
+    "id": "descriptive-percentiles-001",
+    "sha256": "5575db6fa33e0d3b413f3d114d6cf0e11f298126b6d6349526d031cb29aff1b5",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:descriptive_statistics",
+      "release": "0.3.0",
+      "label": "Descriptive statistics: percentiles beyond the quartiles",
+      "implementation": "src/descriptive-statistics.ts#describeTable; src/descriptive-statistics.ts#quantile7; src/descriptive-statistics.ts#percentilesOf",
+      "computation": {
+        "files": [
+          "src/descriptive-statistics.ts"
+        ],
+        "sha256": "9e6e731301d642f40d1ffa63df109683d745022f64587fdb178199ea5be15850"
+      }
+    }
+  },
+  "criterion": {
+    "lag": "each record's lag equal to the days between its two dates, blank where no diagnosis arrived",
+    "counts": "n and not recorded equal to pandas' in each group and All",
+    "percentiles": "within 1e-12 relative of numpy.percentile (linear) and pandas quantile; exactly those asked, in order, once, by name",
+    "refusals": "a reason for 0, 100, below 0, above 100 and not a number"
+  },
+  "cases": 2,
+  "lagsCompared": 24136,
+  "percentilesCompared": 36,
+  "refusalsCompared": 5,
+  "divergences": [],
+  "notEstablished": [
+    "That a lag's percentiles say when reports will be in: they describe the reports already in, and a lag still running is not among them.",
+    "Apply ruleset's own date difference: the lag here is the builder's, held to the dates by this check, not the ruleset step's.",
+    "Type 7 against the other eight definitions: it is the one Fieldwork states, and it is not the only defensible one.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}
