@@ -1,6 +1,6 @@
 {
   "check": "84-rate-standardized",
-  "ranAt": "2026-12-23T04:16:48.693860+00:00",
+  "ranAt": "2026-12-23T06:56:55.525509+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,7 +9,7 @@
   },
   "fixture": {
     "id": "rate-standardized-001",
-    "sha256": "11d8ffa0d0538e8fef94c9e90e724cae14ffa65c176f149f6a059a9b393d9605",
+    "sha256": "eb8609fa594cf01299ef54c9bb3f0c595fa1d083cc1f19f3d1eaede6731fd825",
     "application": {
       "name": "Fieldwork",
       "version": "0.236.0"
@@ -26,7 +26,7 @@
           "src/rate-standardize.ts",
           "src/rate.ts"
         ],
-        "sha256": "30c5a0117efceccef051ea44525949ac6515f34a4636a0d742113348b824f14e"
+        "sha256": "a033c4af2bdb071c4af9de1d96a0445013e2d4173194a8858bd589571bc6ab7c"
       }
     }
   },

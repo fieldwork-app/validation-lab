@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-standardized-001",
-  "exportedAt": "2026-12-23T04:15:43.724Z",
+  "exportedAt": "2026-12-23T06:42:33.040Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -18,7 +18,7 @@
         "src/rate-standardize.ts",
         "src/rate.ts"
       ],
-      "sha256": "30c5a0117efceccef051ea44525949ac6515f34a4636a0d742113348b824f14e"
+      "sha256": "a033c4af2bdb071c4af9de1d96a0445013e2d4173194a8858bd589571bc6ab7c"
     }
   },
   "declaredParameters": {
@@ -839,8 +839,8 @@
               "rate": 25,
               "standardized": {
                 "value": 22,
-                "lower": 16.243117884211603,
-                "upper": 29.330890080975056
+                "lower": 16.243117884211586,
+                "upper": 29.330890080975053
               }
             },
             {
@@ -893,7 +893,7 @@
               "standardized": {
                 "value": 13.083333333333332,
                 "lower": 6.1251512770657754,
-                "upper": 24.656017020290953
+                "upper": 24.656017020289482
               }
             },
             {
@@ -1025,8 +1025,8 @@
               "rate": 25,
               "standardized": {
                 "value": 22,
-                "lower": 16.243117884211603,
-                "upper": 29.330890080975056
+                "lower": 16.243117884211586,
+                "upper": 29.330890080975053
               }
             },
             {
@@ -1059,7 +1059,7 @@
               "standardized": {
                 "value": 13.083333333333332,
                 "lower": 6.1251512770657754,
-                "upper": 24.656017020290953
+                "upper": 24.656017020289482
               }
             },
             {
@@ -1243,8 +1243,8 @@
                 "value": 1,
                 "observed": 12,
                 "expected": 12,
-                "lower": 0.5167145923935056,
-                "upper": 1.7467987540147594
+                "lower": 0.5167145923935185,
+                "upper": 1.7467987540147458
               }
             },
             {
@@ -1450,8 +1450,8 @@
                 "value": 1,
                 "observed": 12,
                 "expected": 12,
-                "lower": 0.5167145923935056,
-                "upper": 1.7467987540147594
+                "lower": 0.5167145923935185,
+                "upper": 1.7467987540147458
               }
             },
             {
@@ -1882,6 +1882,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "11d8ffa0d0538e8fef94c9e90e724cae14ffa65c176f149f6a059a9b393d9605"
+    "value": "eb8609fa594cf01299ef54c9bb3f0c595fa1d083cc1f19f3d1eaede6731fd825"
   }
 }
