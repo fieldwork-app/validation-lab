@@ -1,0 +1,1625 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "rate-standardized-001",
+  "exportedAt": "2026-12-23T02:08:24.821Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.236.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:rate",
+    "release": "0.11.0",
+    "label": "Rate with a denominator: age standardization, direct and indirect",
+    "implementation": "src/rate.ts#computeRate; src/rate-standardize.ts#standardizedFigure; kernel/src/standardize.rs; kernel/src/lib.rs#regularized_gamma_q",
+    "computation": {
+      "files": [
+        "kernel/src/lib.rs",
+        "kernel/src/standardize.rs",
+        "src/rate-standardize.ts",
+        "src/rate.ts"
+      ],
+      "sha256": "30c5a0117efceccef051ea44525949ac6515f34a4636a0d742113348b824f14e"
+    }
+  },
+  "declaredParameters": {
+    "intervalLevel": 95,
+    "semantics": "Direct: within each group, each stratum's rate (events over people) weighted by the reference's share of people in that stratum, times the multiplier, with Fay and Feuer's (1997) gamma interval: lower Gamma^-1(alpha/2; y^2/v, scale v/y), 0 where y is 0, upper Gamma^-1(1-alpha/2; (y+wM)^2/(v+wM^2), scale (v+wM^2)/(y+wM)), v the sum of w^2 events/people^2 and wM the largest w/people. No figure where a reference stratum has no people here, where a stratum here is not in the reference, or where a record has no stratum. Indirect: the events observed over those expected, the sum of people here times the reference's rate in each stratum, with the exact Poisson interval on the events observed (chi-square, 0 below where none is observed), and no interval where the events are not whole. No figure where nothing is expected, nor for the reasons above. Over every group, the same from the strata summed across groups, and none where any group lacks a stratum or a record has none. The crude rate is kept in every group."
+  },
+  "source": "Western Cape DR-TB, 2008 to 2013, data/western-cape-demographics.csv at 5bdfb4c57bd3a2c4945fa782007560aed493026c (McIntosh et al. 2018, Dryad, CC0-1.0); and synthetic counts made for this check.",
+  "output": {
+    "scenarios": [
+      {
+        "name": "Western Cape rifampicin resistance by sex, direct by age group",
+        "declared": {
+          "numeratorField": "rif_resistant",
+          "denominatorField": "total_tested",
+          "groupBy": "sex",
+          "denominatorUnit": "people",
+          "rateKind": "proportion",
+          "multiplier": 100,
+          "minimumDenominator": 1,
+          "numeratorPeriod": "2008 to 2013",
+          "denominatorVintage": "2008 to 2013",
+          "interval": true,
+          "standardize": "direct",
+          "stratumField": "age_group",
+          "referenceStratumColumn": "age_group",
+          "referencePopulationColumn": "total_tested"
+        },
+        "records": [
+          {
+            "age_group": "0-14",
+            "sex": "Female",
+            "total_tested": 2737,
+            "rif_resistant": 64,
+            "inh_resistant": 78,
+            "mdr": 51
+          },
+          {
+            "age_group": "0-14",
+            "sex": "Male",
+            "total_tested": 2172,
+            "rif_resistant": 54,
+            "inh_resistant": 56,
+            "mdr": 39
+          },
+          {
+            "age_group": "0-14",
+            "sex": "Not recorded",
+            "total_tested": 224,
+            "rif_resistant": 3,
+            "inh_resistant": 6,
+            "mdr": 3
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Female",
+            "total_tested": 17387,
+            "rif_resistant": 814,
+            "inh_resistant": 954,
+            "mdr": 660
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Male",
+            "total_tested": 15087,
+            "rif_resistant": 672,
+            "inh_resistant": 736,
+            "mdr": 556
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 1,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Not recorded",
+            "total_tested": 1323,
+            "rif_resistant": 47,
+            "inh_resistant": 52,
+            "mdr": 36
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Female",
+            "total_tested": 27683,
+            "rif_resistant": 1474,
+            "inh_resistant": 1636,
+            "mdr": 1123
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Male",
+            "total_tested": 31824,
+            "rif_resistant": 1479,
+            "inh_resistant": 1805,
+            "mdr": 1154
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 5,
+            "rif_resistant": 1,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Not recorded",
+            "total_tested": 2092,
+            "rif_resistant": 88,
+            "inh_resistant": 106,
+            "mdr": 69
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Female",
+            "total_tested": 19944,
+            "rif_resistant": 958,
+            "inh_resistant": 1165,
+            "mdr": 746
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Male",
+            "total_tested": 32503,
+            "rif_resistant": 1632,
+            "inh_resistant": 1978,
+            "mdr": 1286
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 2,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Not recorded",
+            "total_tested": 1754,
+            "rif_resistant": 63,
+            "inh_resistant": 86,
+            "mdr": 51
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Female",
+            "total_tested": 10914,
+            "rif_resistant": 412,
+            "inh_resistant": 538,
+            "mdr": 335
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Male",
+            "total_tested": 20312,
+            "rif_resistant": 941,
+            "inh_resistant": 1194,
+            "mdr": 757
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 2,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Not recorded",
+            "total_tested": 1067,
+            "rif_resistant": 36,
+            "inh_resistant": 47,
+            "mdr": 32
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Female",
+            "total_tested": 4073,
+            "rif_resistant": 137,
+            "inh_resistant": 166,
+            "mdr": 111
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Male",
+            "total_tested": 7638,
+            "rif_resistant": 290,
+            "inh_resistant": 357,
+            "mdr": 230
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Not recorded",
+            "total_tested": 398,
+            "rif_resistant": 13,
+            "inh_resistant": 15,
+            "mdr": 10
+          },
+          {
+            "age_group": "65+",
+            "sex": "Female",
+            "total_tested": 1921,
+            "rif_resistant": 44,
+            "inh_resistant": 71,
+            "mdr": 38
+          },
+          {
+            "age_group": "65+",
+            "sex": "Male",
+            "total_tested": 2449,
+            "rif_resistant": 72,
+            "inh_resistant": 105,
+            "mdr": 60
+          },
+          {
+            "age_group": "65+",
+            "sex": "Not recorded",
+            "total_tested": 152,
+            "rif_resistant": 6,
+            "inh_resistant": 8,
+            "mdr": 5
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Female",
+            "total_tested": 6119,
+            "rif_resistant": 345,
+            "inh_resistant": 377,
+            "mdr": 296
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Male",
+            "total_tested": 8581,
+            "rif_resistant": 458,
+            "inh_resistant": 525,
+            "mdr": 383
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 3,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Not recorded",
+            "total_tested": 4381,
+            "rif_resistant": 215,
+            "inh_resistant": 208,
+            "mdr": 169
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "0-14",
+            "people": 5133
+          },
+          {
+            "stratum": "15-24",
+            "people": 33798
+          },
+          {
+            "stratum": "25-34",
+            "people": 61604
+          },
+          {
+            "stratum": "35-44",
+            "people": 54203
+          },
+          {
+            "stratum": "45-54",
+            "people": 32295
+          },
+          {
+            "stratum": "55-64",
+            "people": 12109
+          },
+          {
+            "stratum": "65+",
+            "people": 4522
+          },
+          {
+            "stratum": "Not recorded",
+            "people": 19084
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "Female",
+              "numerator": 4248,
+              "denominator": 90778,
+              "rate": 4.679547908083456,
+              "standardized": {
+                "value": 4.665399613768917,
+                "lower": 4.5243333560173635,
+                "upper": 4.810027952340258
+              }
+            },
+            {
+              "group": "Intersex / indeterminate (I)",
+              "numerator": 1,
+              "denominator": 13,
+              "rate": 7.6923076923076925,
+              "standardized": {
+                "value": null,
+                "reason": "No age_group \"0-14\", \"55-64\", \"65+\" here, so that stratum has no rate to weight: a missing stratum is not a rate of zero."
+              }
+            },
+            {
+              "group": "Male",
+              "numerator": 5598,
+              "denominator": 120566,
+              "rate": 4.6431000447887465,
+              "standardized": {
+                "value": 4.635300795887969,
+                "lower": 4.513629095196666,
+                "upper": 4.759646812413044
+              }
+            },
+            {
+              "group": "Not recorded",
+              "numerator": 471,
+              "denominator": 11391,
+              "rate": 4.134843297340005,
+              "standardized": {
+                "value": 3.774604009809778,
+                "lower": 3.3703702535020827,
+                "upper": 4.216169550549764
+              }
+            }
+          ],
+          "overall": 4.632140355917898,
+          "standardizedOverall": {
+            "value": 4.632140355917898,
+            "lower": 4.543188036117949,
+            "upper": 4.722396364259157
+          },
+          "referenceStrata": 8
+        }
+      },
+      {
+        "name": "Western Cape MDR by sex, direct by age group",
+        "declared": {
+          "numeratorField": "mdr",
+          "denominatorField": "total_tested",
+          "groupBy": "sex",
+          "denominatorUnit": "people",
+          "rateKind": "proportion",
+          "multiplier": 100,
+          "minimumDenominator": 1,
+          "numeratorPeriod": "2008 to 2013",
+          "denominatorVintage": "2008 to 2013",
+          "interval": true,
+          "standardize": "direct",
+          "stratumField": "age_group",
+          "referenceStratumColumn": "age_group",
+          "referencePopulationColumn": "total_tested"
+        },
+        "records": [
+          {
+            "age_group": "0-14",
+            "sex": "Female",
+            "total_tested": 2737,
+            "rif_resistant": 64,
+            "inh_resistant": 78,
+            "mdr": 51
+          },
+          {
+            "age_group": "0-14",
+            "sex": "Male",
+            "total_tested": 2172,
+            "rif_resistant": 54,
+            "inh_resistant": 56,
+            "mdr": 39
+          },
+          {
+            "age_group": "0-14",
+            "sex": "Not recorded",
+            "total_tested": 224,
+            "rif_resistant": 3,
+            "inh_resistant": 6,
+            "mdr": 3
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Female",
+            "total_tested": 17387,
+            "rif_resistant": 814,
+            "inh_resistant": 954,
+            "mdr": 660
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Male",
+            "total_tested": 15087,
+            "rif_resistant": 672,
+            "inh_resistant": 736,
+            "mdr": 556
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 1,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "15-24",
+            "sex": "Not recorded",
+            "total_tested": 1323,
+            "rif_resistant": 47,
+            "inh_resistant": 52,
+            "mdr": 36
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Female",
+            "total_tested": 27683,
+            "rif_resistant": 1474,
+            "inh_resistant": 1636,
+            "mdr": 1123
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Male",
+            "total_tested": 31824,
+            "rif_resistant": 1479,
+            "inh_resistant": 1805,
+            "mdr": 1154
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 5,
+            "rif_resistant": 1,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "25-34",
+            "sex": "Not recorded",
+            "total_tested": 2092,
+            "rif_resistant": 88,
+            "inh_resistant": 106,
+            "mdr": 69
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Female",
+            "total_tested": 19944,
+            "rif_resistant": 958,
+            "inh_resistant": 1165,
+            "mdr": 746
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Male",
+            "total_tested": 32503,
+            "rif_resistant": 1632,
+            "inh_resistant": 1978,
+            "mdr": 1286
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 2,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "35-44",
+            "sex": "Not recorded",
+            "total_tested": 1754,
+            "rif_resistant": 63,
+            "inh_resistant": 86,
+            "mdr": 51
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Female",
+            "total_tested": 10914,
+            "rif_resistant": 412,
+            "inh_resistant": 538,
+            "mdr": 335
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Male",
+            "total_tested": 20312,
+            "rif_resistant": 941,
+            "inh_resistant": 1194,
+            "mdr": 757
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 2,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "45-54",
+            "sex": "Not recorded",
+            "total_tested": 1067,
+            "rif_resistant": 36,
+            "inh_resistant": 47,
+            "mdr": 32
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Female",
+            "total_tested": 4073,
+            "rif_resistant": 137,
+            "inh_resistant": 166,
+            "mdr": 111
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Male",
+            "total_tested": 7638,
+            "rif_resistant": 290,
+            "inh_resistant": 357,
+            "mdr": 230
+          },
+          {
+            "age_group": "55-64",
+            "sex": "Not recorded",
+            "total_tested": 398,
+            "rif_resistant": 13,
+            "inh_resistant": 15,
+            "mdr": 10
+          },
+          {
+            "age_group": "65+",
+            "sex": "Female",
+            "total_tested": 1921,
+            "rif_resistant": 44,
+            "inh_resistant": 71,
+            "mdr": 38
+          },
+          {
+            "age_group": "65+",
+            "sex": "Male",
+            "total_tested": 2449,
+            "rif_resistant": 72,
+            "inh_resistant": 105,
+            "mdr": 60
+          },
+          {
+            "age_group": "65+",
+            "sex": "Not recorded",
+            "total_tested": 152,
+            "rif_resistant": 6,
+            "inh_resistant": 8,
+            "mdr": 5
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Female",
+            "total_tested": 6119,
+            "rif_resistant": 345,
+            "inh_resistant": 377,
+            "mdr": 296
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Male",
+            "total_tested": 8581,
+            "rif_resistant": 458,
+            "inh_resistant": 525,
+            "mdr": 383
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Intersex / indeterminate (I)",
+            "total_tested": 3,
+            "rif_resistant": 0,
+            "inh_resistant": 0,
+            "mdr": 0
+          },
+          {
+            "age_group": "Not recorded",
+            "sex": "Not recorded",
+            "total_tested": 4381,
+            "rif_resistant": 215,
+            "inh_resistant": 208,
+            "mdr": 169
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "0-14",
+            "people": 5133
+          },
+          {
+            "stratum": "15-24",
+            "people": 33798
+          },
+          {
+            "stratum": "25-34",
+            "people": 61604
+          },
+          {
+            "stratum": "35-44",
+            "people": 54203
+          },
+          {
+            "stratum": "45-54",
+            "people": 32295
+          },
+          {
+            "stratum": "55-64",
+            "people": 12109
+          },
+          {
+            "stratum": "65+",
+            "people": 4522
+          },
+          {
+            "stratum": "Not recorded",
+            "people": 19084
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "Female",
+              "numerator": 3360,
+              "denominator": 90778,
+              "rate": 3.7013373284275923,
+              "standardized": {
+                "value": 3.6987988919178503,
+                "lower": 3.573128423331065,
+                "upper": 3.828040938145568
+              }
+            },
+            {
+              "group": "Intersex / indeterminate (I)",
+              "numerator": 0,
+              "denominator": 13,
+              "rate": 0,
+              "standardized": {
+                "value": null,
+                "reason": "No age_group \"0-14\", \"55-64\", \"65+\" here, so that stratum has no rate to weight: a missing stratum is not a rate of zero."
+              }
+            },
+            {
+              "group": "Male",
+              "numerator": 4465,
+              "denominator": 120566,
+              "rate": 3.7033657913507954,
+              "standardized": {
+                "value": 3.7023778294628156,
+                "lower": 3.5936343730465614,
+                "upper": 3.8138003036566124
+              }
+            },
+            {
+              "group": "Not recorded",
+              "numerator": 375,
+              "denominator": 11391,
+              "rate": 3.2920726889649727,
+              "standardized": {
+                "value": 3.0321441430818363,
+                "lower": 2.6704762248757907,
+                "upper": 3.431317426067046
+              }
+            }
+          ],
+          "overall": 3.6812900676998224,
+          "standardizedOverall": {
+            "value": 3.6812900676998224,
+            "lower": 3.602037619292136,
+            "upper": 3.761846730353049
+          },
+          "referenceStrata": 8
+        }
+      },
+      {
+        "name": "synthetic, direct, every rule",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "direct",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "C",
+            "age": "old",
+            "deaths": 12,
+            "people": 400
+          },
+          {
+            "area": "D",
+            "age": "young",
+            "deaths": 0,
+            "people": 300
+          },
+          {
+            "area": "D",
+            "age": "old",
+            "deaths": 0,
+            "people": 200
+          },
+          {
+            "area": "E",
+            "age": "young",
+            "deaths": 3,
+            "people": 100
+          },
+          {
+            "area": "E",
+            "age": "middle",
+            "deaths": 2,
+            "people": 100
+          },
+          {
+            "area": "F",
+            "age": "young",
+            "deaths": 2.5,
+            "people": 400
+          },
+          {
+            "area": "F",
+            "age": "old",
+            "deaths": 7,
+            "people": 300
+          },
+          {
+            "area": "G",
+            "age": "young",
+            "deaths": 4,
+            "people": 200
+          },
+          {
+            "area": "G",
+            "age": "",
+            "deaths": 1,
+            "people": 50
+          },
+          {
+            "area": "H",
+            "age": "young",
+            "deaths": 1,
+            "people": 40
+          },
+          {
+            "area": "H",
+            "age": "old",
+            "deaths": 2,
+            "people": 30
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000
+          },
+          {
+            "stratum": "old",
+            "people": 4000
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 22,
+                "lower": 16.243117884211603,
+                "upper": 29.330890080975056
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 30,
+                "lower": 23.21047065468703,
+                "upper": 39.24681698705161
+              }
+            },
+            {
+              "group": "C",
+              "numerator": 12,
+              "denominator": 400,
+              "rate": 30,
+              "standardized": {
+                "value": null,
+                "reason": "No age \"young\" here, so that stratum has no rate to weight: a missing stratum is not a rate of zero."
+              }
+            },
+            {
+              "group": "D",
+              "numerator": 0,
+              "denominator": 500,
+              "rate": 0,
+              "standardized": {
+                "value": 0,
+                "lower": 0,
+                "upper": 7.377758908227872
+              }
+            },
+            {
+              "group": "E",
+              "numerator": 5,
+              "denominator": 200,
+              "rate": 25,
+              "standardized": {
+                "value": null,
+                "reason": "The reference has no \"middle\" stratum, so these records have no weight to standardize with."
+              }
+            },
+            {
+              "group": "F",
+              "numerator": 9.5,
+              "denominator": 700,
+              "rate": 13.571428571428571,
+              "standardized": {
+                "value": 13.083333333333332,
+                "lower": 6.1251512770657754,
+                "upper": 24.656017020290953
+              }
+            },
+            {
+              "group": "G",
+              "numerator": 5,
+              "denominator": 250,
+              "rate": 20,
+              "standardized": {
+                "value": null,
+                "reason": "1 record has no age, so it has no stratum to be weighted in."
+              }
+            },
+            {
+              "group": "H",
+              "numerator": 3,
+              "denominator": 70,
+              "rate": 42.857142857142854,
+              "standardized": {
+                "value": 41.66666666666667,
+                "lower": 8.562743055173074,
+                "upper": 124.33783305403249
+              }
+            }
+          ],
+          "overall": 29.330065359477125,
+          "standardizedOverall": {
+            "value": null,
+            "reason": "1 record has no age, so it has no stratum to be weighted in."
+          },
+          "referenceStrata": 2
+        }
+      },
+      {
+        "name": "synthetic, direct, every group complete",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "direct",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "D",
+            "age": "young",
+            "deaths": 0,
+            "people": 300
+          },
+          {
+            "area": "D",
+            "age": "old",
+            "deaths": 0,
+            "people": 200
+          },
+          {
+            "area": "F",
+            "age": "young",
+            "deaths": 2.5,
+            "people": 400
+          },
+          {
+            "area": "F",
+            "age": "old",
+            "deaths": 7,
+            "people": 300
+          },
+          {
+            "area": "H",
+            "age": "young",
+            "deaths": 1,
+            "people": 40
+          },
+          {
+            "area": "H",
+            "age": "old",
+            "deaths": 2,
+            "people": 30
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000
+          },
+          {
+            "stratum": "old",
+            "people": 4000
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 22,
+                "lower": 16.243117884211603,
+                "upper": 29.330890080975056
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 30,
+                "lower": 23.21047065468703,
+                "upper": 39.24681698705161
+              }
+            },
+            {
+              "group": "D",
+              "numerator": 0,
+              "denominator": 500,
+              "rate": 0,
+              "standardized": {
+                "value": 0,
+                "lower": 0,
+                "upper": 7.377758908227872
+              }
+            },
+            {
+              "group": "F",
+              "numerator": 9.5,
+              "denominator": 700,
+              "rate": 13.571428571428571,
+              "standardized": {
+                "value": 13.083333333333332,
+                "lower": 6.1251512770657754,
+                "upper": 24.656017020290953
+              }
+            },
+            {
+              "group": "H",
+              "numerator": 3,
+              "denominator": 70,
+              "rate": 42.857142857142854,
+              "standardized": {
+                "value": 41.66666666666667,
+                "lower": 8.562743055173074,
+                "upper": 124.33783305403249
+              }
+            }
+          ],
+          "overall": 29.88614800759013,
+          "standardizedOverall": {
+            "value": 23.30519212635549,
+            "lower": 19.66448010067044,
+            "upper": 27.555674541789656
+          },
+          "referenceStrata": 2
+        }
+      },
+      {
+        "name": "synthetic, indirect, every rule",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "indirect",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people",
+          "referenceEventsColumn": "deaths"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "C",
+            "age": "old",
+            "deaths": 12,
+            "people": 400
+          },
+          {
+            "area": "D",
+            "age": "young",
+            "deaths": 0,
+            "people": 300
+          },
+          {
+            "area": "D",
+            "age": "old",
+            "deaths": 0,
+            "people": 200
+          },
+          {
+            "area": "E",
+            "age": "young",
+            "deaths": 3,
+            "people": 100
+          },
+          {
+            "area": "E",
+            "age": "middle",
+            "deaths": 2,
+            "people": 100
+          },
+          {
+            "area": "F",
+            "age": "young",
+            "deaths": 2.5,
+            "people": 400
+          },
+          {
+            "area": "F",
+            "age": "old",
+            "deaths": 7,
+            "people": 300
+          },
+          {
+            "area": "G",
+            "age": "young",
+            "deaths": 4,
+            "people": 200
+          },
+          {
+            "area": "G",
+            "age": "",
+            "deaths": 1,
+            "people": 50
+          },
+          {
+            "area": "H",
+            "age": "young",
+            "deaths": 1,
+            "people": 40
+          },
+          {
+            "area": "H",
+            "age": "old",
+            "deaths": 2,
+            "people": 30
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000,
+            "events": 30
+          },
+          {
+            "stratum": "old",
+            "people": 4000,
+            "events": 120
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 1.4285714285714286,
+                "observed": 50,
+                "expected": 35,
+                "lower": 1.0603132496417675,
+                "upper": 1.883393333266766
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 2,
+                "observed": 95,
+                "expected": 47.5,
+                "lower": 1.6181194329122142,
+                "upper": 2.4448962868116952
+              }
+            },
+            {
+              "group": "C",
+              "numerator": 12,
+              "denominator": 400,
+              "rate": 30,
+              "standardized": {
+                "value": 1,
+                "observed": 12,
+                "expected": 12,
+                "lower": 0.5167145923935056,
+                "upper": 1.7467987540147594
+              }
+            },
+            {
+              "group": "D",
+              "numerator": 0,
+              "denominator": 500,
+              "rate": 0,
+              "standardized": {
+                "value": 0,
+                "observed": 0,
+                "expected": 7.5,
+                "lower": 0,
+                "upper": 0.4918505938818581
+              }
+            },
+            {
+              "group": "E",
+              "numerator": 5,
+              "denominator": 200,
+              "rate": 25,
+              "standardized": {
+                "value": null,
+                "reason": "The reference has no \"middle\" stratum, so these records have no weight to standardize with."
+              }
+            },
+            {
+              "group": "F",
+              "numerator": 9.5,
+              "denominator": 700,
+              "rate": 13.571428571428571,
+              "standardized": {
+                "value": 0.8636363636363636,
+                "observed": 9.5,
+                "expected": 11,
+                "intervalReason": "No interval: the exact Poisson interval counts whole events, and these are not whole numbers."
+              }
+            },
+            {
+              "group": "G",
+              "numerator": 5,
+              "denominator": 250,
+              "rate": 20,
+              "standardized": {
+                "value": null,
+                "reason": "1 record has no age, so it has no stratum to be weighted in."
+              }
+            },
+            {
+              "group": "H",
+              "numerator": 3,
+              "denominator": 70,
+              "rate": 42.857142857142854,
+              "standardized": {
+                "value": 2.727272727272727,
+                "observed": 3,
+                "expected": 1.1,
+                "lower": 0.5624292026323654,
+                "upper": 7.9702482452202945
+              }
+            }
+          ],
+          "overall": 29.330065359477125,
+          "standardizedOverall": {
+            "value": null,
+            "reason": "1 record has no age, so it has no stratum to be weighted in."
+          },
+          "referenceStrata": 2
+        }
+      },
+      {
+        "name": "synthetic, indirect, every group complete",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "indirect",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people",
+          "referenceEventsColumn": "deaths"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "C",
+            "age": "old",
+            "deaths": 12,
+            "people": 400
+          },
+          {
+            "area": "D",
+            "age": "young",
+            "deaths": 0,
+            "people": 300
+          },
+          {
+            "area": "D",
+            "age": "old",
+            "deaths": 0,
+            "people": 200
+          },
+          {
+            "area": "F",
+            "age": "young",
+            "deaths": 2.5,
+            "people": 400
+          },
+          {
+            "area": "F",
+            "age": "old",
+            "deaths": 7,
+            "people": 300
+          },
+          {
+            "area": "H",
+            "age": "young",
+            "deaths": 1,
+            "people": 40
+          },
+          {
+            "area": "H",
+            "age": "old",
+            "deaths": 2,
+            "people": 30
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000,
+            "events": 30
+          },
+          {
+            "stratum": "old",
+            "people": 4000,
+            "events": 120
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 1.4285714285714286,
+                "observed": 50,
+                "expected": 35,
+                "lower": 1.0603132496417675,
+                "upper": 1.883393333266766
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 2,
+                "observed": 95,
+                "expected": 47.5,
+                "lower": 1.6181194329122142,
+                "upper": 2.4448962868116952
+              }
+            },
+            {
+              "group": "C",
+              "numerator": 12,
+              "denominator": 400,
+              "rate": 30,
+              "standardized": {
+                "value": 1,
+                "observed": 12,
+                "expected": 12,
+                "lower": 0.5167145923935056,
+                "upper": 1.7467987540147594
+              }
+            },
+            {
+              "group": "D",
+              "numerator": 0,
+              "denominator": 500,
+              "rate": 0,
+              "standardized": {
+                "value": 0,
+                "observed": 0,
+                "expected": 7.5,
+                "lower": 0,
+                "upper": 0.4918505938818581
+              }
+            },
+            {
+              "group": "F",
+              "numerator": 9.5,
+              "denominator": 700,
+              "rate": 13.571428571428571,
+              "standardized": {
+                "value": 0.8636363636363636,
+                "observed": 9.5,
+                "expected": 11,
+                "intervalReason": "No interval: the exact Poisson interval counts whole events, and these are not whole numbers."
+              }
+            },
+            {
+              "group": "H",
+              "numerator": 3,
+              "denominator": 70,
+              "rate": 42.857142857142854,
+              "standardized": {
+                "value": 2.727272727272727,
+                "observed": 3,
+                "expected": 1.1,
+                "lower": 0.5624292026323654,
+                "upper": 7.9702482452202945
+              }
+            }
+          ],
+          "overall": 29.894179894179892,
+          "standardizedOverall": {
+            "value": 1.485539000876424,
+            "observed": 169.5,
+            "expected": 114.10000000000001,
+            "intervalReason": "No interval: the exact Poisson interval counts whole events, and these are not whole numbers."
+          },
+          "referenceStrata": 2
+        }
+      },
+      {
+        "name": "synthetic, indirect, nothing expected",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "indirect",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people",
+          "referenceEventsColumn": "deaths"
+        },
+        "records": [
+          {
+            "area": "I",
+            "age": "infant",
+            "deaths": 1,
+            "people": 50
+          },
+          {
+            "area": "J",
+            "age": "infant",
+            "deaths": 0,
+            "people": 80
+          },
+          {
+            "area": "K",
+            "age": "infant",
+            "deaths": 0,
+            "people": 20
+          },
+          {
+            "area": "K",
+            "age": "young",
+            "deaths": 3,
+            "people": 100
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000,
+            "events": 30
+          },
+          {
+            "stratum": "old",
+            "people": 4000,
+            "events": 120
+          },
+          {
+            "stratum": "infant",
+            "people": 1000,
+            "events": 0
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "I",
+              "numerator": 1,
+              "denominator": 50,
+              "rate": 20,
+              "standardized": {
+                "value": null,
+                "observed": 1,
+                "reason": "The reference’s rates expect no events here, so there is nothing to compare the events observed with."
+              }
+            },
+            {
+              "group": "J",
+              "numerator": 0,
+              "denominator": 80,
+              "rate": 0,
+              "standardized": {
+                "value": null,
+                "observed": 0,
+                "reason": "The reference’s rates expect no events here, so there is nothing to compare the events observed with."
+              }
+            },
+            {
+              "group": "K",
+              "numerator": 3,
+              "denominator": 120,
+              "rate": 25,
+              "standardized": {
+                "value": 6,
+                "observed": 3,
+                "expected": 0.5,
+                "lower": 1.237344245791204,
+                "upper": 17.53454613948465
+              }
+            }
+          ],
+          "overall": 16,
+          "standardizedOverall": {
+            "value": 8,
+            "observed": 4,
+            "expected": 0.5,
+            "lower": 2.1797307472526506,
+            "upper": 20.483177350807384
+          },
+          "referenceStrata": 3
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "7a4b1523896f3e76c30761de03ff6e30469d042259a4efe2208f7a9863c5d488"
+  }
+}
