@@ -1,22 +1,23 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "road-times-001",
-  "exportedAt": "2026-12-18T15:26:17.708Z",
+  "exportedAt": "2026-12-23T15:41:37.770Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.234.0"
+    "version": "0.236.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:measure_distance",
-    "release": "0.13.0",
+    "release": "0.15.3",
     "label": "Measure distance: time along the streets, each road at its speed",
     "implementation": "vendor/street-engine.wasm (Graphways bf2184f as patched: graph.rs way_speed, clean_maxspeed and signal_direction, filters.rs way_passes_road_filter); src/street-engine.ts#networkFromBuffers; src/street-routes.ts#nearestAlongStreets",
     "computation": {
       "files": [
         "src/street-engine.ts",
-        "src/street-routes.ts"
+        "src/street-routes.ts",
+        "vendor/street-engine.wasm"
       ],
-      "sha256": "0a67f16ae5ed3529d864dfe5055622cf5aa338a1b63c479c4cbaeda076c5bc5d"
+      "sha256": "2daa3ec55e0139be61d0c9809e57c4a0fda44d5582ee095bbb3c27d51f93fd93"
     }
   },
   "declaredParameters": {
@@ -1245,6 +1246,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "8d74596d5eaaa7e76bbd97f30d440746040a81a63747768e633c31b4c70f5ee3"
+    "value": "51025aeb71a38de2d6697120bce7e6f920989d2d1a9e7e6b18439f3f6efdd0f2"
   }
 }
