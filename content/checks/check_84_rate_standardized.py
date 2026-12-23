@@ -58,7 +58,7 @@ def close(a, b, rel=REL):
     return a is not None and b is not None and abs(a - b) <= rel * max(abs(b), 1e-300)
 
 
-def figure(strata, unstratified, reference, method, multiplier, level):
+def figure(strata, unstratified, reference, method, multiplier, level, interval=True):
     """The standardized figure from the stated rules; a dict with value None where they give none."""
     alpha = 1 - level / 100
     known = {r["stratum"] for r in reference}
@@ -76,6 +76,8 @@ def figure(strata, unstratified, reference, method, multiplier, level):
         wm = max(w / n for w, x, n in terms)
         lower = 0.0 if y == 0 else gamma.ppf(alpha / 2, y * y / v, scale=v / y)
         upper = gamma.ppf(1 - alpha / 2, (y + wm) ** 2 / (v + wm * wm), scale=(v + wm * wm) / (y + wm))
+        if not interval:
+            return {"value": y * multiplier, "noBounds": True}
         return {"value": y * multiplier, "lower": lower * multiplier, "upper": upper * multiplier}
     rates = {r["stratum"]: (r["events"], r["people"]) for r in reference}
     if any(rates[s][1] == 0 and n > 0 for s, (x, n) in strata.items()):
@@ -83,9 +85,11 @@ def figure(strata, unstratified, reference, method, multiplier, level):
     expected = sum(n * rates[s][0] / rates[s][1] for s, (x, n) in strata.items() if n > 0)
     observed = sum(x for x, n in strata.values())
     if expected == 0:
-        return {"value": None}
+        return {"value": None, "observed": observed}
     out = {"value": observed / expected, "observed": observed, "expected": expected}
-    if observed == math.floor(observed):
+    if not interval:
+        out["noBounds"] = True
+    elif observed == math.floor(observed):
         out["lower"] = 0.0 if observed == 0 else chi2.ppf(alpha / 2, 2 * observed) / 2 / expected
         out["upper"] = chi2.ppf(1 - alpha / 2, 2 * observed + 2) / 2 / expected
     else:
@@ -98,12 +102,16 @@ def compare(where, got, want, divergences, counted):
     if want["value"] is None:
         if got is None or got.get("value") is not None or not got.get("reason") or "lower" in got or "upper" in got:
             divergences.append({"where": where, "fieldwork": got, "reference": "no figure, with a reason and no bounds"})
+        elif "observed" in want and not close(got.get("observed"), want["observed"]):
+            divergences.append({"where": f"{where} · the events observed", "fieldwork": got, "reference": want})
         return
     same = got is not None and close(got.get("value"), want["value"])
     for key in ("observed", "expected"):
         if same and key in want:
             same = close(got.get(key), want[key])
-    if same and want.get("noInterval"):
+    if same and want.get("noBounds"):
+        same = "lower" not in got and "upper" not in got
+    elif same and want.get("noInterval"):
         same = "lower" not in got and "upper" not in got and bool(got.get("intervalReason"))
     elif same:
         counted["intervals"] += 1
@@ -117,9 +125,9 @@ def scenario(s, level, divergences, counted):
     d, name = s["declared"], s["name"]
     frame = pd.DataFrame(s["records"])
     num, den, group, stratum = d["numeratorField"], d["denominatorField"], d["groupBy"], d["stratumField"]
-    frame["_stratum"] = frame[stratum].astype(str).str.strip()
+    frame["_stratum"] = frame[stratum].fillna("").astype(str).str.strip()  # null is blank, as Fieldwork reads it
     frame["_blank"] = frame["_stratum"] == ""
-    m = d["multiplier"]
+    m, minimum, interval = d["multiplier"], d.get("minimumDenominator", 0), d.get("interval", False)
     reference = s["reference"]
     if name.startswith("Western Cape"):
         sums = frame.groupby("_stratum")[den].sum()
@@ -139,12 +147,17 @@ def scenario(s, level, divergences, counted):
         if row is None:
             continue
         n, p = float(part[num].sum()), float(part[den].sum())
+        if p < minimum:
+            if row["rate"] is not None:
+                divergences.append({"where": f"{name} · {g} · below the minimum", "fieldwork": row["rate"], "reference": None})
+            compare(f"{name} · {g}", row["standardized"], {"value": None}, divergences, counted)
+            continue
         if not close(row["rate"], n / p * m):
             divergences.append({"where": f"{name} · {g} · the crude rate", "fieldwork": row["rate"], "reference": n / p * m})
-        compare(f"{name} · {g}", row["standardized"], figure(*strata_of(part), reference, d["standardize"], m, level),
+        compare(f"{name} · {g}", row["standardized"], figure(*strata_of(part), reference, d["standardize"], m, level, interval),
                 divergences, counted)
     compare(f"{name} · every group", s["output"]["standardizedOverall"],
-            figure(*strata_of(frame), reference, d["standardize"], m, level), divergences, counted)
+            figure(*strata_of(frame), reference, d["standardize"], m, level, interval), divergences, counted)
 
 
 def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
@@ -159,10 +172,10 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()} on {platform.system()} {platform.machine()}",
                         "isPyodide": sys.platform == "emscripten", "pandas": pd.__version__, "scipy": scipy.__version__},
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
-        "criterion": {"groups": "every group pandas finds reported once, its crude rate within 1e-12 relative",
+        "criterion": {"groups": "every group pandas finds reported once, its crude rate within 1e-12 relative; none, and no standardized figure, below the minimum denominator",
                       "reference": "the Western Cape reference's people equal pandas' sums by stratum",
                       "figures": f"within {REL} relative, observed and expected too; none exactly where the rules give none, with a reason",
-                      "intervals": f"within {REL_INTERVAL} relative of Fay and Feuer's gamma bounds (direct) and the exact Poisson bounds (indirect), written here from the methods; none where the events are not whole, with a reason"},
+                      "intervals": f"within {REL_INTERVAL} relative of Fay and Feuer's gamma bounds (direct) and the exact Poisson bounds (indirect), written here from the methods; none where the events are not whole, with a reason; none at all without the interval"},
         "scenarios": len(fixture["output"]["scenarios"]),
         "figuresCompared": counted["figures"], "intervalsCompared": counted["intervals"],
         "divergences": divergences,

@@ -1,6 +1,6 @@
 {
   "check": "84-rate-standardized",
-  "ranAt": "2026-12-23T02:08:27.351075+00:00",
+  "ranAt": "2026-12-23T04:16:48.693860+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,7 +9,7 @@
   },
   "fixture": {
     "id": "rate-standardized-001",
-    "sha256": "7a4b1523896f3e76c30761de03ff6e30469d042259a4efe2208f7a9863c5d488",
+    "sha256": "11d8ffa0d0538e8fef94c9e90e724cae14ffa65c176f149f6a059a9b393d9605",
     "application": {
       "name": "Fieldwork",
       "version": "0.236.0"
@@ -31,14 +31,14 @@
     }
   },
   "criterion": {
-    "groups": "every group pandas finds reported once, its crude rate within 1e-12 relative",
+    "groups": "every group pandas finds reported once, its crude rate within 1e-12 relative; none, and no standardized figure, below the minimum denominator",
     "reference": "the Western Cape reference's people equal pandas' sums by stratum",
     "figures": "within 1e-12 relative, observed and expected too; none exactly where the rules give none, with a reason",
-    "intervals": "within 1e-09 relative of Fay and Feuer's gamma bounds (direct) and the exact Poisson bounds (indirect), written here from the methods; none where the events are not whole, with a reason"
+    "intervals": "within 1e-09 relative of Fay and Feuer's gamma bounds (direct) and the exact Poisson bounds (indirect), written here from the methods; none where the events are not whole, with a reason; none at all without the interval"
   },
-  "scenarios": 7,
-  "figuresCompared": 45,
-  "intervalsCompared": 31,
+  "scenarios": 9,
+  "figuresCompared": 55,
+  "intervalsCompared": 33,
   "divergences": [],
   "notEstablished": [
     "That the reference suits the question: the practitioner chooses it.",

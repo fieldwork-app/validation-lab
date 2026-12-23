@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-standardized-001",
-  "exportedAt": "2026-12-23T02:08:24.821Z",
+  "exportedAt": "2026-12-23T04:15:43.724Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.236.0"
@@ -23,7 +23,7 @@
   },
   "declaredParameters": {
     "intervalLevel": 95,
-    "semantics": "Direct: within each group, each stratum's rate (events over people) weighted by the reference's share of people in that stratum, times the multiplier, with Fay and Feuer's (1997) gamma interval: lower Gamma^-1(alpha/2; y^2/v, scale v/y), 0 where y is 0, upper Gamma^-1(1-alpha/2; (y+wM)^2/(v+wM^2), scale (v+wM^2)/(y+wM)), v the sum of w^2 events/people^2 and wM the largest w/people. No figure where a reference stratum has no people here, where a stratum here is not in the reference, or where a record has no stratum. Indirect: the events observed over those expected, the sum of people here times the reference's rate in each stratum, with the exact Poisson interval on the events observed (chi-square, 0 below where none is observed), and no interval where the events are not whole. No figure where nothing is expected, nor for the reasons above. Over every group, the same from the strata summed across groups, and none where any group lacks a stratum or a record has none. The crude rate is kept in every group."
+    "semantics": "Direct: within each group, each stratum's rate (events over people) weighted by the reference's share of people in that stratum, times the multiplier, with Fay and Feuer's (1997) gamma interval: lower Gamma^-1(alpha/2; y^2/v, scale v/y), 0 where y is 0, upper Gamma^-1(1-alpha/2; (y+wM)^2/(v+wM^2), scale (v+wM^2)/(y+wM)), v the sum of w^2 events/people^2 and wM the largest w/people. No figure where a reference stratum has no people here, where a stratum here is not in the reference, or where a record has no stratum. Indirect: the events observed over those expected, the sum of people here times the reference's rate in each stratum, with the exact Poisson interval on the events observed (chi-square, 0 below where none is observed), and no interval where the events are not whole. No figure where nothing is expected, nor for the reasons above. Over every group, the same from the strata summed across groups, so a stratum one group lacks can be filled by another: none where the pooled strata miss a reference stratum or a record has none, nor where a group has events and no population. A group below the minimum denominator has no rate and so no standardized figure, but its strata still count over every group. Without the interval, no bounds. A stratum that is null is blank. The crude rate is kept in every group."
   },
   "source": "Western Cape DR-TB, 2008 to 2013, data/western-cape-demographics.csv at 5bdfb4c57bd3a2c4945fa782007560aed493026c (McIntosh et al. 2018, Dryad, CC0-1.0); and synthetic counts made for this check.",
   "output": {
@@ -1613,6 +1613,268 @@
           },
           "referenceStrata": 3
         }
+      },
+      {
+        "name": "synthetic, direct, a group below the minimum and no interval",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 100,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": false,
+          "standardize": "direct",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "D",
+            "age": "young",
+            "deaths": 0,
+            "people": 300
+          },
+          {
+            "area": "D",
+            "age": "old",
+            "deaths": 0,
+            "people": 200
+          },
+          {
+            "area": "F",
+            "age": "young",
+            "deaths": 2.5,
+            "people": 400
+          },
+          {
+            "area": "F",
+            "age": "old",
+            "deaths": 7,
+            "people": 300
+          },
+          {
+            "area": "H",
+            "age": "young",
+            "deaths": 1,
+            "people": 40
+          },
+          {
+            "area": "H",
+            "age": "old",
+            "deaths": 2,
+            "people": 30
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000
+          },
+          {
+            "stratum": "old",
+            "people": 4000
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 22
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 30
+              }
+            },
+            {
+              "group": "D",
+              "numerator": 0,
+              "denominator": 500,
+              "rate": 0,
+              "standardized": {
+                "value": 0
+              }
+            },
+            {
+              "group": "F",
+              "numerator": 9.5,
+              "denominator": 700,
+              "rate": 13.571428571428571,
+              "standardized": {
+                "value": 13.083333333333332
+              }
+            },
+            {
+              "group": "H",
+              "numerator": 3,
+              "denominator": 70,
+              "rate": null,
+              "standardized": {
+                "value": null,
+                "reason": "Denominator 70 is below the stated minimum of 100; a rate from so few units would be unstable, so none is reported."
+              }
+            }
+          ],
+          "overall": 29.88614800759013,
+          "standardizedOverall": {
+            "value": 23.30519212635549
+          },
+          "referenceStrata": 2
+        }
+      },
+      {
+        "name": "synthetic, indirect, a stratum that is null",
+        "declared": {
+          "numeratorField": "deaths",
+          "denominatorField": "people",
+          "groupBy": "area",
+          "denominatorUnit": "people",
+          "rateKind": "ratio",
+          "multiplier": 1000,
+          "minimumDenominator": 0,
+          "numeratorPeriod": "2025",
+          "denominatorVintage": "2025",
+          "interval": true,
+          "standardize": "indirect",
+          "stratumField": "age",
+          "referenceStratumColumn": "age",
+          "referencePopulationColumn": "people",
+          "referenceEventsColumn": "deaths"
+        },
+        "records": [
+          {
+            "area": "A",
+            "age": "young",
+            "deaths": 10,
+            "people": 1000
+          },
+          {
+            "area": "A",
+            "age": "old",
+            "deaths": 40,
+            "people": 1000
+          },
+          {
+            "area": "B",
+            "age": "young",
+            "deaths": 5,
+            "people": 500
+          },
+          {
+            "area": "B",
+            "age": "old",
+            "deaths": 90,
+            "people": 1500
+          },
+          {
+            "area": "L",
+            "age": "young",
+            "deaths": 1,
+            "people": 200
+          },
+          {
+            "area": "L",
+            "age": null,
+            "deaths": 0,
+            "people": 10
+          }
+        ],
+        "reference": [
+          {
+            "stratum": "young",
+            "people": 6000,
+            "events": 30
+          },
+          {
+            "stratum": "old",
+            "people": 4000,
+            "events": 120
+          }
+        ],
+        "output": {
+          "rows": [
+            {
+              "group": "A",
+              "numerator": 50,
+              "denominator": 2000,
+              "rate": 25,
+              "standardized": {
+                "value": 1.4285714285714286,
+                "observed": 50,
+                "expected": 35,
+                "lower": 1.0603132496417675,
+                "upper": 1.883393333266766
+              }
+            },
+            {
+              "group": "B",
+              "numerator": 95,
+              "denominator": 2000,
+              "rate": 47.5,
+              "standardized": {
+                "value": 2,
+                "observed": 95,
+                "expected": 47.5,
+                "lower": 1.6181194329122142,
+                "upper": 2.4448962868116952
+              }
+            },
+            {
+              "group": "L",
+              "numerator": 1,
+              "denominator": 210,
+              "rate": 4.761904761904763,
+              "standardized": {
+                "value": null,
+                "reason": "1 record has no age, so it has no stratum to be weighted in."
+              }
+            }
+          ],
+          "overall": 34.67933491686461,
+          "standardizedOverall": {
+            "value": null,
+            "reason": "1 record has no age, so it has no stratum to be weighted in."
+          },
+          "referenceStrata": 2
+        }
       }
     ]
   },
@@ -1620,6 +1882,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "7a4b1523896f3e76c30761de03ff6e30469d042259a4efe2208f7a9863c5d488"
+    "value": "11d8ffa0d0538e8fef94c9e90e724cae14ffa65c176f149f6a059a9b393d9605"
   }
 }
