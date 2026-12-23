@@ -1,0 +1,58 @@
+{
+  "check": "88-regression-hac-offline",
+  "ranAt": "2026-12-23T15:47:03.338208+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "patsy": "1.0.3"
+  },
+  "fixture": {
+    "id": "regression-hac-synthetic-001",
+    "sha256": "0f0d5d8ce7ac977b5195566ad3943f19139e89db3ae5d760cf07fb10946597b3",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.236.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:regression",
+      "release": "0.17.5",
+      "label": "Regression: Poisson with absorbed strata and HAC errors, synthetic rows",
+      "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
+      "computation": {
+        "files": [
+          "kernel/src/glm.rs",
+          "src/regression.ts"
+        ],
+        "sha256": "ab9c4fb3af2b6a4411d4ceb972b04b7c381372a666e35c64c57f8b37e49b252b"
+      }
+    }
+  },
+  "criterion": {
+    "rows": "the same rows used and left out, the same strata used and dropped",
+    "coefficients": "within 1e-06 relative of statsmodels' Poisson GLM with one indicator per stratum",
+    "standardErrors": "within 1e-06 relative: model-based against the inverse information, HAC against statsmodels' Newey-West sum at the case's lags without correction, the dropped stratum's rows in place at 0",
+    "terms": "the exposure and holiday, each once; no spline column or stratum"
+  },
+  "cases": 3,
+  "coefficientsCompared": 6,
+  "standardErrorsCompared": 6,
+  "referenceControl": {
+    "maxRelativeDifference": {
+      "14": 1.3851889216295637e-15,
+      "3": 1.0259774355410363e-15
+    },
+    "note": "the reference's Newey-West, with the gaps closed, against statsmodels' own HAC fit"
+  },
+  "divergences": [],
+  "notEstablished": [
+    "That HAC errors at any lag are right for these data: the lag is the analyst's choice, and 14 is New York's.",
+    "Check 33's figures on the New York data: this check holds the estimator, not that dataset.",
+    "The spline's own coefficients and the strata's: they are not reported, so not compared.",
+    "That synthetic rows reach every condition real counts would: they were made to reach the rules stated.",
+    "Pyodide: this run is CPython unless the result says otherwise."
+  ],
+  "agrees": true
+}
