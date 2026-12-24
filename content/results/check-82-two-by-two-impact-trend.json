@@ -1,6 +1,6 @@
 {
  "check": "82-two-by-two-impact-trend",
- "ranAt": "2026-12-23T22:46:52.386286+00:00",
+ "ranAt": "2026-12-24T15:27:50.062750+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,10 +10,10 @@
  },
  "fixture": {
   "id": "two-by-two-impact-001",
-  "sha256": "ac305ad23a968d2126f1f079d7a68e200eaa0318be04efd3ce1c55ba882cbc8c",
+  "sha256": "53f9670673440a78fd5b31572c0b1a76da19320f12f3f2593e3c71fc5f1774e4",
   "application": {
    "name": "Fieldwork",
-   "version": "0.236.0"
+   "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "c62b9c834e896e3d3a7d297363ce3e3f1a152dd658cbbd29b92d1246a9058cca"
+    "sha256": "4da8e83071e20b7d2365b010ef98532fb005926f374897d19ddd1fb48798de16"
    }
   }
  },

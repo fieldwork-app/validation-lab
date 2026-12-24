@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "donut-geomask-001",
-  "exportedAt": "2026-12-23T19:13:40.032Z",
+  "exportedAt": "2026-12-24T15:27:18.504Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:donut_geomask",
@@ -22,7 +22,7 @@
           "h3-js@4.5.0"
         ]
       },
-      "sha256": "ac2472e0af8ca46fd8d04a7556b015c0012bdc6ab292c76f25848406a467d2c6"
+      "sha256": "1e923c61295ac9b617918d6075bc47d460f5d995e276d1101a8a1dad1c092205"
     }
   },
   "declaredParameters": {
@@ -18484,6 +18484,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "88b068312e90e30c990d48588a0c214d8696da7d4b549584fc791128d3e001c3"
+    "value": "ae5770eddadae468f1208ec52486dcd3a90456896b6765b0d5d52534e11aad01"
   }
 }

@@ -1,21 +1,25 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-percentiles-001",
-  "exportedAt": "2026-12-23T06:40:18.824Z",
+  "exportedAt": "2026-12-24T15:27:22.272Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.3.0",
+    "release": "0.4.0",
     "label": "Descriptive statistics: percentiles beyond the quartiles",
     "implementation": "src/descriptive-statistics.ts#describeTable; src/descriptive-statistics.ts#quantile7; src/descriptive-statistics.ts#percentilesOf",
     "computation": {
       "files": [
         "src/descriptive-statistics.ts"
       ],
-      "sha256": "9e6e731301d642f40d1ffa63df109683d745022f64587fdb178199ea5be15850"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "ae12f72cc8928fa60dbc895ea7a5edc81a42f512a144aeb1a494269a1100e331"
     }
   },
   "declaredParameters": {
@@ -145872,6 +145876,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "5fbaa3ce94ac108e81935f317bbcb1c2aa1fb13a7b4e786412b9eeba3a9b96e7"
+    "value": "0f591e385cb3a8d286315509032147a197aaef4d2f9940f0b1f92b279cc8d6c3"
   }
 }

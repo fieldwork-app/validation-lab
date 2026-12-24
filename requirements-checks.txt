@@ -52,5 +52,13 @@ osmnx==2.2.0
 # record "not available" rather than failing.
 biopython==1.89
 
+# Check 89: svy (Samplics LLC, MIT), design-based survey estimates by other authors than Fieldwork's kernel: Taylor
+# linearization, a stratum of one cluster centred ("center"), a group estimated within the whole design, and Korn and
+# Graubard's interval as NCHS's macro gives it. CPython only: svy needs svy_rs, built in Rust, which is not in the
+# browser kernel, so a Pyodide run compares the check's own formulas alone and says so. polars is the frame svy reads.
+# Installing these changed none of the pins above.
+svy==2026.1.1
+polars==2.2.0
+
 # The lab recomputes in Python; nothing here is in another language. See README, "The rules that make it worth
 # running", and scripts/check_charter.py, which fails the build otherwise.

@@ -1,6 +1,6 @@
 {
   "check": "83-rate-unresolved",
-  "ranAt": "2026-12-24T01:54:43.022165+00:00",
+  "ranAt": "2026-12-24T15:27:51.452416+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,7 +10,7 @@
   },
   "fixture": {
     "id": "rate-unresolved-001",
-    "sha256": "4e02c584ed39dd56dc1a6b8252c7a664c36388632f5e68bbda8c6640a10bf5c6",
+    "sha256": "93606da07dc8333ad8724051aec0175e6660636ac178d5c84773de8cecb5b95b",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
@@ -28,7 +28,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "f215aadf969aade2a91921fe2d948db97206485997f2f5b7f6ae0669751327ee"
+        "sha256": "6a8e2c34a3c8b67fb9425b82c06417305ad28f22e57fc3f116fee294de7e545e"
       }
     }
   },

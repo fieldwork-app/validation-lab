@@ -1,6 +1,6 @@
 {
  "check": "79-regression-counts",
- "ranAt": "2026-12-23T19:14:11.662991+00:00",
+ "ranAt": "2026-12-24T15:27:47.014592+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,10 +11,10 @@
  },
  "fixture": {
   "id": "regression-counts-001",
-  "sha256": "c4e376c1d119ae261467448eeaf6952741981b0a656dd8bd7b49ef8891b2ef30",
+  "sha256": "e41b7cff7e8e5c5da7c2a9416ed5fbb093f6649d2a2da66723208337efd3fde6",
   "application": {
    "name": "Fieldwork",
-   "version": "0.236.0"
+   "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:regression",
@@ -32,7 +32,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "5c40eca9a133af16ae9ce800f8063701aadad3847f2a45b37a50b2b7604bcebb"
+    "sha256": "189932feae41bc8e61969b17067b6dbc6bcf9f0636a60ea2dc3b2ba7571996c5"
    }
   }
  },

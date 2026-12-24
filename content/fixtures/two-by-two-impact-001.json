@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-impact-001",
-  "exportedAt": "2026-12-23T22:46:49.607Z",
+  "exportedAt": "2026-12-24T15:27:20.425Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "c62b9c834e896e3d3a7d297363ce3e3f1a152dd658cbbd29b92d1246a9058cca"
+      "sha256": "4da8e83071e20b7d2365b010ef98532fb005926f374897d19ddd1fb48798de16"
     }
   },
   "declaredParameters": {
@@ -22186,6 +22186,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "ac305ad23a968d2126f1f079d7a68e200eaa0318be04efd3ce1c55ba882cbc8c"
+    "value": "53f9670673440a78fd5b31572c0b1a76da19320f12f3f2593e3c71fc5f1774e4"
   }
 }

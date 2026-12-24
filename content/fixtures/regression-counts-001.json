@@ -1,10 +1,10 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-counts-001",
-  "exportedAt": "2026-12-23T19:13:39.577Z",
+  "exportedAt": "2026-12-24T15:27:17.861Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
@@ -22,7 +22,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "5c40eca9a133af16ae9ce800f8063701aadad3847f2a45b37a50b2b7604bcebb"
+      "sha256": "189932feae41bc8e61969b17067b6dbc6bcf9f0636a60ea2dc3b2ba7571996c5"
     }
   },
   "source": "Three tables. synthetic: rows made up for Fieldwork's tests (tests/fixtures/interaction-reference.json). hagelloch: the 188 cases of Pfeilsticker's 1861 measles outbreak as the outbreaks R package (1.9.0) gives them, each child's secondary cases counted from infector. brazil: Sánchez-Marqués and Sánchez, DATASET_MULTIMODAL_V8, Zenodo doi:10.5281/zenodo.22029053, CC BY 4.0, as extracted to example-2024-brazil-dengue/data/dengue-rj-2024.csv; tempmed is InfoDengue's weekly mean air temperature.",
@@ -39628,6 +39628,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "c4e376c1d119ae261467448eeaf6952741981b0a656dd8bd7b49ef8891b2ef30"
+    "value": "e41b7cff7e8e5c5da7c2a9416ed5fbb093f6649d2a2da66723208337efd3fde6"
   }
 }
