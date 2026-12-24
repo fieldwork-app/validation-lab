@@ -1,6 +1,6 @@
 {
   "check": "85-two-by-two-paf-screening",
-  "ranAt": "2026-12-23T06:43:02.872918+00:00",
+  "ranAt": "2026-12-23T22:46:53.450964+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,7 +10,7 @@
   },
   "fixture": {
     "id": "two-by-two-paf-screening-001",
-    "sha256": "617998018310f7d9fc80d693cee3be6c745dcadc01a346b094214a0d0f06e9cc",
+    "sha256": "09cdaa69071858fedba7860bf501d9e061cd94b0d33a1216d2e871c40beb1cd9",
     "application": {
       "name": "Fieldwork",
       "version": "0.236.0"
@@ -24,7 +24,11 @@
         "files": [
           "src/two-by-two-impact.ts"
         ],
-        "sha256": "6a04a402adca32f68d36af5e35ac7106c1f348580af044174a168f730e8d97cc"
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "ccf23d0482bee3f92f8cd4fdfe303cf8b8deec04bda05ef9cebc1057e81112a8"
       }
     }
   },
