@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-unresolved-001",
-  "exportedAt": "2026-12-23T19:13:40.672Z",
+  "exportedAt": "2026-12-24T01:54:30.007Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:rate",
-    "release": "0.11.0",
+    "release": "0.11.1",
     "label": "Rate with a denominator: the proportion among the outcomes known, synthetic counts",
     "implementation": "src/rate.ts#computeRate",
     "computation": {
@@ -19,7 +19,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "3449c11365f1d2e3cb6fabfa1dc0409be219d1a8d5c860d9e8a4c9fd43ae58e5"
+      "sha256": "f215aadf969aade2a91921fe2d948db97206485997f2f5b7f6ae0669751327ee"
     }
   },
   "declaredParameters": {
@@ -468,6 +468,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "106e39a87ef81949e6b30927dc2d1d64587c813ee20a0dbbdbc756c700f44fe0"
+    "value": "4e02c584ed39dd56dc1a6b8252c7a664c36388632f5e68bbda8c6640a10bf5c6"
   }
 }
