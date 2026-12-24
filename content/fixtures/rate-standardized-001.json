@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-standardized-001",
-  "exportedAt": "2026-12-23T06:42:33.040Z",
+  "exportedAt": "2026-12-24T01:54:30.300Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:rate",
-    "release": "0.11.0",
+    "release": "0.11.1",
     "label": "Rate with a denominator: age standardization, direct and indirect",
     "implementation": "src/rate.ts#computeRate; src/rate-standardize.ts#standardizedFigure; kernel/src/standardize.rs; kernel/src/lib.rs#regularized_gamma_q",
     "computation": {
@@ -18,7 +18,11 @@
         "src/rate-standardize.ts",
         "src/rate.ts"
       ],
-      "sha256": "a033c4af2bdb071c4af9de1d96a0445013e2d4173194a8858bd589571bc6ab7c"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "9cdb93b46acd0db2f8e1973e5b48b05b48faba3f7d400104f449879b043bb0f2"
     }
   },
   "declaredParameters": {
@@ -1882,6 +1886,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "eb8609fa594cf01299ef54c9bb3f0c595fa1d083cc1f19f3d1eaede6731fd825"
+    "value": "1d9d33bf3e2025574e9e0e2989f17a4cdfa4ba677b398f1cdb857bb85f9292ec"
   }
 }
