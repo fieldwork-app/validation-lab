@@ -1,0 +1,54 @@
+{
+  "check": "89-survey-design",
+  "ranAt": "2026-12-24T15:39:31.146361+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "svy": "2026.1.1"
+  },
+  "fixture": {
+    "id": "survey-design-goma-001",
+    "sha256": "8f85fad1741d8fd860edb663578d33f6db3b51e726a33ed85780078dc2eb2d42",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:descriptive_statistics",
+      "release": "0.4.0",
+      "label": "Descriptive statistics under a survey design",
+      "implementation": "src/descriptive-statistics.ts#describeTable; src/survey-design.ts#surveyEstimate; kernel/src/survey.rs#estimate",
+      "computation": {
+        "files": [
+          "kernel/src/survey.rs",
+          "src/descriptive-statistics.ts",
+          "src/survey-design.ts"
+        ],
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "5e769d5fb55d52d988076ed2922ece73af1692d18e678096fbf688e079b96169"
+      }
+    }
+  },
+  "criterion": {
+    "figures": "each survey figure within 1e-10 relative (absolute below 1) of svy and of the formulas; Korn and Graubard limits within 1e-08",
+    "coverage": "every column, value and group a reference gives is one Fieldwork gives",
+    "design": "the stratum of one cluster named, the records left out counted and said"
+  },
+  "cases": 3,
+  "figuresComparedWithTheFormulas": 324,
+  "figuresComparedWithSvy": 324,
+  "svyRan": true,
+  "divergences": [],
+  "notEstablished": [
+    "That the Goma survey's weights are its own: the file holds each stratum's population and no weight, so each person here weighs their stratum's population over the people kept in it.",
+    "Totals under the design, a finite population correction and levels other than 95%: Fieldwork gives none of them.",
+    "That svy and the formulas are independent of each other in their choices: both follow the rules as Fieldwork states them, so a rule both share and both get wrong is not caught.",
+    "Pyodide against svy: svy is CPython only, so a Pyodide run compares the formulas alone."
+  ],
+  "agrees": true
+}

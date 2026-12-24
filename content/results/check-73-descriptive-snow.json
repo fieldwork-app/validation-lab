@@ -2,14 +2,14 @@
  "check": "73-descriptive-snow",
  "fixture": {
   "id": "descriptive-snow-001",
-  "sha256": "74d991064bc6b7dd4cb6d5ea885bf31d4ca830a18d06498dc863fd9253769571",
+  "sha256": "27537ade6ab545cb42ccda122c3047d3e206da80cada1d7c3a13b03283802a05",
   "application": {
    "name": "Fieldwork",
-   "version": "0.236.0"
+   "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:descriptive_statistics",
-   "release": "0.3.0",
+   "release": "0.4.0",
    "label": "Descriptive statistics: deaths at each address, by the nearest pump on foot, Soho 1854",
    "implementation": "src/descriptive-statistics.ts#describeTable; src/street-routes.ts",
    "computation": {
@@ -28,11 +28,11 @@
       "vega-lite@6.5.0"
      ]
     },
-    "sha256": "4e34cac6f48c5fef1ebc1b7dc8308926aa7be254ede3185bf716b0e665143e8d"
+    "sha256": "89a76564b3d2208900746dfa3ad2b295b3b923525e4325cfecc56cb7ed7fd232"
    }
   }
  },
- "release": "0.3.0",
+ "release": "0.4.0",
  "agrees": true,
  "assignment": {
   "addresses": 250,
@@ -82,7 +82,7 @@
   "numpy": "2.5.3",
   "networkx": "3.6"
  },
- "ranAt": "2026-12-23T19:16:25+00:00",
+ "ranAt": "2026-12-24T15:28:46+00:00",
  "notEstablished": [
   "That the streets are Soho's in 1854: the network is a present-day OpenStreetMap graph.",
   "A tie for the mode: neither column here has two values level at the top.",

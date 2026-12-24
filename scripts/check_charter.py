@@ -99,6 +99,9 @@ UPSTREAMS = {
     "rapidfuzz": "rapidfuzz-cpp", "jellyfish": None, "numpy": None, "scipy": None, "pandas": None,
     "networkx": None, "statsmodels": None, "patsy": None, "esda": None, "scikit-image": None,
     "segno": None, "osmnx": None, "biopython": None, "nbclient": None, "ipykernel": None,
+    # Check 89: svy's estimators are its own, in Python over its own Rust core (svy_rs), with scipy's quantiles;
+    # polars is the frame it reads. Neither shares a library with Fieldwork's kernel, which is its own Rust over libm.
+    "svy": None, "polars": None,
 }
 
 # THE OTHER SIDE, DECLARED AND DATED. The lab's CI checks out the lab alone, so Fieldwork's dependencies cannot be

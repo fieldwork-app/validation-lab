@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "rate-standardized-001",
-  "exportedAt": "2026-12-24T01:54:30.300Z",
+  "exportedAt": "2026-12-24T15:27:21.232Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -22,7 +22,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "9cdb93b46acd0db2f8e1973e5b48b05b48faba3f7d400104f449879b043bb0f2"
+      "sha256": "fa76c7c062fc75e257dcfc6c29599eb07c35ee4b5d04e2f82737fbfc40e5f8b5"
     }
   },
   "declaredParameters": {
@@ -1886,6 +1886,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "1d9d33bf3e2025574e9e0e2989f17a4cdfa4ba677b398f1cdb857bb85f9292ec"
+    "value": "fbf45ab53e0c68f3cff39df13d2260dc3efc66c336757f09bf68e50140c2b796"
   }
 }
