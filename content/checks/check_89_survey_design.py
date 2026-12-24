@@ -178,15 +178,21 @@ def check_case(case, divergences, counted):
     lonely = sorted(s for s in set(h) if len({cc for hh, cc in zip(h, c) if hh == s}) == 1)
     if sorted(case["design"]["lonely"]) != lonely:
         divergences.append({"where": f"{name} · strata of one cluster", "fieldwork": case["design"]["lonely"], "reference": lonely})
+    # NAMED, AND SAID TO HAVE ONE CLUSTER (PR #34's review): the stratum's name alone could be any mention of it. Several
+    # are listed before one "have one cluster", so the name and the words are looked for apart.
     for s in lonely:
-        if f"strate {s} has one cluster" not in case["sentence"] and f"strate {s} " not in case["sentence"]:
-            divergences.append({"where": f"{name} · the sentence", "fieldwork": case["sentence"], "reference": f"strate {s} named"})
+        if f"strate {s}" not in case["sentence"] or "one cluster, centred on the overall mean" not in case["sentence"]:
+            divergences.append({"where": f"{name} · the sentence", "fieldwork": case["sentence"], "reference": f"strate {s} named as having one cluster"})
     if left_out and f"{left_out} record" not in case["sentence"]:
         divergences.append({"where": f"{name} · the sentence", "fieldwork": case["sentence"], "reference": f"{left_out} records left out, said"})
     got = {}
     for r in case["fieldwork"]:
         stat = "estimate" if r["statistic"] in ("survey mean", "survey percent") else r["statistic"]
-        got[(r["column"], r["value"], r["group"], stat)] = r["number"]
+        key = (r["column"], r["value"], r["group"], stat)
+        # A FIGURE GIVEN TWICE is reported, not overwritten (PR #34's review): the second would hide the first.
+        if key in got:
+            divergences.append({"where": f"{name} · {r['column']} {r['value']} · {r['group']} · {stat}", "fieldwork": "given twice", "reference": "once"})
+        got[key] = r["number"]
     # A RECORD WITH NO VALUE IN THE BY COLUMN is a group of its own, "not recorded", as Fieldwork names it.
     groups = ["All"] + (sorted({r[by] for r in sub if r[by]}) + (["not recorded"] if any(not r[by] for r in sub) else []) if by else [])
     in_by = lambda r, group: group == "All" or (r[by] == group if group != "not recorded" else not r[by])
