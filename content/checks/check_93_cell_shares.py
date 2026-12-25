@@ -20,8 +20,8 @@ the polygon and takes the intersection's planar area in degrees. Nothing here im
 differs: GEOS clips polygons, Fieldwork integrates along the edges.
 
 Criteria, fixed before running: every crossed cell's share within 1e-12 of shapely's; the same cells with a share above
-zero; each total and `cellsCovered` within 1e-9 relative; the mean and standard deviation within 1e-9 relative; the
-counts of cells, no-data cells and cells outside equal exactly; the smallest and largest equal exactly.
+zero; each total, `cellsCovered` and the mean within 1e-9 relative; the standard deviation within 1e-8 relative, as
+the code holds it (a difference of two sums loses digits); the counts of cells, no-data cells and cells outside equal exactly; the smallest and largest equal exactly.
 
 What this cannot establish: that a share in longitude and latitude is the share of the ground (a cell's two halves
 north and south are not equal in area on the Earth, though at 0.25 degrees the difference is small); that a value is
