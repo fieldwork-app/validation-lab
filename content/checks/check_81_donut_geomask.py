@@ -32,8 +32,8 @@ brute force exactly; and no near tie, an original within 1e-6 m of a moved point
 flip between geodesic implementations.
 
 What this cannot establish: that the masking protects anyone (a seed published with the output undoes it, and k counts
-points, not the people around them); that the area draw is the right choice for a study; or anything about points
-moved into water or across a border, which the widget does not yet prevent.
+points, not the people around them); that the area draw is the right choice for a study; or keeping points inside a
+boundary or out of water, which the widget does since 0.9.0 when either is connected and this fixture does not connect.
 
 Design record: fieldwork/TODO.md items 2 and 21 (gis-7), and Move points in a donut's release records 0.7.0 and 0.8.0.
 """
@@ -195,7 +195,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "notEstablished": [
             "That the masking protects anyone: the seed is published with the output, which undoes it, and k counts points, not the people living around them.",
             "That the area draw is the right choice for a study, which is the analyst's to judge.",
-            "Anything about points moved into water or across a border, which the widget does not yet prevent.",
+            "Keeping points inside a boundary or out of water: the widget does both since release 0.9.0 when a boundary or a water layer is connected, but this fixture connects neither, so this check does not exercise them.",
             "A Kolmogorov-Smirnov p above 0.01 fails to reject a model; it does not prove the draw follows it. The redraw is the proof; the test only shows the two agree in shape.",
             "Pyodide: this run is CPython unless the result says otherwise.",
         ],

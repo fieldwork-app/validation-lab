@@ -1,6 +1,6 @@
 {
  "check": "17-buffer-point",
- "ranAt": "2026-12-04T23:01:47.063971+00:00",
+ "ranAt": "2026-12-25T18:48:22.571885+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,16 +9,33 @@
  },
  "fixture": {
   "id": "buffer-point-soho-001",
-  "sha256": "e742b87925b854897f185e7d74b5f932a78ff36aab23ecbc61a5bfe9fd7f1350",
+  "sha256": "69bd285d4fe1eed50630f47fad3031484d4c4dfc3b1e1b8ea2edd6560f90847a",
   "application": {
    "name": "Fieldwork",
-   "version": "0.214.0"
+   "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:buffer_point",
-   "release": "0.8.0",
+   "release": "0.9.0",
    "label": "Geometry buffer",
-   "implementation": "src/buffer-point.ts#bufferPoint"
+   "implementation": "src/buffer-point.ts#bufferPoint",
+   "computation": {
+    "files": [
+     "src/buffer-point.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "@turf/jsts@2.7.2",
+      "fflate@0.8.3",
+      "pmtiles@4.5.0",
+      "proj4@2.23.0",
+      "terrio-js@0.11.0",
+      "vega-lite@6.5.0"
+     ]
+    },
+    "sha256": "5e462fde5fa300989ee0242540efea62f128735d413487a13106b7f546811c12"
+   }
   },
   "declaredCircleRule": "A circle is approximated by a polygon of 4 x steps vertices inscribed in it. The area of such a polygon is (n / 2\u03c0) sin(2\u03c0 / n) of the circle\u2019s, which is 0.99960 at 128 vertices."
  },

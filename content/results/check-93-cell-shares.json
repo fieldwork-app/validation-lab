@@ -1,0 +1,319 @@
+{
+ "check": "93-cell-shares",
+ "ranAt": "2026-12-25T18:48:07.663529+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "shapely": "2.2.0",
+  "geos": "3.14.1"
+ },
+ "fixture": {
+  "id": "cell-shares-001",
+  "sha256": "cc61535458b054d95b0308b3cb3d1621735f78994669836d279ce4a46845869c",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:sample_raster",
+   "release": "0.13.0",
+   "label": "Sample a raster at points or over areas",
+   "implementation": "src/raster-coverage.ts#coveredTotals; kernel/src/coverage.rs",
+   "computation": {
+    "files": [
+     "kernel/src/coverage.rs",
+     "src/raster-coverage.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "ac43b2de338d9eaa049bbb9b813abf752cbc172c5d0c6312bedbf953d624d4be"
+   }
+  },
+  "declaredRule": "share of the cell the area covers, in longitude and latitude; cells no edge crosses by their centre"
+ },
+ "criterion": "each crossed cell's share within 1e-12 of shapely's intersection, the same cells; each total, cells covered and mean within 1e-09 relative and the standard deviation within 1e-8; counts and the smallest and largest exactly",
+ "cases": [
+  {
+   "id": "pentagon",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 6.439293542825908e-15,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "pentagon",
+    "total": 578.6585501063566,
+    "cells": 49,
+    "cellsCovered": 34.61438227442048,
+    "cellsNoData": 3,
+    "cellsOutside": 0,
+    "mean": 16.717286633018347,
+    "sd": 9.60758204849222,
+    "min": 0.25,
+    "max": 33.25
+   },
+   "reference": {
+    "total": 578.6585501063565,
+    "cells": 49,
+    "cellsCovered": 34.61438227442045,
+    "cellsNoData": 3,
+    "cellsOutside": 0,
+    "mean": 16.717286633018357,
+    "sd": 9.607582048492207,
+    "min": 0.25,
+    "max": 33.25
+   }
+  },
+  {
+   "id": "small-no-centre",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 2.7755575615628914e-17,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "small-no-centre",
+    "total": 0.5199999999999895,
+    "cells": 1,
+    "cellsCovered": 0.15999999999999676,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 3.25,
+    "sd": 0,
+    "min": 3.25,
+    "max": 3.25
+   },
+   "reference": {
+    "total": 0.5199999999999894,
+    "cells": 1,
+    "cellsCovered": 0.15999999999999673,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 3.25,
+    "sd": 0.0,
+    "min": 3.25,
+    "max": 3.25
+   }
+  },
+  {
+   "id": "with-hole",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 0.0,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "with-hole",
+    "total": 307.0352000000004,
+    "cells": 29,
+    "cellsCovered": 19.155200000000022,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 16.0288172402272,
+    "sd": 10.021924295915454,
+    "min": 0.25,
+    "max": 33.25
+   },
+   "reference": {
+    "total": 307.0352000000003,
+    "cells": 29,
+    "cellsCovered": 19.15520000000002,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 16.0288172402272,
+    "sd": 10.02192429591546,
+    "min": 0.25,
+    "max": 33.25
+   }
+  },
+  {
+   "id": "two-parts",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 2.220446049250313e-15,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "two-parts",
+    "total": 107.74799999999996,
+    "cells": 19,
+    "cellsCovered": 6.560000000000004,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 16.424999999999983,
+    "sd": 10.352094904049085,
+    "min": 0.25,
+    "max": 33.25
+   },
+   "reference": {
+    "total": 107.74799999999993,
+    "cells": 19,
+    "cellsCovered": 6.560000000000002,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 16.424999999999983,
+    "sd": 10.35209490404908,
+    "min": 0.25,
+    "max": 33.25
+   }
+  },
+  {
+   "id": "beyond-east",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 6.994405055138486e-15,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "beyond-east",
+    "total": 61.249684968854424,
+    "cells": 7,
+    "cellsCovered": 3.1300115193644467,
+    "cellsNoData": 0,
+    "cellsOutside": 8,
+    "mean": 19.568517428744563,
+    "sd": 9.080877055230317,
+    "min": 4.75,
+    "max": 30.25
+   },
+   "reference": {
+    "total": 61.24968496885434,
+    "cells": 7,
+    "cellsCovered": 3.1300115193644427,
+    "cellsNoData": 0,
+    "cellsOutside": 8,
+    "mean": 19.56851742874456,
+    "sd": 9.080877055230333,
+    "min": 4.75,
+    "max": 30.25
+   }
+  },
+  {
+   "id": "over-no-data",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 1.3322676295501878e-15,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "over-no-data",
+    "total": 43.18220242521344,
+    "cells": 9,
+    "cellsCovered": 2.60284444444443,
+    "cellsNoData": 3,
+    "cellsOutside": 0,
+    "mean": 16.590389224904513,
+    "sd": 9.476955939696879,
+    "min": 4.75,
+    "max": 33.25
+   },
+   "reference": {
+    "total": 43.182202425213504,
+    "cells": 9,
+    "cellsCovered": 2.6028444444444343,
+    "cellsNoData": 3,
+    "cellsOutside": 0,
+    "mean": 16.59038922490451,
+    "sd": 9.476955939696879,
+    "min": 4.75,
+    "max": 33.25
+   }
+  },
+  {
+   "id": "clockwise",
+   "agrees": true,
+   "checks": {
+    "shares": true,
+    "total": true,
+    "cellsCovered": true,
+    "mean": true,
+    "sd": true,
+    "counts": true,
+    "range": true
+   },
+   "worstShareDifference": 4.829470157119431e-15,
+   "missingCells": [],
+   "extraCells": [],
+   "fieldwork": {
+    "id": "clockwise",
+    "total": 150.08557020096998,
+    "cells": 16,
+    "cellsCovered": 8.207199999999988,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 18.28706138524347,
+    "sd": 9.97597210114509,
+    "min": 0.25,
+    "max": 33.25
+   },
+   "reference": {
+    "total": 150.08557020097004,
+    "cells": 16,
+    "cellsCovered": 8.207199999999984,
+    "cellsNoData": 0,
+    "cellsOutside": 0,
+    "mean": 18.287061385243483,
+    "sd": 9.975972101145086,
+    "min": 0.25,
+    "max": 33.25
+   }
+  }
+ ],
+ "agrees": true,
+ "notEstablished": [
+  "That a share in longitude and latitude is the share of the ground: a cell's northern and southern halves differ in area on the Earth.",
+  "That a value is spread evenly over its cell, which weighing by share assumes.",
+  "Anything about a raster that is not on longitude and latitude.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "check": "81-donut-geomask",
- "ranAt": "2026-12-24T15:27:48.293866+00:00",
+ "ranAt": "2026-12-25T18:48:23.407223+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,7 +10,7 @@
  },
  "fixture": {
   "id": "donut-geomask-001",
-  "sha256": "ae5770eddadae468f1208ec52486dcd3a90456896b6765b0d5d52534e11aad01",
+  "sha256": "fc92ffd6dfee4b1fdbaac47190d43b51387afc030237bd84c3c4e82963a0fbef",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -31,7 +31,7 @@
       "h3-js@4.5.0"
      ]
     },
-    "sha256": "1e923c61295ac9b617918d6075bc47d460f5d995e276d1101a8a1dad1c092205"
+    "sha256": "358434904bbe708a76a6b18d101fcfa49fed4123b0f438afcea8d3712a9f8adc"
    }
   }
  },
@@ -893,7 +893,7 @@
  "notEstablished": [
   "That the masking protects anyone: the seed is published with the output, which undoes it, and k counts points, not the people living around them.",
   "That the area draw is the right choice for a study, which is the analyst's to judge.",
-  "Anything about points moved into water or across a border, which the widget does not yet prevent.",
+  "Keeping points inside a boundary or out of water: the widget does both since release 0.9.0 when a boundary or a water layer is connected, but this fixture connects neither, so this check does not exercise them.",
   "A Kolmogorov-Smirnov p above 0.01 fails to reject a model; it does not prove the draw follows it. The redraw is the proof; the test only shows the two agree in shape.",
   "Pyodide: this run is CPython unless the result says otherwise."
  ]

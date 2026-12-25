@@ -1,0 +1,1071 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "cell-shares-001",
+  "exportedAt": "2026-12-25T18:48:06.646Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:sample_raster",
+    "release": "0.13.0",
+    "label": "Sample a raster at points or over areas",
+    "implementation": "src/raster-coverage.ts#coveredTotals; kernel/src/coverage.rs",
+    "computation": {
+      "files": [
+        "kernel/src/coverage.rs",
+        "src/raster-coverage.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "ac43b2de338d9eaa049bbb9b813abf752cbc172c5d0c6312bedbf953d624d4be"
+    }
+  },
+  "declaredParameters": {
+    "grid": {
+      "origin": [28.75,-1],
+      "resolution": [0.25,-0.25],
+      "width": 16,
+      "height": 14,
+      "noData": -9999
+    },
+    "rule": "share of the cell the area covers, in longitude and latitude; cells no edge crosses by their centre",
+    "cell": "Row r, column c is the square from origin + c x resolution[0] to origin + (c + 1) x resolution[0] in longitude, and the same in latitude with resolution[1].",
+    "share": "The area of the cell inside the polygon over the cell’s area, both in longitude and latitude; holes taken away, parts added.",
+    "figures": "total: sum of share x value over cells with a value inside the window. cells: cells with a share above zero and a value. cellsCovered: the sum of their shares. mean: total / cellsCovered. sd: sqrt(sum(share x value^2) / cellsCovered - mean^2). min, max: of cells with a share above zero and a value. No data is the stated value; a cell beyond the window is outside."
+  },
+  "input": {
+    "values": [
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      -9999,
+      -9999,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      -9999,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25,
+      12.25,
+      3.25,
+      28.75,
+      19.75,
+      10.75,
+      1.75,
+      27.25,
+      18.25,
+      9.25,
+      18.25,
+      9.25,
+      0.25,
+      25.75,
+      16.75,
+      7.75,
+      33.25,
+      24.25,
+      15.25,
+      6.25,
+      31.75,
+      22.75,
+      13.75,
+      4.75,
+      30.25,
+      21.25
+    ],
+    "areas": [
+      {
+        "id": "pentagon",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[29.13,-1.41],[30.37,-1.22],[30.91,-2.37],[29.88,-3.06],[29.02,-2.44],[29.13,-1.41]]
+          ]
+        }
+      },
+      {
+        "id": "small-no-centre",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[30.01,-2.02],[30.11,-2.02],[30.11,-2.12],[30.01,-2.12],[30.01,-2.02]]
+          ]
+        }
+      },
+      {
+        "id": "with-hole",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[31.04,-1.13],[32.21,-1.13],[32.21,-2.29],[31.04,-2.29],[31.04,-1.13]],
+            [[31.4,-1.5],[31.4,-1.9],[31.8,-1.9],[31.8,-1.5],[31.4,-1.5]]
+          ]
+        }
+      },
+      {
+        "id": "two-parts",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[29.3,-3.6],[29.9,-3.5],[29.7,-4.1],[29.3,-3.6]]
+            ],
+            [
+              [[30.2,-3.7],[30.6,-3.7],[30.6,-4.3],[30.2,-4.3],[30.2,-3.7]]
+            ]
+          ]
+        }
+      },
+      {
+        "id": "beyond-east",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.41,-2.6],[33.17,-2.71],[33.05,-3.39],[32.52,-3.3],[32.41,-2.6]]
+          ]
+        }
+      },
+      {
+        "id": "over-no-data",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[29.62,-2.33],[30.27,-2.41],[30.13,-3.04],[29.71,-2.97],[29.62,-2.33]]
+          ]
+        }
+      },
+      {
+        "id": "clockwise",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[31.12,-3.13],[31.12,-3.88],[31.77,-3.95],[31.84,-3.21],[31.12,-3.13]]
+          ]
+        }
+      }
+    ]
+  },
+  "output": {
+    "areas": [
+      {
+        "id": "pentagon",
+        "total": 578.6585501063566,
+        "cells": 49,
+        "cellsCovered": 34.61438227442048,
+        "cellsNoData": 3,
+        "cellsOutside": 0,
+        "mean": 16.717286633018347,
+        "sd": 9.60758204849222,
+        "min": 0.25,
+        "max": 33.25
+      },
+      {
+        "id": "small-no-centre",
+        "total": 0.5199999999999895,
+        "cells": 1,
+        "cellsCovered": 0.15999999999999676,
+        "cellsNoData": 0,
+        "cellsOutside": 0,
+        "mean": 3.25,
+        "sd": 0,
+        "min": 3.25,
+        "max": 3.25
+      },
+      {
+        "id": "with-hole",
+        "total": 307.0352000000004,
+        "cells": 29,
+        "cellsCovered": 19.155200000000022,
+        "cellsNoData": 0,
+        "cellsOutside": 0,
+        "mean": 16.0288172402272,
+        "sd": 10.021924295915454,
+        "min": 0.25,
+        "max": 33.25
+      },
+      {
+        "id": "two-parts",
+        "total": 107.74799999999996,
+        "cells": 19,
+        "cellsCovered": 6.560000000000004,
+        "cellsNoData": 0,
+        "cellsOutside": 0,
+        "mean": 16.424999999999983,
+        "sd": 10.352094904049085,
+        "min": 0.25,
+        "max": 33.25
+      },
+      {
+        "id": "beyond-east",
+        "total": 61.249684968854424,
+        "cells": 7,
+        "cellsCovered": 3.1300115193644467,
+        "cellsNoData": 0,
+        "cellsOutside": 8,
+        "mean": 19.568517428744563,
+        "sd": 9.080877055230317,
+        "min": 4.75,
+        "max": 30.25
+      },
+      {
+        "id": "over-no-data",
+        "total": 43.18220242521344,
+        "cells": 9,
+        "cellsCovered": 2.60284444444443,
+        "cellsNoData": 3,
+        "cellsOutside": 0,
+        "mean": 16.590389224904513,
+        "sd": 9.476955939696879,
+        "min": 4.75,
+        "max": 33.25
+      },
+      {
+        "id": "clockwise",
+        "total": 150.08557020096998,
+        "cells": 16,
+        "cellsCovered": 8.207199999999988,
+        "cellsNoData": 0,
+        "cellsOutside": 0,
+        "mean": 18.28706138524347,
+        "sd": 9.97597210114509,
+        "min": 0.25,
+        "max": 33.25
+      }
+    ],
+    "cells": [
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 1,
+        "share": 0.19737200125274224
+      },
+      {
+        "area": "pentagon",
+        "row": 2,
+        "col": 1,
+        "share": 0.5718446601941782
+      },
+      {
+        "area": "pentagon",
+        "row": 3,
+        "col": 1,
+        "share": 0.6786407766990321
+      },
+      {
+        "area": "pentagon",
+        "row": 4,
+        "col": 1,
+        "share": 0.785436893203886
+      },
+      {
+        "area": "pentagon",
+        "row": 5,
+        "col": 1,
+        "share": 0.8492088944566255
+      },
+      {
+        "area": "pentagon",
+        "row": 6,
+        "col": 1,
+        "share": 0.12424606151537956
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 2,
+        "share": 0.5101612903225813
+      },
+      {
+        "area": "pentagon",
+        "row": 6,
+        "col": 2,
+        "share": 0.7693023255813964
+      },
+      {
+        "area": "pentagon",
+        "row": 7,
+        "col": 2,
+        "share": 0.014418604651163099
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 3,
+        "share": 0.6633870967741939
+      },
+      {
+        "area": "pentagon",
+        "row": 7,
+        "col": 3,
+        "share": 0.5046511627907
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 4,
+        "share": 0.8166129032258065
+      },
+      {
+        "area": "pentagon",
+        "row": 7,
+        "col": 4,
+        "share": 0.982417725579559
+      },
+      {
+        "area": "pentagon",
+        "row": 8,
+        "col": 4,
+        "share": 0.0829396914446005
+      },
+      {
+        "area": "pentagon",
+        "row": 0,
+        "col": 5,
+        "share": 0.007041086587436185
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 5,
+        "share": 0.9627976230899828
+      },
+      {
+        "area": "pentagon",
+        "row": 7,
+        "col": 5,
+        "share": 0.5834951456310664
+      },
+      {
+        "area": "pentagon",
+        "row": 0,
+        "col": 6,
+        "share": 0.043329256661991944
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 6,
+        "share": 0.7710932045088601
+      },
+      {
+        "area": "pentagon",
+        "row": 6,
+        "col": 6,
+        "share": 0.8674855775995493
+      },
+      {
+        "area": "pentagon",
+        "row": 7,
+        "col": 6,
+        "share": 0.046106655410158584
+      },
+      {
+        "area": "pentagon",
+        "row": 1,
+        "col": 7,
+        "share": 0.00003723027375202026
+      },
+      {
+        "area": "pentagon",
+        "row": 2,
+        "col": 7,
+        "share": 0.24069565217391575
+      },
+      {
+        "area": "pentagon",
+        "row": 3,
+        "col": 7,
+        "share": 0.7102608695652194
+      },
+      {
+        "area": "pentagon",
+        "row": 4,
+        "col": 7,
+        "share": 0.9967840257648956
+      },
+      {
+        "area": "pentagon",
+        "row": 5,
+        "col": 7,
+        "share": 0.9937835936400732
+      },
+      {
+        "area": "pentagon",
+        "row": 6,
+        "col": 7,
+        "share": 0.24990572674827635
+      },
+      {
+        "area": "pentagon",
+        "row": 4,
+        "col": 8,
+        "share": 0.1830420611916277
+      },
+      {
+        "area": "pentagon",
+        "row": 5,
+        "col": 8,
+        "share": 0.39030220346137634
+      },
+      {
+        "area": "small-no-centre",
+        "row": 4,
+        "col": 5,
+        "share": 0.15999999999999676
+      },
+      {
+        "area": "with-hole",
+        "row": 0,
+        "col": 9,
+        "share": 0.403200000000002
+      },
+      {
+        "area": "with-hole",
+        "row": 1,
+        "col": 9,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 2,
+        "col": 9,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 3,
+        "col": 9,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 4,
+        "col": 9,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 5,
+        "col": 9,
+        "share": 0.13440000000000066
+      },
+      {
+        "area": "with-hole",
+        "row": 0,
+        "col": 10,
+        "share": 0.4800000000000004
+      },
+      {
+        "area": "with-hole",
+        "row": 2,
+        "col": 10,
+        "share": 0.5999999999999943
+      },
+      {
+        "area": "with-hole",
+        "row": 3,
+        "col": 10,
+        "share": 0.7599999999999967
+      },
+      {
+        "area": "with-hole",
+        "row": 5,
+        "col": 10,
+        "share": 0.16000000000000014
+      },
+      {
+        "area": "with-hole",
+        "row": 0,
+        "col": 11,
+        "share": 0.4800000000000004
+      },
+      {
+        "area": "with-hole",
+        "row": 2,
+        "col": 11,
+        "share": 0
+      },
+      {
+        "area": "with-hole",
+        "row": 3,
+        "col": 11,
+        "share": 0.40000000000000036
+      },
+      {
+        "area": "with-hole",
+        "row": 5,
+        "col": 11,
+        "share": 0.16000000000000014
+      },
+      {
+        "area": "with-hole",
+        "row": 0,
+        "col": 12,
+        "share": 0.4800000000000004
+      },
+      {
+        "area": "with-hole",
+        "row": 2,
+        "col": 12,
+        "share": 0.7999999999999972
+      },
+      {
+        "area": "with-hole",
+        "row": 3,
+        "col": 12,
+        "share": 0.8799999999999983
+      },
+      {
+        "area": "with-hole",
+        "row": 5,
+        "col": 12,
+        "share": 0.16000000000000014
+      },
+      {
+        "area": "with-hole",
+        "row": 0,
+        "col": 13,
+        "share": 0.403200000000002
+      },
+      {
+        "area": "with-hole",
+        "row": 1,
+        "col": 13,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 2,
+        "col": 13,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 3,
+        "col": 13,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 4,
+        "col": 13,
+        "share": 0.8400000000000034
+      },
+      {
+        "area": "with-hole",
+        "row": 5,
+        "col": 13,
+        "share": 0.13440000000000066
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 2,
+        "share": 0.3893333333333315
+      },
+      {
+        "area": "two-parts",
+        "row": 11,
+        "col": 2,
+        "share": 0.06399999999999947
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 3,
+        "share": 0.8166666666666664
+      },
+      {
+        "area": "two-parts",
+        "row": 11,
+        "col": 3,
+        "share": 0.8493333333333324
+      },
+      {
+        "area": "two-parts",
+        "row": 12,
+        "col": 3,
+        "share": 0.09066666666666567
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 4,
+        "share": 0.40333333333332866
+      },
+      {
+        "area": "two-parts",
+        "row": 11,
+        "col": 4,
+        "share": 0.1066666666666633
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 5,
+        "share": 0.040000000000000424
+      },
+      {
+        "area": "two-parts",
+        "row": 11,
+        "col": 5,
+        "share": 0.20000000000000284
+      },
+      {
+        "area": "two-parts",
+        "row": 12,
+        "col": 5,
+        "share": 0.20000000000000284
+      },
+      {
+        "area": "two-parts",
+        "row": 13,
+        "col": 5,
+        "share": 0.040000000000000424
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 6,
+        "share": 0.1999999999999993
+      },
+      {
+        "area": "two-parts",
+        "row": 13,
+        "col": 6,
+        "share": 0.1999999999999993
+      },
+      {
+        "area": "two-parts",
+        "row": 10,
+        "col": 7,
+        "share": 0.08000000000000085
+      },
+      {
+        "area": "two-parts",
+        "row": 11,
+        "col": 7,
+        "share": 0.4000000000000057
+      },
+      {
+        "area": "two-parts",
+        "row": 12,
+        "col": 7,
+        "share": 0.4000000000000057
+      },
+      {
+        "area": "two-parts",
+        "row": 13,
+        "col": 7,
+        "share": 0.08000000000000085
+      },
+      {
+        "area": "beyond-east",
+        "row": 6,
+        "col": 14,
+        "share": 0.17833533834587015
+      },
+      {
+        "area": "beyond-east",
+        "row": 7,
+        "col": 14,
+        "share": 0.18714285714286039
+      },
+      {
+        "area": "beyond-east",
+        "row": 8,
+        "col": 14,
+        "share": 0.037506493506490844
+      },
+      {
+        "area": "beyond-east",
+        "row": 6,
+        "col": 15,
+        "share": 0.47552631578947224
+      },
+      {
+        "area": "beyond-east",
+        "row": 8,
+        "col": 15,
+        "share": 0.9924935064935037
+      },
+      {
+        "area": "beyond-east",
+        "row": 9,
+        "col": 15,
+        "share": 0.25900700808624944
+      },
+      {
+        "area": "beyond-east",
+        "row": 6,
+        "col": 16,
+        "share": 0.3307894736842103
+      },
+      {
+        "area": "beyond-east",
+        "row": 9,
+        "col": 16,
+        "share": 0.44113207547169875
+      },
+      {
+        "area": "beyond-east",
+        "row": 6,
+        "col": 17,
+        "share": 0.14000433436532644
+      },
+      {
+        "area": "beyond-east",
+        "row": 7,
+        "col": 17,
+        "share": 0.5635294117647076
+      },
+      {
+        "area": "beyond-east",
+        "row": 8,
+        "col": 17,
+        "share": 0.3870588235294078
+      },
+      {
+        "area": "beyond-east",
+        "row": 9,
+        "col": 17,
+        "share": 0.13627436182019628
+      },
+      {
+        "area": "over-no-data",
+        "row": 5,
+        "col": 3,
+        "share": 0.30444749999999726
+      },
+      {
+        "area": "over-no-data",
+        "row": 6,
+        "col": 3,
+        "share": 0.3540624999999964
+      },
+      {
+        "area": "over-no-data",
+        "row": 7,
+        "col": 3,
+        "share": 0.19738333333333036
+      },
+      {
+        "area": "over-no-data",
+        "row": 5,
+        "col": 4,
+        "share": 0.5544615384615379
+      },
+      {
+        "area": "over-no-data",
+        "row": 7,
+        "col": 4,
+        "share": 0.973866666666667
+      },
+      {
+        "area": "over-no-data",
+        "row": 8,
+        "col": 4,
+        "share": 0.016133333333333656
+      },
+      {
+        "area": "over-no-data",
+        "row": 5,
+        "col": 5,
+        "share": 0.4313846153846146
+      },
+      {
+        "area": "over-no-data",
+        "row": 6,
+        "col": 5,
+        "share": 0.8888888888888864
+      },
+      {
+        "area": "over-no-data",
+        "row": 7,
+        "col": 5,
+        "share": 0.6666666666666634
+      },
+      {
+        "area": "over-no-data",
+        "row": 8,
+        "col": 5,
+        "share": 0.06351111111111091
+      },
+      {
+        "area": "over-no-data",
+        "row": 5,
+        "col": 6,
+        "share": 0.01479384615384547
+      },
+      {
+        "area": "clockwise",
+        "row": 8,
+        "col": 9,
+        "share": 0.23457777777777616
+      },
+      {
+        "area": "clockwise",
+        "row": 9,
+        "col": 9,
+        "share": 0.519999999999996
+      },
+      {
+        "area": "clockwise",
+        "row": 10,
+        "col": 9,
+        "share": 0.519999999999996
+      },
+      {
+        "area": "clockwise",
+        "row": 11,
+        "col": 9,
+        "share": 0.2849599999999974
+      },
+      {
+        "area": "clockwise",
+        "row": 8,
+        "col": 10,
+        "share": 0.36666666666666714
+      },
+      {
+        "area": "clockwise",
+        "row": 11,
+        "col": 10,
+        "share": 0.6298461538461533
+      },
+      {
+        "area": "clockwise",
+        "row": 8,
+        "col": 11,
+        "share": 0.25555555555555554
+      },
+      {
+        "area": "clockwise",
+        "row": 11,
+        "col": 11,
+        "share": 0.7375384615384624
+      },
+      {
+        "area": "clockwise",
+        "row": 8,
+        "col": 12,
+        "share": 0.06358918918918893
+      },
+      {
+        "area": "clockwise",
+        "row": 9,
+        "col": 12,
+        "share": 0.2975675675675666
+      },
+      {
+        "area": "clockwise",
+        "row": 10,
+        "col": 12,
+        "share": 0.202972972972972
+      },
+      {
+        "area": "clockwise",
+        "row": 11,
+        "col": 12,
+        "share": 0.09392565488565394
+      }
+    ]
+  },
+  "note": "For each area, intersect every cell of its bounding box with the polygon, take each share, and recompute the figures by the declared rule. Fieldwork lists only the cells its outline crosses; a cell wholly inside has share 1.",
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "cc61535458b054d95b0308b3cb3d1621735f78994669836d279ce4a46845869c"
+  }
+}
