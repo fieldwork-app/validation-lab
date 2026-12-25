@@ -1,0 +1,6052 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "matched-sets-001",
+  "exportedAt": "2026-12-25T05:04:25.804Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.12.0",
+    "label": "Two-by-two table: matched sets of one case and several controls",
+    "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
+    "computation": {
+      "files": [
+        "kernel/src/matched_sets.rs",
+        "src/two-by-two-matched.ts",
+        "src/two-by-two.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+    }
+  },
+  "source": "Sets made up for this check, written in this builder.",
+  "declaredParameters": {
+    "request": {
+      "exposureColumn": "e",
+      "exposed": "yes",
+      "unexposed": "no",
+      "outcomeColumn": "case",
+      "caseValue": "1",
+      "nonCaseValue": "0",
+      "level": 95,
+      "rowsAreSubjects": true,
+      "matchColumn": "set"
+    },
+    "semantics": "Rows are grouped by set. A set is left out, by reason, where a value is missing, a value is not one named, it has no case, more than one case, or no control. Each set kept is one stratum: a = 1 where the case is exposed, b its exposed controls, c = 1 - a, d its unexposed controls, n = 1 + controls. The odds ratio is sum(a d / n) over sum(b c / n); its 95% interval is exp(log OR plus or minus 1.959963984540054 times the Robins-Breslow-Greenland standard error). The Mantel-Haenszel chi-square is (|sum a - sum E(a)| - k)^2 / sum Var(a), k 0 uncorrected and 0.5 corrected, with E(a) = (a + b) / n and Var(a) = (a + b)(n - a - b) controls / (n^2 (n - 1)); p from chi-square on 1 df.",
+    "equivalentTo": "statsmodels: StratifiedTable(tables).oddsratio_pooled, oddsratio_pooled_confint(), test_null_odds(correction=False/True)"
+  },
+  "input": {
+    "columns": [
+      "set",
+      "case",
+      "e",
+      "age",
+      "site"
+    ],
+    "rows": [
+      {
+        "set": "m1",
+        "case": "1",
+        "e": "yes",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m1",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m1",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m2",
+        "case": "1",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m2",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m2",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m2",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m3",
+        "case": "1",
+        "e": "yes",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m3",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m3",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m3",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m3",
+        "case": "0",
+        "e": "yes",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m4",
+        "case": "1",
+        "e": "no",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m4",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m4",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m4",
+        "case": "0",
+        "e": "yes",
+        "age": "40",
+        "site": "river"
+      },
+      {
+        "set": "m4",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m5",
+        "case": "1",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m5",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m5",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m6",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m6",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m7",
+        "case": "1",
+        "e": "yes",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m7",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m7",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m7",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m7",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m8",
+        "case": "1",
+        "e": "yes",
+        "age": "56",
+        "site": "river"
+      },
+      {
+        "set": "m8",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m8",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "river"
+      },
+      {
+        "set": "m8",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m8",
+        "case": "0",
+        "e": "yes",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m9",
+        "case": "1",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m9",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m9",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "river"
+      },
+      {
+        "set": "m10",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m10",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m10",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m10",
+        "case": "0",
+        "e": "yes",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m11",
+        "case": "1",
+        "e": "no",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m11",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m11",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m11",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "town"
+      },
+      {
+        "set": "m12",
+        "case": "1",
+        "e": "yes",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m12",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m12",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m12",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m13",
+        "case": "1",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m13",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "north"
+      },
+      {
+        "set": "m13",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m14",
+        "case": "1",
+        "e": "yes",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m14",
+        "case": "0",
+        "e": "yes",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m14",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m14",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m15",
+        "case": "1",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m15",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m15",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m15",
+        "case": "0",
+        "e": "yes",
+        "age": "30",
+        "site": "river"
+      },
+      {
+        "set": "m16",
+        "case": "1",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m16",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m16",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m16",
+        "case": "0",
+        "e": "yes",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m17",
+        "case": "1",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m17",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m17",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m17",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "town"
+      },
+      {
+        "set": "m17",
+        "case": "0",
+        "e": "yes",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m18",
+        "case": "1",
+        "e": "no",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m18",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m19",
+        "case": "1",
+        "e": "yes",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m19",
+        "case": "0",
+        "e": "yes",
+        "age": "42",
+        "site": "north"
+      },
+      {
+        "set": "m19",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m19",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m20",
+        "case": "1",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m20",
+        "case": "0",
+        "e": "yes",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m21",
+        "case": "1",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m21",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m21",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m21",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m22",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m22",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m22",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m22",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m23",
+        "case": "1",
+        "e": "yes",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m23",
+        "case": "0",
+        "e": "yes",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m23",
+        "case": "0",
+        "e": "yes",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m23",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m24",
+        "case": "1",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m24",
+        "case": "0",
+        "e": "yes",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m24",
+        "case": "0",
+        "e": "yes",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m24",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m25",
+        "case": "1",
+        "e": "no",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m25",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m25",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m26",
+        "case": "1",
+        "e": "yes",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m26",
+        "case": "0",
+        "e": "yes",
+        "age": "60",
+        "site": "north"
+      },
+      {
+        "set": "m27",
+        "case": "1",
+        "e": "yes",
+        "age": "56",
+        "site": "river"
+      },
+      {
+        "set": "m27",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m27",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m27",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m27",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m28",
+        "case": "1",
+        "e": "yes",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m28",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m28",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m29",
+        "case": "1",
+        "e": "yes",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m29",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m29",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m29",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m30",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m30",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m31",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m31",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m31",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m32",
+        "case": "1",
+        "e": "no",
+        "age": "42",
+        "site": "river"
+      },
+      {
+        "set": "m32",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m33",
+        "case": "1",
+        "e": "yes",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m33",
+        "case": "0",
+        "e": "yes",
+        "age": "56",
+        "site": "river"
+      },
+      {
+        "set": "m33",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m34",
+        "case": "1",
+        "e": "yes",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m34",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m34",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m34",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m34",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m35",
+        "case": "1",
+        "e": "yes",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m35",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m35",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m35",
+        "case": "0",
+        "e": "yes",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m35",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m36",
+        "case": "1",
+        "e": "no",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m36",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m36",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m37",
+        "case": "1",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m37",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m37",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "north"
+      },
+      {
+        "set": "m38",
+        "case": "1",
+        "e": "yes",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m38",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m38",
+        "case": "0",
+        "e": "no",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m39",
+        "case": "1",
+        "e": "no",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m39",
+        "case": "0",
+        "e": "yes",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m39",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m39",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m40",
+        "case": "1",
+        "e": "no",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m40",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m41",
+        "case": "1",
+        "e": "yes",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m41",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m42",
+        "case": "1",
+        "e": "yes",
+        "age": "68",
+        "site": "town"
+      },
+      {
+        "set": "m42",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m42",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m42",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m42",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m43",
+        "case": "1",
+        "e": "no",
+        "age": "32",
+        "site": "town"
+      },
+      {
+        "set": "m43",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m43",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m43",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m43",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m44",
+        "case": "1",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m44",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m44",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "town"
+      },
+      {
+        "set": "m45",
+        "case": "1",
+        "e": "no",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m45",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m46",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m46",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m46",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m47",
+        "case": "1",
+        "e": "no",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m47",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m48",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m48",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m49",
+        "case": "1",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m49",
+        "case": "0",
+        "e": "no",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m50",
+        "case": "1",
+        "e": "yes",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m50",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m50",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m50",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m51",
+        "case": "1",
+        "e": "no",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m51",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m51",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m51",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m52",
+        "case": "1",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m52",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m52",
+        "case": "0",
+        "e": "yes",
+        "age": "62",
+        "site": "town"
+      },
+      {
+        "set": "m52",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m53",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m53",
+        "case": "0",
+        "e": "yes",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m53",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m54",
+        "case": "1",
+        "e": "no",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m54",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m54",
+        "case": "0",
+        "e": "yes",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m55",
+        "case": "1",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m55",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m55",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m55",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m55",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m56",
+        "case": "1",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m56",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m56",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m57",
+        "case": "1",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m57",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m57",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m57",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m58",
+        "case": "1",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m58",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m59",
+        "case": "1",
+        "e": "yes",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m59",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m59",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "river"
+      },
+      {
+        "set": "m59",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m60",
+        "case": "1",
+        "e": "yes",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m60",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m60",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m61",
+        "case": "1",
+        "e": "no",
+        "age": "53",
+        "site": "river"
+      },
+      {
+        "set": "m61",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m62",
+        "case": "1",
+        "e": "yes",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m62",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m63",
+        "case": "1",
+        "e": "no",
+        "age": "32",
+        "site": "river"
+      },
+      {
+        "set": "m63",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m64",
+        "case": "1",
+        "e": "no",
+        "age": "68",
+        "site": "town"
+      },
+      {
+        "set": "m64",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m64",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m64",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "town"
+      },
+      {
+        "set": "m64",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m65",
+        "case": "1",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m65",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m65",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m65",
+        "case": "0",
+        "e": "yes",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m66",
+        "case": "1",
+        "e": "no",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m66",
+        "case": "0",
+        "e": "no",
+        "age": "39",
+        "site": "town"
+      },
+      {
+        "set": "m66",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "river"
+      },
+      {
+        "set": "m66",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "north"
+      },
+      {
+        "set": "m66",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m67",
+        "case": "1",
+        "e": "no",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m67",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m68",
+        "case": "1",
+        "e": "no",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m68",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m68",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "north"
+      },
+      {
+        "set": "m68",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m68",
+        "case": "0",
+        "e": "yes",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m69",
+        "case": "1",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m69",
+        "case": "0",
+        "e": "yes",
+        "age": "31",
+        "site": "north"
+      },
+      {
+        "set": "m69",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m69",
+        "case": "0",
+        "e": "yes",
+        "age": "36",
+        "site": "town"
+      },
+      {
+        "set": "m70",
+        "case": "1",
+        "e": "yes",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m70",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "north"
+      },
+      {
+        "set": "m70",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m70",
+        "case": "0",
+        "e": "yes",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m71",
+        "case": "1",
+        "e": "yes",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m71",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m71",
+        "case": "0",
+        "e": "yes",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m71",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m72",
+        "case": "1",
+        "e": "yes",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m72",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m72",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m72",
+        "case": "0",
+        "e": "yes",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m72",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m73",
+        "case": "1",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m73",
+        "case": "0",
+        "e": "yes",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m73",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m73",
+        "case": "0",
+        "e": "yes",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m73",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m74",
+        "case": "1",
+        "e": "yes",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m74",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m75",
+        "case": "1",
+        "e": "yes",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m75",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m75",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m75",
+        "case": "0",
+        "e": "yes",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m75",
+        "case": "0",
+        "e": "yes",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m76",
+        "case": "1",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m76",
+        "case": "0",
+        "e": "yes",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m76",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m76",
+        "case": "0",
+        "e": "yes",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m76",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m77",
+        "case": "1",
+        "e": "yes",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m77",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m77",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m77",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m77",
+        "case": "0",
+        "e": "no",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m78",
+        "case": "1",
+        "e": "yes",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m78",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m78",
+        "case": "0",
+        "e": "yes",
+        "age": "54",
+        "site": "north"
+      },
+      {
+        "set": "m79",
+        "case": "1",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m79",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m79",
+        "case": "0",
+        "e": "yes",
+        "age": "67",
+        "site": "town"
+      },
+      {
+        "set": "m79",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m80",
+        "case": "1",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m80",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m81",
+        "case": "1",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m81",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m81",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "river"
+      },
+      {
+        "set": "m82",
+        "case": "1",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m82",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m83",
+        "case": "1",
+        "e": "no",
+        "age": "51",
+        "site": "north"
+      },
+      {
+        "set": "m83",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m83",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m83",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m83",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m84",
+        "case": "1",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m84",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m84",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "north"
+      },
+      {
+        "set": "m85",
+        "case": "1",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m85",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m86",
+        "case": "1",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m86",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m86",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m86",
+        "case": "0",
+        "e": "no",
+        "age": "39",
+        "site": "north"
+      },
+      {
+        "set": "m86",
+        "case": "0",
+        "e": "no",
+        "age": "39",
+        "site": "town"
+      },
+      {
+        "set": "m87",
+        "case": "1",
+        "e": "yes",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m87",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m87",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m87",
+        "case": "0",
+        "e": "yes",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m88",
+        "case": "1",
+        "e": "yes",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m88",
+        "case": "0",
+        "e": "yes",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m89",
+        "case": "1",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m89",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m90",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m90",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m90",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m90",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m91",
+        "case": "1",
+        "e": "no",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m91",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "river"
+      },
+      {
+        "set": "m91",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m91",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m92",
+        "case": "1",
+        "e": "yes",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m92",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m92",
+        "case": "0",
+        "e": "yes",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m92",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m92",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m93",
+        "case": "1",
+        "e": "yes",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m93",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m93",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m93",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m93",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m94",
+        "case": "1",
+        "e": "yes",
+        "age": "54",
+        "site": "north"
+      },
+      {
+        "set": "m94",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m95",
+        "case": "1",
+        "e": "no",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m95",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m96",
+        "case": "1",
+        "e": "yes",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m96",
+        "case": "0",
+        "e": "yes",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m96",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m96",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m97",
+        "case": "1",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m97",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m97",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "north"
+      },
+      {
+        "set": "m97",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m98",
+        "case": "1",
+        "e": "yes",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m98",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m98",
+        "case": "0",
+        "e": "yes",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m99",
+        "case": "1",
+        "e": "no",
+        "age": "62",
+        "site": "town"
+      },
+      {
+        "set": "m99",
+        "case": "0",
+        "e": "yes",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m99",
+        "case": "0",
+        "e": "yes",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m99",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m100",
+        "case": "1",
+        "e": "yes",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m100",
+        "case": "0",
+        "e": "yes",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m101",
+        "case": "1",
+        "e": "no",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m101",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m101",
+        "case": "0",
+        "e": "yes",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m102",
+        "case": "1",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m102",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m102",
+        "case": "0",
+        "e": "yes",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m102",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m103",
+        "case": "1",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m103",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m104",
+        "case": "1",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m104",
+        "case": "0",
+        "e": "yes",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m104",
+        "case": "0",
+        "e": "yes",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m105",
+        "case": "1",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m105",
+        "case": "0",
+        "e": "yes",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m105",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m105",
+        "case": "0",
+        "e": "yes",
+        "age": "43",
+        "site": "river"
+      },
+      {
+        "set": "m106",
+        "case": "1",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m106",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m107",
+        "case": "1",
+        "e": "no",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m107",
+        "case": "0",
+        "e": "yes",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m108",
+        "case": "1",
+        "e": "yes",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m108",
+        "case": "0",
+        "e": "yes",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m108",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m108",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m109",
+        "case": "1",
+        "e": "yes",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m109",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m109",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "north"
+      },
+      {
+        "set": "m109",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m109",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m110",
+        "case": "1",
+        "e": "yes",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m110",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m111",
+        "case": "1",
+        "e": "no",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m111",
+        "case": "0",
+        "e": "yes",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m111",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "north"
+      },
+      {
+        "set": "m112",
+        "case": "1",
+        "e": "no",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m112",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m113",
+        "case": "1",
+        "e": "yes",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m113",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m113",
+        "case": "0",
+        "e": "yes",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m114",
+        "case": "1",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m114",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m114",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m114",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m115",
+        "case": "1",
+        "e": "no",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m115",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m116",
+        "case": "1",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m116",
+        "case": "0",
+        "e": "no",
+        "age": "32",
+        "site": "river"
+      },
+      {
+        "set": "m116",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "river"
+      },
+      {
+        "set": "m116",
+        "case": "0",
+        "e": "yes",
+        "age": "37",
+        "site": "town"
+      },
+      {
+        "set": "m116",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m117",
+        "case": "1",
+        "e": "yes",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m117",
+        "case": "0",
+        "e": "yes",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m117",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "town"
+      },
+      {
+        "set": "m118",
+        "case": "1",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m118",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m118",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m119",
+        "case": "1",
+        "e": "yes",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m119",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m119",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m119",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m120",
+        "case": "1",
+        "e": "yes",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m120",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m120",
+        "case": "0",
+        "e": "yes",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m120",
+        "case": "0",
+        "e": "yes",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m121",
+        "case": "1",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m121",
+        "case": "0",
+        "e": "yes",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m122",
+        "case": "1",
+        "e": "yes",
+        "age": "37",
+        "site": "town"
+      },
+      {
+        "set": "m122",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m123",
+        "case": "1",
+        "e": "yes",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m123",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m123",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m124",
+        "case": "1",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m124",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m124",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "town"
+      },
+      {
+        "set": "m124",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m124",
+        "case": "0",
+        "e": "yes",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m125",
+        "case": "1",
+        "e": "yes",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m125",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m125",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m125",
+        "case": "0",
+        "e": "yes",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m126",
+        "case": "1",
+        "e": "yes",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m126",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m126",
+        "case": "0",
+        "e": "yes",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m126",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m126",
+        "case": "0",
+        "e": "yes",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m127",
+        "case": "1",
+        "e": "no",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m127",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m127",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m127",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m127",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m128",
+        "case": "1",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m128",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m128",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m129",
+        "case": "1",
+        "e": "no",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m129",
+        "case": "0",
+        "e": "yes",
+        "age": "43",
+        "site": "river"
+      },
+      {
+        "set": "m129",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m130",
+        "case": "1",
+        "e": "yes",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m130",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m130",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m131",
+        "case": "1",
+        "e": "yes",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m131",
+        "case": "0",
+        "e": "yes",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m131",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m132",
+        "case": "1",
+        "e": "yes",
+        "age": "42",
+        "site": "river"
+      },
+      {
+        "set": "m132",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m132",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m133",
+        "case": "1",
+        "e": "yes",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m133",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m133",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m133",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m133",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m134",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m134",
+        "case": "0",
+        "e": "no",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m134",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m134",
+        "case": "0",
+        "e": "yes",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m135",
+        "case": "1",
+        "e": "no",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m135",
+        "case": "0",
+        "e": "yes",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m136",
+        "case": "1",
+        "e": "yes",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m136",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m136",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m136",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m137",
+        "case": "1",
+        "e": "yes",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m137",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m137",
+        "case": "0",
+        "e": "yes",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m137",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m138",
+        "case": "1",
+        "e": "yes",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m138",
+        "case": "0",
+        "e": "yes",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m139",
+        "case": "1",
+        "e": "no",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "m139",
+        "case": "0",
+        "e": "yes",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m139",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "river"
+      },
+      {
+        "set": "m139",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m139",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m140",
+        "case": "1",
+        "e": "yes",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m140",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m140",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m140",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m141",
+        "case": "1",
+        "e": "no",
+        "age": "38",
+        "site": "river"
+      },
+      {
+        "set": "m141",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "town"
+      },
+      {
+        "set": "m141",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m141",
+        "case": "0",
+        "e": "yes",
+        "age": "54",
+        "site": "north"
+      },
+      {
+        "set": "m142",
+        "case": "1",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m142",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m142",
+        "case": "0",
+        "e": "yes",
+        "age": "68",
+        "site": "town"
+      },
+      {
+        "set": "m142",
+        "case": "0",
+        "e": "yes",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m142",
+        "case": "0",
+        "e": "yes",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m143",
+        "case": "1",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m143",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m143",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m143",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m143",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "m144",
+        "case": "1",
+        "e": "yes",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m144",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m144",
+        "case": "0",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m144",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m145",
+        "case": "1",
+        "e": "no",
+        "age": "31",
+        "site": "river"
+      },
+      {
+        "set": "m145",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m145",
+        "case": "0",
+        "e": "yes",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m145",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m145",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m146",
+        "case": "1",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m146",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m147",
+        "case": "1",
+        "e": "yes",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m147",
+        "case": "0",
+        "e": "yes",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m148",
+        "case": "1",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m148",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m148",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "river"
+      },
+      {
+        "set": "m148",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m148",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m149",
+        "case": "1",
+        "e": "yes",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m149",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m149",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m149",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m149",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m150",
+        "case": "1",
+        "e": "yes",
+        "age": "66",
+        "site": "town"
+      },
+      {
+        "set": "m150",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m151",
+        "case": "1",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m151",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m151",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m152",
+        "case": "1",
+        "e": "no",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m152",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m152",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m152",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m153",
+        "case": "1",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m153",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m154",
+        "case": "1",
+        "e": "no",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m154",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "river"
+      },
+      {
+        "set": "m154",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m155",
+        "case": "1",
+        "e": "no",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m155",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m155",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m155",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m155",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "m156",
+        "case": "1",
+        "e": "yes",
+        "age": "51",
+        "site": "north"
+      },
+      {
+        "set": "m156",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m156",
+        "case": "0",
+        "e": "yes",
+        "age": "51",
+        "site": "north"
+      },
+      {
+        "set": "m157",
+        "case": "1",
+        "e": "yes",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m157",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m157",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m157",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m158",
+        "case": "1",
+        "e": "no",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m158",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m158",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m158",
+        "case": "0",
+        "e": "yes",
+        "age": "42",
+        "site": "river"
+      },
+      {
+        "set": "m159",
+        "case": "1",
+        "e": "yes",
+        "age": "68",
+        "site": "north"
+      },
+      {
+        "set": "m159",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m159",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "town"
+      },
+      {
+        "set": "m160",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m160",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m160",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m160",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m161",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m161",
+        "case": "0",
+        "e": "yes",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m161",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m161",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m162",
+        "case": "1",
+        "e": "yes",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m162",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m162",
+        "case": "0",
+        "e": "yes",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m163",
+        "case": "1",
+        "e": "no",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m163",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m163",
+        "case": "0",
+        "e": "yes",
+        "age": "31",
+        "site": "town"
+      },
+      {
+        "set": "m163",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m163",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "town"
+      },
+      {
+        "set": "m164",
+        "case": "1",
+        "e": "yes",
+        "age": "43",
+        "site": "river"
+      },
+      {
+        "set": "m164",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m164",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m164",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m164",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m165",
+        "case": "1",
+        "e": "no",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m165",
+        "case": "0",
+        "e": "yes",
+        "age": "56",
+        "site": "river"
+      },
+      {
+        "set": "m165",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "north"
+      },
+      {
+        "set": "m165",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m165",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m166",
+        "case": "1",
+        "e": "no",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m166",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m166",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m166",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m166",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m167",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m167",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m167",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "north"
+      },
+      {
+        "set": "m167",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m167",
+        "case": "0",
+        "e": "yes",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "m168",
+        "case": "1",
+        "e": "yes",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m168",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m169",
+        "case": "1",
+        "e": "yes",
+        "age": "39",
+        "site": "north"
+      },
+      {
+        "set": "m169",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m170",
+        "case": "1",
+        "e": "no",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m170",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "river"
+      },
+      {
+        "set": "m170",
+        "case": "0",
+        "e": "no",
+        "age": "38",
+        "site": "river"
+      },
+      {
+        "set": "m170",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m170",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m171",
+        "case": "1",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m171",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m171",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m171",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m172",
+        "case": "1",
+        "e": "yes",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m172",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m172",
+        "case": "0",
+        "e": "yes",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m172",
+        "case": "0",
+        "e": "yes",
+        "age": "60",
+        "site": "north"
+      },
+      {
+        "set": "m172",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m173",
+        "case": "1",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m173",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m173",
+        "case": "0",
+        "e": "yes",
+        "age": "36",
+        "site": "river"
+      },
+      {
+        "set": "m174",
+        "case": "1",
+        "e": "yes",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m174",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m175",
+        "case": "1",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m175",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m176",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m176",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m176",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m176",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m176",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m177",
+        "case": "1",
+        "e": "no",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m177",
+        "case": "0",
+        "e": "yes",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m177",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m177",
+        "case": "0",
+        "e": "yes",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m178",
+        "case": "1",
+        "e": "yes",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m178",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m179",
+        "case": "1",
+        "e": "no",
+        "age": "34",
+        "site": "north"
+      },
+      {
+        "set": "m179",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m180",
+        "case": "1",
+        "e": "yes",
+        "age": "36",
+        "site": "town"
+      },
+      {
+        "set": "m180",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "town"
+      },
+      {
+        "set": "m180",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m180",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m181",
+        "case": "1",
+        "e": "yes",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m181",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m181",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m182",
+        "case": "1",
+        "e": "yes",
+        "age": "61",
+        "site": "town"
+      },
+      {
+        "set": "m182",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m182",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m183",
+        "case": "1",
+        "e": "no",
+        "age": "39",
+        "site": "river"
+      },
+      {
+        "set": "m183",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m183",
+        "case": "0",
+        "e": "yes",
+        "age": "65",
+        "site": "river"
+      },
+      {
+        "set": "m183",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m183",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m184",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m184",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m184",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m184",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m184",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "river"
+      },
+      {
+        "set": "m185",
+        "case": "1",
+        "e": "yes",
+        "age": "58",
+        "site": "town"
+      },
+      {
+        "set": "m185",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m185",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "river"
+      },
+      {
+        "set": "m186",
+        "case": "1",
+        "e": "yes",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m186",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m186",
+        "case": "0",
+        "e": "yes",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m186",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "town"
+      },
+      {
+        "set": "m186",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "river"
+      },
+      {
+        "set": "m187",
+        "case": "1",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m187",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m187",
+        "case": "0",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m187",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m188",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m188",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m189",
+        "case": "1",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m189",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m189",
+        "case": "0",
+        "e": "yes",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m189",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m190",
+        "case": "1",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m190",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m190",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "town"
+      },
+      {
+        "set": "m190",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "river"
+      },
+      {
+        "set": "m190",
+        "case": "0",
+        "e": "yes",
+        "age": "32",
+        "site": "north"
+      },
+      {
+        "set": "m191",
+        "case": "1",
+        "e": "no",
+        "age": "38",
+        "site": "north"
+      },
+      {
+        "set": "m191",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "river"
+      },
+      {
+        "set": "m192",
+        "case": "1",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m192",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m192",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m192",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m193",
+        "case": "1",
+        "e": "no",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m193",
+        "case": "0",
+        "e": "yes",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m194",
+        "case": "1",
+        "e": "yes",
+        "age": "67",
+        "site": "town"
+      },
+      {
+        "set": "m194",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "north"
+      },
+      {
+        "set": "m194",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m194",
+        "case": "0",
+        "e": "yes",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m195",
+        "case": "1",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m195",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "town"
+      },
+      {
+        "set": "m195",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "river"
+      },
+      {
+        "set": "m195",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "town"
+      },
+      {
+        "set": "m196",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "river"
+      },
+      {
+        "set": "m196",
+        "case": "0",
+        "e": "no",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m196",
+        "case": "0",
+        "e": "no",
+        "age": "34",
+        "site": "river"
+      },
+      {
+        "set": "m196",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "north"
+      },
+      {
+        "set": "m197",
+        "case": "1",
+        "e": "no",
+        "age": "38",
+        "site": "river"
+      },
+      {
+        "set": "m197",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "north"
+      },
+      {
+        "set": "m197",
+        "case": "0",
+        "e": "yes",
+        "age": "52",
+        "site": "town"
+      },
+      {
+        "set": "m197",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m198",
+        "case": "1",
+        "e": "no",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m198",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "river"
+      },
+      {
+        "set": "m198",
+        "case": "0",
+        "e": "yes",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m199",
+        "case": "1",
+        "e": "no",
+        "age": "34",
+        "site": "town"
+      },
+      {
+        "set": "m199",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m200",
+        "case": "1",
+        "e": "no",
+        "age": "30",
+        "site": "north"
+      },
+      {
+        "set": "m200",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "river"
+      },
+      {
+        "set": "m200",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "north"
+      },
+      {
+        "set": "m200",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m200",
+        "case": "0",
+        "e": "yes",
+        "age": "37",
+        "site": "town"
+      },
+      {
+        "set": "m201",
+        "case": "1",
+        "e": "yes",
+        "age": "64",
+        "site": "town"
+      },
+      {
+        "set": "m201",
+        "case": "0",
+        "e": "no",
+        "age": "68",
+        "site": "river"
+      },
+      {
+        "set": "m201",
+        "case": "0",
+        "e": "yes",
+        "age": "48",
+        "site": "river"
+      },
+      {
+        "set": "m201",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "river"
+      },
+      {
+        "set": "m202",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m202",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "north"
+      },
+      {
+        "set": "m202",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "north"
+      },
+      {
+        "set": "m202",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m203",
+        "case": "1",
+        "e": "no",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "m203",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m203",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "m204",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m204",
+        "case": "0",
+        "e": "no",
+        "age": "32",
+        "site": "town"
+      },
+      {
+        "set": "m205",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m205",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m205",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m206",
+        "case": "1",
+        "e": "no",
+        "age": "58",
+        "site": "river"
+      },
+      {
+        "set": "m206",
+        "case": "0",
+        "e": "yes",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m206",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m207",
+        "case": "1",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m207",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "river"
+      },
+      {
+        "set": "m208",
+        "case": "1",
+        "e": "yes",
+        "age": "53",
+        "site": "town"
+      },
+      {
+        "set": "m208",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m208",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "river"
+      },
+      {
+        "set": "m209",
+        "case": "1",
+        "e": "no",
+        "age": "49",
+        "site": "river"
+      },
+      {
+        "set": "m209",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m209",
+        "case": "0",
+        "e": "yes",
+        "age": "35",
+        "site": "river"
+      },
+      {
+        "set": "m210",
+        "case": "1",
+        "e": "no",
+        "age": "37",
+        "site": "town"
+      },
+      {
+        "set": "m210",
+        "case": "0",
+        "e": "no",
+        "age": "54",
+        "site": "river"
+      },
+      {
+        "set": "m211",
+        "case": "1",
+        "e": "yes",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m211",
+        "case": "0",
+        "e": "no",
+        "age": "30",
+        "site": "town"
+      },
+      {
+        "set": "m211",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m212",
+        "case": "1",
+        "e": "no",
+        "age": "35",
+        "site": "north"
+      },
+      {
+        "set": "m212",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m213",
+        "case": "1",
+        "e": "yes",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m213",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "town"
+      },
+      {
+        "set": "m213",
+        "case": "0",
+        "e": "yes",
+        "age": "54",
+        "site": "town"
+      },
+      {
+        "set": "m213",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "river"
+      },
+      {
+        "set": "m214",
+        "case": "1",
+        "e": "no",
+        "age": "38",
+        "site": "town"
+      },
+      {
+        "set": "m214",
+        "case": "0",
+        "e": "yes",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m214",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "river"
+      },
+      {
+        "set": "m214",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "town"
+      },
+      {
+        "set": "m215",
+        "case": "1",
+        "e": "no",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m215",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m216",
+        "case": "1",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m216",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m217",
+        "case": "1",
+        "e": "yes",
+        "age": "55",
+        "site": "river"
+      },
+      {
+        "set": "m217",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m217",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "m217",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m218",
+        "case": "1",
+        "e": "yes",
+        "age": "39",
+        "site": "town"
+      },
+      {
+        "set": "m218",
+        "case": "0",
+        "e": "no",
+        "age": "55",
+        "site": "north"
+      },
+      {
+        "set": "m218",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m218",
+        "case": "0",
+        "e": "no",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m218",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "river"
+      },
+      {
+        "set": "m219",
+        "case": "1",
+        "e": "yes",
+        "age": "49",
+        "site": "north"
+      },
+      {
+        "set": "m219",
+        "case": "0",
+        "e": "yes",
+        "age": "64",
+        "site": "north"
+      },
+      {
+        "set": "m219",
+        "case": "0",
+        "e": "no",
+        "age": "46",
+        "site": "town"
+      },
+      {
+        "set": "m220",
+        "case": "1",
+        "e": "no",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m220",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m220",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "north"
+      },
+      {
+        "set": "m220",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "north"
+      },
+      {
+        "set": "m221",
+        "case": "1",
+        "e": "no",
+        "age": "51",
+        "site": "river"
+      },
+      {
+        "set": "m221",
+        "case": "0",
+        "e": "no",
+        "age": "62",
+        "site": "river"
+      },
+      {
+        "set": "m221",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m222",
+        "case": "1",
+        "e": "yes",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m222",
+        "case": "0",
+        "e": "yes",
+        "age": "41",
+        "site": "north"
+      },
+      {
+        "set": "m222",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "river"
+      },
+      {
+        "set": "m222",
+        "case": "0",
+        "e": "no",
+        "age": "47",
+        "site": "river"
+      },
+      {
+        "set": "m223",
+        "case": "1",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m223",
+        "case": "0",
+        "e": "yes",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m223",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m223",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "m224",
+        "case": "1",
+        "e": "no",
+        "age": "52",
+        "site": "north"
+      },
+      {
+        "set": "m224",
+        "case": "0",
+        "e": "yes",
+        "age": "55",
+        "site": "town"
+      },
+      {
+        "set": "m224",
+        "case": "0",
+        "e": "yes",
+        "age": "40",
+        "site": "river"
+      },
+      {
+        "set": "m224",
+        "case": "0",
+        "e": "yes",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "m224",
+        "case": "0",
+        "e": "no",
+        "age": "63",
+        "site": "north"
+      },
+      {
+        "set": "m225",
+        "case": "1",
+        "e": "yes",
+        "age": "64",
+        "site": "river"
+      },
+      {
+        "set": "m225",
+        "case": "0",
+        "e": "no",
+        "age": "37",
+        "site": "north"
+      },
+      {
+        "set": "m225",
+        "case": "0",
+        "e": "yes",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m225",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m226",
+        "case": "1",
+        "e": "yes",
+        "age": "50",
+        "site": "river"
+      },
+      {
+        "set": "m226",
+        "case": "0",
+        "e": "yes",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m226",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "north"
+      },
+      {
+        "set": "m227",
+        "case": "1",
+        "e": "yes",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m227",
+        "case": "0",
+        "e": "yes",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m228",
+        "case": "1",
+        "e": "no",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m228",
+        "case": "0",
+        "e": "no",
+        "age": "60",
+        "site": "town"
+      },
+      {
+        "set": "m228",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m228",
+        "case": "0",
+        "e": "yes",
+        "age": "67",
+        "site": "river"
+      },
+      {
+        "set": "m229",
+        "case": "1",
+        "e": "yes",
+        "age": "65",
+        "site": "north"
+      },
+      {
+        "set": "m229",
+        "case": "0",
+        "e": "no",
+        "age": "35",
+        "site": "town"
+      },
+      {
+        "set": "m229",
+        "case": "0",
+        "e": "no",
+        "age": "61",
+        "site": "north"
+      },
+      {
+        "set": "m230",
+        "case": "1",
+        "e": "no",
+        "age": "65",
+        "site": "town"
+      },
+      {
+        "set": "m230",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "north"
+      },
+      {
+        "set": "m230",
+        "case": "0",
+        "e": "no",
+        "age": "32",
+        "site": "river"
+      },
+      {
+        "set": "m230",
+        "case": "0",
+        "e": "no",
+        "age": "66",
+        "site": "north"
+      },
+      {
+        "set": "m230",
+        "case": "0",
+        "e": "no",
+        "age": "67",
+        "site": "town"
+      },
+      {
+        "set": "m231",
+        "case": "1",
+        "e": "yes",
+        "age": "44",
+        "site": "north"
+      },
+      {
+        "set": "m231",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "town"
+      },
+      {
+        "set": "m232",
+        "case": "1",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "m232",
+        "case": "0",
+        "e": "no",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "m233",
+        "case": "1",
+        "e": "no",
+        "age": "38",
+        "site": "town"
+      },
+      {
+        "set": "m233",
+        "case": "0",
+        "e": "yes",
+        "age": "32",
+        "site": "river"
+      },
+      {
+        "set": "m233",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "town"
+      },
+      {
+        "set": "m233",
+        "case": "0",
+        "e": "no",
+        "age": "41",
+        "site": "river"
+      },
+      {
+        "set": "m234",
+        "case": "1",
+        "e": "no",
+        "age": "62",
+        "site": "town"
+      },
+      {
+        "set": "m234",
+        "case": "0",
+        "e": "yes",
+        "age": "33",
+        "site": "town"
+      },
+      {
+        "set": "m234",
+        "case": "0",
+        "e": "no",
+        "age": "42",
+        "site": "north"
+      },
+      {
+        "set": "m235",
+        "case": "1",
+        "e": "no",
+        "age": "45",
+        "site": "town"
+      },
+      {
+        "set": "m235",
+        "case": "0",
+        "e": "no",
+        "age": "39",
+        "site": "north"
+      },
+      {
+        "set": "m235",
+        "case": "0",
+        "e": "no",
+        "age": "57",
+        "site": "river"
+      },
+      {
+        "set": "m235",
+        "case": "0",
+        "e": "yes",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "m235",
+        "case": "0",
+        "e": "no",
+        "age": "36",
+        "site": "town"
+      },
+      {
+        "set": "m236",
+        "case": "1",
+        "e": "yes",
+        "age": "43",
+        "site": "north"
+      },
+      {
+        "set": "m236",
+        "case": "0",
+        "e": "no",
+        "age": "51",
+        "site": "river"
+      },
+      {
+        "set": "m236",
+        "case": "0",
+        "e": "no",
+        "age": "40",
+        "site": "town"
+      },
+      {
+        "set": "m237",
+        "case": "1",
+        "e": "no",
+        "age": "57",
+        "site": "north"
+      },
+      {
+        "set": "m237",
+        "case": "0",
+        "e": "no",
+        "age": "53",
+        "site": "north"
+      },
+      {
+        "set": "m237",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "m237",
+        "case": "0",
+        "e": "no",
+        "age": "59",
+        "site": "river"
+      },
+      {
+        "set": "m238",
+        "case": "1",
+        "e": "no",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "m238",
+        "case": "0",
+        "e": "yes",
+        "age": "33",
+        "site": "north"
+      },
+      {
+        "set": "m239",
+        "case": "1",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      },
+      {
+        "set": "m239",
+        "case": "0",
+        "e": "yes",
+        "age": "58",
+        "site": "north"
+      },
+      {
+        "set": "m239",
+        "case": "0",
+        "e": "yes",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m239",
+        "case": "0",
+        "e": "no",
+        "age": "49",
+        "site": "river"
+      },
+      {
+        "set": "m239",
+        "case": "0",
+        "e": "no",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m240",
+        "case": "1",
+        "e": "yes",
+        "age": "56",
+        "site": "north"
+      },
+      {
+        "set": "m240",
+        "case": "0",
+        "e": "no",
+        "age": "69",
+        "site": "town"
+      },
+      {
+        "set": "m240",
+        "case": "0",
+        "e": "no",
+        "age": "52",
+        "site": "river"
+      },
+      {
+        "set": "two-cases",
+        "case": "1",
+        "e": "yes",
+        "age": "41",
+        "site": "town"
+      },
+      {
+        "set": "two-cases",
+        "case": "1",
+        "e": "no",
+        "age": "42",
+        "site": "town"
+      },
+      {
+        "set": "two-cases",
+        "case": "0",
+        "e": "no",
+        "age": "43",
+        "site": "town"
+      },
+      {
+        "set": "no-case",
+        "case": "0",
+        "e": "yes",
+        "age": "44",
+        "site": "river"
+      },
+      {
+        "set": "no-case",
+        "case": "0",
+        "e": "no",
+        "age": "45",
+        "site": "river"
+      },
+      {
+        "set": "no-control",
+        "case": "1",
+        "e": "yes",
+        "age": "46",
+        "site": "north"
+      },
+      {
+        "set": "missing",
+        "case": "1",
+        "e": "",
+        "age": "47",
+        "site": "north"
+      },
+      {
+        "set": "missing",
+        "case": "0",
+        "e": "no",
+        "age": "48",
+        "site": "north"
+      },
+      {
+        "set": "unnamed",
+        "case": "1",
+        "e": "maybe",
+        "age": "49",
+        "site": "town"
+      },
+      {
+        "set": "unnamed",
+        "case": "0",
+        "e": "no",
+        "age": "50",
+        "site": "town"
+      }
+    ]
+  },
+  "output": {
+    "matched": {
+      "shape": "sets",
+      "setsByControls": [
+        {
+          "controls": 1,
+          "sets": 60
+        },
+        {
+          "controls": 2,
+          "sets": 56
+        },
+        {
+          "controls": 3,
+          "sets": 70
+        },
+        {
+          "controls": 4,
+          "sets": 54
+        }
+      ],
+      "included": 240,
+      "sets": 245,
+      "excluded": {
+        "a missing value": 1,
+        "a value not named": 1,
+        "no case": 1,
+        "more than one case": 1,
+        "no control": 1
+      },
+      "unmatchedRows": 0
+    },
+    "estimates": [
+      {
+        "name": "odds ratio, matched sets",
+        "value": 2.2483847810480975,
+        "lower": 1.61203102605212,
+        "upper": 3.1359409601619266,
+        "method": "Mantel-Haenszel over the sets, Robins-Breslow-Greenland interval"
+      }
+    ],
+    "tests": [
+      {
+        "name": "Mantel-Haenszel, matched sets",
+        "statistic": 24.39023623063339,
+        "twoTailed": 7.866638309975691e-7,
+        "method": "Mantel-Haenszel chi-square over the sets"
+      },
+      {
+        "name": "Mantel-Haenszel, matched sets, corrected",
+        "statistic": 23.555968674640518,
+        "twoTailed": 0.000001213324622061539,
+        "method": "Mantel-Haenszel chi-square over the sets, corrected"
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "69cfc6f7535257b5d15a62bf19dbd0dffcaa8df4188124accba01bd92ce40e18"
+  }
+}
