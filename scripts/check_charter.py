@@ -102,6 +102,9 @@ UPSTREAMS = {
     # Check 89: svy's estimators are its own, in Python over its own Rust core (svy_rs), with scipy's quantiles;
     # polars is the frame it reads. Neither shares a library with Fieldwork's kernel, which is its own Rust over libm.
     "svy": None, "polars": None,
+    # Check 91: epiweeks counts its weeks in pure Python over the standard library's datetime; Fieldwork counts its own
+    # in TypeScript over Date. No library is shared.
+    "epiweeks": None,
 }
 
 # THE OTHER SIDE, DECLARED AND DATED. The lab's CI checks out the lab alone, so Fieldwork's dependencies cannot be

@@ -1,10 +1,11 @@
 {
   "check": "91-week-ids",
-  "ranAt": "2026-12-25T02:56:39.516414+00:00",
+  "ranAt": "2026-12-25T03:16:38.722851+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
-    "pandas": "2.3.3"
+    "pandas": "2.3.3",
+    "epiweeks": "2.4.0"
   },
   "fixture": {
     "id": "week-ids-001",
@@ -32,14 +33,16 @@
   },
   "criterion": {
     "starts": "each day's week starts on the latest Monday, Sunday or Saturday on or before it",
-    "ids": "each week's id as the reference writes it; Monday weeks against Python's ISO calendar too",
+    "ids": "each week's id as each reference writes it: all three from 4 January; Monday weeks against Python's ISO calendar and epiweeks (iso); Sunday weeks against epiweeks (cdc)",
     "coverage": "every day from 2015 to 2030 once, for each kind"
   },
   "days": 5844,
   "compared": {
     "ISO calendar": 5844,
-    "from 4 January": 17532
+    "from 4 January": 17532,
+    "epiweeks": 11688
   },
+  "epiweeksRan": true,
   "yearsWithWeek53": {
     "week": [
       "2015",
@@ -59,7 +62,8 @@
   },
   "divergences": [],
   "notEstablished": [
-    "Sunday and Saturday weeks against an implementation outside Fieldwork: only the rule's other wording, from 4 January, written here. An MMWR implementation (such as the epiweeks package) is not installed in this lab.",
+    "Saturday weeks against an implementation outside Fieldwork: only the rule's other wording, from 4 January, written here. Neither epiweeks nor Python numbers them.",
+    "Pyodide against epiweeks, where micropip has not fetched it: only the ISO calendar and the rule from 4 January.",
     "That a ministry numbers Saturday weeks this way: DHIS2's period type is the only source found.",
     "Days before 2015 or after 2030."
   ],
