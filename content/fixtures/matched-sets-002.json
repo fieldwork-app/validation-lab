@@ -1,0 +1,1993 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "matched-sets-002",
+  "exportedAt": "2026-12-25T06:00:43.348Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.12.0",
+    "label": "Two-by-two table: the Los Angeles endometrial study, one case and four controls",
+    "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
+    "computation": {
+      "files": [
+        "kernel/src/matched_sets.rs",
+        "src/two-by-two-matched.ts",
+        "src/two-by-two.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+    }
+  },
+  "source": "example-1976-los-angeles-endometrial at 1f3f5e0332c35dcbe08871d7bda9acf0e65dfbdb, data/bdendo.csv: Epi 2.66's bdendo (GPL-2), from Breslow and Day, IARC Scientific Publications No. 32 (1980), Appendix III.",
+  "declaredParameters": {
+    "request": {
+      "exposureColumn": "est",
+      "exposed": "Yes",
+      "unexposed": "No",
+      "outcomeColumn": "d",
+      "caseValue": "1",
+      "nonCaseValue": "0",
+      "level": 95,
+      "rowsAreSubjects": true,
+      "matchColumn": "set"
+    },
+    "semantics": "As matched-sets-001: each set one stratum, the Mantel-Haenszel odds ratio over the sets with its Robins-Breslow-Greenland interval, and the Mantel-Haenszel chi-square.",
+    "equivalentTo": "statsmodels: StratifiedTable(tables).oddsratio_pooled, oddsratio_pooled_confint(), test_null_odds(correction=False/True)"
+  },
+  "input": {
+    "columns": [
+      "set",
+      "d",
+      "est",
+      "gall"
+    ],
+    "rows": [
+      {
+        "set": "1",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "1",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "1",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "1",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "1",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "2",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "2",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "2",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "2",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "2",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "3",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "3",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "3",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "3",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "3",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "4",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "4",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "4",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "4",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "4",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "5",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "5",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "5",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "5",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "5",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "6",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "6",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "6",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "6",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "6",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "7",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "7",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "7",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "7",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "7",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "8",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "8",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "8",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "8",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "8",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "9",
+        "d": "1",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "9",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "9",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "9",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "9",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "10",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "10",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "10",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "10",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "10",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "11",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "11",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "11",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "11",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "11",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "12",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "12",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "12",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "12",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "12",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "13",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "13",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "13",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "13",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "13",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "14",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "14",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "14",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "14",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "14",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "15",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "15",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "15",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "15",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "15",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "16",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "16",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "16",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "16",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "16",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "17",
+        "d": "1",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "17",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "17",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "17",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "17",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "18",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "18",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "18",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "18",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "18",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "19",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "19",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "19",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "19",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "19",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "20",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "20",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "20",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "20",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "20",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "21",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "21",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "21",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "21",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "21",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "22",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "22",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "22",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "22",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "22",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "23",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "23",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "23",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "23",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "23",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "24",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "24",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "24",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "24",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "24",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "25",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "25",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "25",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "25",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "25",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "26",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "26",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "26",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "26",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "26",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "27",
+        "d": "1",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "27",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "27",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "27",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "27",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "28",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "28",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "28",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "28",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "28",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "29",
+        "d": "1",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "29",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "29",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "29",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "29",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "30",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "30",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "30",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "30",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "30",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "31",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "31",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "31",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "31",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "31",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "32",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "32",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "32",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "32",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "32",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "33",
+        "d": "1",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "33",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "33",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "33",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "33",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "34",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "34",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "34",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "34",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "34",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "35",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "35",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "35",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "35",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "35",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "36",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "36",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "36",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "36",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "36",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "37",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "37",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "37",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "37",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "37",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "38",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "38",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "38",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "38",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "38",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "39",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "39",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "39",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "39",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "39",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "40",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "40",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "40",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "40",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "40",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "41",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "41",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "41",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "41",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "41",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "42",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "42",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "42",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "42",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "42",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "43",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "43",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "43",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "43",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "43",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "44",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "44",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "44",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "44",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "44",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "45",
+        "d": "1",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "45",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "45",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "45",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "45",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "46",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "46",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "46",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "46",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "46",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "47",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "47",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "47",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "47",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "47",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "48",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "48",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "48",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "48",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "48",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "49",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "49",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "49",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "49",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "49",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "50",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "50",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "50",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "50",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "50",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "51",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "51",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "51",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "51",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "51",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "52",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "52",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "52",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "52",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "52",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "53",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "53",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "53",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "53",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "53",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "54",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "54",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "54",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "54",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "54",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "55",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "55",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "55",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "55",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "55",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "56",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "56",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "56",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "56",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "56",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "57",
+        "d": "1",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "57",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "57",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "57",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "57",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "58",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "58",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "58",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "58",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "58",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "59",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "59",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "59",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "59",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "59",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "60",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "60",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "60",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "60",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "60",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "61",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "61",
+        "d": "0",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "61",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "61",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "61",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "62",
+        "d": "1",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "62",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "62",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "62",
+        "d": "0",
+        "est": "No",
+        "gall": "Yes"
+      },
+      {
+        "set": "62",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "63",
+        "d": "1",
+        "est": "Yes",
+        "gall": "Yes"
+      },
+      {
+        "set": "63",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "63",
+        "d": "0",
+        "est": "No",
+        "gall": "No"
+      },
+      {
+        "set": "63",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      },
+      {
+        "set": "63",
+        "d": "0",
+        "est": "Yes",
+        "gall": "No"
+      }
+    ]
+  },
+  "output": {
+    "matched": {
+      "shape": "sets",
+      "setsByControls": [
+        {
+          "controls": 4,
+          "sets": 63
+        }
+      ],
+      "included": 63,
+      "sets": 63,
+      "excluded": {
+        "a missing value": 0,
+        "a value not named": 0,
+        "no case": 0,
+        "more than one case": 0,
+        "no control": 0
+      },
+      "unmatchedRows": 0
+    },
+    "estimates": [
+      {
+        "name": "odds ratio, matched sets",
+        "value": 8.461538461538463,
+        "lower": 3.4115289535694684,
+        "upper": 20.986963355882537,
+        "method": "Mantel-Haenszel over the sets, Robins-Breslow-Greenland interval"
+      }
+    ],
+    "tests": [
+      {
+        "name": "Mantel-Haenszel, matched sets",
+        "statistic": 31.155629139072865,
+        "twoTailed": 2.381477605758072e-8,
+        "method": "Mantel-Haenszel chi-square over the sets"
+      },
+      {
+        "name": "Mantel-Haenszel, matched sets, corrected",
+        "statistic": 29.57036423841061,
+        "twoTailed": 5.39231260009303e-8,
+        "method": "Mantel-Haenszel chi-square over the sets, corrected"
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "620f6f30934e3ee72e08066ffa9c6740ad7bdbe816eb480cd2a10076a8758f4b"
+  }
+}

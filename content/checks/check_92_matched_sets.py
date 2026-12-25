@@ -5,8 +5,11 @@ each set is a stratum of its own, and it reports the Mantel-Haenszel odds ratio 
 Robins-Breslow-Greenland interval and the Mantel-Haenszel chi-square. Regression (0.18.0) fits a logistic model with its
 matched sets named as conditional logistic regression. Both leave out a set with more than one case, and say so.
 
-The fixtures hold 240 sets made up in Fieldwork's builder, of 1:1 to 1:4, with an exposure, a numeric age and a
-three-valued site, and one set of each kind the steps leave out.
+Two pairs of fixtures. The 001s hold 240 sets made up in Fieldwork's builder, of 1:1 to 1:4, with an exposure, a
+numeric age and a three-valued site, and one set of each kind the steps leave out. The 002s hold a published study: the
+Los Angeles endometrial cancer study as the R package Epi carries it (`bdendo`, GPL-2; Breslow and Day 1980, Appendix
+III), 63 sets of one case and four controls, read from Fieldwork's worked example at its pinned commit, with oestrogen
+use as the exposure and gall bladder disease as the adjustment.
 
 References:
 
@@ -48,8 +51,8 @@ from statsmodels.stats.contingency_tables import StratifiedTable
 from .fixtures import load_fixture
 
 HERE = pathlib.Path(__file__).resolve().parent
-TABLE = HERE.parent / "fixtures" / "matched-sets-001.json"
-MODEL = HERE.parent / "fixtures" / "conditional-logistic-001.json"
+TABLES = [HERE.parent / "fixtures" / f"matched-sets-00{n}.json" for n in (1, 2)]
+MODELS = [HERE.parent / "fixtures" / f"conditional-logistic-00{n}.json" for n in (1, 2)]
 RESULT = HERE.parent / "results" / "check-92-matched-sets.json"
 
 
@@ -80,8 +83,8 @@ def sets_of(rows: pd.DataFrame, request: dict):
     return kept, out
 
 
-def check_table(divergences: list) -> dict:
-    fixture, digest = load_fixture(TABLE)
+def check_table(path: pathlib.Path, divergences: list) -> dict:
+    fixture, digest = load_fixture(path)
     request = fixture["declaredParameters"]["request"]
     rows = pd.DataFrame(fixture["input"]["rows"]).fillna("").astype(str)
     kept, out = sets_of(rows, request)
@@ -90,9 +93,9 @@ def check_table(divergences: list) -> dict:
     for m, _, _ in kept:
         by_controls[m] = by_controls.get(m, 0) + 1
     if {d["controls"]: d["sets"] for d in got["matched"]["setsByControls"]} != by_controls:
-        divergences.append({"where": "two-by-two · sets by controls", "fieldwork": got["matched"]["setsByControls"], "reference": by_controls})
+        divergences.append({"where": f"{fixture['fixtureId']} · sets by controls", "fieldwork": got["matched"]["setsByControls"], "reference": by_controls})
     if got["matched"]["excluded"] != out:
-        divergences.append({"where": "two-by-two · sets left out", "fieldwork": got["matched"]["excluded"], "reference": out})
+        divergences.append({"where": f"{fixture['fixtureId']} · sets left out", "fieldwork": got["matched"]["excluded"], "reference": out})
     tables = [np.array([[e, x], [1 - e, m - x]], float) for m, x, e in kept]
     st = StratifiedTable(tables)
     lo, hi = st.oddsratio_pooled_confint(0.05)
@@ -100,13 +103,13 @@ def check_table(divergences: list) -> dict:
     reference = {"value": float(st.oddsratio_pooled), "lower": float(lo), "upper": float(hi)}
     for k, v in reference.items():
         if not close(est[k], v, 1e-9):
-            divergences.append({"where": f"two-by-two · odds ratio · {k}", "fieldwork": est[k], "reference": v})
+            divergences.append({"where": f"{fixture['fixtureId']} · odds ratio · {k}", "fieldwork": est[k], "reference": v})
     tests = {t["name"]: t for t in got["tests"]}
     for name, correction in (("Mantel-Haenszel, matched sets", False), ("Mantel-Haenszel, matched sets, corrected", True)):
         r = st.test_null_odds(correction=correction)
         for k, v in (("statistic", float(r.statistic)), ("twoTailed", float(r.pvalue))):
             if not close(tests[name][k], v, 1e-9, 1e-9):
-                divergences.append({"where": f"two-by-two · {name} · {k}", "fieldwork": tests[name][k], "reference": v})
+                divergences.append({"where": f"{fixture['fixtureId']} · {name} · {k}", "fieldwork": tests[name][k], "reference": v})
     return {"id": fixture["fixtureId"], "sha256": digest, "operation": fixture["operation"], "setsKept": len(kept),
             "setsByControls": by_controls, "setsLeftOut": out, "reference": reference}
 
@@ -139,8 +142,8 @@ def design(rows: pd.DataFrame, params: dict):
     return y.to_numpy()[keep], X[keep], groups[keep], names, {"used": len(set(groups[keep])), "dropped": dropped, "multiCase": multi}
 
 
-def check_model(divergences: list) -> dict:
-    fixture, digest = load_fixture(MODEL)
+def check_model(path: pathlib.Path, divergences: list) -> dict:
+    fixture, digest = load_fixture(path)
     rows = pd.DataFrame(fixture["input"]["rows"]).fillna("").astype(str)
     z = norm.ppf(0.975); target = chi2.ppf(0.95, 1) / 2
     cases = []
@@ -148,13 +151,13 @@ def check_model(divergences: list) -> dict:
         params = case["params"]
         y, X, g, names, strata = design(rows, params)
         if case["strata"] != strata:
-            divergences.append({"where": f"{case['note']} · sets", "fieldwork": case["strata"], "reference": strata})
+            divergences.append({"where": f"{fixture['fixtureId']} · {case['note']} · sets", "fieldwork": case["strata"], "reference": strata})
         model = ConditionalLogit(y, X, groups=g)
         fit = model.fit(method="newton", maxiter=200, tol=1e-14, disp=0)
         if not close(case["loglik"], float(fit.llf), 1e-8):
-            divergences.append({"where": f"{case['note']} · log-likelihood", "fieldwork": case["loglik"], "reference": float(fit.llf)})
+            divergences.append({"where": f"{fixture['fixtureId']} · {case['note']} · log-likelihood", "fieldwork": case["loglik"], "reference": float(fit.llf)})
         if [e["term"] for e in case["estimates"]] != names:
-            divergences.append({"where": f"{case['note']} · terms", "fieldwork": [e["term"] for e in case["estimates"]], "reference": names})
+            divergences.append({"where": f"{fixture['fixtureId']} · {case['note']} · terms", "fieldwork": [e["term"] for e in case["estimates"]], "reference": names})
             continue
         profile = case["errors"].startswith("likelihood-ratio")
         for j, e in enumerate(case["estimates"]):
@@ -162,7 +165,7 @@ def check_model(divergences: list) -> dict:
             # p is Wald's, two-sided on the normal, whichever interval is asked for.
             for k, v, tol in (("coefficient", b, 1e-6), ("se", se, 1e-6), ("p", float(2 * norm.sf(abs(b / se))), 1e-6)):
                 if not close(e[k], v, tol):
-                    divergences.append({"where": f"{case['note']} · {e['term']} · {k}", "fieldwork": e[k], "reference": v})
+                    divergences.append({"where": f"{fixture['fixtureId']} · {case['note']} · {e['term']} · {k}", "fieldwork": e[k], "reference": v})
             if profile:
                 others = [i for i in range(X.shape[1]) if i != j]
 
@@ -176,7 +179,7 @@ def check_model(divergences: list) -> dict:
                 lo, hi = np.exp(b - z * se), np.exp(b + z * se)
             for k, v in (("lower", float(lo)), ("upper", float(hi))):
                 if not close(e[k], v, 1e-6):
-                    divergences.append({"where": f"{case['note']} · {e['term']} · {k}", "fieldwork": e[k], "reference": v})
+                    divergences.append({"where": f"{fixture['fixtureId']} · {case['note']} · {e['term']} · {k}", "fieldwork": e[k], "reference": v})
         cases.append({"note": case["note"], "sets": strata, "terms": names, "loglik": float(fit.llf),
                       "coefficients": [float(v) for v in fit.params]})
     return {"id": fixture["fixtureId"], "sha256": digest, "operation": fixture["operation"], "cases": cases}
@@ -184,22 +187,22 @@ def check_model(divergences: list) -> dict:
 
 def run() -> dict:
     divergences = []
-    table = check_table(divergences)
-    model = check_model(divergences)
+    tables = [check_table(path, divergences) for path in TABLES]
+    models = [check_model(path, divergences) for path in MODELS]
     return {
         "check": "92-matched-sets",
         "ranAt": datetime.now(timezone.utc).isoformat(),
         "environment": {"runtime": f"{platform.python_implementation()} {platform.python_version()} on {platform.system()} {platform.machine()}",
                         "isPyodide": sys.platform == "emscripten", "pandas": pd.__version__, "numpy": np.__version__,
                         "scipy": scipy.__version__, "statsmodels": statsmodels.__version__},
-        "fixtures": [table, model],
+        "fixtures": [*tables, *models],
         "criterion": {"sets": "kept by how many controls and left out by reason, as found here from the rows",
                       "twoByTwo": "Mantel-Haenszel odds ratio, its interval and both chi-squares against StratifiedTable to 1e-9",
                       "model": "coefficients, standard errors and Wald p against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
                       "profile": "likelihood-ratio limits against the profile found here to 1e-6"},
         "divergences": divergences,
         "notEstablished": ["Sets with more than one case: both steps leave them out, and ConditionalLogit, which computes their exact conditional likelihood, is given only the sets the steps keep.",
-                           "A published matched study: the sets are made up. The 1:4 Los Angeles endometrial data are to be added when the worked example holds them.",
+                           "That the endometrial data are the study as published: they are Epi's transcription, checked here only as Fieldwork's worked example holds them.",
                            "Pyodide: run on CPython only."],
         "agrees": not divergences,
     }
