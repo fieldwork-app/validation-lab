@@ -1,0 +1,77 @@
+{
+  "check": "90-date-forms",
+  "ranAt": "2026-12-25T03:23:49.269958+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "locales": true
+  },
+  "fixture": {
+    "id": "date-forms-001",
+    "sha256": "7493a2180e5ee82c3625fe7ced1a665985bef293957c3dc49a6b4f5b2687bf03",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:table_input",
+      "release": "0.36.0",
+      "label": "Tabular data and Point data: a column's dates in its declared form",
+      "implementation": "src/date-forms.ts#readDateIn; src/date-forms.ts#MONTH_NAMES",
+      "computation": {
+        "files": [
+          "src/date-forms.ts"
+        ],
+        "reaches": {
+          "kernel": null,
+          "libraries": []
+        },
+        "sha256": "e41142f819db0ebce60f7fd1693f57e3c5421f0ec601cfed033423794fd11c7a"
+      }
+    }
+  },
+  "criterion": {
+    "cells": "each cell read to the day and minute the reference reads, refused where it refuses",
+    "monthNames": "every full and abbreviated month name of the English, French, Spanish and Portuguese locales is in Fieldwork's table for the same month; no name stands for two months",
+    "coverage": "every form has cells read and cells refused"
+  },
+  "cells": 13567,
+  "cellsByForm": {
+    "day/month/year": {
+      "read": 2635,
+      "refused": 6,
+      "blank": 1
+    },
+    "month/day/year": {
+      "read": 2630,
+      "refused": 2,
+      "blank": 0
+    },
+    "day month-name year": {
+      "read": 2631,
+      "refused": 4,
+      "blank": 0
+    },
+    "excel-serial": {
+      "read": 3030,
+      "refused": 6,
+      "blank": 1
+    },
+    "dhis2-week": {
+      "read": 2577,
+      "refused": 44,
+      "blank": 0
+    }
+  },
+  "localeMonthNamesCompared": 120,
+  "divergences": [],
+  "notEstablished": [
+    "The shape of a cell -- its separators and digits -- is checked against the rule Fieldwork states, written again here; pandas decides only the calendar.",
+    "Month names in languages other than English, French, Spanish and Portuguese, and the names Fieldwork adds that no locale gives (setiembre, sept in English): only that none stands for two months.",
+    "A week from Sunday or Saturday against an outside implementation: only the rule's other wording, from 4 January.",
+    "Excel's 1904 date system, used by some Mac workbooks: Fieldwork reads the 1900 system only.",
+    "Pyodide against the locales: it has none, so a Pyodide run compares the cells with the declared table alone."
+  ],
+  "agrees": true
+}
