@@ -1,6 +1,6 @@
 """Check 90: a column's dates read in its declared form, against pandas and the operating system's month names.
 
-Fieldwork's fepi-1: in Describe columns..., a column of Tabular data (0.33.0) or Point data (from 0.237) declares how its
+Fieldwork's fepi-1: in Describe columns..., a column of Tabular data (0.36.0) or Point data (0.25.0) declares how its
 dates are written, and the steps after read each cell to year-month-day. Nothing is guessed: 03/04/2026 is read only as
 the column says. The fixture holds every day from 2020-01-01 to 2026-12-31 written in each form, Excel serial numbers 1
 to 400, every DHIS2 week id of the three kinds from 2015 to 2030, and cells written to fail, each with what Fieldwork's
@@ -88,7 +88,17 @@ def reference(raw: str, form: str, months: dict):
     if not text:
         return None
     if ISO.match(text):
-        return text.replace(" ", "T")[:16]
+        # Read as it is only where it is a day and its time of day is hh:mm (Gemini's review of PR #35): its shape alone
+        # let 2026-02-30 and 25:99 through.
+        stamp = day(int(text[:4]), int(text[5:7]), int(text[8:10]))
+        if stamp is None:
+            return "refused"
+        if len(text) > 10:
+            t = TIME.match(text[11:])
+            if not t or int(t[1]) > 23 or int(t[2]) > 59 or (t[3] is not None and int(t[3]) > 59):
+                return "refused"
+            return with_time(stamp, f"{int(t[1]):02d}:{t[2]}")
+        return with_time(stamp, None)
     if form == "excel-serial":
         if not re.fullmatch(r"\d+(?:\.\d+)?", text):
             return "refused"

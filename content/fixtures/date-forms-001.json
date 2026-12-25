@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "date-forms-001",
-  "exportedAt": "2026-12-25T02:56:38.336Z",
+  "exportedAt": "2026-12-25T03:23:39.501Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -19,11 +19,11 @@
         "kernel": null,
         "libraries": []
       },
-      "sha256": "96e623646d96abcd3f30d95a078540e78a64b02547f4a64e56e96f3f00ec821b"
+      "sha256": "e41142f819db0ebce60f7fd1693f57e3c5421f0ec601cfed033423794fd11c7a"
     }
   },
   "declaredParameters": {
-    "semantics": "Each cell read in the form its column declares, never guessed, to year-month-day (YYYY-MM-DD, with THH:MM where a time of day is given). A cell already written year-month-day is read as it is in every form. day/month/year and month/day/year: one or two digits for the day and the month, a four-digit year, one separator used twice, of / . or -; a time of day after a space, 24-hour hh:mm or hh:mm:ss, kept to the minute. day month-name year: a month by any of its names in monthNames, in any case, accents optional, a trailing dot allowed, separated by - space / or .; a four-digit year. A two-digit year is refused. A day that does not exist is refused. excel-serial: Excel's 1900 date system, serial 1 is 1900-01-01, serial 60 is 29 February 1900, which Excel counts and the calendar does not, and is refused; from 61 the days run from 1899-12-30; a fraction is the time of day to the nearest minute; below 1 is refused. dhis2-week: YYYYWn (weeks from Monday), YYYYSunWn (from Sunday), YYYYSatWn (from Saturday), week 1 the first week holding four or more days of the year, read as the week's first day; a week the year does not have is refused. A blank cell is blank (null).",
+    "semantics": "Each cell read in the form its column declares, never guessed, to year-month-day (YYYY-MM-DD, with THH:MM where a time of day is given). A cell already written year-month-day is read as it is in every form, where it is a day and its time of day is hh:mm; otherwise it is refused. day/month/year and month/day/year: one or two digits for the day and the month, a four-digit year, one separator used twice, of / . or -; a time of day after a space, 24-hour hh:mm or hh:mm:ss, kept to the minute. day month-name year: a month by any of its names in monthNames, in any case, accents optional, a trailing dot allowed, separated by - space / or .; a four-digit year. A two-digit year is refused. A day that does not exist is refused. excel-serial: Excel's 1900 date system, serial 1 is 1900-01-01, serial 60 is 29 February 1900, which Excel counts and the calendar does not, and is refused; from 61 the days run from 1899-12-30; a fraction is the time of day to the nearest minute; below 1 is refused. dhis2-week: YYYYWn (weeks from Monday), YYYYSunWn (from Sunday), YYYYSatWn (from Saturday), week 1 the first week holding four or more days of the year, read as the week's first day; a week the year does not have is refused. A blank cell is blank (null).",
     "monthNames": [
       [
         "january",
@@ -68037,6 +68037,44 @@
         }
       ],
       [
+        "2026-02-30",
+        "day/month/year",
+        {
+          "unreadable": "\"2026-02-30\" is not a day"
+        }
+      ],
+      [
+        "2026-13-01",
+        "month/day/year",
+        {
+          "unreadable": "\"2026-13-01\" is not a day"
+        }
+      ],
+      [
+        "2026-01-01T25:99",
+        "excel-serial",
+        {
+          "unreadable": "\"2026-01-01T25:99\" has a time that is not hh:mm"
+        }
+      ],
+      [
+        "2026-03-18 14:05:60",
+        "dhis2-week",
+        {
+          "unreadable": "\"2026-03-18 14:05:60\" has a time that is not hh:mm"
+        }
+      ],
+      [
+        "2024-02-29T23:59",
+        "day month-name year",
+        "2024-02-29T23:59"
+      ],
+      [
+        "2024-02-29 23:59:59",
+        "day/month/year",
+        "2024-02-29T23:59"
+      ],
+      [
         "",
         "day/month/year",
         null
@@ -68052,6 +68090,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "638c4f9aecf9d27638d45022760b14f120194518eb4b055e62f4049559596e01"
+    "value": "7493a2180e5ee82c3625fe7ced1a665985bef293957c3dc49a6b4f5b2687bf03"
   }
 }

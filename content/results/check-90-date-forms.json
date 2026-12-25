@@ -1,6 +1,6 @@
 {
   "check": "90-date-forms",
-  "ranAt": "2026-12-25T02:56:38.991005+00:00",
+  "ranAt": "2026-12-25T03:23:49.269958+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,7 +9,7 @@
   },
   "fixture": {
     "id": "date-forms-001",
-    "sha256": "638c4f9aecf9d27638d45022760b14f120194518eb4b055e62f4049559596e01",
+    "sha256": "7493a2180e5ee82c3625fe7ced1a665985bef293957c3dc49a6b4f5b2687bf03",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
@@ -27,7 +27,7 @@
           "kernel": null,
           "libraries": []
         },
-        "sha256": "96e623646d96abcd3f30d95a078540e78a64b02547f4a64e56e96f3f00ec821b"
+        "sha256": "e41142f819db0ebce60f7fd1693f57e3c5421f0ec601cfed033423794fd11c7a"
       }
     }
   },
@@ -36,31 +36,31 @@
     "monthNames": "every full and abbreviated month name of the English, French, Spanish and Portuguese locales is in Fieldwork's table for the same month; no name stands for two months",
     "coverage": "every form has cells read and cells refused"
   },
-  "cells": 13561,
+  "cells": 13567,
   "cellsByForm": {
     "day/month/year": {
-      "read": 2634,
-      "refused": 5,
+      "read": 2635,
+      "refused": 6,
       "blank": 1
     },
     "month/day/year": {
       "read": 2630,
-      "refused": 1,
+      "refused": 2,
       "blank": 0
     },
     "day month-name year": {
-      "read": 2630,
+      "read": 2631,
       "refused": 4,
       "blank": 0
     },
     "excel-serial": {
       "read": 3030,
-      "refused": 5,
+      "refused": 6,
       "blank": 1
     },
     "dhis2-week": {
       "read": 2577,
-      "refused": 43,
+      "refused": 44,
       "blank": 0
     }
   },
