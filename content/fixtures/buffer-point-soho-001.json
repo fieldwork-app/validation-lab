@@ -1,16 +1,33 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "buffer-point-soho-001",
-  "exportedAt": "2026-12-04T21:52:24.721Z",
+  "exportedAt": "2026-12-25T18:48:07.133Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.214.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:buffer_point",
-    "release": "0.8.0",
+    "release": "0.9.0",
     "label": "Geometry buffer",
-    "implementation": "src/buffer-point.ts#bufferPoint"
+    "implementation": "src/buffer-point.ts#bufferPoint",
+    "computation": {
+      "files": [
+        "src/buffer-point.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": [
+          "@turf/jsts@2.7.2",
+          "fflate@0.8.3",
+          "pmtiles@4.5.0",
+          "proj4@2.23.0",
+          "terrio-js@0.11.0",
+          "vega-lite@6.5.0"
+        ]
+      },
+      "sha256": "5e462fde5fa300989ee0242540efea62f128735d413487a13106b7f546811c12"
+    }
   },
   "declaredParameters": {
     "computationCRS": "OGC:CRS84",
@@ -43,6 +60,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e742b87925b854897f185e7d74b5f932a78ff36aab23ecbc61a5bfe9fd7f1350"
+    "value": "69bd285d4fe1eed50630f47fad3031484d4c4dfc3b1e1b8ea2edd6560f90847a"
   }
 }

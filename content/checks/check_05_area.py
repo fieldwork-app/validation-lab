@@ -1,17 +1,20 @@
-"""Check 05: Fieldwork Calculate area against GeographicLib's geodesic area on the WGS84 ellipsoid.
+"""Check 05: Fieldwork Calculate area against pyproj on the WGS84 ellipsoid, edges straight in longitude and latitude.
 
-**Moved to the ellipsoid, 2026-12-04.** Until 2026-12-02 the widget measured on a sphere of
-6,371,008.8 m with edges along parallels and meridians, and this check held it to a closed-form
-spherical area. Since then it measures a geodesic polygon area on the WGS84 ellipsoid (Karney's
-method, in Fieldwork's kernel), so the reference is pyproj's Geod, which is GeographicLib
-(fieldwork/docs/audits/earth-measure-standards.md).
+**Moved to straight edges, 2026-12-25 (Fieldwork gis-3).** Fieldwork's outlines are GeoJSON, whose edges are straight
+lines in longitude and latitude (RFC 7946 section 3.1.1), and since release 0.5.0 Calculate area measures the polygon
+those edges draw, on the WGS84 ellipsoid (kernel/src/earth.rs `straight_ring_area`). From 2026-12-02 to 2026-12-25 it
+took each edge as a geodesic instead, and before that it measured on a sphere of 6,371,008.8 m.
 
-Criterion, stated before running: each case within 1e-9 relative of GeographicLib's area, holes
-subtracted. Same method on the same ellipsoid, so agreement should be near machine precision.
+Reference: each ring's edges cut into straight pieces at most 1e-4 degrees long, then pyproj's Geod (GeographicLib)
+area of that ring. A geodesic and a straight piece that short part by far less than a millimetre, so the cut ring's
+geodesic area is the straight-edged area to well inside the criterion. Fieldwork integrates the straight edges
+directly (Gauss-Legendre over latitude); nothing is shared between the two.
 
-Reported, never failed: the old spherical area with parallel-and-meridian edges, to show how far
-the move went. What this cannot establish: that a polygon's edges are geodesics on the ground. A
-boundary drawn along a parallel is not a geodesic, and the area of the same corners differs.
+Criterion, stated before running: each case within 1e-9 relative, holes subtracted.
+
+Reported, never failed: the area with geodesic edges, as the widget gave it from 2026-12-02 to 2026-12-25, and the old
+spherical area. What this cannot establish: that a boundary's edges are straight on the ground in longitude and
+latitude; a surveyed boundary's corners are joined however its surveyor joined them.
 
 Independent by construction: nothing here imports Fieldwork code.
 Design record: fieldwork/docs/experiments/57-parity-evidence.md
@@ -28,7 +31,8 @@ from .fixtures import load_fixture, verified_asset
 
 import pyproj
 
-RELATIVE_TOLERANCE = 1e-9  # Stated before running: the same method on the same ellipsoid.
+RELATIVE_TOLERANCE = 1e-9  # Stated before running.
+SEGMENT_DEGREES = 1e-4    # The longest straight piece an edge is cut into for the reference.
 ROOT = Path(__file__).resolve().parent.parent
 OLD_SPHERE_M = 6371008.8  # the sphere the widget measured on until 2026-12-02, reported for comparison
 
@@ -68,6 +72,29 @@ def geodesic_area(geometry, geod):
     return one(rings[0]) - sum(one(r) for r in rings[1:])
 
 
+def cut(ring, step=SEGMENT_DEGREES):
+    """The ring with each edge cut into straight pieces in longitude and latitude, none longer than `step` degrees."""
+    out = []
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+        dx = x1 - x0
+        if dx > 180: dx -= 360
+        if dx < -180: dx += 360
+        n = max(1, math.ceil(max(abs(dx), abs(y1 - y0)) / step))
+        out.extend((x0 + dx * k / n, y0 + (y1 - y0) * k / n) for k in range(n))
+    out.append(tuple(ring[-1]))
+    return out
+
+
+def straight_area(geometry, geod):
+    """The area of the polygon whose edges are straight in longitude and latitude, holes subtracted."""
+    rings = geometry["coordinates"]
+    def one(ring):
+        pieces = cut(ring)
+        area, _perimeter = geod.polygon_area_perimeter([p[0] for p in pieces], [p[1] for p in pieces])
+        return abs(area)
+    return one(rings[0]) - sum(one(r) for r in rings[1:])
+
+
 def run(fixture_path: Path) -> dict:
     fixture, digest = load_fixture(fixture_path)
     declared = fixture["declaredParameters"]
@@ -80,7 +107,8 @@ def run(fixture_path: Path) -> dict:
     cases, agrees = [], True
     for reported in fixture["output"]:
         geometry = geometries[reported["id"]]
-        reference = geodesic_area(geometry, wgs84)
+        reference = straight_area(geometry, wgs84)
+        geodesic = geodesic_area(geometry, wgs84)
         fieldwork = reported["squareMetres"]
         relative = abs(fieldwork - reference) / reference
         case_agrees = relative <= RELATIVE_TOLERANCE
@@ -93,6 +121,8 @@ def run(fixture_path: Path) -> dict:
             "relativeDifference": relative,
             "agrees": case_agrees,
             "context": {
+                "geodesicEdgesSquareMetres": geodesic,
+                "geodesicEdgesRelativeToFieldwork": (geodesic - fieldwork) / fieldwork,
                 "oldSphereParallelEdgesSquareMetres": old_sphere,
                 "oldSphereRelativeToFieldwork": (old_sphere - fieldwork) / fieldwork,
             },
@@ -114,8 +144,9 @@ def run(fixture_path: Path) -> dict:
             "operation": fixture["operation"],
             "declaredMethod": declared["method"],
         },
-        "criterion": f"relative difference at most {RELATIVE_TOLERANCE:g} against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
+        "criterion": f"relative difference at most {RELATIVE_TOLERANCE:g} against the area on the WGS84 ellipsoid of the polygon with edges straight in longitude and latitude (pyproj Geod on edges cut at {SEGMENT_DEGREES:g} degrees)",
         "reported": {
+            "geodesicEdges": "The area the widget gave from 2026-12-02 to 2026-12-25: each edge a geodesic on the WGS84 ellipsoid.",
             "oldSphere": f"The area the widget gave until 2026-12-02: a sphere of {OLD_SPHERE_M:,.1f} m, edges along parallels and meridians.",
         },
         "cases": cases,
@@ -131,4 +162,5 @@ if __name__ == "__main__":
     for case in result["cases"]:
         c = case["context"]
         print(f"  {case['id']:<24} rel {case['relativeDifference']:.3e}"
+              f"  geodesic edges {c['geodesicEdgesRelativeToFieldwork']*100:+.5f}%"
               f"  the old sphere {c['oldSphereRelativeToFieldwork']*100:+.4f}%")

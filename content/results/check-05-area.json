@@ -1,6 +1,6 @@
 {
  "check": "05-area",
- "ranAt": "2026-12-18T20:30:18.607571+00:00",
+ "ranAt": "2026-12-25T18:48:22.493810+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,83 +9,98 @@
  },
  "fixture": {
   "id": "measure-area-001",
-  "sha256": "06089f657c9aed9ae4384fefcea4cfb7527ef912f43995205dccea1b3cd8a04d",
+  "sha256": "d3e886b5d08577df552db7475af9db5779958231dbf8d4d7122f24b88c602e76",
   "application": {
    "name": "Fieldwork",
-   "version": "0.234.0"
+   "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:measure_area",
-   "release": "0.4.2",
+   "release": "0.5.0",
    "label": "Calculate area",
    "implementation": "src/area-computation.ts#calculateArea",
    "computation": {
     "files": [
      "src/area-computation.ts"
     ],
-    "sha256": "31422cd46cb39e28ee19bf4e848ff8afb6fa212c13578b9ebc4babf99c85a254"
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "0b7f0724b99aac1d1d780777b853a28728cb6b19f96048dea905ae11c7ce8975"
    }
   },
-  "declaredMethod": "Geodesic polygon area on the WGS84 ellipsoid (Karney, GeographicLib 2.2.0, in the Rust kernel)"
+  "declaredMethod": "Area on the WGS84 ellipsoid of the polygon its coordinates draw, each edge straight in longitude and latitude as GeoJSON (RFC 7946) defines, in the Rust kernel"
  },
- "criterion": "relative difference at most 1e-09 against GeographicLib's geodesic polygon area on the WGS84 ellipsoid (pyproj Geod)",
+ "criterion": "relative difference at most 1e-09 against the area on the WGS84 ellipsoid of the polygon with edges straight in longitude and latitude (pyproj Geod on edges cut at 0.0001 degrees)",
  "reported": {
+  "geodesicEdges": "The area the widget gave from 2026-12-02 to 2026-12-25: each edge a geodesic on the WGS84 ellipsoid.",
   "oldSphere": "The area the widget gave until 2026-12-02: a sphere of 6,371,008.8 m, edges along parallels and meridians."
  },
  "cases": [
   {
    "id": "equatorial-1deg",
-   "fieldworkSquareMetres": 12308778361.469452,
-   "referenceSquareMetres": 12308778361.469452,
-   "relativeDifference": 0.0,
+   "fieldworkSquareMetres": 12308463893.97535,
+   "referenceSquareMetres": 12308463893.978497,
+   "relativeDifference": 2.5568789665786407e-13,
    "agrees": true,
    "context": {
+    "geodesicEdgesSquareMetres": 12308778361.469452,
+    "geodesicEdgesRelativeToFieldwork": 2.5548882201003256e-05,
     "oldSphereParallelEdgesSquareMetres": 12363718145.179935,
-    "oldSphereRelativeToFieldwork": 0.0044634635621081005
+    "oldSphereRelativeToFieldwork": 0.0044891264808138605
    }
   },
   {
    "id": "gaborone-box",
-   "fieldworkSquareMetres": 367293400.35569763,
-   "referenceSquareMetres": 367293400.35569,
-   "relativeDifference": 2.0771934709040865e-14,
+   "fieldworkSquareMetres": 367293221.4012247,
+   "referenceSquareMetres": 367293221.4012754,
+   "relativeDifference": 1.3810097695334513e-13,
    "agrees": true,
    "context": {
+    "geodesicEdgesSquareMetres": 367293400.35569,
+    "geodesicEdgesRelativeToFieldwork": 4.872250695151282e-07,
     "oldSphereParallelEdgesSquareMetres": 368085352.3449333,
-    "oldSphereRelativeToFieldwork": 0.002156183553716702
+    "oldSphereRelativeToFieldwork": 0.002156671829353716
    }
   },
   {
    "id": "high-latitude-box",
-   "fieldworkSquareMetres": 6122943163.071289,
-   "referenceSquareMetres": 6122943163.071411,
-   "relativeDifference": 1.993654183109658e-14,
+   "fieldworkSquareMetres": 6123140878.745698,
+   "referenceSquareMetres": 6123140878.743515,
+   "relativeDifference": 3.565099274184682e-13,
    "agrees": true,
    "context": {
+    "geodesicEdgesSquareMetres": 6122943163.071411,
+    "geodesicEdgesRelativeToFieldwork": -3.228991104436971e-05,
     "oldSphereParallelEdgesSquareMetres": 6088417933.46465,
-    "oldSphereRelativeToFieldwork": -0.005638665701629825
+    "oldSphereRelativeToFieldwork": -0.005670773540680104
    }
   },
   {
    "id": "triangle-mid-latitude",
-   "fieldworkSquareMetres": 5639313745.211975,
-   "referenceSquareMetres": 5639313745.211975,
-   "relativeDifference": 0.0,
+   "fieldworkSquareMetres": 5649050027.891564,
+   "referenceSquareMetres": 5649050027.795142,
+   "relativeDifference": 1.7068745180188192e-11,
    "agrees": true,
    "context": {
+    "geodesicEdgesSquareMetres": 5639313745.211975,
+    "geodesicEdgesRelativeToFieldwork": -0.0017235256603353563,
     "oldSphereParallelEdgesSquareMetres": 5669352012.500518,
-    "oldSphereRelativeToFieldwork": 0.0053265820356327145
+    "oldSphereRelativeToFieldwork": 0.0035938758744770635
    }
   },
   {
    "id": "box-with-hole",
-   "fieldworkSquareMetres": 10859747750.086823,
-   "referenceSquareMetres": 10859747750.086937,
-   "relativeDifference": 1.0538082522942014e-14,
+   "fieldworkSquareMetres": 10859596450.642357,
+   "referenceSquareMetres": 10859596450.643951,
+   "relativeDifference": 1.4683266217840874e-13,
    "agrees": true,
    "context": {
+    "geodesicEdgesSquareMetres": 10859747750.086937,
+    "geodesicEdgesRelativeToFieldwork": 1.3932326607875802e-05,
     "oldSphereParallelEdgesSquareMetres": 10885150337.60581,
-    "oldSphereRelativeToFieldwork": 0.002339150789094946
+    "oldSphereRelativeToFieldwork": 0.002353115705505038
    }
   }
  ],

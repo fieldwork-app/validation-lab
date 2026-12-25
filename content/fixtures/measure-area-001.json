@@ -1,25 +1,29 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "measure-area-001",
-  "exportedAt": "2026-12-18T20:29:41.474Z",
+  "exportedAt": "2026-12-25T18:48:06.880Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.234.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:measure_area",
-    "release": "0.4.2",
+    "release": "0.5.0",
     "label": "Calculate area",
     "implementation": "src/area-computation.ts#calculateArea",
     "computation": {
       "files": [
         "src/area-computation.ts"
       ],
-      "sha256": "31422cd46cb39e28ee19bf4e848ff8afb6fa212c13578b9ebc4babf99c85a254"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "0b7f0724b99aac1d1d780777b853a28728cb6b19f96048dea905ae11c7ce8975"
     }
   },
   "declaredParameters": {
-    "method": "Geodesic polygon area on the WGS84 ellipsoid (Karney, GeographicLib 2.2.0, in the Rust kernel)",
+    "method": "Area on the WGS84 ellipsoid of the polygon its coordinates draw, each edge straight in longitude and latitude as GeoJSON (RFC 7946) defines, in the Rust kernel",
     "model": "wgs84-ellipsoid",
     "ellipsoid": {
       "a": 6378137,
@@ -28,7 +32,7 @@
     "geometryCRS": "OGC:CRS84",
     "axisOrder": "longitude-latitude",
     "ringRule": "Exterior ring area minus the area of each interior ring.",
-    "semantics": "Area of a polygon on the WGS84 ellipsoid, its edges geodesics (since 2026-12-02; a sphere of 6,371,008.8 m before)."
+    "semantics": "Area of a polygon on the WGS84 ellipsoid, its edges straight in longitude and latitude as GeoJSON defines them (since 2026-12-25, gis-3; geodesics from 2026-12-02; a sphere of 6,371,008.8 m before)."
   },
   "selfReported": {
     "cases": 5
@@ -91,32 +95,32 @@
   "output": [
     {
       "id": "equatorial-1deg",
-      "squareMetres": 12308778361.469452,
-      "value": 12308.778361469453,
+      "squareMetres": 12308463893.97535,
+      "value": 12308.46389397535,
       "unit": "km2"
     },
     {
       "id": "gaborone-box",
-      "squareMetres": 367293400.35569763,
-      "value": 367.29340035569766,
+      "squareMetres": 367293221.4012247,
+      "value": 367.2932214012247,
       "unit": "km2"
     },
     {
       "id": "high-latitude-box",
-      "squareMetres": 6122943163.071289,
-      "value": 6122.943163071289,
+      "squareMetres": 6123140878.745698,
+      "value": 6123.140878745698,
       "unit": "km2"
     },
     {
       "id": "triangle-mid-latitude",
-      "squareMetres": 5639313745.211975,
-      "value": 563931.3745211975,
+      "squareMetres": 5649050027.891564,
+      "value": 564905.0027891564,
       "unit": "ha"
     },
     {
       "id": "box-with-hole",
-      "squareMetres": 10859747750.086823,
-      "value": 10859.747750086823,
+      "squareMetres": 10859596450.642357,
+      "value": 10859.596450642357,
       "unit": "km2"
     }
   ],
@@ -125,6 +129,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "06089f657c9aed9ae4384fefcea4cfb7527ef912f43995205dccea1b3cd8a04d"
+    "value": "d3e886b5d08577df552db7475af9db5779958231dbf8d4d7122f24b88c602e76"
   }
 }
