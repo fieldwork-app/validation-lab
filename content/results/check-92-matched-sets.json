@@ -1,0 +1,163 @@
+{
+  "check": "92-matched-sets",
+  "ranAt": "2026-12-25T05:08:03.913814+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "fixtures": [
+    {
+      "id": "matched-sets-001",
+      "sha256": "69cfc6f7535257b5d15a62bf19dbd0dffcaa8df4188124accba01bd92ce40e18",
+      "operation": {
+        "widget": "urn:fieldwork:widget:two_by_two",
+        "release": "0.12.0",
+        "label": "Two-by-two table: matched sets of one case and several controls",
+        "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
+        "computation": {
+          "files": [
+            "kernel/src/matched_sets.rs",
+            "src/two-by-two-matched.ts",
+            "src/two-by-two.ts"
+          ],
+          "reaches": {
+            "kernel": "kernel/fieldwork-kernel.wasm",
+            "libraries": []
+          },
+          "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+        }
+      },
+      "setsKept": 240,
+      "setsByControls": {
+        "2": 56,
+        "3": 70,
+        "4": 54,
+        "1": 60
+      },
+      "setsLeftOut": {
+        "a missing value": 1,
+        "a value not named": 1,
+        "no case": 1,
+        "more than one case": 1,
+        "no control": 1
+      },
+      "reference": {
+        "value": 2.248384781048098,
+        "lower": 1.6120310260521205,
+        "upper": 3.1359409601619266
+      }
+    },
+    {
+      "id": "conditional-logistic-001",
+      "sha256": "b7c46a86719422cda98467c3d6b81a26e3a870fa91daec86d5dc9a70040c8846",
+      "operation": {
+        "widget": "urn:fieldwork:widget:regression",
+        "release": "0.18.0",
+        "label": "Regression: conditional logistic, matched sets",
+        "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
+        "computation": {
+          "files": [
+            "kernel/src/glm.rs",
+            "src/regression.ts"
+          ],
+          "reaches": {
+            "kernel": "kernel/fieldwork-kernel.wasm",
+            "libraries": []
+          },
+          "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+        }
+      },
+      "cases": [
+        {
+          "note": "case on e, within sets, Wald",
+          "sets": {
+            "used": 240,
+            "dropped": 3,
+            "multiCase": 1
+          },
+          "terms": [
+            "eyes"
+          ],
+          "loglik": -275.13961885714133,
+          "coefficients": [
+            0.8213807354815701
+          ]
+        },
+        {
+          "note": "case on e, within sets, likelihood-ratio",
+          "sets": {
+            "used": 240,
+            "dropped": 3,
+            "multiCase": 1
+          },
+          "terms": [
+            "eyes"
+          ],
+          "loglik": -275.13961885714133,
+          "coefficients": [
+            0.8213807354815701
+          ]
+        },
+        {
+          "note": "case on e adjusted for age (numeric) and site (categorical), within sets, Wald",
+          "sets": {
+            "used": 240,
+            "dropped": 3,
+            "multiCase": 1
+          },
+          "terms": [
+            "eyes",
+            "age",
+            "siteriver",
+            "sitetown"
+          ],
+          "loglik": -274.9685063416675,
+          "coefficients": [
+            0.8321117814267263,
+            0.0010531941205720033,
+            0.10953248910304313,
+            0.026677404409662292
+          ]
+        },
+        {
+          "note": "the same, likelihood-ratio",
+          "sets": {
+            "used": 240,
+            "dropped": 3,
+            "multiCase": 1
+          },
+          "terms": [
+            "eyes",
+            "age",
+            "siteriver",
+            "sitetown"
+          ],
+          "loglik": -274.9685063416675,
+          "coefficients": [
+            0.8321117814267263,
+            0.0010531941205720033,
+            0.10953248910304313,
+            0.026677404409662292
+          ]
+        }
+      ]
+    }
+  ],
+  "criterion": {
+    "sets": "kept by how many controls and left out by reason, as found here from the rows",
+    "twoByTwo": "Mantel-Haenszel odds ratio, its interval and both chi-squares against StratifiedTable to 1e-9",
+    "model": "coefficients and standard errors against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
+    "profile": "likelihood-ratio limits against the profile found here to 1e-6"
+  },
+  "divergences": [],
+  "notEstablished": [
+    "Sets with more than one case: both steps leave them out, and ConditionalLogit, which computes their exact conditional likelihood, is given only the sets the steps keep.",
+    "A published matched study: the sets are made up. The 1:4 Los Angeles endometrial data are to be added when the worked example holds them.",
+    "Pyodide: run on CPython only."
+  ],
+  "agrees": true
+}
