@@ -1,6 +1,6 @@
 {
   "check": "92-matched-sets",
-  "ranAt": "2026-12-25T05:19:45.469652+00:00",
+  "ranAt": "2026-12-25T06:00:52.254825+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -49,6 +49,44 @@
         "value": 2.248384781048098,
         "lower": 1.6120310260521205,
         "upper": 3.1359409601619266
+      }
+    },
+    {
+      "id": "matched-sets-002",
+      "sha256": "620f6f30934e3ee72e08066ffa9c6740ad7bdbe816eb480cd2a10076a8758f4b",
+      "operation": {
+        "widget": "urn:fieldwork:widget:two_by_two",
+        "release": "0.12.0",
+        "label": "Two-by-two table: the Los Angeles endometrial study, one case and four controls",
+        "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
+        "computation": {
+          "files": [
+            "kernel/src/matched_sets.rs",
+            "src/two-by-two-matched.ts",
+            "src/two-by-two.ts"
+          ],
+          "reaches": {
+            "kernel": "kernel/fieldwork-kernel.wasm",
+            "libraries": []
+          },
+          "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+        }
+      },
+      "setsKept": 63,
+      "setsByControls": {
+        "4": 63
+      },
+      "setsLeftOut": {
+        "a missing value": 0,
+        "a value not named": 0,
+        "no case": 0,
+        "more than one case": 0,
+        "no control": 0
+      },
+      "reference": {
+        "value": 8.461538461538463,
+        "lower": 3.4115289535694684,
+        "upper": 20.986963355882537
       }
     },
     {
@@ -145,6 +183,93 @@
           ]
         }
       ]
+    },
+    {
+      "id": "conditional-logistic-002",
+      "sha256": "4642a38c9fa0aa2c630c418efbc021b8cc89e635c0723ae8390d05964b97c422",
+      "operation": {
+        "widget": "urn:fieldwork:widget:regression",
+        "release": "0.18.0",
+        "label": "Regression: conditional logistic, the Los Angeles endometrial study, one case and four controls",
+        "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
+        "computation": {
+          "files": [
+            "kernel/src/glm.rs",
+            "src/regression.ts"
+          ],
+          "reaches": {
+            "kernel": "kernel/fieldwork-kernel.wasm",
+            "libraries": []
+          },
+          "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+        }
+      },
+      "cases": [
+        {
+          "note": "d on est, within sets, Wald",
+          "sets": {
+            "used": 63,
+            "dropped": 0,
+            "multiCase": 0
+          },
+          "terms": [
+            "estYes"
+          ],
+          "loglik": -83.72159023012402,
+          "coefficients": [
+            2.0737605523719873
+          ]
+        },
+        {
+          "note": "d on est, within sets, likelihood-ratio",
+          "sets": {
+            "used": 63,
+            "dropped": 0,
+            "multiCase": 0
+          },
+          "terms": [
+            "estYes"
+          ],
+          "loglik": -83.72159023012402,
+          "coefficients": [
+            2.0737605523719873
+          ]
+        },
+        {
+          "note": "d on est adjusted for gall (categorical), within sets, Wald",
+          "sets": {
+            "used": 63,
+            "dropped": 0,
+            "multiCase": 0
+          },
+          "terms": [
+            "estYes",
+            "gallYes"
+          ],
+          "loglik": -78.87130842308183,
+          "coefficients": [
+            2.114784789864278,
+            1.2746544579007553
+          ]
+        },
+        {
+          "note": "the same, likelihood-ratio",
+          "sets": {
+            "used": 63,
+            "dropped": 0,
+            "multiCase": 0
+          },
+          "terms": [
+            "estYes",
+            "gallYes"
+          ],
+          "loglik": -78.87130842308183,
+          "coefficients": [
+            2.114784789864278,
+            1.2746544579007553
+          ]
+        }
+      ]
     }
   ],
   "criterion": {
@@ -156,7 +281,7 @@
   "divergences": [],
   "notEstablished": [
     "Sets with more than one case: both steps leave them out, and ConditionalLogit, which computes their exact conditional likelihood, is given only the sets the steps keep.",
-    "A published matched study: the sets are made up. The 1:4 Los Angeles endometrial data are to be added when the worked example holds them.",
+    "That the endometrial data are the study as published: they are Epi's transcription, checked here only as Fieldwork's worked example holds them.",
     "Pyodide: run on CPython only."
   ],
   "agrees": true
