@@ -25,8 +25,8 @@ Criteria, fixed before running:
    left out by reason (a missing value, a value not named, no case, more than one case, no control).
 2. **The Mantel-Haenszel odds ratio, its interval and both chi-squares** agree with StratifiedTable to a relative
    1e-9, and the p values to 1e-9 absolute or relative.
-3. **Each coefficient and its standard error** agree with ConditionalLogit's to a relative 1e-6, the log-likelihood
-   to 1e-8, and the sets used and dropped are those the reference keeps.
+3. **Each coefficient, its standard error and its Wald p** agree with ConditionalLogit's to a relative 1e-6, the
+   log-likelihood to 1e-8, and the sets used and dropped are those the reference keeps.
 4. **Each likelihood-ratio limit** agrees with the profile found here to a relative 1e-6.
 """
 
@@ -159,7 +159,8 @@ def check_model(divergences: list) -> dict:
         profile = case["errors"].startswith("likelihood-ratio")
         for j, e in enumerate(case["estimates"]):
             b, se = float(fit.params[j]), float(fit.bse[j])
-            for k, v, tol in (("coefficient", b, 1e-6), ("se", se, 1e-6)):
+            # p is Wald's, two-sided on the normal, whichever interval is asked for.
+            for k, v, tol in (("coefficient", b, 1e-6), ("se", se, 1e-6), ("p", float(2 * norm.sf(abs(b / se))), 1e-6)):
                 if not close(e[k], v, tol):
                     divergences.append({"where": f"{case['note']} · {e['term']} · {k}", "fieldwork": e[k], "reference": v})
             if profile:
@@ -194,7 +195,7 @@ def run() -> dict:
         "fixtures": [table, model],
         "criterion": {"sets": "kept by how many controls and left out by reason, as found here from the rows",
                       "twoByTwo": "Mantel-Haenszel odds ratio, its interval and both chi-squares against StratifiedTable to 1e-9",
-                      "model": "coefficients and standard errors against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
+                      "model": "coefficients, standard errors and Wald p against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
                       "profile": "likelihood-ratio limits against the profile found here to 1e-6"},
         "divergences": divergences,
         "notEstablished": ["Sets with more than one case: both steps leave them out, and ConditionalLogit, which computes their exact conditional likelihood, is given only the sets the steps keep.",

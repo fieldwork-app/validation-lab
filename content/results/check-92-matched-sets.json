@@ -1,6 +1,6 @@
 {
   "check": "92-matched-sets",
-  "ranAt": "2026-12-25T05:08:03.913814+00:00",
+  "ranAt": "2026-12-25T05:19:45.469652+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -150,7 +150,7 @@
   "criterion": {
     "sets": "kept by how many controls and left out by reason, as found here from the rows",
     "twoByTwo": "Mantel-Haenszel odds ratio, its interval and both chi-squares against StratifiedTable to 1e-9",
-    "model": "coefficients and standard errors against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
+    "model": "coefficients, standard errors and Wald p against ConditionalLogit (Newton) to 1e-6, log-likelihood to 1e-8, sets used and dropped as the reference keeps them",
     "profile": "likelihood-ratio limits against the profile found here to 1e-6"
   },
   "divergences": [],
