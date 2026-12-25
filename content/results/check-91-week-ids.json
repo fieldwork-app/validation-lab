@@ -1,0 +1,67 @@
+{
+  "check": "91-week-ids",
+  "ranAt": "2026-12-25T02:56:39.516414+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "pandas": "2.3.3"
+  },
+  "fixture": {
+    "id": "week-ids-001",
+    "sha256": "444d91229ccc4116e37f8ba6766d7981a5c90a9cebf131962df6ea68067159c5",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:case_series",
+      "release": "0.18.0",
+      "label": "Cases by period: each week's first day and DHIS2 period id",
+      "implementation": "src/case-series.ts#weekId; src/case-series.ts#periodKey",
+      "computation": {
+        "files": [
+          "src/case-series.ts"
+        ],
+        "reaches": {
+          "kernel": null,
+          "libraries": []
+        },
+        "sha256": "f4b44c9564d38b2d35d9c18ae0a74c0e407d3bcc10c84c0e7bb4d7b4624d2766"
+      }
+    }
+  },
+  "criterion": {
+    "starts": "each day's week starts on the latest Monday, Sunday or Saturday on or before it",
+    "ids": "each week's id as the reference writes it; Monday weeks against Python's ISO calendar too",
+    "coverage": "every day from 2015 to 2030 once, for each kind"
+  },
+  "days": 5844,
+  "compared": {
+    "ISO calendar": 5844,
+    "from 4 January": 17532
+  },
+  "yearsWithWeek53": {
+    "week": [
+      "2015",
+      "2020",
+      "2026"
+    ],
+    "week-sunday": [
+      "2014",
+      "2020",
+      "2025"
+    ],
+    "week-saturday": [
+      "2019",
+      "2024",
+      "2030"
+    ]
+  },
+  "divergences": [],
+  "notEstablished": [
+    "Sunday and Saturday weeks against an implementation outside Fieldwork: only the rule's other wording, from 4 January, written here. An MMWR implementation (such as the epiweeks package) is not installed in this lab.",
+    "That a ministry numbers Saturday weeks this way: DHIS2's period type is the only source found.",
+    "Days before 2015 or after 2030."
+  ],
+  "agrees": true
+}
