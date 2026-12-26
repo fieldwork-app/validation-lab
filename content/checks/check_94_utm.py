@@ -166,7 +166,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             centre, touched, outside = cells_by_rule(grid, outline_in_grid(crs, area["geometry"]))
             total = sum(r * 1000 + c for r, c in centre)
             kept = {tuple(k) for k in got["allTouched"]["kept"]}
-            checks = {"rings": len(rings) == len(cut_rings) and all(r["agrees"] for r in rings),
+            checks = {"rings": len(given_rings) == len(cut_rings) and all(r["agrees"] for r in rings),
                       "centre": (got["centre"]["total"], got["centre"]["cells"]) == (total, len(centre)),
                       "centreOutside": got["centre"]["cellsOutside"] == outside,
                       "allTouched": kept == touched}
