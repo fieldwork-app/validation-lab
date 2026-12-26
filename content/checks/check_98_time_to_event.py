@@ -174,13 +174,14 @@ def compare_case(ours, theirs):
                 checks[f"{key}: limits"] = bool(l_ok)
             r_ok = len(a["risks"]) == len(b["risks"])
             for r, q in zip(a["risks"], b["risks"]):
+                r_ok &= r["day"] == q["day"]
                 if q["risk"] is None:
                     r_ok &= r["risk"] is None
                     continue
                 r_ok &= r["risk"] is not None and abs(r["risk"] - q["risk"]) <= SURVIVAL_TOLERANCE
                 for side in ("lower", "upper"):
                     if q.get(side) is None or not math.isfinite(q[side]):
-                        r_ok &= r[side] is None or q.get(side) is None
+                        r_ok &= r[side] is None
                     elif r[side] is None:
                         r_ok &= abs(q[side] - q["risk"]) < 1e-12
                     else:
