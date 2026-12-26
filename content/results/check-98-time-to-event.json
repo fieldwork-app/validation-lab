@@ -1,6 +1,6 @@
 {
  "check": "98-time-to-event",
- "ranAt": "2026-12-26T16:04:48.426197+00:00",
+ "ranAt": "2026-12-26T19:16:04.594176+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "time-to-event-001",
-  "sha256": "fcc229e6d331f1ab7fa6f09c72a65d10b90a781d48439477de05da85dc8e7a45",
+  "sha256": "5804c7be301f91bc9941af15c80a150ca940e1c7349852ef6aa251f324abdb92",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:time_to_event",
-   "release": "0.1.0",
+   "release": "0.1.1",
    "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
    "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
    "computation": {
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "9d66dfef3c12bfbba3a5a16246b1f46a41c080ddb05bd5357756dc377caa47bf"
+    "sha256": "4c5ac7342797a08f5ef9792a0ecd548499a507b2cfecd400d84e86ce0198e0cc"
    }
   }
  },
@@ -185,6 +185,37 @@
      "fieldwork": 7,
      "atHalf": 7,
      "lifelines": 7.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": null,
+    "lifelines": null
+   }
+  },
+  {
+   "name": "made-up: a curve at exactly one half",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group all: counts": true,
+    "group all: median": true,
+    "group all: days, at risk, events, censored": true,
+    "group all: survival": true,
+    "group all: limits": true,
+    "group all: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.6653345369377348e-16,
+    "limit": 3.3306690738754696e-16
+   },
+   "medians": [
+    {
+     "group": "all",
+     "fieldwork": 3,
+     "atHalf": 3,
+     "lifelines": 3.0
     }
    ],
    "logRank": {
