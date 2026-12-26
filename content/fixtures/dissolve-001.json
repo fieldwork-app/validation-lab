@@ -1,0 +1,251 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "dissolve-001",
+  "exportedAt": "2026-12-26T06:29:04.188Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:summarize_combined_area",
+    "release": "0.4.0",
+    "label": "Combined area: polygons combined by a column",
+    "implementation": "src/combined-area.ts#combinedArea; src/polygon-union.ts#unionPolygons; kernel/src/union.rs; src/catchments.ts#metric",
+    "computation": {
+      "files": [
+        "kernel/src/union.rs",
+        "src/catchments.ts",
+        "src/combined-area.ts",
+        "src/polygon-union.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": [
+          "@turf/jsts@2.7.2",
+          "fflate@0.8.3",
+          "pmtiles@4.5.0",
+          "proj4@2.23.0",
+          "terrio-js@0.11.0",
+          "vega-lite@6.5.0"
+        ]
+      },
+      "sha256": "03ac109d30735231b776fa27b15007c13f3caad4a87961aef62eb57e3a1a65b7"
+    }
+  },
+  "declaredParameters": {
+    "projection": "Each polygon is projected to WGS84 UTM zone 36N (EPSG:32636) and combined there; the result is projected back.",
+    "group": "One polygon per value of groupBy, in the order values first appear; a polygon with no value (null, absent or blank) joins one group whose value is null.",
+    "union": "Each group’s polygon is the union of its members’ polygons: overlapping and touching ones become one piece, separate ones stay separate pieces.",
+    "parts": "parts is how many polygons the group holds.",
+    "sum": "Each summed column adds the members’ values read as numbers: a number, or text that is one. An empty value adds nothing; other text is left out.",
+    "area": "areaSquareMetres is the net planar area of the group’s union in EPSG:32636, holes subtracted, to 2 decimals."
+  },
+  "source": "Synthetic.",
+  "input": {
+    "params": {
+      "label": "Districts",
+      "zone": 36,
+      "hemisphere": "north",
+      "groupBy": "district",
+      "sum": [
+        "population"
+      ]
+    },
+    "polygons": [
+      {
+        "id": "N1",
+        "name": "N1",
+        "siteId": "N1",
+        "properties": {
+          "name": "N1",
+          "district": "North",
+          "population": 1200
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.58,0.3499999999999999],[32.588986676177825,0.350000400787415],[32.58898635787462,0.3572380614928931],[32.579999674737685,0.35723765241738814],[32.58,0.3499999999999999]]
+          ]
+        }
+      },
+      {
+        "id": "N2",
+        "name": "N2",
+        "siteId": "N2",
+        "properties": {
+          "name": "N2",
+          "district": "North",
+          "population": "350"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.585391844750724,0.35361907023265254],[32.59347986149186,0.35361943033607574],[32.59347950323739,0.36176180314383966],[32.585391479369015,0.36176143474853517],[32.585391844750724,0.35361907023265254]]
+          ]
+        }
+      },
+      {
+        "id": "N3",
+        "name": "N3",
+        "siteId": "N3",
+        "properties": {
+          "name": "N3",
+          "district": "North",
+          "population": null
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.59348001809818,0.3500005979307225],[32.597074693448164,0.35000075408517095],[32.59707449917166,0.35452429660568485],[32.59347982208856,0.35452413843298786],[32.59348001809818,0.3500005979307225]]
+          ]
+        }
+      },
+      {
+        "id": "N4",
+        "name": "N4",
+        "siteId": "N4",
+        "properties": {
+          "name": "N4",
+          "district": "North",
+          "population": 90
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.620440121507535,0.350001735284589],[32.62313613660115,0.3500018447293827],[32.623136027854365,0.35271597870474164],[32.62044001198285,0.3527158684112239],[32.620440121507535,0.350001735284589]]
+          ]
+        }
+      },
+      {
+        "id": "S1",
+        "name": "S1",
+        "siteId": "S1",
+        "properties": {
+          "name": "S1",
+          "district": "South",
+          "population": 2000
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.58000116043897,0.32285880245221416],[32.59348114129507,0.3228593540146525],[32.593480591023905,0.33642997616266995],[32.58000059192234,0.33642940141612004],[32.58000116043897,0.32285880245221416]],
+            [[32.58359567170505,0.32647777938958444],[32.58359544655397,0.3319060214828696],[32.58898744343177,0.3319062485368628],[32.58898766566757,0.32647800273008704],[32.58359567170505,0.32647777938958444]]
+          ]
+        }
+      },
+      {
+        "id": "S2",
+        "name": "S2",
+        "siteId": "S2",
+        "properties": {
+          "name": "S2",
+          "district": "South",
+          "population": "n/a"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.584943614090854,0.3278348962597034],[32.58674094555121,0.3278349710971831],[32.58674087117007,0.32964438585396977],[32.584943539386245,0.32964431060343197],[32.584943614090854,0.3278348962597034]]
+          ]
+        }
+      },
+      {
+        "id": "X1",
+        "name": "X1",
+        "siteId": "X1",
+        "properties": {
+          "name": "X1",
+          "district": null,
+          "population": 40
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [[32.553040034772465,0.34999874563180444],[32.55753335555372,0.3499989601104197],[32.55753314221322,0.3545224794443589],[32.55303981926563,0.35452226219367333],[32.553040034772465,0.34999874563180444]]
+          ]
+        }
+      }
+    ]
+  },
+  "output": {
+    "features": [
+      {
+        "name": "North",
+        "properties": {
+          "district": "North",
+          "parts": 4,
+          "population": 1640
+        },
+        "areaSquareMetres": 1740000,
+        "pieces": 2,
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[32.579999674737685,0.3572376524173881],[32.58,0.3499999999999999],[32.588986676177825,0.350000400787415],[32.58898651784063,0.35361923115435495],[32.59347986149186,0.35361943033607574],[32.59348001809818,0.35000059793072247],[32.597074693448164,0.3500007540851709],[32.59707449917166,0.3545242966056849],[32.59347982208856,0.3545241384329878],[32.59347950323739,0.36176180314383966],[32.585391479369015,0.3617614347485352],[32.585391683385765,0.3572378989243267],[32.579999674737685,0.3572376524173881]]
+            ],
+            [
+              [[32.623136027854365,0.35271597870474153],[32.62044001198285,0.3527158684112237],[32.620440121507535,0.35000173528458894],[32.62313613660115,0.3500018447293827],[32.623136027854365,0.35271597870474153]]
+            ]
+          ]
+        }
+      },
+      {
+        "name": "South",
+        "properties": {
+          "district": "South",
+          "parts": 2,
+          "population": 2000
+        },
+        "areaSquareMetres": 1930000,
+        "pieces": 2,
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[32.593480591023905,0.33642997616266995],[32.58000059192234,0.3364294014161201],[32.58000116043897,0.3228588024522142],[32.59348114129507,0.3228593540146524],[32.593480591023905,0.33642997616266995]],
+              [[32.58359544655397,0.3319060214828695],[32.58898744343177,0.3319062485368629],[32.58898766566757,0.32647800273008704],[32.58359567170505,0.32647777938958444],[32.58359544655397,0.3319060214828695]]
+            ],
+            [
+              [[32.584943539386245,0.32964431060343197],[32.584943614090854,0.3278348962597034],[32.58674094555121,0.3278349710971831],[32.58674087117007,0.32964438585396977],[32.584943539386245,0.32964431060343197]]
+            ]
+          ]
+        }
+      },
+      {
+        "name": "No district",
+        "properties": {
+          "district": null,
+          "parts": 1,
+          "population": 40
+        },
+        "areaSquareMetres": 250000,
+        "pieces": 1,
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [[32.553040034772465,0.34999874563180433],[32.55753335555372,0.34999896011041964],[32.55753314221322,0.3545224794443589],[32.55303981926563,0.3545222621936734],[32.553040034772465,0.34999874563180433]]
+            ]
+          ]
+        }
+      }
+    ],
+    "notes": [
+      "7 polygons combined by district into 3 polygons of 5 separate pieces, in EPSG:32636.",
+      "1 polygon has no district: combined into one polygon whose district is empty.",
+      "Summed: population.",
+      "1 population value is empty and adds nothing.",
+      "1 population value is not a number (n/a) and left out.",
+      "The parts cover 4080000 m² between them and 3920000 m² once combined."
+    ],
+    "facts": "@prefix fw: <urn:fieldwork:>.\n@prefix prov: <http://www.w3.org/ns/prov#>.\n<urn:fieldwork:run:fixture:d:combined> a fw:CombinedArea, prov:Activity; fw:partCount 7; fw:combinedPieceCount 5; fw:groupedBy \"district\"; fw:groupCount 3; fw:summedColumn \"population\"; fw:partsAreaSquareMetres 4080000.00; fw:combinedAreaSquareMetres 3920000.00; fw:metricCRS \"EPSG:32636\"; dcterms:conformsTo <http://www.opengis.net/def/crs/EPSG/0/32636>; prov:used <urn:fieldwork:run:fixture:areas>.\n"
+  },
+  "note": "Project each polygon with an independent implementation, union each group, and compare the pieces, the areas, the shapes and the sums.",
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "e83a7c134da03f1d26b04a0fba5a4e6fdb6d74851b0d13cbd202341630322e27"
+  }
+}

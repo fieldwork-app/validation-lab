@@ -1,0 +1,121 @@
+{
+ "check": "97-dissolve",
+ "ranAt": "2026-12-26T06:29:51.330450+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "shapely": "2.2.0",
+  "geos": "3.14.1",
+  "pyproj": "3.8.0",
+  "proj": "9.8.1"
+ },
+ "fixture": {
+  "id": "dissolve-001",
+  "sha256": "e83a7c134da03f1d26b04a0fba5a4e6fdb6d74851b0d13cbd202341630322e27",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:summarize_combined_area",
+   "release": "0.4.0",
+   "label": "Combined area: polygons combined by a column",
+   "implementation": "src/combined-area.ts#combinedArea; src/polygon-union.ts#unionPolygons; kernel/src/union.rs; src/catchments.ts#metric",
+   "computation": {
+    "files": [
+     "kernel/src/union.rs",
+     "src/catchments.ts",
+     "src/combined-area.ts",
+     "src/polygon-union.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "@turf/jsts@2.7.2",
+      "fflate@0.8.3",
+      "pmtiles@4.5.0",
+      "proj4@2.23.0",
+      "terrio-js@0.11.0",
+      "vega-lite@6.5.0"
+     ]
+    },
+    "sha256": "03ac109d30735231b776fa27b15007c13f3caad4a87961aef62eb57e3a1a65b7"
+   }
+  }
+ },
+ "criterion": "the same groups in the same order, parts and sums exactly, the same number of pieces, the area within 0.01 m² of GEOS's union in EPSG:32636 and under 1 m² of symmetric difference from it; and every planted error diverging",
+ "features": [
+  {
+   "name": "North",
+   "agrees": true,
+   "checks": {
+    "group": true,
+    "pieces": true,
+    "area": true,
+    "shape": true
+   },
+   "properties": {
+    "district": "North",
+    "parts": 4,
+    "population": 1640
+   },
+   "pieces": 2,
+   "areaSquareMetres": 1740000,
+   "geosArea": 1739999.999999,
+   "symmetricDifferenceM2": 0.0
+  },
+  {
+   "name": "South",
+   "agrees": true,
+   "checks": {
+    "group": true,
+    "pieces": true,
+    "area": true,
+    "shape": true
+   },
+   "properties": {
+    "district": "South",
+    "parts": 2,
+    "population": 2000
+   },
+   "pieces": 2,
+   "areaSquareMetres": 1930000,
+   "geosArea": 1930000.0,
+   "symmetricDifferenceM2": 1.3096723705530378e-08
+  },
+  {
+   "name": "No district",
+   "agrees": true,
+   "checks": {
+    "group": true,
+    "pieces": true,
+    "area": true,
+    "shape": true
+   },
+   "properties": {
+    "district": null,
+    "parts": 1,
+    "population": 40
+   },
+   "pieces": 1,
+   "areaSquareMetres": 250000,
+   "geosArea": 250000.0,
+   "symmetricDifferenceM2": 7.2759576141777084e-09
+  }
+ ],
+ "probes": {
+  "text value counted": true,
+  "null group dropped": true,
+  "hole filled": true,
+  "two pieces merged": true,
+  "vertex moved 1 m": true
+ },
+ "agrees": true,
+ "notEstablished": [
+  "Real layers: seven made-up rectangles; a ministry's health areas, whose shared borders are drawn twice and slightly differently, leave slivers this does not test.",
+  "Floating-point sums of many values: the sums here are of a handful of integers.",
+  "Columns other than one grouping column and one summed column.",
+  "Polygons far from the zone's central meridian, where the planar area is stretched.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
