@@ -1,0 +1,205 @@
+{
+ "check": "95-shapefile",
+ "ranAt": "2026-12-26T05:37:02.906321+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "pyogrio": "0.13.0",
+  "gdal": "3.12.4",
+  "pyproj": "3.8.0",
+  "proj": "9.8.1",
+  "shapely": "2.2.0"
+ },
+ "fixture": {
+  "id": "shapefile-001",
+  "sha256": "13a1789442c4556a0c4b4fead6142a38d269f30746bd47d10d4d8d3a834983ba",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:polygon_input",
+   "release": "0.11.0",
+   "label": "Shared vector reader: a zipped Shapefile read with its .prj",
+   "implementation": "src/shapefile.ts#readShapefileZip; src/shapefile.ts#crsOfPrj; src/catchments.ts#metric",
+   "computation": {
+    "files": [
+     "src/catchments.ts",
+     "src/shapefile.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "@turf/jsts@2.7.2",
+      "fflate@0.8.3",
+      "pmtiles@4.5.0",
+      "proj4@2.23.0",
+      "terrio-js@0.11.0",
+      "vega-lite@6.5.0"
+     ]
+    },
+    "sha256": "b4f16ef4a5895007d4013a2d0aac8efd869d7fae273a17e62e07cd1f827b8c4d"
+   }
+  }
+ },
+ "criterion": "the same layers, kinds, EPSG code, attributes exactly and every vertex within 1e-09 degrees of GDAL's reading projected by PROJ, outlines anticlockwise and holes clockwise; a refusal only where GDAL finds no CRS or one that is neither WGS 84 nor a WGS 84 UTM zone; and every planted error diverging",
+ "cases": [
+  {
+   "name": "zones-utm36s",
+   "agrees": true,
+   "checks": {
+    "sameLayers": true,
+    "layers": true
+   },
+   "layers": [
+    {
+     "name": "zones",
+     "kind": "polygons",
+     "crs": "EPSG:32736",
+     "gdalEpsg": 32736,
+     "features": 3,
+     "checks": {
+      "kind": true,
+      "crs": true,
+      "count": true,
+      "attributes": true,
+      "geometry": true
+     },
+     "worstVertexDegrees": 7.549516567451064e-15
+    }
+   ],
+   "worstVertexDegrees": 7.549516567451064e-15
+  },
+  {
+   "name": "roads-wgs84",
+   "agrees": true,
+   "checks": {
+    "sameLayers": true,
+    "layers": true
+   },
+   "layers": [
+    {
+     "name": "roads",
+     "kind": "lines",
+     "crs": "EPSG:4326",
+     "gdalEpsg": 4326,
+     "features": 2,
+     "checks": {
+      "kind": true,
+      "crs": true,
+      "count": true,
+      "attributes": true,
+      "geometry": true
+     },
+     "worstVertexDegrees": 0.0
+    }
+   ],
+   "worstVertexDegrees": 0.0
+  },
+  {
+   "name": "facilities-wgs84",
+   "agrees": true,
+   "checks": {
+    "sameLayers": true,
+    "layers": true
+   },
+   "layers": [
+    {
+     "name": "facilities",
+     "kind": "points",
+     "crs": "EPSG:4326",
+     "gdalEpsg": 4326,
+     "features": 2,
+     "checks": {
+      "kind": true,
+      "crs": true,
+      "count": true,
+      "attributes": true,
+      "geometry": true
+     },
+     "worstVertexDegrees": 0.0
+    }
+   ],
+   "worstVertexDegrees": 0.0
+  },
+  {
+   "name": "two-layers",
+   "agrees": true,
+   "checks": {
+    "sameLayers": true,
+    "layers": true
+   },
+   "layers": [
+    {
+     "name": "data/roads",
+     "kind": "lines",
+     "crs": "EPSG:4326",
+     "gdalEpsg": 4326,
+     "features": 2,
+     "checks": {
+      "kind": true,
+      "crs": true,
+      "count": true,
+      "attributes": true,
+      "geometry": true
+     },
+     "worstVertexDegrees": 0.0
+    },
+    {
+     "name": "data/zones",
+     "kind": "polygons",
+     "crs": "EPSG:32736",
+     "gdalEpsg": 32736,
+     "features": 3,
+     "checks": {
+      "kind": true,
+      "crs": true,
+      "count": true,
+      "attributes": true,
+      "geometry": true
+     },
+     "worstVertexDegrees": 7.549516567451064e-15
+    }
+   ],
+   "worstVertexDegrees": 7.549516567451064e-15
+  },
+  {
+   "name": "zones-no-prj",
+   "agrees": true,
+   "refused": "zones.shp has no zones.prj beside it in the zip, so what its coordinates are is not stated. This reader does not guess WGS 84; add the .prj the data came with.",
+   "gdalCrs": [
+    null
+   ],
+   "checks": {
+    "gdalFindsNoReadableCrs": true
+   }
+  },
+  {
+   "name": "zones-mercator",
+   "agrees": true,
+   "refused": "zones.prj states WGS_1984_Web_Mercator_Auxiliary_Sphere. This reader reads WGS 84 longitude and latitude and WGS 84 UTM zones; another projection or datum needs a conversion this prototype does not implement, so convert the layer before importing.",
+   "gdalCrs": [
+    3857
+   ],
+   "checks": {
+    "gdalFindsNoReadableCrs": true
+   }
+  }
+ ],
+ "probes": {
+  "vertexMoved1e-8": true,
+  "holeDropped": true,
+  "attributeChanged": true,
+  "shapefileWinding": true,
+  "noPrjRead": true
+ },
+ "agrees": true,
+ "notEstablished": [
+  "Files GDAL did not write: these zips are GDAL's own, so a writer's quirks (ArcGIS, QGIS, older dBASE) are not here.",
+  "Encodings other than UTF-8 by a .cpg; Windows Latin 1 by a .dbf language byte is in Fieldwork's unit tests only.",
+  "dBASE dates and logicals, which GDAL writes as text from Python; they are in Fieldwork's unit tests on a hand-built .dbf.",
+  "Deleted records, which GDAL does not write.",
+  "Large files: these zips are under 4 KB; reading a country's layer has not been measured.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
