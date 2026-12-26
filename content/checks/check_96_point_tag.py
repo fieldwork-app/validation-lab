@@ -82,6 +82,9 @@ def expected(fixture, order=None):
 
 
 def compare(ours, theirs, attr):
+    if [a["name"] for a in ours] != [b["name"] for b in theirs]:
+        return [{"name": "settings", "agrees": False,
+                 "checks": {"sameSettings": False}, "kept": 0, "tagged": 0}]
     out = []
     for a, b in zip(ours, theirs):
         ka = {k["id"]: k for k in a["kept"]}
