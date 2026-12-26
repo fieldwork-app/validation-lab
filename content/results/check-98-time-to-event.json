@@ -1,0 +1,211 @@
+{
+ "check": "98-time-to-event",
+ "ranAt": "2026-12-26T16:04:48.426197+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "lifelines": "0.30.3",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3"
+ },
+ "fixture": {
+  "id": "time-to-event-001",
+  "sha256": "fcc229e6d331f1ab7fa6f09c72a65d10b90a781d48439477de05da85dc8e7a45",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:time_to_event",
+   "release": "0.1.0",
+   "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
+   "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
+   "computation": {
+    "files": [
+     "kernel/src/survival.rs",
+     "src/time-to-event.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "9d66dfef3c12bfbba3a5a16246b1f46a41c080ddb05bd5357756dc377caa47bf"
+   }
+  }
+ },
+ "criterion": "the same subjects left out by reason; the same groups, subjects, events and person-days; the same days, at risk, events and censorings as lifelines' event table; survival within 1e-12 and limits within 1e-09 of KaplanMeierFitter's exponential Greenwood interval; lifelines' median; the risks; multivariate_logrank_test's statistic, degrees of freedom and p within 1e-09; and every planted error diverging",
+ "cases": [
+  {
+   "name": "MERS Korea: onset to death by sex",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group F: counts": true,
+    "group F: median": true,
+    "group F: days, at risk, events, censored": true,
+    "group F: survival": true,
+    "group F: limits": true,
+    "group F: risks": true,
+    "group M: counts": true,
+    "group M: median": true,
+    "group M: days, at risk, events, censored": true,
+    "group M: survival": true,
+    "group M: limits": true,
+    "group M: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 2.220446049250313e-16,
+    "limit": 1.4432899320127035e-15
+   },
+   "medians": [
+    {
+     "group": "F",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "M",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 0.5825482872810414,
+     "degreesOfFreedom": 1,
+     "p": 0.44531520360132404
+    },
+    "lifelines": {
+     "chiSquare": 0.5825482872810414,
+     "degreesOfFreedom": 1,
+     "p": 0.4453152036013238
+    }
+   }
+  },
+  {
+   "name": "made-up: three arms, ties and every reason left out",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group A: counts": true,
+    "group A: median": true,
+    "group A: days, at risk, events, censored": true,
+    "group A: survival": true,
+    "group A: limits": true,
+    "group A: risks": true,
+    "group B: counts": true,
+    "group B: median": true,
+    "group B: days, at risk, events, censored": true,
+    "group B: survival": true,
+    "group B: limits": true,
+    "group B: risks": true,
+    "group C: counts": true,
+    "group C: median": true,
+    "group C: days, at risk, events, censored": true,
+    "group C: survival": true,
+    "group C: limits": true,
+    "group C: risks": true,
+    "group No arm: counts": true,
+    "group No arm: median": true,
+    "group No arm: days, at risk, events, censored": true,
+    "group No arm: survival": true,
+    "group No arm: limits": true,
+    "group No arm: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 2.220446049250313e-16,
+    "limit": 2.220446049250313e-16
+   },
+   "medians": [
+    {
+     "group": "A",
+     "fieldwork": 6,
+     "atHalf": 6,
+     "lifelines": 6.0
+    },
+    {
+     "group": "B",
+     "fieldwork": 8,
+     "atHalf": 8,
+     "lifelines": 15.0
+    },
+    {
+     "group": "C",
+     "fieldwork": 4,
+     "atHalf": 4,
+     "lifelines": 4.0
+    },
+    {
+     "group": "No arm",
+     "fieldwork": 9,
+     "atHalf": 9,
+     "lifelines": 9.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 5.426859233150178,
+     "degreesOfFreedom": 3,
+     "p": 0.143079283437797
+    },
+    "lifelines": {
+     "chiSquare": 5.426859233150175,
+     "degreesOfFreedom": 3,
+     "p": 0.14307928343779514
+    }
+   }
+  },
+  {
+   "name": "made-up: no groups, no follow-up date",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group all: counts": true,
+    "group all: median": true,
+    "group all: days, at risk, events, censored": true,
+    "group all: survival": true,
+    "group all: limits": true,
+    "group all: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 2.220446049250313e-16,
+    "limit": 2.220446049250313e-16
+   },
+   "medians": [
+    {
+     "group": "all",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": null,
+    "lifelines": null
+   }
+  }
+ ],
+ "probes": {
+  "censorings before events": true,
+  "plain Greenwood interval": true,
+  "log-rank on k degrees of freedom": true,
+  "a reason miscounted": true,
+  "median one day later": true
+ },
+ "agrees": true,
+ "notEstablished": [
+  "That censoring is uninformative, which both implementations assume: a case still in hospital at the cut is not a random survivor.",
+  "Late entry (left truncation), competing risks and weighted subjects: neither side is given them.",
+  "Large cohorts: the largest case is 127 subjects; the log-rank variance matrix for many groups is not tested.",
+  "The subjects are timed here from the declared rules, written again; a rule both sides share and both get wrong would agree.",
+  "Pyodide: this run is CPython unless the result says otherwise; lifelines is not in the browser kernel."
+ ]
+}

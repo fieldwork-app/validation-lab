@@ -98,7 +98,7 @@ UPSTREAMS = {
     "h3": "h3lib", "h5py": "libhdf5", "opencv-python-headless": "OpenCV", "duckdb": "DuckDB",
     "rapidfuzz": "rapidfuzz-cpp", "jellyfish": None, "numpy": None, "scipy": None, "pandas": None,
     "networkx": None, "statsmodels": None, "patsy": None, "esda": None, "scikit-image": None,
-    "segno": None, "osmnx": None, "biopython": None, "nbclient": None, "ipykernel": None,
+    "segno": None, "osmnx": None, "biopython": None, "nbclient": None, "ipykernel": None, "lifelines": None,
     # Check 89: svy's estimators are its own, in Python over its own Rust core (svy_rs), with scipy's quantiles;
     # polars is the frame it reads. Neither shares a library with Fieldwork's kernel, which is its own Rust over libm.
     "svy": None, "polars": None,
