@@ -66,3 +66,6 @@ epiweeks==2.4.0
 
 # The lab recomputes in Python; nothing here is in another language. See README, "The rules that make it worth
 # running", and scripts/check_charter.py, which fails the build otherwise.
+# Check 98: a Kaplan–Meier curve, its exponential Greenwood interval and the log-rank test, by other authors than
+# Fieldwork's kernel. CPython only for now: lifelines is not a Pyodide package.
+lifelines==0.30.3

@@ -1,0 +1,2549 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "time-to-event-001",
+  "exportedAt": "2026-12-26T16:03:31.435Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:time_to_event",
+    "release": "0.1.0",
+    "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
+    "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
+    "computation": {
+      "files": [
+        "kernel/src/survival.rs",
+        "src/time-to-event.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "9d66dfef3c12bfbba3a5a16246b1f46a41c080ddb05bd5357756dc377caa47bf"
+    }
+  },
+  "declaredParameters": {
+    "time": "Each subject’s time is whole days from startField to endField, dates read as YYYY-MM-DD with any time of day after it ignored. A subject without the event and with no end is followed to followUpEnds.",
+    "event": "The event happened where eventField, trimmed, is one of eventValues exactly.",
+    "leftOut": "Checked in this order, the first that holds: no start (empty); start not a date; end not a date (an end given and not a date); event without an end date; no end and no follow-up date; ends before it starts. Each is counted, not timed.",
+    "groups": "One curve per value of groupBy, trimmed; an empty value is the group \"No <groupBy>\". Groups in numeric-aware alphabetical order. Without groupBy, one group \"all\".",
+    "curve": "Kaplan–Meier: one row per day on which an event or a censoring happened, with the number at risk at the start of the day, events, censorings and survival after the day. On a day with both, events are counted first, so the censored are at risk.",
+    "interval": "95% exponential Greenwood interval (log(−log)), z = 1.959963984540054: survival^exp(±z·sqrt(V)), V = Σ d/(n(n−d)) / (ln S)². Null where survival is 0 or 1. The lower limit takes +z.",
+    "median": "The first day survival is 0.5 or below; null where it never is.",
+    "risks": "For each of riskAtDays: one minus survival on the last row at or before the day (0 before any row), its limits one minus the upper and lower limits; null with a reason where the day is after the group’s last row.",
+    "personDays": "The sum of the group’s subjects’ days.",
+    "logRank": "Between groups, where there are two or more: the k−1 statistic (O−E)ᵀV⁻¹(O−E) over every event day, the hypergeometric variance, with its chi-square p on k−1 degrees of freedom."
+  },
+  "source": "The MERS Korea line list at the example’s pinned commit, and two made-up cases written here.",
+  "input": {
+    "cases": [
+      {
+        "name": "MERS Korea: onset to death by sex",
+        "source": "example-2015-mers-korea at daacaef42ebc37472627bf4defb6fcc17e4e738c, data/mers_korea_2015_linelist.csv",
+        "options": {
+          "startField": "dt_onset",
+          "endField": "dt_death",
+          "eventField": "outcome",
+          "eventValues": [
+            "Dead"
+          ],
+          "followUpEnds": "2015-06-16",
+          "groupBy": "sex",
+          "riskAtDays": [14,28]
+        },
+        "keys": [
+          "id",
+          "sex",
+          "dt_onset",
+          "outcome",
+          "dt_death"
+        ],
+        "records": [
+          {
+            "id": "SK_1",
+            "sex": "M",
+            "dt_onset": "2015-05-11",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_2",
+            "sex": "F",
+            "dt_onset": "2015-05-18",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_3",
+            "sex": "M",
+            "dt_onset": "2015-05-20",
+            "outcome": "Dead",
+            "dt_death": "2015-06-04"
+          },
+          {
+            "id": "SK_4",
+            "sex": "F",
+            "dt_onset": "2015-05-25",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_5",
+            "sex": "M",
+            "dt_onset": "2015-05-25",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_6",
+            "sex": "M",
+            "dt_onset": "2015-05-24",
+            "outcome": "Dead",
+            "dt_death": "2015-06-01"
+          },
+          {
+            "id": "SK_7",
+            "sex": "F",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_8",
+            "sex": "F",
+            "dt_onset": "2015-05-26",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_9",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_10",
+            "sex": "M",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_11",
+            "sex": "F",
+            "dt_onset": "2015-05-20",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_12",
+            "sex": "F",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_13",
+            "sex": "M",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_14",
+            "sex": "M",
+            "dt_onset": "2015-05-17",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_15",
+            "sex": "M",
+            "dt_onset": "2015-05-24",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_16",
+            "sex": "M",
+            "dt_onset": "2015-05-20",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_17",
+            "sex": "M",
+            "dt_onset": "2015-05-22",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_18",
+            "sex": "F",
+            "dt_onset": "2015-05-20",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_19",
+            "sex": "M",
+            "dt_onset": "2015-05-28",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_20",
+            "sex": "M",
+            "dt_onset": "2015-05-23",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_21",
+            "sex": "F",
+            "dt_onset": "2015-05-23",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_22",
+            "sex": "F",
+            "dt_onset": "2015-05-27",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_23",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_24",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_25",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Dead",
+            "dt_death": "2015-06-01"
+          },
+          {
+            "id": "SK_26",
+            "sex": "M",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_27",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_28",
+            "sex": "M",
+            "dt_onset": "2015-05-29",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_29",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_30",
+            "sex": "M",
+            "dt_onset": "2015-05-30",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_31",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_32",
+            "sex": "M",
+            "dt_onset": "2015-05-23",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_33",
+            "sex": "M",
+            "dt_onset": "2015-05-21",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_34",
+            "sex": "F",
+            "dt_onset": "2015-05-20",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_35",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_36",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Dead",
+            "dt_death": "2015-06-03"
+          },
+          {
+            "id": "SK_37",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_38",
+            "sex": "M",
+            "dt_onset": "2015-05-23",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_39",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_40",
+            "sex": "M",
+            "dt_onset": "2015-05-22",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_41",
+            "sex": "F",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_42",
+            "sex": "F",
+            "dt_onset": "2015-05-25",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_43",
+            "sex": "F",
+            "dt_onset": "2015-05-29",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_44",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_45",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_46",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_47",
+            "sex": "F",
+            "dt_onset": "2015-06-02",
+            "outcome": "Dead",
+            "dt_death": "2015-06-08"
+          },
+          {
+            "id": "SK_48",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_49",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_50",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_51",
+            "sex": "F",
+            "dt_onset": "2015-06-02",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_52",
+            "sex": "F",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_53",
+            "sex": "M",
+            "dt_onset": "2015-05-29",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_54",
+            "sex": "F",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_55",
+            "sex": "M",
+            "dt_onset": "2015-05-30",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_56",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_57",
+            "sex": "M",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_58",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_59",
+            "sex": "M",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_60",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_61",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_62",
+            "sex": "M",
+            "dt_onset": "2015-05-30",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_63",
+            "sex": "F",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_64",
+            "sex": "M",
+            "dt_onset": "2015-06-04",
+            "outcome": "Dead",
+            "dt_death": "2015-06-05"
+          },
+          {
+            "id": "SK_65",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_66",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_67",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_68",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_69",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_70",
+            "sex": "M",
+            "dt_onset": "2015-05-30",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_71",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_72",
+            "sex": "M",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_73",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_74",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_75",
+            "sex": "F",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_76",
+            "sex": "F",
+            "dt_onset": "2015-06-05",
+            "outcome": "Dead",
+            "dt_death": "2015-06-10"
+          },
+          {
+            "id": "SK_77",
+            "sex": "M",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_78",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_79",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_80",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_81",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_82",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_83",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Dead",
+            "dt_death": "2015-06-11"
+          },
+          {
+            "id": "SK_84",
+            "sex": "M",
+            "dt_onset": "2015-06-05",
+            "outcome": "Dead",
+            "dt_death": "2015-06-08"
+          },
+          {
+            "id": "SK_85",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_86",
+            "sex": "F",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_87",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_88",
+            "sex": "M",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_89",
+            "sex": "M",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_90",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Dead",
+            "dt_death": "2015-06-10"
+          },
+          {
+            "id": "SK_91",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_92",
+            "sex": "M",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_93",
+            "sex": "F",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_94",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_95",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_96",
+            "sex": "F",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_97",
+            "sex": "M",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_98",
+            "sex": "M",
+            "dt_onset": "2015-06-04",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_99",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_100",
+            "sex": "F",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_101",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_102",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_103",
+            "sex": "M",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_104",
+            "sex": "M",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_105",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_106",
+            "sex": "F",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_107",
+            "sex": "F",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_108",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_109",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_110",
+            "sex": "F",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_111",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_112",
+            "sex": "M",
+            "dt_onset": "2015-05-31",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_113",
+            "sex": "M",
+            "dt_onset": "2015-05-27",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_114",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_115",
+            "sex": "M",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_116",
+            "sex": "F",
+            "dt_onset": "2015-05-30",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_117",
+            "sex": "F",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_118",
+            "sex": "F",
+            "dt_onset": "2015-06-06",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_119",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_120",
+            "sex": "M",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_121",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_122",
+            "sex": "F",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_123",
+            "sex": "M",
+            "dt_onset": "2015-06-07",
+            "outcome": "Dead",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_124",
+            "sex": "M",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_125",
+            "sex": "M",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_126",
+            "sex": "F",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_127",
+            "sex": "F",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_128",
+            "sex": "M",
+            "dt_onset": "2015-06-03",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_129",
+            "sex": "M",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_130",
+            "sex": "F",
+            "dt_onset": "2015-06-11",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_131",
+            "sex": "M",
+            "dt_onset": "2015-06-07",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_132",
+            "sex": "M",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_133",
+            "sex": "M",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_134",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_135",
+            "sex": "M",
+            "dt_onset": "2015-06-08",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_136",
+            "sex": "M",
+            "dt_onset": "2015-06-01",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_137",
+            "sex": "M",
+            "dt_onset": "2015-06-11",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_138",
+            "sex": "M",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_139",
+            "sex": "F",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_140",
+            "sex": "F",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_141",
+            "sex": "M",
+            "dt_onset": "2015-06-09",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_142",
+            "sex": "M",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_143",
+            "sex": "M",
+            "dt_onset": "2015-06-02",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_144",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_145",
+            "sex": "M",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_146",
+            "sex": "M",
+            "dt_onset": "2015-06-13",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_147",
+            "sex": "F",
+            "dt_onset": "2015-06-10",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_148",
+            "sex": "F",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_149",
+            "sex": "F",
+            "dt_onset": "2015-06-04",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_150",
+            "sex": "M",
+            "dt_onset": "2015-06-11",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_151",
+            "sex": "F",
+            "dt_onset": "2015-06-05",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_152",
+            "sex": "M",
+            "dt_onset": "2015-06-06",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_153",
+            "sex": "F",
+            "dt_onset": "2015-06-15",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_154",
+            "sex": "M",
+            "dt_onset": "2015-06-13",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_155",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_156",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_157",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_158",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_159",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_160",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_161",
+            "sex": "F",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          },
+          {
+            "id": "SK_162",
+            "sex": "M",
+            "dt_onset": "",
+            "outcome": "Alive",
+            "dt_death": ""
+          }
+        ]
+      },
+      {
+        "name": "made-up: three arms, ties and every reason left out",
+        "source": "written here",
+        "options": {
+          "startField": "start",
+          "endField": "end",
+          "eventField": "outcome",
+          "eventValues": [
+            "dead",
+            "Dead"
+          ],
+          "followUpEnds": "2024-01-21",
+          "groupBy": "arm",
+          "riskAtDays": [
+            0,
+            3,
+            5,
+            30
+          ]
+        },
+        "keys": [
+          "id",
+          "arm",
+          "start",
+          "end",
+          "outcome"
+        ],
+        "records": [
+          {
+            "id": "p1",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "p2",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "p3",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "dead"
+          },
+          {
+            "id": "p4",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "alive"
+          },
+          {
+            "id": "p5",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "alive"
+          },
+          {
+            "id": "p6",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-08",
+            "outcome": "dead"
+          },
+          {
+            "id": "p7",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-11",
+            "outcome": "alive"
+          },
+          {
+            "id": "p8",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-13",
+            "outcome": "dead"
+          },
+          {
+            "id": "p9",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-03",
+            "outcome": "alive"
+          },
+          {
+            "id": "p10",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-06",
+            "outcome": "dead"
+          },
+          {
+            "id": "p11",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-06",
+            "outcome": "dead"
+          },
+          {
+            "id": "p12",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "dead"
+          },
+          {
+            "id": "p13",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "alive"
+          },
+          {
+            "id": "p14",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-16",
+            "outcome": "dead"
+          },
+          {
+            "id": "p15",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-02",
+            "outcome": "dead"
+          },
+          {
+            "id": "p16",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p17",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-07",
+            "outcome": "dead"
+          },
+          {
+            "id": "p18",
+            "arm": "",
+            "start": "2024-01-01",
+            "end": "2024-01-10",
+            "outcome": "dead"
+          },
+          {
+            "id": "p19",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-07T18:30:00",
+            "outcome": "Dead"
+          },
+          {
+            "id": "p20",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "",
+            "outcome": "alive"
+          },
+          {
+            "id": "p21",
+            "arm": "A",
+            "start": "",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p22",
+            "arm": "B",
+            "start": "1 Jan",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p23",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "",
+            "outcome": "dead"
+          },
+          {
+            "id": "p24",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "soon",
+            "outcome": "alive"
+          },
+          {
+            "id": "p25",
+            "arm": "B",
+            "start": "2024-01-06",
+            "end": "2024-01-03",
+            "outcome": "dead"
+          }
+        ]
+      },
+      {
+        "name": "made-up: no groups, no follow-up date",
+        "source": "written here",
+        "options": {
+          "startField": "start",
+          "endField": "end",
+          "eventField": "outcome",
+          "eventValues": [
+            "dead"
+          ],
+          "riskAtDays": [
+            7
+          ]
+        },
+        "keys": [
+          "id",
+          "arm",
+          "start",
+          "end",
+          "outcome"
+        ],
+        "records": [
+          {
+            "id": "p1",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "p2",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "p3",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "dead"
+          },
+          {
+            "id": "p4",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "alive"
+          },
+          {
+            "id": "p5",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "alive"
+          },
+          {
+            "id": "p6",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-08",
+            "outcome": "dead"
+          },
+          {
+            "id": "p7",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-11",
+            "outcome": "alive"
+          },
+          {
+            "id": "p8",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-13",
+            "outcome": "dead"
+          },
+          {
+            "id": "p9",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-03",
+            "outcome": "alive"
+          },
+          {
+            "id": "p10",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-06",
+            "outcome": "dead"
+          },
+          {
+            "id": "p11",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-06",
+            "outcome": "dead"
+          },
+          {
+            "id": "p12",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "dead"
+          },
+          {
+            "id": "p13",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "alive"
+          },
+          {
+            "id": "p14",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "2024-01-16",
+            "outcome": "dead"
+          },
+          {
+            "id": "p15",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-02",
+            "outcome": "dead"
+          },
+          {
+            "id": "p16",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p17",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "2024-01-07",
+            "outcome": "dead"
+          },
+          {
+            "id": "p18",
+            "arm": "",
+            "start": "2024-01-01",
+            "end": "2024-01-10",
+            "outcome": "dead"
+          },
+          {
+            "id": "p19",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "2024-01-07T18:30:00",
+            "outcome": "Dead"
+          },
+          {
+            "id": "p20",
+            "arm": "B",
+            "start": "2024-01-01",
+            "end": "",
+            "outcome": "alive"
+          },
+          {
+            "id": "p21",
+            "arm": "A",
+            "start": "",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p22",
+            "arm": "B",
+            "start": "1 Jan",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "p23",
+            "arm": "C",
+            "start": "2024-01-01",
+            "end": "",
+            "outcome": "dead"
+          },
+          {
+            "id": "p24",
+            "arm": "A",
+            "start": "2024-01-01",
+            "end": "soon",
+            "outcome": "alive"
+          },
+          {
+            "id": "p25",
+            "arm": "B",
+            "start": "2024-01-06",
+            "end": "2024-01-03",
+            "outcome": "dead"
+          }
+        ]
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "MERS Korea: onset to death by sex",
+        "leftOut": {
+          "no start": 27,
+          "event without an end date": 8
+        },
+        "subjects": 162,
+        "logRank": {
+          "chiSquare": 0.5825482872810414,
+          "degreesOfFreedom": 1,
+          "p": 0.44531520360132404
+        },
+        "groups": [
+          {
+            "name": "F",
+            "subjects": 54,
+            "events": 2,
+            "personDays": 770,
+            "median": null,
+            "curve": [
+              {
+                "day": 1,
+                "atRisk": 54,
+                "events": 0,
+                "censored": 1,
+                "survival": 1,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 5,
+                "atRisk": 53,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.9811320754716981,
+                "lower": 0.8735162880201806,
+                "upper": 0.9973204805428737
+              },
+              {
+                "day": 6,
+                "atRisk": 51,
+                "events": 1,
+                "censored": 2,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 8,
+                "atRisk": 48,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 9,
+                "atRisk": 47,
+                "events": 0,
+                "censored": 4,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 10,
+                "atRisk": 43,
+                "events": 0,
+                "censored": 3,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 11,
+                "atRisk": 40,
+                "events": 0,
+                "censored": 3,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 12,
+                "atRisk": 37,
+                "events": 0,
+                "censored": 9,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 13,
+                "atRisk": 28,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 14,
+                "atRisk": 26,
+                "events": 0,
+                "censored": 3,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 15,
+                "atRisk": 23,
+                "events": 0,
+                "censored": 8,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 16,
+                "atRisk": 15,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 17,
+                "atRisk": 13,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 18,
+                "atRisk": 12,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 20,
+                "atRisk": 11,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 21,
+                "atRisk": 10,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 22,
+                "atRisk": 9,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 24,
+                "atRisk": 7,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 26,
+                "atRisk": 6,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 27,
+                "atRisk": 4,
+                "events": 0,
+                "censored": 3,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              },
+              {
+                "day": 29,
+                "atRisk": 1,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9618941916389196,
+                "lower": 0.8560841547989628,
+                "upper": 0.9903332770740795
+              }
+            ],
+            "risks": [
+              {
+                "day": 14,
+                "risk": 0.03810580836108035,
+                "lower": 0.009666722925920523,
+                "upper": 0.14391584520103717
+              },
+              {
+                "day": 28,
+                "risk": 0.03810580836108035,
+                "lower": 0.009666722925920523,
+                "upper": 0.14391584520103717
+              }
+            ]
+          },
+          {
+            "name": "M",
+            "subjects": 73,
+            "events": 5,
+            "personDays": 1043,
+            "median": null,
+            "curve": [
+              {
+                "day": 1,
+                "atRisk": 73,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9863013698630136,
+                "lower": 0.9067202599535555,
+                "upper": 0.9980589409341373
+              },
+              {
+                "day": 3,
+                "atRisk": 72,
+                "events": 1,
+                "censored": 2,
+                "survival": 0.9726027397260274,
+                "lower": 0.8948673185708083,
+                "upper": 0.9930767824693129
+              },
+              {
+                "day": 5,
+                "atRisk": 69,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9726027397260274,
+                "lower": 0.8948673185708083,
+                "upper": 0.9930767824693129
+              },
+              {
+                "day": 6,
+                "atRisk": 67,
+                "events": 0,
+                "censored": 4,
+                "survival": 0.9726027397260274,
+                "lower": 0.8948673185708083,
+                "upper": 0.9930767824693129
+              },
+              {
+                "day": 7,
+                "atRisk": 63,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9726027397260274,
+                "lower": 0.8948673185708083,
+                "upper": 0.9930767824693129
+              },
+              {
+                "day": 8,
+                "atRisk": 62,
+                "events": 1,
+                "censored": 5,
+                "survival": 0.9569155987627044,
+                "lower": 0.8719694879956693,
+                "upper": 0.9859426808024476
+              },
+              {
+                "day": 9,
+                "atRisk": 56,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9569155987627044,
+                "lower": 0.8719694879956693,
+                "upper": 0.9859426808024476
+              },
+              {
+                "day": 10,
+                "atRisk": 54,
+                "events": 1,
+                "censored": 3,
+                "survival": 0.939194939526358,
+                "lower": 0.8449612977232559,
+                "upper": 0.9769107237587652
+              },
+              {
+                "day": 11,
+                "atRisk": 50,
+                "events": 0,
+                "censored": 4,
+                "survival": 0.939194939526358,
+                "lower": 0.8449612977232559,
+                "upper": 0.9769107237587652
+              },
+              {
+                "day": 12,
+                "atRisk": 46,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.939194939526358,
+                "lower": 0.8449612977232559,
+                "upper": 0.9769107237587652
+              },
+              {
+                "day": 13,
+                "atRisk": 45,
+                "events": 0,
+                "censored": 5,
+                "survival": 0.939194939526358,
+                "lower": 0.8449612977232559,
+                "upper": 0.9769107237587652
+              },
+              {
+                "day": 14,
+                "atRisk": 40,
+                "events": 0,
+                "censored": 6,
+                "survival": 0.939194939526358,
+                "lower": 0.8449612977232559,
+                "upper": 0.9769107237587652
+              },
+              {
+                "day": 15,
+                "atRisk": 34,
+                "events": 1,
+                "censored": 7,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 16,
+                "atRisk": 26,
+                "events": 0,
+                "censored": 6,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 17,
+                "atRisk": 20,
+                "events": 0,
+                "censored": 4,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 18,
+                "atRisk": 16,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 19,
+                "atRisk": 15,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 20,
+                "atRisk": 14,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 22,
+                "atRisk": 13,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 23,
+                "atRisk": 12,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 24,
+                "atRisk": 11,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 25,
+                "atRisk": 9,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 26,
+                "atRisk": 7,
+                "events": 0,
+                "censored": 4,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 27,
+                "atRisk": 3,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 30,
+                "atRisk": 2,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              },
+              {
+                "day": 36,
+                "atRisk": 1,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9115715589520533,
+                "lower": 0.7925885445857637,
+                "upper": 0.9637950133493458
+              }
+            ],
+            "risks": [
+              {
+                "day": 14,
+                "risk": 0.06080506047364198,
+                "lower": 0.023089276241234802,
+                "upper": 0.1550387022767441
+              },
+              {
+                "day": 28,
+                "risk": 0.08842844104794667,
+                "lower": 0.03620498665065419,
+                "upper": 0.20741145541423633
+              }
+            ]
+          }
+        ],
+        "tableRows": 343
+      },
+      {
+        "name": "made-up: three arms, ties and every reason left out",
+        "leftOut": {
+          "no start": 1,
+          "start not a date": 1,
+          "event without an end date": 1,
+          "end not a date": 1,
+          "ends before it starts": 1
+        },
+        "subjects": 25,
+        "logRank": {
+          "chiSquare": 5.426859233150178,
+          "degreesOfFreedom": 3,
+          "p": 0.143079283437797
+        },
+        "groups": [
+          {
+            "name": "A",
+            "subjects": 9,
+            "events": 6,
+            "personDays": 44,
+            "median": 6,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 9,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.7777777777777778,
+                "lower": 0.3647512311654737,
+                "upper": 0.9392964424866018
+              },
+              {
+                "day": 3,
+                "atRisk": 7,
+                "events": 1,
+                "censored": 2,
+                "survival": 0.6666666666666667,
+                "lower": 0.2816822422216508,
+                "upper": 0.8783067576313746
+              },
+              {
+                "day": 6,
+                "atRisk": 4,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5,
+                "lower": 0.1369272758745327,
+                "upper": 0.7853392773358102
+              },
+              {
+                "day": 7,
+                "atRisk": 3,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.33333333333333337,
+                "lower": 0.05258624930028457,
+                "upper": 0.6637909334407567
+              },
+              {
+                "day": 10,
+                "atRisk": 2,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.33333333333333337,
+                "lower": 0.05258624930028457,
+                "upper": 0.6637909334407567
+              },
+              {
+                "day": 12,
+                "atRisk": 1,
+                "events": 1,
+                "censored": 0,
+                "survival": 0,
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "risks": [
+              {
+                "day": 0,
+                "risk": 0.2222222222222222,
+                "lower": 0.060703557513398176,
+                "upper": 0.6352487688345263
+              },
+              {
+                "day": 3,
+                "risk": 0.33333333333333326,
+                "lower": 0.12169324236862544,
+                "upper": 0.7183177577783493
+              },
+              {
+                "day": 5,
+                "risk": 0.33333333333333326,
+                "lower": 0.12169324236862544,
+                "upper": 0.7183177577783493
+              },
+              {
+                "day": 30,
+                "risk": null,
+                "lower": null,
+                "upper": null,
+                "reason": "no one in A was followed 30 days"
+              }
+            ]
+          },
+          {
+            "name": "B",
+            "subjects": 7,
+            "events": 4,
+            "personDays": 63,
+            "median": 8,
+            "curve": [
+              {
+                "day": 2,
+                "atRisk": 7,
+                "events": 0,
+                "censored": 1,
+                "survival": 1,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 5,
+                "atRisk": 6,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.6666666666666667,
+                "lower": 0.19461663680623484,
+                "upper": 0.9044341643225164
+              },
+              {
+                "day": 8,
+                "atRisk": 4,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.5,
+                "lower": 0.11094826035143796,
+                "upper": 0.8037092368500568
+              },
+              {
+                "day": 15,
+                "atRisk": 2,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.25,
+                "lower": 0.012309516475010458,
+                "upper": 0.6459485373981007
+              },
+              {
+                "day": 20,
+                "atRisk": 1,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.25,
+                "lower": 0.012309516475010458,
+                "upper": 0.6459485373981007
+              }
+            ],
+            "risks": [
+              {
+                "day": 0,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 3,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 5,
+                "risk": 0.33333333333333326,
+                "lower": 0.09556583567748356,
+                "upper": 0.8053833631937651
+              },
+              {
+                "day": 30,
+                "risk": null,
+                "lower": null,
+                "upper": null,
+                "reason": "no one in B was followed 30 days"
+              }
+            ]
+          },
+          {
+            "name": "C",
+            "subjects": 3,
+            "events": 3,
+            "personDays": 11,
+            "median": 4,
+            "curve": [
+              {
+                "day": 1,
+                "atRisk": 3,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6666666666666667,
+                "lower": 0.054073426786516596,
+                "upper": 0.945206387272047
+              },
+              {
+                "day": 4,
+                "atRisk": 2,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.33333333333333337,
+                "lower": 0.008961628330979066,
+                "upper": 0.7741486503608328
+              },
+              {
+                "day": 6,
+                "atRisk": 1,
+                "events": 1,
+                "censored": 0,
+                "survival": 0,
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "risks": [
+              {
+                "day": 0,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 3,
+                "risk": 0.33333333333333326,
+                "lower": 0.05479361272795302,
+                "upper": 0.9459265732134834
+              },
+              {
+                "day": 5,
+                "risk": 0.6666666666666666,
+                "lower": 0.2258513496391672,
+                "upper": 0.991038371669021
+              },
+              {
+                "day": 30,
+                "risk": null,
+                "lower": null,
+                "upper": null,
+                "reason": "no one in C was followed 30 days"
+              }
+            ]
+          },
+          {
+            "name": "No arm",
+            "subjects": 1,
+            "events": 1,
+            "personDays": 9,
+            "median": 9,
+            "curve": [
+              {
+                "day": 9,
+                "atRisk": 1,
+                "events": 1,
+                "censored": 0,
+                "survival": 0,
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "risks": [
+              {
+                "day": 0,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 3,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 5,
+                "risk": 0,
+                "lower": null,
+                "upper": null
+              },
+              {
+                "day": 30,
+                "risk": null,
+                "lower": null,
+                "upper": null,
+                "reason": "no one in No arm was followed 30 days"
+              }
+            ]
+          }
+        ],
+        "tableRows": 126
+      },
+      {
+        "name": "made-up: no groups, no follow-up date",
+        "leftOut": {
+          "no end and no follow-up date": 1,
+          "no start": 1,
+          "start not a date": 1,
+          "event without an end date": 1,
+          "end not a date": 1,
+          "ends before it starts": 1
+        },
+        "subjects": 25,
+        "logRank": null,
+        "groups": [
+          {
+            "name": "all",
+            "subjects": 19,
+            "events": 13,
+            "personDays": 107,
+            "median": 7,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 19,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8947368421052632,
+                "lower": 0.6407943545053869,
+                "upper": 0.9725853905614295
+              },
+              {
+                "day": 1,
+                "atRisk": 17,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8421052631578947,
+                "lower": 0.5865036673745057,
+                "upper": 0.9461556040289212
+              },
+              {
+                "day": 2,
+                "atRisk": 16,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.8421052631578947,
+                "lower": 0.5865036673745057,
+                "upper": 0.9461556040289212
+              },
+              {
+                "day": 3,
+                "atRisk": 15,
+                "events": 1,
+                "censored": 2,
+                "survival": 0.7859649122807018,
+                "lower": 0.5249245242405941,
+                "upper": 0.9139307011547995
+              },
+              {
+                "day": 4,
+                "atRisk": 12,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7204678362573099,
+                "lower": 0.44975854908639323,
+                "upper": 0.8741341660146438
+              },
+              {
+                "day": 5,
+                "atRisk": 11,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.5894736842105263,
+                "lower": 0.321650333333398,
+                "upper": 0.7817130438471984
+              },
+              {
+                "day": 6,
+                "atRisk": 9,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.5239766081871344,
+                "lower": 0.26522472686559906,
+                "upper": 0.7299795240358897
+              },
+              {
+                "day": 7,
+                "atRisk": 7,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.4491228070175438,
+                "lower": 0.20175381042290264,
+                "upper": 0.6701309405756759
+              },
+              {
+                "day": 8,
+                "atRisk": 6,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.3742690058479532,
+                "lower": 0.14604343373825932,
+                "upper": 0.6052923340644691
+              },
+              {
+                "day": 9,
+                "atRisk": 4,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.2807017543859649,
+                "lower": 0.08056958431344069,
+                "upper": 0.526842650819769
+              },
+              {
+                "day": 10,
+                "atRisk": 3,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.2807017543859649,
+                "lower": 0.08056958431344069,
+                "upper": 0.526842650819769
+              },
+              {
+                "day": 12,
+                "atRisk": 2,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.14035087719298245,
+                "lower": 0.010916017085611136,
+                "upper": 0.4259162838677744
+              },
+              {
+                "day": 15,
+                "atRisk": 1,
+                "events": 1,
+                "censored": 0,
+                "survival": 0,
+                "lower": null,
+                "upper": null
+              }
+            ],
+            "risks": [
+              {
+                "day": 7,
+                "risk": 0.5508771929824562,
+                "lower": 0.3298690594243241,
+                "upper": 0.7982461895770974
+              }
+            ]
+          }
+        ],
+        "tableRows": 91
+      }
+    ]
+  },
+  "note": "Time each subject from the declared rules, fit lifelines’ KaplanMeierFitter and multivariate_logrank_test per case, and compare the counts, curves, limits, medians, risks and the test.",
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "fcc229e6d331f1ab7fa6f09c72a65d10b90a781d48439477de05da85dc8e7a45"
+  }
+}
