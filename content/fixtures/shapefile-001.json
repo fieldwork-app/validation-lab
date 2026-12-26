@@ -1,0 +1,374 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "shapefile-001",
+  "exportedAt": "2026-12-26T05:35:24.784Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.237.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:polygon_input",
+    "release": "0.11.0",
+    "label": "Shared vector reader: a zipped Shapefile read with its .prj",
+    "implementation": "src/shapefile.ts#readShapefileZip; src/shapefile.ts#crsOfPrj; src/catchments.ts#metric",
+    "computation": {
+      "files": [
+        "src/catchments.ts",
+        "src/shapefile.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": [
+          "@turf/jsts@2.7.2",
+          "fflate@0.8.3",
+          "pmtiles@4.5.0",
+          "proj4@2.23.0",
+          "terrio-js@0.11.0",
+          "vega-lite@6.5.0"
+        ]
+      },
+      "sha256": "b4f16ef4a5895007d4013a2d0aac8efd869d7fae273a17e62e07cd1f827b8c4d"
+    }
+  },
+  "declaredParameters": {
+    "layers": "A zip holds one layer for each .shp, named by its path less the extension; its .dbf and .prj must be beside it.",
+    "crs": "The .prj is required. WGS 84 longitude and latitude is EPSG:4326; a transverse Mercator on WGS 84 with false easting 500,000 m, scale 0.9996, latitude of origin 0, a central meridian of a zone and false northing 0 or 10,000,000 m is that WGS 84 UTM zone, converted to longitude and latitude and rounded to 9 decimals. Anything else is refused.",
+    "rings": "Clockwise rings are outlines and anticlockwise rings holes, as the Shapefile states; each hole belongs to the smallest outline holding its first vertex. Written out per RFC 7946: outlines anticlockwise, holes clockwise.",
+    "attributes": "Text trimmed at its end; numbers as numbers; decoded as the .cpg says."
+  },
+  "source": "Synthetic: written by GDAL 3.12 through pyogrio, tests/fixtures/shapefiles/make-shapefiles.py.",
+  "input": {
+    "cases": [
+      {
+        "name": "zones-utm36s",
+        "asset": "shapefile-001-zones-utm36s.zip"
+      },
+      {
+        "name": "roads-wgs84",
+        "asset": "shapefile-001-roads-wgs84.zip"
+      },
+      {
+        "name": "facilities-wgs84",
+        "asset": "shapefile-001-facilities-wgs84.zip"
+      },
+      {
+        "name": "two-layers",
+        "asset": "shapefile-001-two-layers.zip"
+      },
+      {
+        "name": "zones-no-prj",
+        "asset": "shapefile-001-zones-no-prj.zip"
+      },
+      {
+        "name": "zones-mercator",
+        "asset": "shapefile-001-zones-mercator.zip"
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "zones-utm36s",
+        "layers": [
+          {
+            "name": "zones",
+            "kind": "polygons",
+            "crs": "EPSG:32736",
+            "encoding": {
+              "label": "utf-8",
+              "from": "cpg"
+            },
+            "deleted": 0,
+            "features": [
+              {
+                "type": "Feature",
+                "id": "1",
+                "properties": {
+                  "zone": "Kigoma Sud",
+                  "code": 101,
+                  "pop": 12000.5
+                },
+                "geometry": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [[30,-1],[30.1,-1],[30.1,-0.9],[30,-0.9],[30,-1]],
+                    [[30.02,-0.98],[30.02,-0.96],[30.04,-0.96],[30.04,-0.98],[30.02,-0.98]]
+                  ]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "2",
+                "properties": {
+                  "zone": "Île Nord",
+                  "code": 102,
+                  "pop": 800
+                },
+                "geometry": {
+                  "type": "MultiPolygon",
+                  "coordinates": [
+                    [
+                      [[30.2,-1],[30.25,-1],[30.25,-0.95],[30.2,-0.95],[30.2,-1]]
+                    ],
+                    [
+                      [[30.3,-1],[30.35,-1],[30.35,-0.95],[30.3,-0.95],[30.3,-1]]
+                    ]
+                  ]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "3",
+                "properties": {
+                  "zone": "Butembo",
+                  "code": 103,
+                  "pop": 45000.25
+                },
+                "geometry": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [[30.4,-1],[30.5,-1],[30.5,-0.9],[30.4,-0.9],[30.4,-1]]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "roads-wgs84",
+        "layers": [
+          {
+            "name": "roads",
+            "kind": "lines",
+            "crs": "EPSG:4326",
+            "encoding": {
+              "label": "utf-8",
+              "from": "cpg"
+            },
+            "deleted": 0,
+            "features": [
+              {
+                "type": "Feature",
+                "id": "1",
+                "properties": {
+                  "name": "Main road",
+                  "surface": "paved"
+                },
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [[30,-1],[30.1,-0.95],[30.2,-0.9]]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "2",
+                "properties": {
+                  "name": "Track",
+                  "surface": "dirt"
+                },
+                "geometry": {
+                  "type": "MultiLineString",
+                  "coordinates": [
+                    [[30.3,-1],[30.35,-1]],
+                    [[30.4,-1],[30.4,-0.9]]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "facilities-wgs84",
+        "layers": [
+          {
+            "name": "facilities",
+            "kind": "points",
+            "crs": "EPSG:4326",
+            "encoding": {
+              "label": "utf-8",
+              "from": "cpg"
+            },
+            "deleted": 0,
+            "features": [
+              {
+                "type": "Feature",
+                "id": "1",
+                "properties": {
+                  "name": "Clinic A",
+                  "opened": "2019-03-04",
+                  "beds": 12
+                },
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [30.05,-0.95]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "2",
+                "properties": {
+                  "name": "Hospital B",
+                  "opened": "2021-11-30",
+                  "beds": 140
+                },
+                "geometry": {
+                  "type": "Point",
+                  "coordinates": [30.25,-0.97]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "two-layers",
+        "layers": [
+          {
+            "name": "data/zones",
+            "kind": "polygons",
+            "crs": "EPSG:32736",
+            "encoding": {
+              "label": "utf-8",
+              "from": "cpg"
+            },
+            "deleted": 0,
+            "features": [
+              {
+                "type": "Feature",
+                "id": "1",
+                "properties": {
+                  "zone": "Kigoma Sud",
+                  "code": 101,
+                  "pop": 12000.5
+                },
+                "geometry": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [[30,-1],[30.1,-1],[30.1,-0.9],[30,-0.9],[30,-1]],
+                    [[30.02,-0.98],[30.02,-0.96],[30.04,-0.96],[30.04,-0.98],[30.02,-0.98]]
+                  ]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "2",
+                "properties": {
+                  "zone": "Île Nord",
+                  "code": 102,
+                  "pop": 800
+                },
+                "geometry": {
+                  "type": "MultiPolygon",
+                  "coordinates": [
+                    [
+                      [[30.2,-1],[30.25,-1],[30.25,-0.95],[30.2,-0.95],[30.2,-1]]
+                    ],
+                    [
+                      [[30.3,-1],[30.35,-1],[30.35,-0.95],[30.3,-0.95],[30.3,-1]]
+                    ]
+                  ]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "3",
+                "properties": {
+                  "zone": "Butembo",
+                  "code": 103,
+                  "pop": 45000.25
+                },
+                "geometry": {
+                  "type": "Polygon",
+                  "coordinates": [
+                    [[30.4,-1],[30.5,-1],[30.5,-0.9],[30.4,-0.9],[30.4,-1]]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "data/roads",
+            "kind": "lines",
+            "crs": "EPSG:4326",
+            "encoding": {
+              "label": "utf-8",
+              "from": "cpg"
+            },
+            "deleted": 0,
+            "features": [
+              {
+                "type": "Feature",
+                "id": "1",
+                "properties": {
+                  "name": "Main road",
+                  "surface": "paved"
+                },
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [[30,-1],[30.1,-0.95],[30.2,-0.9]]
+                }
+              },
+              {
+                "type": "Feature",
+                "id": "2",
+                "properties": {
+                  "name": "Track",
+                  "surface": "dirt"
+                },
+                "geometry": {
+                  "type": "MultiLineString",
+                  "coordinates": [
+                    [[30.3,-1],[30.35,-1]],
+                    [[30.4,-1],[30.4,-0.9]]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "zones-no-prj",
+        "refused": "zones.shp has no zones.prj beside it in the zip, so what its coordinates are is not stated. This reader does not guess WGS 84; add the .prj the data came with."
+      },
+      {
+        "name": "zones-mercator",
+        "refused": "zones.prj states WGS_1984_Web_Mercator_Auxiliary_Sphere. This reader reads WGS 84 longitude and latitude and WGS 84 UTM zones; another projection or datum needs a conversion this prototype does not implement, so convert the layer before importing."
+      }
+    ]
+  },
+  "note": "Read each zip with GDAL, project its coordinates to longitude and latitude with an independent projection, and compare the layers, attributes, rings and refusals.",
+  "assets": {
+    "shapefile-001-zones-utm36s.zip": {
+      "sha256": "bfd501dcb20a0e2a533cb4c51b22f5169bfeb116158184cee5dacc4834668ba9",
+      "bytes": 1327
+    },
+    "shapefile-001-roads-wgs84.zip": {
+      "sha256": "4a3f4fef980d94d07f48f444f7d570ed97f7650fe30d0ef7676f2b88ba316d1f",
+      "bytes": 834
+    },
+    "shapefile-001-facilities-wgs84.zip": {
+      "sha256": "e3c7f795d6c7aa95e18e7e0b3ed40059b5bc15bba39b442201be983c9f6226fc",
+      "bytes": 890
+    },
+    "shapefile-001-two-layers.zip": {
+      "sha256": "c4fe31d68473b9c9a185dba62087b88b0cd52bb18b13856edd5f3bac92abb4a5",
+      "bytes": 3788
+    },
+    "shapefile-001-zones-no-prj.zip": {
+      "sha256": "bebc9919e8e4d2f19cac0d00beef4671275bbd231187b49dcd1b9099c90e39a6",
+      "bytes": 805
+    },
+    "shapefile-001-zones-mercator.zip": {
+      "sha256": "72226325e464b98e8dc0ec07cd7a93ab104f684aac69a936f5896733659ad533",
+      "bytes": 1198
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "13a1789442c4556a0c4b4fead6142a38d269f30746bd47d10d4d8d3a834983ba"
+  }
+}
