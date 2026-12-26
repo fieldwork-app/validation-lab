@@ -1,0 +1,90 @@
+{
+ "check": "96-point-tag",
+ "ranAt": "2026-12-26T06:08:26.420742+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "shapely": "2.2.0",
+  "geos": "3.14.1"
+ },
+ "fixture": {
+  "id": "point-tag-001",
+  "sha256": "7e4f4cab1a732a2f7472beb77e050993eaa77f0dfbdf6f90b68bb276e3725387",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:clip_points_to_area",
+   "release": "0.5.0",
+   "label": "Keep points inside the area: each point tagged with its polygon",
+   "implementation": "src/clip-points.ts#clipPointsToPolygons; src/spatial-predicates.ts#pointRelation; kernel/src/relation.rs",
+   "computation": {
+    "files": [
+     "kernel/src/relation.rs",
+     "src/clip-points.ts",
+     "src/spatial-predicates.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "a44c0ef86383697971972da297fd3b33d55495f9b401d57f85ac5ceecb148557"
+   }
+  }
+ },
+ "criterion": "for every setting, the same counts, the same points kept in the same order, and for each the same polygon name and carried values as GEOS's contains and touches give by the declared rules; and every planted error diverging",
+ "cases": [
+  {
+   "name": "boundary-kept-outside-kept",
+   "agrees": true,
+   "checks": {
+    "counts": true,
+    "keptSet": true,
+    "keptOrder": true,
+    "tags": true
+   },
+   "kept": 838,
+   "tagged": 321
+  },
+  {
+   "name": "strict",
+   "agrees": true,
+   "checks": {
+    "counts": true,
+    "keptSet": true,
+    "keptOrder": true,
+    "tags": true
+   },
+   "kept": 218,
+   "tagged": 218
+  },
+  {
+   "name": "strict-outside-kept",
+   "agrees": true,
+   "checks": {
+    "counts": true,
+    "keptSet": true,
+    "keptOrder": true,
+    "tags": true
+   },
+   "kept": 838,
+   "tagged": 218
+  }
+ ],
+ "probes": {
+  "zone changed": true,
+  "carried value changed": true,
+  "boundary point kept under strict": true,
+  "outside point dropped": true,
+  "overlap given to the later polygon": true
+ },
+ "agrees": true,
+ "notEstablished": [
+  "Points within a rounding error of an edge: every boundary point here is exactly on it; a point 1e-15 degrees off an edge is decided by each implementation's own exact arithmetic, which this does not compare.",
+  "Real layers: these are four made-up zones; a country's health zones, with slivers and gaps between neighbours, have not been tried.",
+  "Polygons crossing the antimeridian, and invalid polygons (self-crossing rings), which neither side repairs here.",
+  "Speed: 838 points against four polygons; a line list of 100,000 against 500 zones has not been measured.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
