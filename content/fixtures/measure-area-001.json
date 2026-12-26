@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "measure-area-001",
-  "exportedAt": "2026-12-25T18:48:06.880Z",
+  "exportedAt": "2026-12-26T02:44:17.020Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -19,7 +19,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "0b7f0724b99aac1d1d780777b853a28728cb6b19f96048dea905ae11c7ce8975"
+      "sha256": "69aa38c810678d615875b26103841a675e9850eadf297c65ff51b45152f820bf"
     }
   },
   "declaredParameters": {
@@ -129,6 +129,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "d3e886b5d08577df552db7475af9db5779958231dbf8d4d7122f24b88c602e76"
+    "value": "248144c9ba0a1591deb68107b929813c982ed222986ad4b8b13d9972ec5c1fed"
   }
 }

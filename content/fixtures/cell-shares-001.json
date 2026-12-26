@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "cell-shares-001",
-  "exportedAt": "2026-12-25T18:48:06.646Z",
+  "exportedAt": "2026-12-26T02:44:18.243Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "ac43b2de338d9eaa049bbb9b813abf752cbc172c5d0c6312bedbf953d624d4be"
+      "sha256": "d90021fd63b348c682007da7db67522b9fa67853443a2915341fe38c5ff78ec5"
     }
   },
   "declaredParameters": {
@@ -1066,6 +1066,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "cc61535458b054d95b0308b3cb3d1621735f78994669836d279ce4a46845869c"
+    "value": "a1990cc5e239423f97bfc45597b59059574e6e212c91bae1ffacedf4df941b55"
   }
 }

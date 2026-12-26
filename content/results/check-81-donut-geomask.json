@@ -1,6 +1,6 @@
 {
  "check": "81-donut-geomask",
- "ranAt": "2026-12-25T18:48:23.407223+00:00",
+ "ranAt": "2026-12-26T02:44:23.640983+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,7 +10,7 @@
  },
  "fixture": {
   "id": "donut-geomask-001",
-  "sha256": "fc92ffd6dfee4b1fdbaac47190d43b51387afc030237bd84c3c4e82963a0fbef",
+  "sha256": "ef7cb9e04161b892c891fe9519c1798ae9faff5f496cc3ceb8b3cee6ee4804b2",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -31,7 +31,7 @@
       "h3-js@4.5.0"
      ]
     },
-    "sha256": "358434904bbe708a76a6b18d101fcfa49fed4123b0f438afcea8d3712a9f8adc"
+    "sha256": "c6b34c483ce91118e2ab41f4d28cd7acad42306793920891c0dd6ebc748392a8"
    }
   }
  },

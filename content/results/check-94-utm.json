@@ -1,0 +1,244 @@
+{
+ "check": "94-utm",
+ "ranAt": "2026-12-26T04:26:55.741690+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "rasterio": "1.5.2",
+  "gdal": "3.12.2",
+  "shapely": "2.2.0",
+  "geos": "3.14.1"
+ },
+ "fixture": {
+  "id": "utm-001",
+  "sha256": "ecf7fa88b9f4aa26dbc2e6a6716adc34999807f73d1ea47bd0f1d1cd1f2bc72c",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.237.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:raster_input",
+   "release": "0.21.0",
+   "label": "Raster input: a raster in WGS84 UTM read in its own grid",
+   "implementation": "src/raster-crs.ts#pointsInGrid; src/raster-crs.ts#boundaryInGrid; kernel/src/utm.rs; src/sample-raster.ts#sampleRasters; src/raster-areas.ts#areaTotals; src/raster.ts#clipRaster",
+   "computation": {
+    "files": [
+     "kernel/src/utm.rs",
+     "src/raster-areas.ts",
+     "src/raster-crs.ts",
+     "src/raster.ts",
+     "src/sample-raster.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "fflate@0.8.3",
+      "proj4@2.23.0",
+      "terrio-js@0.11.0"
+     ]
+    },
+    "sha256": "64f40ee711bbdee88b676a828745c369d93be4dbae12362b2c9e2b90f538eaca"
+   }
+  }
+ },
+ "criterion": "forward within 1e-06 m and inverse within 1e-11 degrees of GDAL; each outline's given vertices in it, in order, within 1e-06 m, each added vertex on its edge within 1e-10 degrees, and each projected edge within 0.001 m of the pieces; the points' values, the cell-centre totals and counts, and the all-touched cells exactly",
+ "projection": {
+  "agrees": true,
+  "worstForwardMetres": 2.745649873994001e-09,
+  "worstInverseDegrees": 2.842170943040401e-14,
+  "forward": 12,
+  "inverse": 7
+ },
+ "cases": [
+  {
+   "name": "manila-51n",
+   "crs": "EPSG:32651",
+   "agrees": true,
+   "sampled": {
+    "agrees": true,
+    "points": 81,
+    "inCells": 78,
+    "differing": []
+   },
+   "areas": [
+    {
+     "id": "quadrilateral",
+     "agrees": true,
+     "checks": {
+      "rings": true,
+      "centre": true,
+      "centreOutside": true,
+      "allTouched": true
+     },
+     "rings": [
+      {
+       "agrees": true,
+       "pieces": 6,
+       "edges": 4,
+       "worstAddedVertexOffEdgeDegrees": 1.0313597259744116e-14,
+       "worstEdgeFromPiecesMetres": 0.0009184114827685508
+      }
+     ],
+     "reference": {
+      "centre": {
+       "total": 25295145,
+       "cells": 1179,
+       "cellsOutside": 0
+      },
+      "allTouched": 1259
+     },
+     "fieldwork": {
+      "centre": {
+       "total": 25295145,
+       "cells": 1179,
+       "cellsOutside": 0
+      },
+      "allTouched": 1259
+     },
+     "allTouchedOnlyFieldwork": [],
+     "allTouchedOnlyReference": []
+    },
+    {
+     "id": "long-edge",
+     "agrees": true,
+     "checks": {
+      "rings": true,
+      "centre": true,
+      "centreOutside": true,
+      "allTouched": true
+     },
+     "rings": [
+      {
+       "agrees": true,
+       "pieces": 130,
+       "edges": 4,
+       "worstAddedVertexOffEdgeDegrees": 1.351991823291601e-14,
+       "worstEdgeFromPiecesMetres": 0.0007805036016131337
+      }
+     ],
+     "reference": {
+      "centre": {
+       "total": 8285200,
+       "cells": 352,
+       "cellsOutside": 9640
+      },
+      "allTouched": 405
+     },
+     "fieldwork": {
+      "centre": {
+       "total": 8285200,
+       "cells": 352,
+       "cellsOutside": 9640
+      },
+      "allTouched": 405
+     },
+     "allTouchedOnlyFieldwork": [],
+     "allTouchedOnlyReference": []
+    },
+    {
+     "id": "with-hole",
+     "agrees": true,
+     "checks": {
+      "rings": true,
+      "centre": true,
+      "centreOutside": true,
+      "allTouched": true
+     },
+     "rings": [
+      {
+       "agrees": true,
+       "pieces": 10,
+       "edges": 4,
+       "worstAddedVertexOffEdgeDegrees": 7.073137581222366e-15,
+       "worstEdgeFromPiecesMetres": 0.0006077022415522576
+      },
+      {
+       "agrees": true,
+       "pieces": 4,
+       "edges": 4,
+       "worstAddedVertexOffEdgeDegrees": 0.0,
+       "worstEdgeFromPiecesMetres": 0.0007159768588924468
+      }
+     ],
+     "reference": {
+      "centre": {
+       "total": 49893174,
+       "cells": 2034,
+       "cellsOutside": 0
+      },
+      "allTouched": 2178
+     },
+     "fieldwork": {
+      "centre": {
+       "total": 49893174,
+       "cells": 2034,
+       "cellsOutside": 0
+      },
+      "allTouched": 2178
+     },
+     "allTouchedOnlyFieldwork": [],
+     "allTouchedOnlyReference": []
+    }
+   ]
+  },
+  {
+   "name": "cape-town-34s",
+   "crs": "EPSG:32734",
+   "agrees": true,
+   "sampled": {
+    "agrees": true,
+    "points": 81,
+    "inCells": 72,
+    "differing": []
+   },
+   "areas": [
+    {
+     "id": "triangle",
+     "agrees": true,
+     "checks": {
+      "rings": true,
+      "centre": true,
+      "centreOutside": true,
+      "allTouched": true
+     },
+     "rings": [
+      {
+       "agrees": true,
+       "pieces": 16,
+       "edges": 3,
+       "worstAddedVertexOffEdgeDegrees": 1.509217839171134e-14,
+       "worstEdgeFromPiecesMetres": 0.0009225461800599471
+      }
+     ],
+     "reference": {
+      "centre": {
+       "total": 11733360,
+       "cells": 605,
+       "cellsOutside": 0
+      },
+      "allTouched": 671
+     },
+     "fieldwork": {
+      "centre": {
+       "total": 11733360,
+       "cells": 605,
+       "cellsOutside": 0
+      },
+      "allTouched": 671
+     },
+     "allTouchedOnlyFieldwork": [],
+     "allTouchedOnlyReference": []
+    }
+   ]
+  }
+ ],
+ "agrees": true,
+ "notEstablished": [
+  "That a file's own CRS tags are right: the grids here are made up, and a GeoTIFF's tags are a claim.",
+  "The drawn copy a Map shows, which is taken onto longitude and latitude for drawing only.",
+  "Contour lines and Travel over ground in a UTM grid, which have unit tests but no check here.",
+  "Datums other than WGS84, and projected systems other than UTM, which Fieldwork refuses.",
+  "That the grid's metres are the ground's: within a zone they differ by the scale factor, up to about 0.1%.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
