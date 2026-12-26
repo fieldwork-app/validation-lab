@@ -1,6 +1,6 @@
 {
  "check": "17-buffer-point",
- "ranAt": "2026-12-25T18:48:22.571885+00:00",
+ "ranAt": "2026-12-26T02:44:22.138700+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,7 +9,7 @@
  },
  "fixture": {
   "id": "buffer-point-soho-001",
-  "sha256": "69bd285d4fe1eed50630f47fad3031484d4c4dfc3b1e1b8ea2edd6560f90847a",
+  "sha256": "3aa287326df6f466e80a24cf7c0c44090c773cbb3f9162bff8ffe3c9364b4a27",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -34,7 +34,7 @@
       "vega-lite@6.5.0"
      ]
     },
-    "sha256": "5e462fde5fa300989ee0242540efea62f128735d413487a13106b7f546811c12"
+    "sha256": "7dfc7112099ee6e8951ae4f09d81294da8433263bce147a7ce2715e475617e0d"
    }
   },
   "declaredCircleRule": "A circle is approximated by a polygon of 4 x steps vertices inscribed in it. The area of such a polygon is (n / 2\u03c0) sin(2\u03c0 / n) of the circle\u2019s, which is 0.99960 at 128 vertices."

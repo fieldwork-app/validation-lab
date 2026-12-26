@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "buffer-point-soho-001",
-  "exportedAt": "2026-12-25T18:48:07.133Z",
+  "exportedAt": "2026-12-26T02:44:17.264Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -26,7 +26,7 @@
           "vega-lite@6.5.0"
         ]
       },
-      "sha256": "5e462fde5fa300989ee0242540efea62f128735d413487a13106b7f546811c12"
+      "sha256": "7dfc7112099ee6e8951ae4f09d81294da8433263bce147a7ce2715e475617e0d"
     }
   },
   "declaredParameters": {
@@ -60,6 +60,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "69bd285d4fe1eed50630f47fad3031484d4c4dfc3b1e1b8ea2edd6560f90847a"
+    "value": "3aa287326df6f466e80a24cf7c0c44090c773cbb3f9162bff8ffe3c9364b4a27"
   }
 }

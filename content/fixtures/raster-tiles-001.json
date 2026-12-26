@@ -1,21 +1,28 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "raster-tiles-001",
-  "exportedAt": "2026-12-13T11:55:50.139Z",
+  "exportedAt": "2026-12-26T02:44:17.573Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.228.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:raster_input",
-    "release": "0.19.0",
+    "release": "0.21.0",
     "label": "Raster input: tiles laid side by side",
     "implementation": "src/raster-tiles.ts#planTiles; src/raster-tiles.ts#readTiles",
     "computation": {
       "files": [
         "src/raster-tiles.ts"
       ],
-      "sha256": "ca3adfb59edbace30810fa86cf2cc6cedf50c014b03e93bb2e5bfc34e31af103"
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": [
+          "proj4@2.23.0",
+          "terrio-js@0.11.0"
+        ]
+      },
+      "sha256": "54baf230e8c2ada748e8109ea3b3989985cc925ed1c2337b37ecbc926dad5377"
     }
   },
   "declaredParameters": {
@@ -1528,6 +1535,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "c7f7117a680172ad33c162328b43d4617d4dbf8a37abfbcc49b6e29bb224dab7"
+    "value": "c98a90f0b7289e9b8fa7bd10c7acf929be26b9751b5cdb5740c2f4797f29fb96"
   }
 }
