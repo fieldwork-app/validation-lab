@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "time-to-event-001",
-  "exportedAt": "2026-12-26T16:03:31.435Z",
+  "exportedAt": "2026-12-26T19:16:01.817Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:time_to_event",
-    "release": "0.1.0",
+    "release": "0.1.1",
     "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
     "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "9d66dfef3c12bfbba3a5a16246b1f46a41c080ddb05bd5357756dc377caa47bf"
+      "sha256": "4c5ac7342797a08f5ef9792a0ecd548499a507b2cfecd400d84e86ce0198e0cc"
     }
   },
   "declaredParameters": {
@@ -30,7 +30,7 @@
     "groups": "One curve per value of groupBy, trimmed; an empty value is the group \"No <groupBy>\". Groups in numeric-aware alphabetical order. Without groupBy, one group \"all\".",
     "curve": "Kaplan–Meier: one row per day on which an event or a censoring happened, with the number at risk at the start of the day, events, censorings and survival after the day. On a day with both, events are counted first, so the censored are at risk.",
     "interval": "95% exponential Greenwood interval (log(−log)), z = 1.959963984540054: survival^exp(±z·sqrt(V)), V = Σ d/(n(n−d)) / (ln S)². Null where survival is 0 or 1. The lower limit takes +z.",
-    "median": "The first day survival is 0.5 or below; null where it never is.",
+    "median": "The first day survival is 0.5 or below, within 1e-12, so a survival of exactly 1/2 held a little above it counts; null where it never is.",
     "risks": "For each of riskAtDays: one minus survival on the last row at or before the day (0 before any row), its limits one minus the upper and lower limits; null with a reason where the day is after the group’s last row.",
     "personDays": "The sum of the group’s subjects’ days.",
     "logRank": "Between groups, where there are two or more: the k−1 statistic (O−E)ᵀV⁻¹(O−E) over every event day, the hypergeometric variance, with its chi-square p on k−1 degrees of freedom."
@@ -1599,6 +1599,101 @@
             "outcome": "dead"
           }
         ]
+      },
+      {
+        "name": "made-up: a curve at exactly one half",
+        "source": "written here",
+        "options": {
+          "startField": "start",
+          "endField": "end",
+          "eventField": "outcome",
+          "eventValues": [
+            "dead"
+          ],
+          "riskAtDays": [
+            3
+          ]
+        },
+        "keys": [
+          "id",
+          "start",
+          "end",
+          "outcome"
+        ],
+        "records": [
+          {
+            "id": "h1",
+            "start": "2024-01-01",
+            "end": "2024-01-02",
+            "outcome": "dead"
+          },
+          {
+            "id": "h2",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "h3",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "alive"
+          },
+          {
+            "id": "h4",
+            "start": "2024-01-01",
+            "end": "2024-01-05",
+            "outcome": "dead"
+          },
+          {
+            "id": "h5",
+            "start": "2024-01-01",
+            "end": "2024-01-03",
+            "outcome": "dead"
+          },
+          {
+            "id": "h6",
+            "start": "2024-01-01",
+            "end": "2024-01-06",
+            "outcome": "dead"
+          },
+          {
+            "id": "h7",
+            "start": "2024-01-01",
+            "end": "2024-01-04",
+            "outcome": "dead"
+          },
+          {
+            "id": "h8",
+            "start": "2024-01-01",
+            "end": "2024-01-09",
+            "outcome": "dead"
+          },
+          {
+            "id": "h9",
+            "start": "2024-01-01",
+            "end": "2024-01-12",
+            "outcome": "alive"
+          },
+          {
+            "id": "h10",
+            "start": "2024-01-01",
+            "end": "2024-01-08",
+            "outcome": "alive"
+          },
+          {
+            "id": "h11",
+            "start": "2024-01-01",
+            "end": "2024-01-01",
+            "outcome": "dead"
+          },
+          {
+            "id": "h12",
+            "start": "2024-01-01",
+            "end": "2024-01-03",
+            "outcome": "dead"
+          }
+        ]
       }
     ]
   },
@@ -2536,6 +2631,113 @@
           }
         ],
         "tableRows": 91
+      },
+      {
+        "name": "made-up: a curve at exactly one half",
+        "leftOut": {},
+        "subjects": 12,
+        "logRank": null,
+        "groups": [
+          {
+            "name": "all",
+            "subjects": 12,
+            "events": 9,
+            "personDays": 51,
+            "median": 3,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 12,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8333333333333334,
+                "lower": 0.4817149421953787,
+                "upper": 0.955509365728065
+              },
+              {
+                "day": 1,
+                "atRisk": 10,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.75,
+                "lower": 0.4084159131515949,
+                "upper": 0.9117204061256983
+              },
+              {
+                "day": 2,
+                "atRisk": 9,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.5833333333333334,
+                "lower": 0.2701389240854973,
+                "upper": 0.8009401923333869
+              },
+              {
+                "day": 3,
+                "atRisk": 7,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5000000000000001,
+                "lower": 0.2084771433067372,
+                "upper": 0.7360730973730449
+              },
+              {
+                "day": 4,
+                "atRisk": 6,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.4166666666666668,
+                "lower": 0.15247126449269224,
+                "upper": 0.6653015415503343
+              },
+              {
+                "day": 5,
+                "atRisk": 5,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.3333333333333335,
+                "lower": 0.10270397993092513,
+                "upper": 0.5884188866988385
+              },
+              {
+                "day": 7,
+                "atRisk": 4,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.3333333333333335,
+                "lower": 0.10270397993092513,
+                "upper": 0.5884188866988385
+              },
+              {
+                "day": 8,
+                "atRisk": 3,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.22222222222222235,
+                "lower": 0.04110568889619106,
+                "upper": 0.49222889029789946
+              },
+              {
+                "day": 11,
+                "atRisk": 1,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.22222222222222235,
+                "lower": 0.04110568889619106,
+                "upper": 0.49222889029789946
+              }
+            ],
+            "risks": [
+              {
+                "day": 3,
+                "risk": 0.4999999999999999,
+                "lower": 0.26392690262695506,
+                "upper": 0.7915228566932628
+              }
+            ]
+          }
+        ],
+        "tableRows": 63
       }
     ]
   },
@@ -2544,6 +2746,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "fcc229e6d331f1ab7fa6f09c72a65d10b90a781d48439477de05da85dc8e7a45"
+    "value": "5804c7be301f91bc9941af15c80a150ca940e1c7349852ef6aa251f324abdb92"
   }
 }
