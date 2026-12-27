@@ -1,0 +1,77 @@
+{
+  "check": "100-two-by-two-survey",
+  "ranAt": "2026-12-27T17:54:10.195349+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "svy": "2026.1.1"
+  },
+  "fixture": {
+    "id": "two-by-two-survey-goma-001",
+    "sha256": "efb122211890cde3d631c6e895bb44e04acf737ae140395ab038b2a99c4e97b9",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:two_by_two",
+      "release": "0.13.0",
+      "label": "Two-by-two under a survey design",
+      "implementation": "src/two-by-two-survey.ts#twoByTwoSurvey; src/survey-design.ts#surveyContrast; kernel/src/survey.rs#contrast",
+      "computation": {
+        "files": [
+          "kernel/src/survey.rs",
+          "src/survey-design.ts",
+          "src/two-by-two-survey.ts"
+        ],
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "e55854dc1420913de560be20c00a9607820f56d41a613a79b71fd1c617f37125"
+      }
+    }
+  },
+  "criterion": {
+    "measures": "each measure's value and limits within 1e-10 relative (absolute below 1) of svy and of the formulas, the degrees of freedom equal",
+    "risks": "each group's risk, standard error, degrees of freedom, design effect and records within 1e-10; Korn and Graubard limits within 1e-08",
+    "design": "the stratum of one cluster named, the records left out counted",
+    "probes": "every planted fault diverges"
+  },
+  "cases": [
+    {
+      "name": "one row per person, vaccinated by sex",
+      "records": 3258,
+      "exposed": "F",
+      "unexposed": "M"
+    },
+    {
+      "name": "stratum S1 cut to one cluster (S1_P3), the two commonest age groups, every 97th weight blanked",
+      "records": 2893,
+      "exposed": "[15,120)",
+      "unexposed": "[5,15)"
+    }
+  ],
+  "figuresComparedWithTheFormulas": 52,
+  "figuresComparedWithSvy": 52,
+  "svyRan": true,
+  "divergences": [],
+  "probes": {
+    "the unweighted ratio as the design's": true,
+    "a difference's limit moved by 0.001": true,
+    "a ratio's interval not on the log scale": true,
+    "the degrees of freedom off by one": true,
+    "a normal interval for a group's risk": true,
+    "records left out not counted": true
+  },
+  "notEstablished": [
+    "That the Goma survey's weights are its own: the file holds each stratum's population and no weight, so each person here weighs their stratum's population over the people kept in it.",
+    "A group with no weighted case, where a ratio has no log interval: neither case has one; the kernel's Rust tests cover it.",
+    "The Mantel-Haenszel figures, matched sets and counts under a design: Fieldwork does not estimate them.",
+    "That svy and the formulas are independent of each other in their choices: both follow the rules as Fieldwork states them, so a rule both share and both get wrong is not caught.",
+    "Pyodide against svy: svy is CPython only, so a Pyodide run compares the formulas alone."
+  ],
+  "agrees": true
+}
