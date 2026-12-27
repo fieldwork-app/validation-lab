@@ -56,7 +56,7 @@ def printed(notebook) -> str:
 def recorded_agrees(path: Path) -> bool:
     """Whether every recorded result for this notebook's check agrees. A check recorded as partial (02, 26) is not
     held to agreement."""
-    results = sorted((CONTENT / "results").glob(f"check-{path.name[:2]}-*.json"))
+    results = sorted((CONTENT / "results").glob(f"check-{path.name.split('-', 1)[0]}-*.json"))
     return bool(results) and all(json.loads(r.read_text(encoding="utf-8")).get("agrees") is True for r in results)
 
 
