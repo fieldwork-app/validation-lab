@@ -1,0 +1,81 @@
+{
+  "check": "99-rate-survey",
+  "ranAt": "2026-12-27T16:33:11.226759+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "svy": "2026.1.1"
+  },
+  "fixture": {
+    "id": "rate-survey-goma-001",
+    "sha256": "0fdc0e5e1bcf0e631b7012c939bdd0e1ba29ede59bcc565c8ce0b3196cfecea0",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:rate",
+      "release": "0.13.0",
+      "label": "Rate under a survey design",
+      "implementation": "src/rate.ts#computeRate; src/rate-survey.ts#surveyRates; src/survey-design.ts#surveyEstimate; kernel/src/survey.rs#estimate_ratio",
+      "computation": {
+        "files": [
+          "kernel/src/survey.rs",
+          "src/rate-survey.ts",
+          "src/rate.ts",
+          "src/survey-design.ts"
+        ],
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "c95837f32bb4d9b05b0b1a98ff956b701f2110bb0a7be8a27808664ba1bdc2b5"
+      }
+    }
+  },
+  "criterion": {
+    "figures": "each group's survey rate, standard error, limits, degrees of freedom, design effect and records within 1e-10 relative (absolute below 1) of svy and of the formulas; Korn and Graubard limits within 1e-08",
+    "coverage": "the same groups as the references",
+    "design": "the stratum of one cluster named, the records left out counted",
+    "probes": "every planted fault diverges"
+  },
+  "cases": [
+    {
+      "name": "one row per person, vaccinated out of 1, by sex",
+      "groups": 3,
+      "records": 3258
+    },
+    {
+      "name": "one row per cluster and sex, the vaccinated over the people",
+      "groups": 3,
+      "records": 397
+    },
+    {
+      "name": "stratum S1 cut to one cluster (S1_P3), by age group, every 97th weight blanked",
+      "groups": 4,
+      "records": 2893
+    }
+  ],
+  "figuresComparedWithTheFormulas": 91,
+  "figuresComparedWithSvy": 91,
+  "svyRan": true,
+  "divergences": [],
+  "probes": {
+    "the unweighted rate as the survey's": true,
+    "the overall standard error 1% wider": true,
+    "the design's degrees of freedom for a group's": true,
+    "a normal interval for a 0-or-1 proportion": true,
+    "the design effect against another reference": true,
+    "records left out not counted": true
+  },
+  "notEstablished": [
+    "That the Goma survey's weights are its own: the file holds each stratum's population and no weight, so each person here weighs their stratum's population over the people kept in it.",
+    "A rate per area or per person-time under a design: the cases are proportions of people.",
+    "Standardized rates under a design: Fieldwork does not estimate them.",
+    "That svy and the formulas are independent of each other in their choices: both follow the rules as Fieldwork states them, so a rule both share and both get wrong is not caught.",
+    "Pyodide against svy: svy is CPython only, so a Pyodide run compares the formulas alone."
+  ],
+  "agrees": true
+}
