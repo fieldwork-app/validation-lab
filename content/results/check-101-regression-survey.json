@@ -1,0 +1,97 @@
+{
+  "check": "101-regression-survey",
+  "ranAt": "2026-12-27T19:39:13.599017+00:00",
+  "environment": {
+    "runtime": "CPython 3.13.3 on Darwin arm64",
+    "isPyodide": false,
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "svy": "2026.1.1"
+  },
+  "fixture": {
+    "id": "regression-survey-goma-001",
+    "sha256": "a3a01f5e9868bce5ba92ff9b67785a3ad683aaa16db9ffbc8d57548ba25c9d11",
+    "application": {
+      "name": "Fieldwork",
+      "version": "0.237.0"
+    },
+    "operation": {
+      "widget": "urn:fieldwork:widget:regression",
+      "release": "0.19.0",
+      "label": "Regression under a survey design",
+      "implementation": "src/regression.ts#fitRegression; kernel/src/glm_survey.rs#glm_fit_survey",
+      "computation": {
+        "files": [
+          "kernel/src/glm_survey.rs",
+          "src/regression.ts"
+        ],
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "246a54c442efc27a58a5ea0a43a32005101a88ba9c5960ad09d53964df9b7cac"
+      }
+    }
+  },
+  "criterion": {
+    "coefficients": "each coefficient beside the intercept, its standard error and its limits within 1e-08 relative (absolute below 1) of svy and of the formulas; its p within 1e-06 relative",
+    "degreesOfFreedom": "the degrees of freedom said in the method equal the references'",
+    "design": "the records used and left out, the clusters, the strata and the stratum of one cluster",
+    "probes": "every planted fault diverges"
+  },
+  "cases": [
+    {
+      "name": "logistic, vaccinated on sex and age group, the whole survey",
+      "family": "logistic",
+      "records": 3258,
+      "used": 3216,
+      "terms": [
+        "sexeF",
+        "sexeU",
+        "agegroups[1,5)",
+        "agegroups[5,15)"
+      ]
+    },
+    {
+      "name": "Poisson, vaccinated on sex, stratum S1 cut to one cluster (S1_P3), every 97th weight blanked",
+      "family": "poisson",
+      "records": 2893,
+      "used": 2863,
+      "terms": [
+        "sexeF",
+        "sexeU"
+      ]
+    },
+    {
+      "name": "linear, vaccinated on age group, stratum S1 cut to one cluster (S1_P3), every 97th weight blanked",
+      "family": "linear",
+      "records": 2893,
+      "used": 2828,
+      "terms": [
+        "agegroups[1,5)",
+        "agegroups[5,15)"
+      ]
+    }
+  ],
+  "figuresComparedWithTheFormulas": 43,
+  "figuresComparedWithSvy": 43,
+  "svyRan": true,
+  "divergences": [],
+  "probes": {
+    "a model-based standard error": true,
+    "t on the design's degrees of freedom, k - 1 not taken": true,
+    "a normal interval for a ratio": true,
+    "the stratum of one cluster not said": true,
+    "records left out not counted": true,
+    "a coefficient off by one part in a million": true
+  },
+  "notEstablished": [
+    "That the Goma survey's weights are its own: the file holds each stratum's population and no weight, so each person here weighs their stratum's population over the people kept in it.",
+    "The intercept: Fieldwork reports the coefficients beside it, and only those are compared.",
+    "A numeric, spline or quantile term, an offset or an interaction under a design: the cases hold categorical terms only; the kernel's Rust tests fit a numeric one.",
+    "A model that does not converge, or a level with no cases, under a design: neither case has one.",
+    "That svy and the formulas are independent of each other in their choices: both follow the rules as Fieldwork states them, so a rule both share and both get wrong is not caught.",
+    "Pyodide against svy: svy is CPython only, so a Pyodide run compares the formulas alone."
+  ],
+  "agrees": true
+}
