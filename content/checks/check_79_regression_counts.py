@@ -5,7 +5,7 @@ and none yet checked here from the rows alone:
 
 - **one declared interaction** (0.15.0): the exposure's effect allowed to differ by a variable the model is adjusted
   for, R's x:m columns after every main effect, and for a categorical modifier the exposure's estimate within each
-  of its levels;
+  of its levels; also within strata absorbed, a Poisson model with an offset (added 2026-12-27);
 - **negative binomial** (0.16.0, 0.17.0, 0.17.1): NB2, Var(y) = mu + alpha mu^2, with strata and an offset, or with no
   exposure at all, alpha and its interval reported;
 - **adjusted p** (0.14.0): with one model per exposure column, each exposure's p adjusted over the models by Holm or
@@ -18,6 +18,9 @@ The rules Fieldwork states, read here as the specification (the fixture's declar
 - NB2 by maximum likelihood in the coefficients and alpha; standard errors from the observed information; strata
   absorbed by maximum likelihood, which is the same fit as one indicator per stratum.
 - Holm's step-down and Benjamini-Hochberg's step-up over the exposure term of each model; the intervals unadjusted.
+- A Poisson interaction within strata (added 2026-12-27) is fitted on the conditional likelihood of each stratum's
+  events given its total, which has the coefficients of the model with one indicator per stratum; its log-likelihood
+  is that conditional one, sum y log(mu / the stratum's total mu), recomputed from statsmodels' fitted means.
 
 How each figure is recomputed, by other authors: statsmodels `smf.glm` (Poisson with an offset, Binomial), `smf.ols`,
 `smf.negativebinomial` (NB2, Newton), with patsy building the columns from `x * m`, and
@@ -125,7 +128,15 @@ def interaction_case(c, rows, z):
     data, used, kinds = frame(rows, params)
     x, m = params["exposure"]["column"], params["interaction"]["modifier"]
     others = [t["column"] for t in params["adjust"] if t["column"] != m]
-    formula = f"{params['outcome']} ~ {' + '.join([term(kinds, x) + ' * ' + term(kinds, m), *[term(kinds, o) for o in others]])}"
+    # STRATA ABSORBED (a Poisson interaction within strata, 2026-12-27): one indicator per stratum, the same fit, with a
+    # stratum of no events dropped first, as the negative binomial cases read them.
+    strata = params.get("strata", [])
+    dropped = 0
+    if strata:
+        totals = data.groupby(strata)[params["outcome"]].transform("sum")
+        dropped = int(data.groupby(strata)[params["outcome"]].sum().eq(0).sum())
+        data = data[totals > 0].reset_index(drop=True)
+    formula = f"{params['outcome']} ~ {' + '.join([term(kinds, x) + ' * ' + term(kinds, m), *[term(kinds, o) for o in others], *[f'C({s})' for s in strata]])}"
     if params["family"] == "linear":
         fit = smf.ols(formula, data).fit()
     else:
@@ -137,10 +148,28 @@ def interaction_case(c, rows, z):
         figures.append({"what": what, "fieldwork": a, "reference": b, "agrees": bool(agrees)})
 
     counts(add, c, used)
-    add("log-likelihood", c["loglik"], float(fit.llf), close(c["loglik"], float(fit.llf), LIKELIHOOD))
-    add("columns in the model", len(c["columns"]), len(fit.params), len(c["columns"]) == len(fit.params))
+    if strata:
+        used_strata = int(data.groupby(strata).ngroups)
+        add("strata used", c["strata"]["used"], used_strata, c["strata"]["used"] == used_strata)
+        add("strata dropped", c["strata"]["dropped"], dropped, c["strata"]["dropped"] == dropped)
+    # WITHIN STRATA, FIELDWORK'S LOG-LIKELIHOOD IS THE CONDITIONAL ONE (kernel/src/glm.rs, fit_stratified): the
+    # multinomial likelihood of each stratum's events given its total, sum y log(mu / the stratum's total mu). It has
+    # the coefficients of the model with one indicator per stratum, and differs from that model's log-likelihood by a
+    # constant of the data; it is recomputed here from statsmodels' own fitted means.
+    if strata:
+        mu = np.asarray(fit.fittedvalues)
+        total = pd.Series(mu).groupby([data[s] for s in strata]).transform("sum").to_numpy()
+        y = data[params["outcome"]].to_numpy(dtype=float)
+        likelihood, said = float(np.sum(y * np.log(mu / total))), "log-likelihood, conditional within strata"
+    else:
+        likelihood, said = float(fit.llf), "log-likelihood"
+    add(said, c["loglik"], likelihood, close(c["loglik"], likelihood, LIKELIHOOD))
+    # ABSORBED, a stratum is no column of Fieldwork's, and there is no intercept beside them.
+    absorbed = [n for n in fit.params.index if any(n.startswith(f"C({s})[") for s in strata)]
+    modelled = len(fit.params) - (len(absorbed) + 1 if strata else 0)
+    add("columns in the model", len(c["columns"]), modelled, len(c["columns"]) == modelled)
     plain = [e for e in c["estimates"] if not e.get("within")]
-    expected = sorted(n for n in fit.params.index if n != "Intercept")
+    expected = sorted(n for n in fit.params.index if n != "Intercept" and n not in absorbed)
     reported = sorted(coefficient_name(e["term"], kinds) for e in plain)
     add("terms reported", reported, expected, reported == expected)
     ratio = params["family"] != "linear"
@@ -303,7 +332,7 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "That any of these models suits its data: that one interaction is the right one, that negative binomial's "
             "variance describes the counts, or that the weeks of one municipality are independent.",
             "A boundary alpha of 0, where Fieldwork gives the Poisson fit; separation; likelihood-ratio intervals; an "
-            "interaction with strata. None is in the fixture.",
+            "interaction within matched sets, where a logistic model is conditional. None is in the fixture.",
             "Whether the models adjusted over are a family it makes sense to adjust over, which is the analyst's to judge.",
             "Pyodide: this run is CPython unless the result says otherwise.",
         ],

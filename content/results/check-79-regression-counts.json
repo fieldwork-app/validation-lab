@@ -1,6 +1,6 @@
 {
  "check": "79-regression-counts",
- "ranAt": "2026-12-24T15:27:47.014592+00:00",
+ "ranAt": "2026-12-27T20:11:58.948110+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,14 +11,14 @@
  },
  "fixture": {
   "id": "regression-counts-001",
-  "sha256": "e41b7cff7e8e5c5da7c2a9416ed5fbb093f6649d2a2da66723208337efd3fde6",
+  "sha256": "5986b515f060cc8751db1b98d326a9a76dcc4b946aae9ccd997ea15d77900cd6",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:regression",
-   "release": "0.17.5",
+   "release": "0.19.0",
    "label": "Regression: interaction, negative binomial, adjusted p",
    "implementation": "src/regression.ts#fitRegression; src/regression.ts#fitEachExposure; kernel/src/glm.rs; kernel/src/negbin.rs; kernel/src/multiplicity.rs",
    "computation": {
@@ -32,7 +32,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "189932feae41bc8e61969b17067b6dbc6bcf9f0636a60ea2dc3b2ba7571996c5"
+    "sha256": "e4b0dd637bbb812dbe37d3305a932a70d84a7a1be3ccbded9e5c49fc2c32d3dc"
    }
   }
  },
@@ -828,6 +828,339 @@
    "agrees": true
   },
   {
+   "name": "Poisson: temp by zone, with a log population offset, within age groups as strata",
+   "formula": "cases ~ temp * C(zone) + C(age)",
+   "figures": [
+    {
+     "what": "rows used",
+     "fieldwork": 240,
+     "reference": 240,
+     "agrees": true
+    },
+    {
+     "what": "rows left out",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "strata used",
+     "fieldwork": 3,
+     "reference": 3,
+     "agrees": true
+    },
+    {
+     "what": "strata dropped",
+     "fieldwork": 0,
+     "reference": 0,
+     "agrees": true
+    },
+    {
+     "what": "log-likelihood, conditional within strata",
+     "fieldwork": -58519.168645658894,
+     "reference": -58519.16864565894,
+     "agrees": true
+    },
+    {
+     "what": "columns in the model",
+     "fieldwork": 5,
+     "reference": 5,
+     "agrees": true
+    },
+    {
+     "what": "terms reported",
+     "fieldwork": [
+      "C(zone)[T.hills]",
+      "C(zone)[T.plain]",
+      "temp",
+      "temp:C(zone)[T.hills]",
+      "temp:C(zone)[T.plain]"
+     ],
+     "reference": [
+      "C(zone)[T.hills]",
+      "C(zone)[T.plain]",
+      "temp",
+      "temp:C(zone)[T.hills]",
+      "temp:C(zone)[T.plain]"
+     ],
+     "agrees": true
+    },
+    {
+     "what": "temp: coefficient",
+     "fieldwork": 0.08724372445668914,
+     "reference": 0.08724372445668968,
+     "agrees": true
+    },
+    {
+     "what": "temp: se",
+     "fieldwork": 0.0062351867986833445,
+     "reference": 0.006235186798673131,
+     "agrees": true
+    },
+    {
+     "what": "temp: lower",
+     "fieldwork": 1.0779089240669149,
+     "reference": 1.077908924066937,
+     "agrees": true
+    },
+    {
+     "what": "temp: upper",
+     "fieldwork": 1.104579219945561,
+     "reference": 1.1045792199455395,
+     "agrees": true
+    },
+    {
+     "what": "temp: p",
+     "fieldwork": 1.7404718893151858e-44,
+     "reference": 1.7404717256605836e-44,
+     "agrees": true
+    },
+    {
+     "what": "zonehills: coefficient",
+     "fieldwork": 1.7096536632435817,
+     "reference": 1.7096536632435564,
+     "agrees": true
+    },
+    {
+     "what": "zonehills: se",
+     "fieldwork": 0.19266739533177135,
+     "reference": 0.19266739533153784,
+     "agrees": true
+    },
+    {
+     "what": "zonehills: lower",
+     "fieldwork": 3.788736201429049,
+     "reference": 3.7887362014306873,
+     "agrees": true
+    },
+    {
+     "what": "zonehills: upper",
+     "fieldwork": 8.062912302339127,
+     "reference": 8.062912302335231,
+     "agrees": true
+    },
+    {
+     "what": "zonehills: p",
+     "fieldwork": 7.081771853310209e-19,
+     "reference": 7.081772020225224e-19,
+     "agrees": true
+    },
+    {
+     "what": "zoneplain: coefficient",
+     "fieldwork": -1.3155360621372176,
+     "reference": -1.3155360621372392,
+     "agrees": true
+    },
+    {
+     "what": "zoneplain: se",
+     "fieldwork": 0.2336099842010108,
+     "reference": 0.2336099841889983,
+     "agrees": true
+    },
+    {
+     "what": "zoneplain: lower",
+     "fieldwork": 0.16975429387090807,
+     "reference": 0.16975429387490112,
+     "agrees": true
+    },
+    {
+     "what": "zoneplain: upper",
+     "fieldwork": 0.424149663247992,
+     "reference": 0.4241496632379967,
+     "agrees": true
+    },
+    {
+     "what": "zoneplain: p",
+     "fieldwork": 1.7882007146000534e-08,
+     "reference": 1.78820083277904e-08,
+     "agrees": true
+    },
+    {
+     "what": "temp:zonehills: coefficient",
+     "fieldwork": -0.053140648591424075,
+     "reference": -0.05314064859142262,
+     "agrees": true
+    },
+    {
+     "what": "temp:zonehills: se",
+     "fieldwork": 0.007684388213912742,
+     "reference": 0.007684388213903418,
+     "agrees": true
+    },
+    {
+     "what": "temp:zonehills: lower",
+     "fieldwork": 0.9340719843039067,
+     "reference": 0.934071984303925,
+     "agrees": true
+    },
+    {
+     "what": "temp:zonehills: upper",
+     "fieldwork": 0.9626363847191804,
+     "reference": 0.9626363847191642,
+     "agrees": true
+    },
+    {
+     "what": "temp:zonehills: p",
+     "fieldwork": 4.665320111158632e-12,
+     "reference": 4.665320592448075e-12,
+     "agrees": true
+    },
+    {
+     "what": "temp:zoneplain: coefficient",
+     "fieldwork": 0.04026129577691298,
+     "reference": 0.04026129577691373,
+     "agrees": true
+    },
+    {
+     "what": "temp:zoneplain: se",
+     "fieldwork": 0.009199604881481171,
+     "reference": 0.00919960488110032,
+     "agrees": true
+    },
+    {
+     "what": "temp:zoneplain: lower",
+     "fieldwork": 1.0224793381447068,
+     "reference": 1.0224793381454709,
+     "agrees": true
+    },
+    {
+     "what": "temp:zoneplain: upper",
+     "fieldwork": 1.0600246790934844,
+     "reference": 1.060024679092694,
+     "agrees": true
+    },
+    {
+     "what": "temp:zoneplain: p",
+     "fieldwork": 1.2064679511055493e-05,
+     "reference": 1.2064678865017455e-05,
+     "agrees": true
+    },
+    {
+     "what": "a within estimate for each exposure term at each modifier level",
+     "fieldwork": [
+      [
+       "temp",
+       "coast"
+      ],
+      [
+       "temp",
+       "hills"
+      ],
+      [
+       "temp",
+       "plain"
+      ]
+     ],
+     "reference": [
+      [
+       "temp",
+       "coast"
+      ],
+      [
+       "temp",
+       "hills"
+      ],
+      [
+       "temp",
+       "plain"
+      ]
+     ],
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=coast: coefficient",
+     "fieldwork": 0.08724372445668914,
+     "reference": 0.08724372445668968,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=coast: se",
+     "fieldwork": 0.0062351867986833445,
+     "reference": 0.006235186798673131,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=coast: lower",
+     "fieldwork": 1.0779089240669149,
+     "reference": 1.077908924066937,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=coast: upper",
+     "fieldwork": 1.104579219945561,
+     "reference": 1.1045792199455395,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=coast: p",
+     "fieldwork": 1.7404718893151858e-44,
+     "reference": 1.7404717256605836e-44,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=hills: coefficient",
+     "fieldwork": 0.034103075865265065,
+     "reference": 0.03410307586526706,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=hills: se",
+     "fieldwork": 0.004485984908315296,
+     "reference": 0.004485984908314094,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=hills: lower",
+     "fieldwork": 1.0256337426161013,
+     "reference": 1.025633742616106,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=hills: upper",
+     "fieldwork": 1.0438287513383648,
+     "reference": 1.0438287513383644,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=hills: p",
+     "fieldwork": 2.9127808671563115e-14,
+     "reference": 2.9127811155638805e-14,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: coefficient",
+     "fieldwork": 0.1275050202336021,
+     "reference": 0.1275050202336034,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: se",
+     "fieldwork": 0.006756382902411203,
+     "reference": 0.006756382901906201,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: lower",
+     "fieldwork": 1.1210466446471827,
+     "reference": 1.1210466446482938,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: upper",
+     "fieldwork": 1.1511337052185362,
+     "reference": 1.1511337052173984,
+     "agrees": true
+    },
+    {
+     "what": "temp | zone=plain: p",
+     "fieldwork": 1.9460445345780386e-79,
+     "reference": 1.9460444614960022e-79,
+     "agrees": true
+    }
+   ],
+   "agrees": true
+  },
+  {
    "name": "Hagelloch: secondary cases per child by gender",
    "formula": "secondary ~ C(gender)",
    "figures": [
@@ -1611,7 +1944,7 @@
  "notEstablished": [
   "That the method is right for any data. Agreement means Fieldwork and statsmodels give the same numbers on these rows.",
   "That any of these models suits its data: that one interaction is the right one, that negative binomial's variance describes the counts, or that the weeks of one municipality are independent.",
-  "A boundary alpha of 0, where Fieldwork gives the Poisson fit; separation; likelihood-ratio intervals; an interaction with strata. None is in the fixture.",
+  "A boundary alpha of 0, where Fieldwork gives the Poisson fit; separation; likelihood-ratio intervals; an interaction within matched sets, where a logistic model is conditional. None is in the fixture.",
   "Whether the models adjusted over are a family it makes sense to adjust over, which is the analyst's to judge.",
   "Pyodide: this run is CPython unless the result says otherwise."
  ]

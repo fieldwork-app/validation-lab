@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-counts-001",
-  "exportedAt": "2026-12-24T15:27:17.861Z",
+  "exportedAt": "2026-12-27T20:11:04.739Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.17.5",
+    "release": "0.19.0",
     "label": "Regression: interaction, negative binomial, adjusted p",
     "implementation": "src/regression.ts#fitRegression; src/regression.ts#fitEachExposure; kernel/src/glm.rs; kernel/src/negbin.rs; kernel/src/multiplicity.rs",
     "computation": {
@@ -22,7 +22,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "189932feae41bc8e61969b17067b6dbc6bcf9f0636a60ea2dc3b2ba7571996c5"
+      "sha256": "e4b0dd637bbb812dbe37d3305a932a70d84a7a1be3ccbded9e5c49fc2c32d3dc"
     }
   },
   "source": "Three tables. synthetic: rows made up for Fieldwork's tests (tests/fixtures/interaction-reference.json). hagelloch: the 188 cases of Pfeilsticker's 1861 measles outbreak as the outbreaks R package (1.9.0) gives them, each child's secondary cases counted from infector. brazil: Sánchez-Marqués and Sánchez, DATASET_MULTIMODAL_V8, Zenodo doi:10.5281/zenodo.22029053, CC BY 4.0, as extracted to example-2024-brazil-dengue/data/dengue-rj-2024.csv; tempmed is InfoDengue's weekly mean air temperature.",
@@ -39040,6 +39040,145 @@
             }
           }
         ]
+      },
+      {
+        "note": "Poisson: temp by zone, with a log population offset, within age groups as strata",
+        "params": {
+          "family": "poisson",
+          "outcome": "cases",
+          "exposure": {
+            "column": "temp",
+            "as": "numeric"
+          },
+          "adjust": [
+            {
+              "column": "zone",
+              "as": "categorical"
+            }
+          ],
+          "strata": [
+            "age"
+          ],
+          "offset": "logpop",
+          "errors": "wald",
+          "interaction": {
+            "modifier": "zone"
+          }
+        },
+        "columns": [
+          "temp",
+          "zonehills",
+          "zoneplain",
+          "temp:zonehills",
+          "temp:zoneplain"
+        ],
+        "rows": {
+          "used": 240,
+          "leftOut": 0,
+          "reasons": {}
+        },
+        "loglik": -58519.168645658894,
+        "level": 95,
+        "strata": {
+          "used": 3,
+          "dropped": 0
+        },
+        "estimates": [
+          {
+            "term": "temp",
+            "column": "temp",
+            "coefficient": 0.08724372445668914,
+            "se": 0.0062351867986833445,
+            "lower": 1.0779089240669149,
+            "upper": 1.104579219945561,
+            "p": 1.7404718893151858e-44
+          },
+          {
+            "term": "zonehills",
+            "column": "zone",
+            "coefficient": 1.7096536632435817,
+            "se": 0.19266739533177135,
+            "lower": 3.788736201429049,
+            "upper": 8.062912302339127,
+            "p": 7.081771853310209e-19,
+            "level": "hills"
+          },
+          {
+            "term": "zoneplain",
+            "column": "zone",
+            "coefficient": -1.3155360621372176,
+            "se": 0.2336099842010108,
+            "lower": 0.16975429387090807,
+            "upper": 0.424149663247992,
+            "p": 1.7882007146000534e-8,
+            "level": "plain"
+          },
+          {
+            "term": "temp:zonehills",
+            "column": "temp",
+            "coefficient": -0.053140648591424075,
+            "se": 0.007684388213912742,
+            "lower": 0.9340719843039067,
+            "upper": 0.9626363847191804,
+            "p": 4.665320111158632e-12,
+            "interaction": {
+              "modifier": "zone",
+              "modifierLevel": "hills"
+            }
+          },
+          {
+            "term": "temp:zoneplain",
+            "column": "temp",
+            "coefficient": 0.04026129577691298,
+            "se": 0.009199604881481171,
+            "lower": 1.0224793381447068,
+            "upper": 1.0600246790934844,
+            "p": 0.000012064679511055493,
+            "interaction": {
+              "modifier": "zone",
+              "modifierLevel": "plain"
+            }
+          },
+          {
+            "term": "temp | zone=coast",
+            "column": "temp",
+            "coefficient": 0.08724372445668914,
+            "se": 0.0062351867986833445,
+            "lower": 1.0779089240669149,
+            "upper": 1.104579219945561,
+            "p": 1.7404718893151858e-44,
+            "within": {
+              "modifier": "zone",
+              "modifierLevel": "coast"
+            }
+          },
+          {
+            "term": "temp | zone=hills",
+            "column": "temp",
+            "coefficient": 0.034103075865265065,
+            "se": 0.004485984908315296,
+            "lower": 1.0256337426161013,
+            "upper": 1.0438287513383648,
+            "p": 2.9127808671563115e-14,
+            "within": {
+              "modifier": "zone",
+              "modifierLevel": "hills"
+            }
+          },
+          {
+            "term": "temp | zone=plain",
+            "column": "temp",
+            "coefficient": 0.1275050202336021,
+            "se": 0.006756382902411203,
+            "lower": 1.1210466446471827,
+            "upper": 1.1511337052185362,
+            "p": 1.9460445345780386e-79,
+            "within": {
+              "modifier": "zone",
+              "modifierLevel": "plain"
+            }
+          }
+        ]
       }
     ],
     "negbin": [
@@ -39628,6 +39767,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e41b7cff7e8e5c5da7c2a9416ed5fbb093f6649d2a2da66723208337efd3fde6"
+    "value": "5986b515f060cc8751db1b98d326a9a76dcc4b946aae9ccd997ea15d77900cd6"
   }
 }
