@@ -1,6 +1,6 @@
 {
   "check": "88-regression-hac-offline",
-  "ranAt": "2026-12-23T17:12:11.179518+00:00",
+  "ranAt": "2026-12-28T18:52:57.700514+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -11,14 +11,14 @@
   },
   "fixture": {
     "id": "regression-hac-synthetic-001",
-    "sha256": "0f0d5d8ce7ac977b5195566ad3943f19139e89db3ae5d760cf07fb10946597b3",
+    "sha256": "d7492c2fc4425429beb7e4d8b9efe654643ef16e25185f123c33f20d0897c257",
     "application": {
       "name": "Fieldwork",
-      "version": "0.236.0"
+      "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:regression",
-      "release": "0.17.5",
+      "release": "0.19.1",
       "label": "Regression: Poisson with absorbed strata and HAC errors, synthetic rows",
       "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
       "computation": {
@@ -26,7 +26,11 @@
           "kernel/src/glm.rs",
           "src/regression.ts"
         ],
-        "sha256": "ab9c4fb3af2b6a4411d4ceb972b04b7c381372a666e35c64c57f8b37e49b252b"
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
       }
     }
   },

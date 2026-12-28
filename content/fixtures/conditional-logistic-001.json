@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "conditional-logistic-001",
-  "exportedAt": "2026-12-25T05:04:46.585Z",
+  "exportedAt": "2026-12-28T18:50:46.767Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.18.0",
+    "release": "0.19.1",
     "label": "Regression: conditional logistic, matched sets",
     "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+      "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
     }
   },
   "source": "Sets made up for this check, written in this builder: the rows of matched-sets-001 without its set \"unnamed\".",
@@ -6249,6 +6249,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "b7c46a86719422cda98467c3d6b81a26e3a870fa91daec86d5dc9a70040c8846"
+    "value": "c1d6de5fbcc62b7c17f88f93b2d2445b59fa6ead5a3128bac7e008bafd12ff82"
   }
 }

@@ -1,6 +1,6 @@
 {
  "check": "68-raster-tiles",
- "ranAt": "2026-12-26T02:44:22.284328+00:00",
+ "ranAt": "2026-12-28T18:52:46.636207+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,14 +11,14 @@
  },
  "fixture": {
   "id": "raster-tiles-001",
-  "sha256": "c98a90f0b7289e9b8fa7bd10c7acf929be26b9751b5cdb5740c2f4797f29fb96",
+  "sha256": "1f5210fb0ce849a37b101d9bb91baba21df89484e19265b77f0a476adb625851",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:raster_input",
-   "release": "0.21.0",
+   "release": "0.22.2",
    "label": "Raster input: tiles laid side by side",
    "implementation": "src/raster-tiles.ts#planTiles; src/raster-tiles.ts#readTiles",
    "computation": {
@@ -32,7 +32,7 @@
       "terrio-js@0.11.0"
      ]
     },
-    "sha256": "54baf230e8c2ada748e8109ea3b3989985cc925ed1c2337b37ecbc926dad5377"
+    "sha256": "d85672cd3638815c1f64e76e9153459f16e9d66092c10b079cb8b18d737779c9"
    }
   }
  },

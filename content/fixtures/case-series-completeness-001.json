@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "case-series-completeness-001",
-  "exportedAt": "2026-12-23T06:40:18.264Z",
+  "exportedAt": "2026-12-28T18:50:46.111Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.236.0"
+    "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:case_series",
-    "release": "0.17.0",
+    "release": "0.19.0",
     "label": "Cases by period: reporting completeness by period",
     "implementation": "src/case-series.ts#caseSeriesFromTable; src/reporting-completeness.ts#reportingCompleteness; src/reporting-completeness.ts#registerUnits",
     "computation": {
@@ -16,7 +16,11 @@
         "src/case-series.ts",
         "src/reporting-completeness.ts"
       ],
-      "sha256": "878cce1135669ca7896c0d900575bc8fcaf8b7987d79c9442ef646e8885ef1ef"
+      "reaches": {
+        "kernel": null,
+        "libraries": []
+      },
+      "sha256": "144ce82ae20cd53f52ef20e67247832906c0e68000d110d649f78cee237b78a3"
     }
   },
   "declaredParameters": {
@@ -242354,6 +242358,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "79ac10155835ef0f97f41e58d7db713745203f8d87d91637b29282e9f6fe3dc7"
+    "value": "5294966fdbc850f616de841857bd6c1c91d431e54caaffddf12c86e93d0d5379"
   }
 }

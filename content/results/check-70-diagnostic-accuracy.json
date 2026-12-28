@@ -2,14 +2,14 @@
  "check": "70-diagnostic-accuracy",
  "fixture": {
   "id": "diagnostic-accuracy-001",
-  "sha256": "02242ef5a96010605ccf3f0c9c54196b61ed5a8ac1f39f191fd9a8a43158879d",
+  "sha256": "34e8def3a429d732db52ead48233abd241318807e0a9287c44c4bb71f460333b",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
-   "release": "0.11.0",
+   "release": "0.15.1",
    "label": "Two-by-two table: a test against its reference standard",
    "implementation": "src/diagnostic-accuracy.ts#diagnosticEstimates; src/study-design.ts#readUnderDesign",
    "computation": {
@@ -21,11 +21,11 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "36f22b0f97c22a0daae4f1dadbcec3ff61d62566c841bb5e79c388720c3c5967"
+    "sha256": "d59501483800e80b8be71a350b19ecdb344ef2859c1c8fb0566472125ffe2292"
    }
   }
  },
- "release": "0.11.0",
+ "release": "0.15.1",
  "agrees": true,
  "cases": [
   {
@@ -803,7 +803,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-24T15:28:42+00:00",
+ "ranAt": "2026-12-28T18:52:47+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",

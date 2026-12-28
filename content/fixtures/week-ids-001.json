@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "week-ids-001",
-  "exportedAt": "2026-12-25T02:56:38.600Z",
+  "exportedAt": "2026-12-28T18:50:56.336Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:case_series",
-    "release": "0.18.0",
+    "release": "0.19.0",
     "label": "Cases by period: each week's first day and DHIS2 period id",
     "implementation": "src/case-series.ts#weekId; src/case-series.ts#periodKey",
     "computation": {
@@ -19,7 +19,7 @@
         "kernel": null,
         "libraries": []
       },
-      "sha256": "f4b44c9564d38b2d35d9c18ae0a74c0e407d3bcc10c84c0e7bb4d7b4624d2766"
+      "sha256": "e916f8b397aa3969eb30ca88a52c0d220f1f68f861ed4be8e4d3d3365795d173"
     }
   },
   "declaredParameters": {
@@ -40958,6 +40958,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "444d91229ccc4116e37f8ba6766d7981a5c90a9cebf131962df6ea68067159c5"
+    "value": "5691dee04c74725257148f47c642d18fa1b2c9a0651e6c0cc57d2d9398d01640"
   }
 }

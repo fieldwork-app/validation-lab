@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-paf-screening-001",
-  "exportedAt": "2026-12-24T15:27:21.781Z",
+  "exportedAt": "2026-12-28T18:50:55.252Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.11.0",
+    "release": "0.15.1",
     "label": "Two-by-two table: the population fraction's interval and the screening method",
     "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#pafInterval; src/two-by-two-impact.ts#screeningMethod",
     "computation": {
@@ -19,7 +19,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "6c9019002c8442f67408de7e6e3b1ebcdfc26b140a1d77421dde9437fb7f78a3"
+      "sha256": "ab6970d2d7118565b8e71d5a43f6ae6009fe5065aa15f6e2b8df6c5f5ab2566e"
     }
   },
   "declaredParameters": {
@@ -3299,7 +3299,7 @@
       },
       {
         "name": "Endometrial: oestrogen use, case-control, 90%",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "input": "endometrial",
         "design": "case-control",
         "declared": {
@@ -3341,7 +3341,7 @@
       },
       {
         "name": "Endometrial: oestrogen use, case-control, 95%",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "input": "endometrial",
         "design": "case-control",
         "declared": {
@@ -3383,7 +3383,7 @@
       },
       {
         "name": "Endometrial: oestrogen use, case-control, 99%",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "input": "endometrial",
         "design": "case-control",
         "declared": {
@@ -4167,6 +4167,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "15288d341b981366c272341dfd84d6aa72a8cd77569af2965c370c316ff6ee38"
+    "value": "8450d72673837e8c23b60a9d6ec9748cce67c6b656db1116fb36ce839a36b830"
   }
 }

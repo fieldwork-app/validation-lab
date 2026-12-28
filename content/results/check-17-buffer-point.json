@@ -1,6 +1,6 @@
 {
  "check": "17-buffer-point",
- "ranAt": "2026-12-26T02:44:22.138700+00:00",
+ "ranAt": "2026-12-28T18:52:39.005490+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,14 +9,14 @@
  },
  "fixture": {
   "id": "buffer-point-soho-001",
-  "sha256": "3aa287326df6f466e80a24cf7c0c44090c773cbb3f9162bff8ffe3c9364b4a27",
+  "sha256": "cf167fa959510ba89460beac5b40f1945247f620075b1a75f0014fb41c8cfc82",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:buffer_point",
-   "release": "0.9.0",
+   "release": "0.9.1",
    "label": "Geometry buffer",
    "implementation": "src/buffer-point.ts#bufferPoint",
    "computation": {
@@ -34,7 +34,7 @@
       "vega-lite@6.5.0"
      ]
     },
-    "sha256": "7dfc7112099ee6e8951ae4f09d81294da8433263bce147a7ce2715e475617e0d"
+    "sha256": "aed452a596b7fdfe42a80d69896d7c8a2398074f67f5064d35b88d363efe19b9"
    }
   },
   "declaredCircleRule": "A circle is approximated by a polygon of 4 x steps vertices inscribed in it. The area of such a polygon is (n / 2\u03c0) sin(2\u03c0 / n) of the circle\u2019s, which is 0.99960 at 128 vertices."

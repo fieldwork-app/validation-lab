@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "spatial-autocorrelation-001",
-  "exportedAt": "2026-12-24T15:27:17.042Z",
+  "exportedAt": "2026-12-28T18:50:53.671Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -21,7 +21,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "af2b81c1b9c9ab6ab473db8e50d99200363456bcac8764a66f1465769fb1c19d"
+      "sha256": "fb31d85e47d4278dbb9e64b97236adacded69660e6d28c5eb998df4295936c89"
     }
   },
   "declaredParameters": {
@@ -4499,6 +4499,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "8f7f0888f3f82f4468d4acd051e7266d9b51e229a367c9e791e884527df4489e"
+    "value": "57d5e38a0287b4d47b25918fcf96781376864363c332ccc3068648198db6d674"
   }
 }

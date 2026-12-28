@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "date-forms-001",
-  "exportedAt": "2026-12-25T03:23:39.501Z",
+  "exportedAt": "2026-12-28T18:50:47.349Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:table_input",
-    "release": "0.36.0",
+    "release": "0.38.2",
     "label": "Tabular data and Point data: a column's dates in its declared form",
     "implementation": "src/date-forms.ts#readDateIn; src/date-forms.ts#MONTH_NAMES",
     "computation": {
@@ -19,7 +19,7 @@
         "kernel": null,
         "libraries": []
       },
-      "sha256": "e41142f819db0ebce60f7fd1693f57e3c5421f0ec601cfed033423794fd11c7a"
+      "sha256": "9197020d4939c76ee2cb55439137f8cb9a2f9934cbfd1a39971e76599c29fc79"
     }
   },
   "declaredParameters": {
@@ -68090,6 +68090,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "7493a2180e5ee82c3625fe7ced1a665985bef293957c3dc49a6b4f5b2687bf03"
+    "value": "24375ebce632b69ff7353a318ba0b435d1a0777cd985803b725a677ce6abeb44"
   }
 }

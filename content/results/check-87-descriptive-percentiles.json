@@ -1,6 +1,6 @@
 {
   "check": "87-descriptive-percentiles",
-  "ranAt": "2026-12-24T15:27:55.415592+00:00",
+  "ranAt": "2026-12-28T18:52:56.228568+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -9,14 +9,14 @@
   },
   "fixture": {
     "id": "descriptive-percentiles-001",
-    "sha256": "0f591e385cb3a8d286315509032147a197aaef4d2f9940f0b1f92b279cc8d6c3",
+    "sha256": "4d6ae4337a87a2480e4ecef63ce4dd359bab3c5fb060aa329df9ae3cd823e57d",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:descriptive_statistics",
-      "release": "0.4.0",
+      "release": "0.4.1",
       "label": "Descriptive statistics: percentiles beyond the quartiles",
       "implementation": "src/descriptive-statistics.ts#describeTable; src/descriptive-statistics.ts#quantile7; src/descriptive-statistics.ts#percentilesOf",
       "computation": {
@@ -27,7 +27,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "ae12f72cc8928fa60dbc895ea7a5edc81a42f512a144aeb1a494269a1100e331"
+        "sha256": "29ea0876da102d90bf113037ae26bf95e4dd5af2389a014c21a6a402dc62995d"
       }
     }
   },

@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "donut-geomask-001",
-  "exportedAt": "2026-12-26T02:44:17.995Z",
+  "exportedAt": "2026-12-28T18:50:49.368Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:donut_geomask",
-    "release": "0.12.0",
+    "release": "0.13.0",
     "label": "Move points in a donut: the seeded draw, and each moved point’s spatial k",
     "implementation": "src/geoprivacy.ts#moveDonut; src/geoprivacy.ts#spatialK; kernel/src/donut.rs",
     "computation": {
@@ -19,10 +19,16 @@
       "reaches": {
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": [
-          "h3-js@4.5.0"
+          "@turf/jsts@2.7.2",
+          "fflate@0.8.3",
+          "h3-js@4.5.0",
+          "pmtiles@4.5.0",
+          "proj4@2.23.0",
+          "terrio-js@0.11.0",
+          "vega-lite@6.5.0"
         ]
       },
-      "sha256": "c6b34c483ce91118e2ab41f4d28cd7acad42306793920891c0dd6ebc748392a8"
+      "sha256": "4cffa999a8a635103cc5ca8fc31434008e77eb2eee0c134001bdd0e09b330e4b"
     }
   },
   "declaredParameters": {
@@ -18484,6 +18490,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "ef7cb9e04161b892c891fe9519c1798ae9faff5f496cc3ceb8b3cee6ee4804b2"
+    "value": "0f924476aac15089dc9e194fdc9fecfa28d00e41e3c248c0d9d824c8f38dc2a3"
   }
 }

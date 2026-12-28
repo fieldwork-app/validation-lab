@@ -1,6 +1,6 @@
 {
  "check": "98-time-to-event",
- "ranAt": "2026-12-26T19:16:04.594176+00:00",
+ "ranAt": "2026-12-28T18:53:10.073525+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "time-to-event-001",
-  "sha256": "5804c7be301f91bc9941af15c80a150ca940e1c7349852ef6aa251f324abdb92",
+  "sha256": "0bad7b281222fe9e242a8e3f14b888cd111e3a434629ab877fff1ca271b3f820",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:time_to_event",
-   "release": "0.1.1",
+   "release": "0.1.2",
    "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
    "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
    "computation": {
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "4c5ac7342797a08f5ef9792a0ecd548499a507b2cfecd400d84e86ce0198e0cc"
+    "sha256": "1bbf905e1b30dec5a32b43efda4f747c4987361e90c026c551339d659b1d7cc4"
    }
   }
  },

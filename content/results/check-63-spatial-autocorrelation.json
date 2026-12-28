@@ -1,6 +1,6 @@
 {
  "check": "63-spatial-autocorrelation",
- "ranAt": "2026-12-24T15:27:40.451079+00:00",
+ "ranAt": "2026-12-28T18:52:45.479505+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "spatial-autocorrelation-001",
-  "sha256": "8f7f0888f3f82f4468d4acd051e7266d9b51e229a367c9e791e884527df4489e",
+  "sha256": "57d5e38a0287b4d47b25918fcf96781376864363c332ccc3068648198db6d674",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -31,7 +31,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "af2b81c1b9c9ab6ab473db8e50d99200363456bcac8764a66f1465769fb1c19d"
+    "sha256": "fb31d85e47d4278dbb9e64b97236adacded69660e6d28c5eb998df4295936c89"
    }
   }
  },

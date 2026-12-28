@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-counts-001",
-  "exportedAt": "2026-12-27T20:11:04.739Z",
+  "exportedAt": "2026-12-28T18:50:52.136Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.19.0",
+    "release": "0.19.1",
     "label": "Regression: interaction, negative binomial, adjusted p",
     "implementation": "src/regression.ts#fitRegression; src/regression.ts#fitEachExposure; kernel/src/glm.rs; kernel/src/negbin.rs; kernel/src/multiplicity.rs",
     "computation": {
@@ -22,7 +22,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "e4b0dd637bbb812dbe37d3305a932a70d84a7a1be3ccbded9e5c49fc2c32d3dc"
+      "sha256": "8689036f49897776003c2c883aa226779581f451df891ecaa9f473fbac79cbf3"
     }
   },
   "source": "Three tables. synthetic: rows made up for Fieldwork's tests (tests/fixtures/interaction-reference.json). hagelloch: the 188 cases of Pfeilsticker's 1861 measles outbreak as the outbreaks R package (1.9.0) gives them, each child's secondary cases counted from infector. brazil: Sánchez-Marqués and Sánchez, DATASET_MULTIMODAL_V8, Zenodo doi:10.5281/zenodo.22029053, CC BY 4.0, as extracted to example-2024-brazil-dengue/data/dengue-rj-2024.csv; tempmed is InfoDengue's weekly mean air temperature.",
@@ -39767,6 +39767,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "5986b515f060cc8751db1b98d326a9a76dcc4b946aae9ccd997ea15d77900cd6"
+    "value": "e3a07feea0fe161d7448f247fae7857a563efff7518ee76603c42a391a2ad38b"
   }
 }

@@ -1,6 +1,6 @@
 {
  "check": "79-regression-counts",
- "ranAt": "2026-12-27T20:11:58.948110+00:00",
+ "ranAt": "2026-12-28T18:52:49.350146+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,14 +11,14 @@
  },
  "fixture": {
   "id": "regression-counts-001",
-  "sha256": "5986b515f060cc8751db1b98d326a9a76dcc4b946aae9ccd997ea15d77900cd6",
+  "sha256": "e3a07feea0fe161d7448f247fae7857a563efff7518ee76603c42a391a2ad38b",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:regression",
-   "release": "0.19.0",
+   "release": "0.19.1",
    "label": "Regression: interaction, negative binomial, adjusted p",
    "implementation": "src/regression.ts#fitRegression; src/regression.ts#fitEachExposure; kernel/src/glm.rs; kernel/src/negbin.rs; kernel/src/multiplicity.rs",
    "computation": {
@@ -32,7 +32,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "e4b0dd637bbb812dbe37d3305a932a70d84a7a1be3ccbded9e5c49fc2c32d3dc"
+    "sha256": "8689036f49897776003c2c883aa226779581f451df891ecaa9f473fbac79cbf3"
    }
   }
  },

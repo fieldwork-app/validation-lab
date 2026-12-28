@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "cell-shares-001",
-  "exportedAt": "2026-12-26T02:44:18.243Z",
+  "exportedAt": "2026-12-28T18:50:46.416Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:sample_raster",
-    "release": "0.13.0",
+    "release": "0.15.1",
     "label": "Sample a raster at points or over areas",
     "implementation": "src/raster-coverage.ts#coveredTotals; kernel/src/coverage.rs",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "d90021fd63b348c682007da7db67522b9fa67853443a2915341fe38c5ff78ec5"
+      "sha256": "746d2b72c6d6699f3b57218ae18094c8b7b31024791451dc0595e660826c22ee"
     }
   },
   "declaredParameters": {
@@ -1066,6 +1066,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "a1990cc5e239423f97bfc45597b59059574e6e212c91bae1ffacedf4df941b55"
+    "value": "d71054b2c645044dab5d9de9aa93141f57bab19f3cf63113ffdfb02d2d055f72"
   }
 }

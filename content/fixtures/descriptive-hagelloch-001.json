@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "descriptive-hagelloch-001",
-  "exportedAt": "2026-12-24T15:27:19.378Z",
+  "exportedAt": "2026-12-28T18:50:47.633Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.4.0",
+    "release": "0.4.1",
     "label": "Descriptive statistics: who fell ill, Hagelloch 1861",
     "implementation": "src/descriptive-statistics.ts#describeTable",
     "computation": {
@@ -19,7 +19,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "ae12f72cc8928fa60dbc895ea7a5edc81a42f512a144aeb1a494269a1100e331"
+      "sha256": "29ea0876da102d90bf113037ae26bf95e4dd5af2389a014c21a6a402dc62995d"
     }
   },
   "declaredParameters": {
@@ -2256,6 +2256,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "6250e0224808207ff32ed7d1a59b34bbaa20acb4dd3450b15d7c64feaac4d859"
+    "value": "6e80b4448abce2158429b16e4bb125efca2596c201e0c6e402b236db9107be85"
   }
 }

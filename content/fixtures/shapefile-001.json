@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "shapefile-001",
-  "exportedAt": "2026-12-26T05:35:24.784Z",
+  "exportedAt": "2026-12-28T18:50:53.399Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:polygon_input",
-    "release": "0.11.0",
+    "release": "0.13.2",
     "label": "Shared vector reader: a zipped Shapefile read with its .prj",
     "implementation": "src/shapefile.ts#readShapefileZip; src/shapefile.ts#crsOfPrj; src/catchments.ts#metric",
     "computation": {
@@ -27,7 +27,7 @@
           "vega-lite@6.5.0"
         ]
       },
-      "sha256": "b4f16ef4a5895007d4013a2d0aac8efd869d7fae273a17e62e07cd1f827b8c4d"
+      "sha256": "aa7599812cd96fa6e7e42829c88ab4f85f8822dadb49fa492638e90182455b65"
     }
   },
   "declaredParameters": {
@@ -369,6 +369,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "13a1789442c4556a0c4b4fead6142a38d269f30746bd47d10d4d8d3a834983ba"
+    "value": "7a04bce3c30dde9ceb8f06f0e3ffcffce7fb2ca00445334399ca75bad40d8f64"
   }
 }
