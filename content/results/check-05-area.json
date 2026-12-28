@@ -1,6 +1,6 @@
 {
  "check": "05-area",
- "ranAt": "2026-12-26T02:44:22.063259+00:00",
+ "ranAt": "2026-12-28T18:52:37.324279+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -9,7 +9,7 @@
  },
  "fixture": {
   "id": "measure-area-001",
-  "sha256": "248144c9ba0a1591deb68107b929813c982ed222986ad4b8b13d9972ec5c1fed",
+  "sha256": "2ff0fe93e23047d0c2307495a6ac129c3eceac7188098c54dbf81955fb72ac43",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -27,7 +27,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "69aa38c810678d615875b26103841a675e9850eadf297c65ff51b45152f820bf"
+    "sha256": "2c9a15441a7c53d91fc785d2700e767fd713fe9491964c9cf55a54f8772740ee"
    }
   },
   "declaredMethod": "Area on the WGS84 ellipsoid of the polygon its coordinates draw, each edge straight in longitude and latitude as GeoJSON (RFC 7946) defines, in the Rust kernel"

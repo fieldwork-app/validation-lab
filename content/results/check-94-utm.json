@@ -1,6 +1,6 @@
 {
  "check": "94-utm",
- "ranAt": "2026-12-26T04:26:55.741690+00:00",
+ "ranAt": "2026-12-28T18:53:08.625743+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,14 +11,14 @@
  },
  "fixture": {
   "id": "utm-001",
-  "sha256": "ecf7fa88b9f4aa26dbc2e6a6716adc34999807f73d1ea47bd0f1d1cd1f2bc72c",
+  "sha256": "469dda5a43d323b1aeea290d7f17cf0bf4757576964f18413c42a4a89d6a89d0",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:raster_input",
-   "release": "0.21.0",
+   "release": "0.22.2",
    "label": "Raster input: a raster in WGS84 UTM read in its own grid",
    "implementation": "src/raster-crs.ts#pointsInGrid; src/raster-crs.ts#boundaryInGrid; kernel/src/utm.rs; src/sample-raster.ts#sampleRasters; src/raster-areas.ts#areaTotals; src/raster.ts#clipRaster",
    "computation": {
@@ -37,7 +37,7 @@
       "terrio-js@0.11.0"
      ]
     },
-    "sha256": "64f40ee711bbdee88b676a828745c369d93be4dbae12362b2c9e2b90f538eaca"
+    "sha256": "0b6b0733b5e49a9a727b89d6585a06ba55136205435c12bade6b8cb8cbbc8cd4"
    }
   }
  },

@@ -1,6 +1,6 @@
 {
  "check": "95-shapefile",
- "ranAt": "2026-12-26T05:37:02.906321+00:00",
+ "ranAt": "2026-12-28T18:53:09.019760+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -12,14 +12,14 @@
  },
  "fixture": {
   "id": "shapefile-001",
-  "sha256": "13a1789442c4556a0c4b4fead6142a38d269f30746bd47d10d4d8d3a834983ba",
+  "sha256": "7a04bce3c30dde9ceb8f06f0e3ffcffce7fb2ca00445334399ca75bad40d8f64",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:polygon_input",
-   "release": "0.11.0",
+   "release": "0.13.2",
    "label": "Shared vector reader: a zipped Shapefile read with its .prj",
    "implementation": "src/shapefile.ts#readShapefileZip; src/shapefile.ts#crsOfPrj; src/catchments.ts#metric",
    "computation": {
@@ -38,7 +38,7 @@
       "vega-lite@6.5.0"
      ]
     },
-    "sha256": "b4f16ef4a5895007d4013a2d0aac8efd869d7fae273a17e62e07cd1f827b8c4d"
+    "sha256": "aa7599812cd96fa6e7e42829c88ab4f85f8822dadb49fa492638e90182455b65"
    }
   }
  },

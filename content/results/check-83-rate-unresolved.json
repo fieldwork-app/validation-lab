@@ -1,6 +1,6 @@
 {
   "check": "83-rate-unresolved",
-  "ranAt": "2026-12-24T15:27:51.452416+00:00",
+  "ranAt": "2026-12-28T18:52:52.096307+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,14 +10,14 @@
   },
   "fixture": {
     "id": "rate-unresolved-001",
-    "sha256": "93606da07dc8333ad8724051aec0175e6660636ac178d5c84773de8cecb5b95b",
+    "sha256": "4b280396265d55a31ef1541fef1f117c2967b15a6f65da1121ff4e23c6485eb9",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:rate",
-      "release": "0.11.1",
+      "release": "0.13.1",
       "label": "Rate with a denominator: the proportion among the outcomes known, synthetic counts",
       "implementation": "src/rate.ts#computeRate",
       "computation": {
@@ -28,7 +28,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "6a8e2c34a3c8b67fb9425b82c06417305ad28f22e57fc3f116fee294de7e545e"
+        "sha256": "29c880fc78c6ddb94a728f3f0f238bcf80910c66102d57c10838452485d58792"
       }
     }
   },

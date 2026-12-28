@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "buffer-point-soho-001",
-  "exportedAt": "2026-12-26T02:44:17.264Z",
+  "exportedAt": "2026-12-28T18:50:45.663Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:buffer_point",
-    "release": "0.9.0",
+    "release": "0.9.1",
     "label": "Geometry buffer",
     "implementation": "src/buffer-point.ts#bufferPoint",
     "computation": {
@@ -26,7 +26,7 @@
           "vega-lite@6.5.0"
         ]
       },
-      "sha256": "7dfc7112099ee6e8951ae4f09d81294da8433263bce147a7ce2715e475617e0d"
+      "sha256": "aed452a596b7fdfe42a80d69896d7c8a2398074f67f5064d35b88d363efe19b9"
     }
   },
   "declaredParameters": {
@@ -60,6 +60,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "3aa287326df6f466e80a24cf7c0c44090c773cbb3f9162bff8ffe3c9364b4a27"
+    "value": "cf167fa959510ba89460beac5b40f1945247f620075b1a75f0014fb41c8cfc82"
   }
 }

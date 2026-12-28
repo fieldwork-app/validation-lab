@@ -1,7 +1,7 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "point-tag-001",
-  "exportedAt": "2026-12-26T06:07:35.313Z",
+  "exportedAt": "2026-12-28T18:50:50.457Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
@@ -21,7 +21,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "a44c0ef86383697971972da297fd3b33d55495f9b401d57f85ac5ceecb148557"
+      "sha256": "f64bb9af70049f390b4b9c946214a10c66729d7ba3b6a5e670e5e3587bb2ac04"
     }
   },
   "declaredParameters": {
@@ -22652,6 +22652,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "7e4f4cab1a732a2f7472beb77e050993eaa77f0dfbdf6f90b68bb276e3725387"
+    "value": "a90faa03e40d7b73d115d0cbc8e4238643978e84ffa4e6c424110b0a47a989d1"
   }
 }

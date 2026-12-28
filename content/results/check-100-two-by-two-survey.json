@@ -1,6 +1,6 @@
 {
   "check": "100-two-by-two-survey",
-  "ranAt": "2026-12-27T17:54:10.195349+00:00",
+  "ranAt": "2026-12-28T18:52:38.058390+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,14 +10,14 @@
   },
   "fixture": {
     "id": "two-by-two-survey-goma-001",
-    "sha256": "efb122211890cde3d631c6e895bb44e04acf737ae140395ab038b2a99c4e97b9",
+    "sha256": "43ff82896cd528efecb37d2819d0d413cb73807b3ae4b3647c44cb7242a7ce79",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:two_by_two",
-      "release": "0.13.0",
+      "release": "0.15.1",
       "label": "Two-by-two under a survey design",
       "implementation": "src/two-by-two-survey.ts#twoByTwoSurvey; src/survey-design.ts#surveyContrast; kernel/src/survey.rs#contrast",
       "computation": {
@@ -30,7 +30,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "e55854dc1420913de560be20c00a9607820f56d41a613a79b71fd1c617f37125"
+        "sha256": "ff0d0e8eaea8ba6eb3ff730628d8b63300495c4f0e2fdb3f86e8a93877348610"
       }
     }
   },

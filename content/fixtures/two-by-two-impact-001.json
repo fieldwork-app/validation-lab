@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-impact-001",
-  "exportedAt": "2026-12-24T15:27:20.425Z",
+  "exportedAt": "2026-12-28T18:50:54.883Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.11.0",
+    "release": "0.15.1",
     "label": "Two-by-two table: impact measures and the chi-square for trend",
     "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#trendOf; kernel/src/lib.rs#trend_chi_square",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "4da8e83071e20b7d2365b010ef98532fb005926f374897d19ddd1fb48798de16"
+      "sha256": "afdd74581f9c9ec604efb597e9cd01e722fd6faa8e4ea47238899f3dbfa5d3e1"
     }
   },
   "declaredParameters": {
@@ -21674,7 +21674,7 @@
       {
         "name": "Endometrial: oestrogen use, unmatched",
         "kind": "impact",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "design": "case-control",
         "declared": {
           "exposureColumn": "est",
@@ -21828,7 +21828,7 @@
       {
         "name": "Endometrial: duration of use, dur 0 to 4",
         "kind": "trend",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "declared": {
           "exposureColumn": "dur",
           "exposed": "1",
@@ -21906,7 +21906,7 @@
       {
         "name": "Endometrial: dose, cest 0 to 3",
         "kind": "trend",
-        "source": "example-1976-los-angeles-endometrial at 70dcc1b552c97e8574cef83907c7eb9cf8de678b, data/bdendo11.csv",
+        "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo11.csv",
         "declared": {
           "exposureColumn": "cest",
           "exposed": "1",
@@ -21973,7 +21973,7 @@
       {
         "name": "Sierra Leone: routine measles doses 0 to 4, against the laboratory result",
         "kind": "trend",
-        "source": "example-2019-sierra-leone-measles at ef62913165dcbd6f3af11b637f529e3f4543890d, data/measles-sierra-leone-semisynthetic.csv",
+        "source": "example-2019-sierra-leone-measles at 7ba6ba82ea416167511fc229236b2fab9d24cba1, data/measles-sierra-leone-semisynthetic.csv",
         "declared": {
           "exposureColumn": "MEA Routine measles doses",
           "exposed": "4",
@@ -22186,6 +22186,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "53f9670673440a78fd5b31572c0b1a76da19320f12f3f2593e3c71fc5f1774e4"
+    "value": "442629c1f28daf7d0082d9f0e28a4cec5b5104d2e3ce7162d7bd24e9fa115054"
   }
 }

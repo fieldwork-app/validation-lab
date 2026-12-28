@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "conditional-logistic-002",
-  "exportedAt": "2026-12-25T06:00:43.655Z",
+  "exportedAt": "2026-12-28T18:50:47.085Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.18.0",
+    "release": "0.19.1",
     "label": "Regression: conditional logistic, the Los Angeles endometrial study, one case and four controls",
     "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
     "computation": {
@@ -20,10 +20,10 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+      "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
     }
   },
-  "source": "example-1976-los-angeles-endometrial at 1f3f5e0332c35dcbe08871d7bda9acf0e65dfbdb, data/bdendo.csv: Epi 2.66's bdendo (GPL-2), from Breslow and Day, IARC Scientific Publications No. 32 (1980), Appendix III.",
+  "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo.csv: Epi 2.66's bdendo (GPL-2), from Breslow and Day, IARC Scientific Publications No. 32 (1980), Appendix III.",
   "declaredParameters": {
     "level": 95,
     "semantics": "As conditional-logistic-001.",
@@ -2160,6 +2160,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "4642a38c9fa0aa2c630c418efbc021b8cc89e635c0723ae8390d05964b97c422"
+    "value": "acb51268af91526391ee322c80149ba9c45a6fb65abb5302d3047849e9b8e4f5"
   }
 }

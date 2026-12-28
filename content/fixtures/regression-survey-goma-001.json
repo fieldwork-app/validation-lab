@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-survey-goma-001",
-  "exportedAt": "2026-12-27T19:38:00.687Z",
+  "exportedAt": "2026-12-28T18:50:53.120Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.19.0",
+    "release": "0.19.1",
     "label": "Regression under a survey design",
     "implementation": "src/regression.ts#fitRegression; kernel/src/glm_survey.rs#glm_fit_survey",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "246a54c442efc27a58a5ea0a43a32005101a88ba9c5960ad09d53964df9b7cac"
+      "sha256": "5f4220e6b136828ee83313a030eb17983e7998378ac8ddc58fe85429b8d37b68"
     }
   },
   "declaredParameters": {
@@ -72590,6 +72590,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "a3a01f5e9868bce5ba92ff9b67785a3ad683aaa16db9ffbc8d57548ba25c9d11"
+    "value": "cb4329be3cde9bec888be4fe208720b036e125f4e5b2ce9e9b2beeddfef1a37d"
   }
 }

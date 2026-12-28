@@ -1,6 +1,6 @@
 {
   "check": "92-matched-sets",
-  "ranAt": "2026-12-25T06:00:52.254825+00:00",
+  "ranAt": "2026-12-28T18:53:08.119542+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -12,10 +12,10 @@
   "fixtures": [
     {
       "id": "matched-sets-001",
-      "sha256": "69cfc6f7535257b5d15a62bf19dbd0dffcaa8df4188124accba01bd92ce40e18",
+      "sha256": "3dfddf9e16cebca7e41be4d71bcc440bc7cb9685599dc9e570e1df0d9bc5d067",
       "operation": {
         "widget": "urn:fieldwork:widget:two_by_two",
-        "release": "0.12.0",
+        "release": "0.15.1",
         "label": "Two-by-two table: matched sets of one case and several controls",
         "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
         "computation": {
@@ -28,7 +28,7 @@
             "kernel": "kernel/fieldwork-kernel.wasm",
             "libraries": []
           },
-          "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+          "sha256": "32f4119c994e9b654ee88fd333e08b6637bee96beabb64c51269ac750c2e888f"
         }
       },
       "setsKept": 240,
@@ -53,10 +53,10 @@
     },
     {
       "id": "matched-sets-002",
-      "sha256": "620f6f30934e3ee72e08066ffa9c6740ad7bdbe816eb480cd2a10076a8758f4b",
+      "sha256": "fed46d43cd4012025b0d707f5f9b9b9f24d619694236bdc4d511cff041942d02",
       "operation": {
         "widget": "urn:fieldwork:widget:two_by_two",
-        "release": "0.12.0",
+        "release": "0.15.1",
         "label": "Two-by-two table: the Los Angeles endometrial study, one case and four controls",
         "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
         "computation": {
@@ -69,7 +69,7 @@
             "kernel": "kernel/fieldwork-kernel.wasm",
             "libraries": []
           },
-          "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+          "sha256": "32f4119c994e9b654ee88fd333e08b6637bee96beabb64c51269ac750c2e888f"
         }
       },
       "setsKept": 63,
@@ -91,10 +91,10 @@
     },
     {
       "id": "conditional-logistic-001",
-      "sha256": "b7c46a86719422cda98467c3d6b81a26e3a870fa91daec86d5dc9a70040c8846",
+      "sha256": "c1d6de5fbcc62b7c17f88f93b2d2445b59fa6ead5a3128bac7e008bafd12ff82",
       "operation": {
         "widget": "urn:fieldwork:widget:regression",
-        "release": "0.18.0",
+        "release": "0.19.1",
         "label": "Regression: conditional logistic, matched sets",
         "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
         "computation": {
@@ -106,7 +106,7 @@
             "kernel": "kernel/fieldwork-kernel.wasm",
             "libraries": []
           },
-          "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+          "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
         }
       },
       "cases": [
@@ -186,10 +186,10 @@
     },
     {
       "id": "conditional-logistic-002",
-      "sha256": "4642a38c9fa0aa2c630c418efbc021b8cc89e635c0723ae8390d05964b97c422",
+      "sha256": "acb51268af91526391ee322c80149ba9c45a6fb65abb5302d3047849e9b8e4f5",
       "operation": {
         "widget": "urn:fieldwork:widget:regression",
-        "release": "0.18.0",
+        "release": "0.19.1",
         "label": "Regression: conditional logistic, the Los Angeles endometrial study, one case and four controls",
         "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
         "computation": {
@@ -201,7 +201,7 @@
             "kernel": "kernel/fieldwork-kernel.wasm",
             "libraries": []
           },
-          "sha256": "b3d02fd9d203336813a854d1800d7b1802b46b83a1a83899ed271f3d0b5c4aee"
+          "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
         }
       },
       "cases": [

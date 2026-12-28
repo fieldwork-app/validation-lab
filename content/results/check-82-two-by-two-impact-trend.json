@@ -1,6 +1,6 @@
 {
  "check": "82-two-by-two-impact-trend",
- "ranAt": "2026-12-24T15:27:50.062750+00:00",
+ "ranAt": "2026-12-28T18:52:51.220104+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "two-by-two-impact-001",
-  "sha256": "53f9670673440a78fd5b31572c0b1a76da19320f12f3f2593e3c71fc5f1774e4",
+  "sha256": "442629c1f28daf7d0082d9f0e28a4cec5b5104d2e3ce7162d7bd24e9fa115054",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
-   "release": "0.11.0",
+   "release": "0.15.1",
    "label": "Two-by-two table: impact measures and the chi-square for trend",
    "implementation": "src/two-by-two-impact.ts#impactOf; src/two-by-two-impact.ts#trendOf; kernel/src/lib.rs#trend_chi_square",
    "computation": {
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "4da8e83071e20b7d2365b010ef98532fb005926f374897d19ddd1fb48798de16"
+    "sha256": "afdd74581f9c9ec604efb597e9cd01e722fd6faa8e4ea47238899f3dbfa5d3e1"
    }
   }
  },

@@ -2,14 +2,14 @@
  "check": "72-descriptive-hagelloch",
  "fixture": {
   "id": "descriptive-hagelloch-001",
-  "sha256": "6250e0224808207ff32ed7d1a59b34bbaa20acb4dd3450b15d7c64feaac4d859",
+  "sha256": "6e80b4448abce2158429b16e4bb125efca2596c201e0c6e402b236db9107be85",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:descriptive_statistics",
-   "release": "0.4.0",
+   "release": "0.4.1",
    "label": "Descriptive statistics: who fell ill, Hagelloch 1861",
    "implementation": "src/descriptive-statistics.ts#describeTable",
    "computation": {
@@ -20,11 +20,11 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "ae12f72cc8928fa60dbc895ea7a5edc81a42f512a144aeb1a494269a1100e331"
+    "sha256": "29ea0876da102d90bf113037ae26bf95e4dd5af2389a014c21a6a402dc62995d"
    }
   }
  },
- "release": "0.4.0",
+ "release": "0.4.1",
  "agrees": true,
  "steps": [
   {
@@ -51,7 +51,7 @@
   "python": "3.13.3",
   "numpy": "2.5.3"
  },
- "ranAt": "2026-12-24T15:28:44+00:00",
+ "ranAt": "2026-12-28T18:52:47+00:00",
  "notEstablished": [
   "That age is the column to describe, or gender and class the groups: the workflow's choices.",
   "A tie for the mode: every group of Hagelloch's ages has one value ahead of the rest, so the smallest-of-the-tied rule is unexercised by this fixture. Check 73's distance column does exercise no mode at all.",

@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-survey-goma-001",
-  "exportedAt": "2026-12-27T17:54:09.027Z",
+  "exportedAt": "2026-12-28T18:50:55.705Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.13.0",
+    "release": "0.15.1",
     "label": "Two-by-two under a survey design",
     "implementation": "src/two-by-two-survey.ts#twoByTwoSurvey; src/survey-design.ts#surveyContrast; kernel/src/survey.rs#contrast",
     "computation": {
@@ -21,7 +21,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "e55854dc1420913de560be20c00a9607820f56d41a613a79b71fd1c617f37125"
+      "sha256": "ff0d0e8eaea8ba6eb3ff730628d8b63300495c4f0e2fdb3f86e8a93877348610"
     }
   },
   "declaredParameters": {
@@ -43281,6 +43281,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "efb122211890cde3d631c6e895bb44e04acf737ae140395ab038b2a99c4e97b9"
+    "value": "43ff82896cd528efecb37d2819d0d413cb73807b3ae4b3647c44cb7242a7ce79"
   }
 }

@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "matched-sets-001",
-  "exportedAt": "2026-12-25T05:04:25.804Z",
+  "exportedAt": "2026-12-28T18:50:49.638Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.12.0",
+    "release": "0.15.1",
     "label": "Two-by-two table: matched sets of one case and several controls",
     "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
     "computation": {
@@ -21,7 +21,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+      "sha256": "32f4119c994e9b654ee88fd333e08b6637bee96beabb64c51269ac750c2e888f"
     }
   },
   "source": "Sets made up for this check, written in this builder.",
@@ -6047,6 +6047,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "69cfc6f7535257b5d15a62bf19dbd0dffcaa8df4188124accba01bd92ce40e18"
+    "value": "3dfddf9e16cebca7e41be4d71bcc440bc7cb9685599dc9e570e1df0d9bc5d067"
   }
 }

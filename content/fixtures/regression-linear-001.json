@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "regression-linear-001",
-  "exportedAt": "2026-12-24T15:27:17.399Z",
+  "exportedAt": "2026-12-28T18:50:52.695Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:regression",
-    "release": "0.17.5",
+    "release": "0.19.1",
     "label": "Regression: linear",
     "implementation": "src/regression.ts#fitRegression; kernel/src/glm.rs",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "77bcd5fa62335a06b2d07214b5642364a875af978d97e1fe037f785584060b50"
+      "sha256": "30acbbedc275c50dbe8b7b50adfe40ed3743cc2534433391fb7be6e9b6bcdf4e"
     }
   },
   "source": "Rows made up for this check, written in this builder.",
@@ -652,6 +652,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "80c540799689787a927eb09122819ce7ec1c7a1d543e9f9ef30b19a4ddb504a3"
+    "value": "b092e02395adba0f6f031d1d9d9ecde337ca9cd40b5af9d11b44cad98b441e13"
   }
 }

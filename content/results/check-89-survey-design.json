@@ -1,6 +1,6 @@
 {
   "check": "89-survey-design",
-  "ranAt": "2026-12-24T15:39:31.146361+00:00",
+  "ranAt": "2026-12-28T18:52:59.067290+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,14 +10,14 @@
   },
   "fixture": {
     "id": "survey-design-goma-001",
-    "sha256": "8f85fad1741d8fd860edb663578d33f6db3b51e726a33ed85780078dc2eb2d42",
+    "sha256": "47c2d41e304f8d177cbf1b4fa9ec842a302bacf87cbe5887a93e08f5a1c15e5a",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:descriptive_statistics",
-      "release": "0.4.0",
+      "release": "0.4.1",
       "label": "Descriptive statistics under a survey design",
       "implementation": "src/descriptive-statistics.ts#describeTable; src/survey-design.ts#surveyEstimate; kernel/src/survey.rs#estimate",
       "computation": {
@@ -30,7 +30,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "5e769d5fb55d52d988076ed2922ece73af1692d18e678096fbf688e079b96169"
+        "sha256": "f70899886017560948b004b15e90321acb8211537871272d73218af691c2300f"
       }
     }
   },

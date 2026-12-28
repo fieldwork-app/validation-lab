@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "survey-design-goma-001",
-  "exportedAt": "2026-12-24T15:26:21.884Z",
+  "exportedAt": "2026-12-28T18:50:54.156Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:descriptive_statistics",
-    "release": "0.4.0",
+    "release": "0.4.1",
     "label": "Descriptive statistics under a survey design",
     "implementation": "src/descriptive-statistics.ts#describeTable; src/survey-design.ts#surveyEstimate; kernel/src/survey.rs#estimate",
     "computation": {
@@ -21,7 +21,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "5e769d5fb55d52d988076ed2922ece73af1692d18e678096fbf688e079b96169"
+      "sha256": "f70899886017560948b004b15e90321acb8211537871272d73218af691c2300f"
     }
   },
   "declaredParameters": {
@@ -93336,6 +93336,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "8f85fad1741d8fd860edb663578d33f6db3b51e726a33ed85780078dc2eb2d42"
+    "value": "47c2d41e304f8d177cbf1b4fa9ec842a302bacf87cbe5887a93e08f5a1c15e5a"
   }
 }

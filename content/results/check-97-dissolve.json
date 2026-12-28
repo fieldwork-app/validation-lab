@@ -1,6 +1,6 @@
 {
  "check": "97-dissolve",
- "ranAt": "2026-12-26T06:29:51.330450+00:00",
+ "ranAt": "2026-12-28T18:53:09.280823+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -11,7 +11,7 @@
  },
  "fixture": {
   "id": "dissolve-001",
-  "sha256": "e83a7c134da03f1d26b04a0fba5a4e6fdb6d74851b0d13cbd202341630322e27",
+  "sha256": "c893090ada6320486ad7822b71b08f222f0f681fc964d31b810323795e8ed0c2",
   "application": {
    "name": "Fieldwork",
    "version": "0.237.0"
@@ -39,7 +39,7 @@
       "vega-lite@6.5.0"
      ]
     },
-    "sha256": "03ac109d30735231b776fa27b15007c13f3caad4a87961aef62eb57e3a1a65b7"
+    "sha256": "82c5e5aab113b2d19710a26d0de127278dd2d7a7dce56517524a3f1dea8121cf"
    }
   }
  },

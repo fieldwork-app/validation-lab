@@ -1,6 +1,6 @@
 {
   "check": "99-rate-survey",
-  "ranAt": "2026-12-27T16:33:11.226759+00:00",
+  "ranAt": "2026-12-28T18:53:10.958967+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -10,14 +10,14 @@
   },
   "fixture": {
     "id": "rate-survey-goma-001",
-    "sha256": "0fdc0e5e1bcf0e631b7012c939bdd0e1ba29ede59bcc565c8ce0b3196cfecea0",
+    "sha256": "006834d813214d9a5f09f0714c60bb8980050c2e462a8074869a67686827d52e",
     "application": {
       "name": "Fieldwork",
       "version": "0.237.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:rate",
-      "release": "0.13.0",
+      "release": "0.13.1",
       "label": "Rate under a survey design",
       "implementation": "src/rate.ts#computeRate; src/rate-survey.ts#surveyRates; src/survey-design.ts#surveyEstimate; kernel/src/survey.rs#estimate_ratio",
       "computation": {
@@ -31,7 +31,7 @@
           "kernel": "kernel/fieldwork-kernel.wasm",
           "libraries": []
         },
-        "sha256": "c95837f32bb4d9b05b0b1a98ff956b701f2110bb0a7be8a27808664ba1bdc2b5"
+        "sha256": "5a42211b3b974674f54df4489575efe33a06f0b715a624cd4816af202a186855"
       }
     }
   },

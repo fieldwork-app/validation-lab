@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "matched-sets-002",
-  "exportedAt": "2026-12-25T06:00:43.348Z",
+  "exportedAt": "2026-12-28T18:50:49.934Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.237.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.12.0",
+    "release": "0.15.1",
     "label": "Two-by-two table: the Los Angeles endometrial study, one case and four controls",
     "implementation": "src/two-by-two.ts#computeTwoByTwo; src/two-by-two-matched.ts; kernel/src/matched_sets.rs",
     "computation": {
@@ -21,10 +21,10 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "d8179bdf3252f70fc291cd821886b606f3bbe4e7ab93a2f62ecbf412e3a9a856"
+      "sha256": "32f4119c994e9b654ee88fd333e08b6637bee96beabb64c51269ac750c2e888f"
     }
   },
-  "source": "example-1976-los-angeles-endometrial at 1f3f5e0332c35dcbe08871d7bda9acf0e65dfbdb, data/bdendo.csv: Epi 2.66's bdendo (GPL-2), from Breslow and Day, IARC Scientific Publications No. 32 (1980), Appendix III.",
+  "source": "example-1976-los-angeles-endometrial at 9d6004122490344a28ef802d8409cb5f1ca4dc7c, data/bdendo.csv: Epi 2.66's bdendo (GPL-2), from Breslow and Day, IARC Scientific Publications No. 32 (1980), Appendix III.",
   "declaredParameters": {
     "request": {
       "exposureColumn": "est",
@@ -1988,6 +1988,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "620f6f30934e3ee72e08066ffa9c6740ad7bdbe816eb480cd2a10076a8758f4b"
+    "value": "fed46d43cd4012025b0d707f5f9b9b9f24d619694236bdc4d511cff041942d02"
   }
 }
