@@ -1,0 +1,2754 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "two-by-two-strata-exact-001",
+  "exportedAt": "2026-12-29T17:28:42.792Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.238.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:two_by_two",
+    "release": "0.17.0",
+    "label": "Two-by-two table: the exact odds ratio across strata",
+    "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
+    "computation": {
+      "files": [
+        "kernel/src/lib.rs",
+        "src/two-by-two-strata.ts"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "fff20d84eb04a60f36fc59ae1706d4f6e2e607696098c4a05265b32eacec1a7a"
+    }
+  },
+  "declaredParameters": {
+    "semantics": "Across strata, every stratum with someone in each group: the conditional maximum likelihood estimate of the common odds ratio, where the expected exposed cases summed over the strata, under each stratum's noncentral hypergeometric distribution at one psi, equal those seen; Fisher's exact interval at 95%, where each tail of the total's distribution at the total seen is 2.5%."
+  },
+  "source": "Tables written here.",
+  "input": {
+    "two strata of (18, 6, 4, 20), the kernel's reference": [
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      }
+    ],
+    "three strata of counts, as check 58": [
+      {
+        "key": {
+          "s": "young",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 10
+      },
+      {
+        "key": {
+          "s": "young",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 90
+      },
+      {
+        "key": {
+          "s": "young",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "young",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 95
+      },
+      {
+        "key": {
+          "s": "old",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 30
+      },
+      {
+        "key": {
+          "s": "old",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 70
+      },
+      {
+        "key": {
+          "s": "old",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 12
+      },
+      {
+        "key": {
+          "s": "old",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 88
+      },
+      {
+        "key": {
+          "s": "mid",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "mid",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 40
+      },
+      {
+        "key": {
+          "s": "mid",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "mid",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 50
+      }
+    ],
+    "sparse strata with empty cells": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "t",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "t",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 1
+      },
+      {
+        "key": {
+          "s": "t",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "t",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 2
+      }
+    ],
+    "a stratum without a case": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "r",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      }
+    ],
+    "the exposed cases as few as the margins allow": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 2
+      }
+    ],
+    "forty small strata": [
+      {
+        "key": {
+          "s": "s00",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s00",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s00",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s00",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s01",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s01",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s01",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s01",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s02",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s02",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s02",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s02",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s03",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s03",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s03",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s03",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s04",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s04",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s04",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s04",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s05",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s05",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s05",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s05",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s06",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s06",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s06",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s06",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s07",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s07",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s07",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s07",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s08",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s08",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s08",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s08",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s09",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s09",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s09",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s09",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s10",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s10",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s10",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s10",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s11",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s11",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s11",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s11",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s12",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s12",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s12",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s12",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s13",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s13",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s13",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s13",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s14",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s14",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s14",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s14",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s15",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s15",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s15",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s15",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s16",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s16",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s16",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s16",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s17",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s17",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s17",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s17",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s18",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s18",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s18",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s18",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s19",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s19",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s19",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s19",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s20",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s20",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s20",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s20",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s21",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s21",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s21",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s21",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s22",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s22",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s22",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s22",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s23",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s23",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s23",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s23",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s24",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s24",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s24",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s24",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s25",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s25",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s25",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s25",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s26",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s26",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s26",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s26",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s27",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s27",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s27",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s27",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s28",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s28",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s28",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s28",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s29",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s29",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s29",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s29",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s30",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s30",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s30",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s30",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s31",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s31",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s31",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s31",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s32",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s32",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s32",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s32",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s33",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s33",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s33",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s33",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s34",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s34",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s34",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s34",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s35",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s35",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s35",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s35",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s36",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s36",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s36",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s36",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 9
+      },
+      {
+        "key": {
+          "s": "s37",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s37",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s37",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s37",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "s38",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s38",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s38",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s38",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 7
+      },
+      {
+        "key": {
+          "s": "s39",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "s39",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "s39",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "s39",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 6
+      }
+    ],
+    "an unbalanced pair": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 400
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 20
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 30
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 500
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 25
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 280
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 15
+      }
+    ],
+    "two strata of 300 a cell": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 300
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 310
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 290
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 300
+      }
+    ],
+    "two strata of 1,000 a cell, near the old width of 4,096": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 1000
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 1000
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 1000
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 1000
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 1000
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 1020
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 980
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 1000
+      }
+    ]
+  },
+  "output": {
+    "cases": [
+      {
+        "name": "two strata of (18, 6, 4, 20), the kernel's reference",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 13.924175864734357,
+            "lower": 4.885405167537393,
+            "upper": 44.3150180641023,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "s1",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            },
+            {
+              "value": "s2",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "three strata of counts, as check 58",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 2.7217150945442867,
+            "lower": 1.524734228676711,
+            "upper": 5.001117612348087,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "mid",
+              "cells": [
+                8,
+                40,
+                4,
+                50
+              ]
+            },
+            {
+              "value": "old",
+              "cells": [
+                30,
+                70,
+                12,
+                88
+              ]
+            },
+            {
+              "value": "young",
+              "cells": [
+                10,
+                90,
+                5,
+                95
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "sparse strata with empty cells",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 1.8612405020643767,
+            "lower": 0.32199964401410264,
+            "upper": 11.332132890327664,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                0,
+                5,
+                3,
+                4
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                2,
+                0,
+                1,
+                6
+              ]
+            },
+            {
+              "value": "r",
+              "cells": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "t",
+              "cells": [
+                3,
+                1,
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "a stratum without a case",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 3.08954430653403,
+            "lower": 0.6678386423422751,
+            "upper": 17.04167983763564,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                4,
+                6,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                0,
+                7,
+                0,
+                9
+              ]
+            },
+            {
+              "value": "r",
+              "cells": [
+                5,
+                5,
+                2,
+                8
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "the exposed cases as few as the margins allow",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 0,
+            "lower": 0,
+            "upper": 0.8014198025028592,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                0,
+                5,
+                3,
+                4
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                0,
+                8,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "forty small strata",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 2.766758070319238,
+            "lower": 2.000458546311336,
+            "upper": 3.8457456983769016,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "s00",
+              "cells": [
+                3,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s01",
+              "cells": [
+                4,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s02",
+              "cells": [
+                5,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s03",
+              "cells": [
+                3,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s04",
+              "cells": [
+                4,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s05",
+              "cells": [
+                5,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s06",
+              "cells": [
+                3,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s07",
+              "cells": [
+                4,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s08",
+              "cells": [
+                5,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s09",
+              "cells": [
+                3,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s10",
+              "cells": [
+                4,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s11",
+              "cells": [
+                5,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s12",
+              "cells": [
+                3,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s13",
+              "cells": [
+                4,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s14",
+              "cells": [
+                5,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s15",
+              "cells": [
+                3,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s16",
+              "cells": [
+                4,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s17",
+              "cells": [
+                5,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s18",
+              "cells": [
+                3,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s19",
+              "cells": [
+                4,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s20",
+              "cells": [
+                5,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s21",
+              "cells": [
+                3,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s22",
+              "cells": [
+                4,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s23",
+              "cells": [
+                5,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s24",
+              "cells": [
+                3,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s25",
+              "cells": [
+                4,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s26",
+              "cells": [
+                5,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s27",
+              "cells": [
+                3,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s28",
+              "cells": [
+                4,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s29",
+              "cells": [
+                5,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s30",
+              "cells": [
+                3,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s31",
+              "cells": [
+                4,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s32",
+              "cells": [
+                5,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s33",
+              "cells": [
+                3,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s34",
+              "cells": [
+                4,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s35",
+              "cells": [
+                5,
+                5,
+                2,
+                6
+              ]
+            },
+            {
+              "value": "s36",
+              "cells": [
+                3,
+                5,
+                2,
+                9
+              ]
+            },
+            {
+              "value": "s37",
+              "cells": [
+                4,
+                5,
+                2,
+                8
+              ]
+            },
+            {
+              "value": "s38",
+              "cells": [
+                5,
+                5,
+                2,
+                7
+              ]
+            },
+            {
+              "value": "s39",
+              "cells": [
+                3,
+                5,
+                2,
+                6
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "an unbalanced pair",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 2.1881966905669104,
+            "lower": 1.7782985399031634,
+            "upper": 2.6954051471766647,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                400,
+                20,
+                30,
+                500
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                25,
+                300,
+                280,
+                15
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "two strata of 300 a cell",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 1.0005554010094566,
+            "lower": 0.8498170760219008,
+            "upper": 1.17803297762672,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                300,
+                300,
+                300,
+                300
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                300,
+                310,
+                290,
+                300
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "two strata of 1,000 a cell, near the old width of 4,096",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 1.0001999899924943,
+            "lower": 0.9153572096721974,
+            "upper": 1.0929068544808005,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                1000,
+                1000,
+                1000,
+                1000
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                1000,
+                1020,
+                980,
+                1000
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "assets": {},
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "4826f5707a22eb77b126b9b4b85df8a197d1eabbecb98133bf958cc9e1fdbe36"
+  }
+}
