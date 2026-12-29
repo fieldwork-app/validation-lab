@@ -1,6 +1,6 @@
 {
  "check": "103-strata-exact",
- "ranAt": "2026-12-29T17:31:06.184310+00:00",
+ "ranAt": "2026-12-29T21:24:56.665610+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -8,14 +8,14 @@
  },
  "fixture": {
   "id": "two-by-two-strata-exact-001",
-  "sha256": "4826f5707a22eb77b126b9b4b85df8a197d1eabbecb98133bf958cc9e1fdbe36",
+  "sha256": "f104bad526c8d930c0407c7729feaf104da09907a2196f455e271a39cf45da12",
   "application": {
    "name": "Fieldwork",
    "version": "0.238.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
-   "release": "0.17.0",
+   "release": "0.18.0",
    "label": "Two-by-two table: the exact odds ratio across strata",
    "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
    "computation": {
@@ -27,17 +27,18 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "fff20d84eb04a60f36fc59ae1706d4f6e2e607696098c4a05265b32eacec1a7a"
+    "sha256": "330e5328d240c8be95c5976dc6949cb6d2bc9c247e418ea17e441c9ccbaae88c"
    }
   }
  },
  "criterion": {
   "cells": "each stratum's cells, counted here, equal exactly",
-  "figures": "the estimate and both ends within 1e-09 relative of exact integer coefficients, 80-digit decimal arithmetic and Brent's method; a boundary the same boundary"
+  "figures": "the estimate and both ends within 1e-09 relative of exact integer coefficients, 80-digit decimal arithmetic and Brent's method; at the lower boundary 0 on both sides, at the upper boundary none from Fieldwork, with its reason"
  },
  "cases": [
   {
    "name": "two strata of (18, 6, 4, 20), the kernel's reference",
+   "level": 95,
    "strata": 2,
    "width": 44,
    "figures": [
@@ -64,6 +65,7 @@
   },
   {
    "name": "three strata of counts, as check 58",
+   "level": 95,
    "strata": 3,
    "width": 69,
    "figures": [
@@ -90,6 +92,7 @@
   },
   {
    "name": "sparse strata with empty cells",
+   "level": 95,
    "strata": 4,
    "width": 9,
    "figures": [
@@ -116,6 +119,7 @@
   },
   {
    "name": "a stratum without a case",
+   "level": 95,
    "strata": 3,
    "width": 13,
    "figures": [
@@ -142,6 +146,7 @@
   },
   {
    "name": "the exposed cases as few as the margins allow",
+   "level": 95,
    "strata": 2,
    "width": 5,
    "figures": [
@@ -168,6 +173,7 @@
   },
   {
    "name": "forty small strata",
+   "level": 95,
    "strata": 40,
    "width": 239,
    "figures": [
@@ -194,6 +200,7 @@
   },
   {
    "name": "an unbalanced pair",
+   "level": 95,
    "strata": 2,
    "width": 715,
    "figures": [
@@ -220,6 +227,7 @@
   },
   {
    "name": "two strata of 300 a cell",
+   "level": 95,
    "strata": 2,
    "width": 1190,
    "figures": [
@@ -246,6 +254,7 @@
   },
   {
    "name": "two strata of 1,000 a cell, near the old width of 4,096",
+   "level": 95,
    "strata": 2,
    "width": 3980,
    "figures": [
@@ -269,6 +278,88 @@
     }
    ],
    "unavailable": null
+  },
+  {
+   "name": "the exposed cases as many as the margins allow",
+   "level": 95,
+   "strata": 2,
+   "width": 5,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": null,
+     "independent": "Infinity",
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": null,
+     "independent": 1.2477854887999626,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": null,
+     "independent": "Infinity",
+     "agrees": true
+    }
+   ],
+   "unavailable": "Every stratum holds as many exposed cases as it can, so no finite odds ratio fits.",
+   "lowerEndNotReported": 1.2477854887999626
+  },
+  {
+   "name": "the kernel's reference at 90%",
+   "level": 90,
+   "strata": 2,
+   "width": 44,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 13.924175864734357,
+     "independent": 13.924175864734332,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 5.63163106795084,
+     "independent": 5.631631067950842,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 37.14337843234287,
+     "independent": 37.14337843234276,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "the kernel's reference at 99%",
+   "level": 99,
+   "strata": 2,
+   "width": 44,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 13.924175864734357,
+     "independent": 13.924175864734332,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 3.7158197892783336,
+     "independent": 3.7158197892783367,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 63.290863254102426,
+     "independent": 63.290863254102206,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
   }
  ],
  "divergences": [],
@@ -278,12 +369,14 @@
   "a 90% lower end for a 95%": true,
   "Mantel-Haenszel's estimate for the conditional MLE": true,
   "a stratum's cell miscounted": true,
-  "the boundary as a number": true
+  "the boundary as a number": true,
+  "the upper boundary given an estimate": true
  },
  "notEstablished": [
   "That the conditional MLE is the estimate to read beside Mantel-Haenszel's: the practitioner's judgement.",
   "A misreading of the conditional likelihood shared by both sides, each written from the same definition (Breslow and Day, 1980, chapter 4).",
-  "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared here only at the fixture's widths."
+  "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared here only at the fixture's widths.",
+  "That reporting nothing at the upper boundary is right: Fisher's lower end is finite there, and is recorded beside the case as lowerEndNotReported. Whether Fieldwork should report it is Fieldwork's question."
  ],
  "agrees": true
 }

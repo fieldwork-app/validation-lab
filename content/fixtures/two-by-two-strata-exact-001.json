@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-strata-exact-001",
-  "exportedAt": "2026-12-29T17:28:42.792Z",
+  "exportedAt": "2026-12-29T21:24:15.037Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.238.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.17.0",
+    "release": "0.18.0",
     "label": "Two-by-two table: the exact odds ratio across strata",
     "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "fff20d84eb04a60f36fc59ae1706d4f6e2e607696098c4a05265b32eacec1a7a"
+      "sha256": "330e5328d240c8be95c5976dc6949cb6d2bc9c247e418ea17e441c9ccbaae88c"
     }
   },
   "declaredParameters": {
@@ -1965,6 +1965,204 @@
         },
         "value": 1000
       }
+    ],
+    "the exposed cases as many as the margins allow": [
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 5
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "p",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 3
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 8
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 0
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 2
+      },
+      {
+        "key": {
+          "s": "q",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 2
+      }
+    ],
+    "the kernel's reference at 90%": [
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      }
+    ],
+    "the kernel's reference at 99%": [
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s1",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "ill"
+        },
+        "value": 18
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "y",
+          "o": "well"
+        },
+        "value": 6
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "ill"
+        },
+        "value": 4
+      },
+      {
+        "key": {
+          "s": "s2",
+          "e": "n",
+          "o": "well"
+        },
+        "value": 20
+      }
     ]
   },
   "output": {
@@ -2742,6 +2940,138 @@
             }
           ]
         }
+      },
+      {
+        "name": "the exposed cases as many as the margins allow",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 95,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Fisher exact",
+            "unavailable": "Every stratum holds as many exposed cases as it can, so no finite odds ratio fits.",
+            "level": 95
+          },
+          "strata": [
+            {
+              "value": "p",
+              "cells": [
+                5,
+                0,
+                4,
+                3
+              ]
+            },
+            {
+              "value": "q",
+              "cells": [
+                8,
+                0,
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "the kernel's reference at 90%",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 90,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 13.924175864734357,
+            "lower": 5.63163106795084,
+            "upper": 37.14337843234287,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 90
+          },
+          "strata": [
+            {
+              "value": "s1",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            },
+            {
+              "value": "s2",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "the kernel's reference at 99%",
+        "source": "written here",
+        "declared": {
+          "exposureColumn": "e",
+          "exposed": "y",
+          "unexposed": "n",
+          "outcomeColumn": "o",
+          "caseValue": "ill",
+          "nonCaseValue": "well",
+          "level": 99,
+          "stratumColumn": "s"
+        },
+        "fieldwork": {
+          "estimate": {
+            "value": 13.924175864734357,
+            "lower": 3.7158197892783336,
+            "upper": 63.290863254102426,
+            "method": "Fisher exact",
+            "unavailable": null,
+            "level": 99
+          },
+          "strata": [
+            {
+              "value": "s1",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            },
+            {
+              "value": "s2",
+              "cells": [
+                18,
+                6,
+                4,
+                20
+              ]
+            }
+          ]
+        }
       }
     ]
   },
@@ -2749,6 +3079,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "4826f5707a22eb77b126b9b4b85df8a197d1eabbecb98133bf958cc9e1fdbe36"
+    "value": "f104bad526c8d930c0407c7729feaf104da09907a2196f455e271a39cf45da12"
   }
 }

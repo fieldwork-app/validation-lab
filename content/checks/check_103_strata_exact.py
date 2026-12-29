@@ -18,12 +18,15 @@ than 40 + ln(range) below its peak; it finds each root by 192 bisection steps on
 Criteria, fixed before running:
 
 1. **The cells**: each stratum's four counted here from the fixture's rows equal Fieldwork's exactly.
-2. **The estimate and both ends** within REL = 1e-9 relative of those computed here. The estimate at a boundary, 0
-   where the exposed cases are as few as the margins allow and none where they are as many, must be the same boundary,
-   and an infinite end must be infinite on both sides.
-3. **Six wrong answers planted** in a copy of Fieldwork's are each caught: the estimate off by 1e-8, mid-P's lower end
+2. **The estimate and both ends** within REL = 1e-9 relative of those computed here, at the level each case declares.
+   At the lower boundary, where the exposed cases are as few as the margins allow, the estimate and its lower end are
+   0 on both sides. At the upper boundary, where they are as many, the estimate is infinite here and Fieldwork reports
+   none, with its reason: the estimate and both ends are absent there, and only that agrees. The lower end that exists
+   there, computed here, is recorded beside the case, so what Fieldwork leaves out is in the result. An infinite end
+   elsewhere must be infinite on both sides.
+3. **Seven wrong answers planted** in a copy of Fieldwork's are each caught: the estimate off by 1e-8, mid-P's lower end
    for Fisher's, a 90% lower end for a 95%, Mantel-Haenszel's estimate for the conditional MLE, a stratum's cell
-   miscounted, and the boundary of 0 written as a number.
+   miscounted, the boundary of 0 written as a number, and the upper boundary given an estimate.
 
 What this cannot establish: that the conditional MLE is the estimate to read, which is the practitioner's judgement
 beside Mantel-Haenszel's; a misreading of the conditional likelihood that both sides share, since both are written
@@ -41,7 +44,7 @@ import platform
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from math import comb
 
 import scipy
@@ -63,7 +66,9 @@ def near(a, b):
         return a is None and b is None
     if math.isinf(a) or math.isinf(b):
         return a == b
-    return abs(a - b) <= REL * max(abs(b), 1e-300)
+    if b == 0.0:
+        return a == 0.0
+    return abs(a - b) <= REL * abs(b)
 
 
 def cells_of(rows, d):
@@ -94,27 +99,39 @@ def coefficients(tables):
     return poly, seen - low
 
 
-def moments(poly, seen, log_psi):
-    psi = Decimal(log_psi).exp()
-    weights = [Decimal(c) * psi ** k for k, c in enumerate(poly)]
+def weights_at(poly_d, log_psi):
+    """Each coefficient times psi to its power, psi raised by one multiplication a term: at 80 digits the rounding over
+    3,981 terms stays near 1e-76, far below the 1e-9 compared."""
+    psi, p, out = Decimal(log_psi).exp(), Decimal(1), []
+    for c in poly_d:
+        out.append(c * p)
+        p *= psi
+    return out
+
+
+def moments(poly_d, seen, log_psi):
+    weights = weights_at(poly_d, log_psi)
     total = sum(weights)
     return (sum(k * w for k, w in enumerate(weights)) / total, sum(weights[: seen + 1]) / total,
             sum(weights[seen:]) / total)
 
 
 def exact(tables, level):
-    getcontext().prec = DIGITS
-    poly, seen = coefficients(tables)
-    width = len(poly) - 1
-    half = Decimal(str((1 - level) / 2))
-    root = lambda f: math.exp(brentq(f, -BRACKET, BRACKET, xtol=1e-15, rtol=8.9e-16, maxiter=500))
-    estimate = 0.0 if seen == 0 else math.inf if seen == width else root(lambda lp: float(moments(poly, seen, lp)[0] - seen))
-    lower = 0.0 if seen == 0 else root(lambda lp: float(moments(poly, seen, lp)[2] - half))
-    upper = math.inf if seen == width else root(lambda lp: float(moments(poly, seen, lp)[1] - half))
-    return {"value": estimate, "lower": lower, "upper": upper, "width": width}
+    """The estimate and Fisher's ends at a level. The decimal precision is set for this computation only."""
+    with localcontext() as ctx:
+        ctx.prec = DIGITS
+        poly, seen = coefficients(tables)
+        poly_d, width = [Decimal(c) for c in poly], len(poly) - 1
+        half = Decimal(str((1 - level) / 2))
+        root = lambda f: math.exp(brentq(f, -BRACKET, BRACKET, xtol=1e-15, rtol=8.9e-16, maxiter=500))
+        estimate = 0.0 if seen == 0 else math.inf if seen == width else root(lambda lp: float(moments(poly_d, seen, lp)[0] - seen))
+        lower = 0.0 if seen == 0 else root(lambda lp: float(moments(poly_d, seen, lp)[2] - half))
+        upper = math.inf if seen == width else root(lambda lp: float(moments(poly_d, seen, lp)[1] - half))
+    return {"value": estimate, "lower": lower, "upper": upper, "width": width, "upperBoundary": seen == width}
 
 
 def decode(v):
+    """Fieldwork's JSON writes no infinity; a string of one is read as one."""
     return math.inf if v == "Infinity" else v
 
 
@@ -128,29 +145,32 @@ def compare(fixture_cases, inputs, independent):
         if theirs != cells:
             divergences.append({"case": case["name"], "what": "strata cells", "fieldwork": out["strata"], "counted": cells})
         mine, est, figures = independent[case["name"]], out["estimate"], []
+        # AT THE UPPER BOUNDARY Fieldwork reports no estimate, with its reason: that, and only that, agrees there.
+        boundary = mine["upperBoundary"]
         for part in ("value", "lower", "upper"):
             fw = decode(est.get(part))
-            ok = fw is not None and near(fw, mine[part])
+            ok = (fw is None and bool(est.get("unavailable"))) if boundary else fw is not None and near(fw, mine[part])
             figures.append({"what": part, "fieldwork": est.get(part),
                             "independent": "Infinity" if math.isinf(mine[part]) else mine[part], "agrees": ok})
             if not ok:
                 divergences.append({"case": case["name"], "what": part, "fieldwork": est.get(part), "independent": mine[part]})
-        cases.append({"name": case["name"], "strata": mine["strata"], "width": mine["width"], "figures": figures,
-                      "unavailable": est.get("unavailable")})
+        cases.append({"name": case["name"], "level": d["level"], "strata": mine["strata"], "width": mine["width"],
+                      "figures": figures, "unavailable": est.get("unavailable"),
+                      **({"lowerEndNotReported": mine["lower"]} if boundary else {})})
     return cases, divergences
 
 
 def mid_p_lower(tables, level):
     """The lower end of the mid-P interval: the upper tail with half the observed total's weight."""
-    getcontext().prec = DIGITS
-    poly, seen = coefficients(tables)
-    half = Decimal(str((1 - level) / 2))
+    with localcontext() as ctx:
+        ctx.prec = DIGITS
+        poly, seen = coefficients(tables)
+        poly_d, half = [Decimal(c) for c in poly], Decimal(str((1 - level) / 2))
 
-    def tail(lp):
-        psi = Decimal(lp).exp()
-        w = [Decimal(c) * psi ** k for k, c in enumerate(poly)]
-        return float((sum(w[seen + 1:]) + w[seen] / 2) / sum(w) - half)
-    return math.exp(brentq(tail, -BRACKET, BRACKET, xtol=1e-15, rtol=8.9e-16, maxiter=500))
+        def tail(lp):
+            w = weights_at(poly_d, lp)
+            return float((sum(w[seen + 1:]) + w[seen] / 2) / sum(w) - half)
+        return math.exp(brentq(tail, -BRACKET, BRACKET, xtol=1e-15, rtol=8.9e-16, maxiter=500))
 
 
 def mantel_haenszel(tables):
@@ -161,6 +181,7 @@ def probes(fixture, inputs, independent, tables_of):
     """Wrong answers planted in a copy of Fieldwork's, each of which the comparison must catch."""
     first = "two strata of (18, 6, 4, 20), the kernel's reference"
     boundary = "the exposed cases as few as the margins allow"
+    upper_boundary = "the exposed cases as many as the margins allow"
 
     def at(c, name):
         return next(x for x in c if x["name"] == name)["fieldwork"]
@@ -183,11 +204,15 @@ def probes(fixture, inputs, independent, tables_of):
     def boundary_as_a_number(c):
         at(c, boundary)["estimate"]["value"] = 1e-6
 
+    def upper_boundary_given_an_estimate(c):
+        at(c, upper_boundary)["estimate"].update(value=1e6, unavailable=None)
+
     out = {}
     for name, plant in [("the estimate off by 1e-8", estimate_off), ("mid-P's lower end for Fisher's", mid_p_for_fisher),
                         ("a 90% lower end for a 95%", ninety_for_ninety_five),
                         ("Mantel-Haenszel's estimate for the conditional MLE", mantel_haenszel_for_mle),
-                        ("a stratum's cell miscounted", a_cell_miscounted), ("the boundary as a number", boundary_as_a_number)]:
+                        ("a stratum's cell miscounted", a_cell_miscounted), ("the boundary as a number", boundary_as_a_number),
+                        ("the upper boundary given an estimate", upper_boundary_given_an_estimate)]:
         planted = copy.deepcopy(fixture["output"]["cases"])
         plant(planted)
         out[name] = bool(compare(planted, inputs, independent)[1])
@@ -214,7 +239,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"], "operation": fixture["operation"]},
         "criterion": {"cells": "each stratum's cells, counted here, equal exactly",
                       "figures": f"the estimate and both ends within {REL} relative of exact integer coefficients, "
-                                 f"{DIGITS}-digit decimal arithmetic and Brent's method; a boundary the same boundary"},
+                                 f"{DIGITS}-digit decimal arithmetic and Brent's method; at the lower boundary 0 on both sides, "
+                                 "at the upper boundary none from Fieldwork, with its reason"},
         "cases": cases,
         "divergences": divergences,
         "probes": planted,
@@ -224,6 +250,8 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "(Breslow and Day, 1980, chapter 4).",
             "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared "
             "here only at the fixture's widths.",
+            "That reporting nothing at the upper boundary is right: Fisher's lower end is finite there, and is recorded "
+            "beside the case as lowerEndNotReported. Whether Fieldwork should report it is Fieldwork's question.",
         ],
         "agrees": not divergences and all(planted.values()),
     }
