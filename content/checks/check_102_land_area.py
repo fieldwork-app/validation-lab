@@ -19,9 +19,12 @@ area -- a different code path from the geodesic one, to the tolerance below.
   plus 0.0005 km² for Fieldwork's own rounding. A unit's land rests on three rounded values, so within 0.002 km²; a
   merged feature of two units, within 0.0035 km².
 - **The geodesic areas against the equal-area ones**: within 0.001 km² plus 1 part in 100,000 of the area.
+- **lake_share**, the lakes' km² over the units': within 0.000005 for its own 5-decimal rounding, plus what the
+  areas' 3-decimal rounding can move it, (0.0005 km² for each unit) × (1 + the share) ÷ the units' km².
 
 Probes: land with the river areas left in, river areas not less their lakes, a land figure for Chuí, a merged
-feature's counts added, a lake dropped and a hectare added to one unit's land must each diverge.
+feature's counts added, a merged feature's lake shares averaged, a lake dropped and a hectare added to one unit's land
+must each diverge.
 """
 import copy
 import json
@@ -45,6 +48,7 @@ RESULT = HERE.parent / "results" / "check-102-land-area.json"
 ROUNDED_KM2 = 0.0005
 EQUAL_AREA_KM2 = 0.001
 EQUAL_AREA_RELATIVE = 1e-5
+SHARE_ROUNDING = 0.5e-5
 GEOD = pyproj.Geod(ellps="WGS84")
 AREAS = ("lake_km2", "unit_km2", "river_km2", "river_km2_not_lake", "land_km2")
 
@@ -74,7 +78,8 @@ def measure_unit(unit, lakes, rivers):
     lake_parts = [x for x in (g.intersection(l) for l in lakes) if geodesic_km2(x) > 0]
     river_parts = [x for x in (g.intersection(r) for r in rivers) if geodesic_km2(x) > 0]
     unit_km2 = both(g)
-    lake_km2 = tuple(sum(both(x)[i] for x in lake_parts) for i in (0, 1))
+    lake_areas = [both(x) for x in lake_parts]
+    lake_km2 = tuple(sum(a[i] for a in lake_areas) for i in (0, 1))
     m = {"unit_km2": unit_km2, "lake_km2": lake_km2, "lakes": len(lake_parts)}
     if not unit["inRiverList"]:
         return {**m, "inRiverList": False}
@@ -98,6 +103,7 @@ def expected(fixture):
         add = lambda key, i: sum(m[key][i] for m in ms)
         cols = {"lakes": ms[0]["lakes"] if one else None, "lake_km2": (add("lake_km2", 0), add("lake_km2", 1)),
                 "unit_km2": (add("unit_km2", 0), add("unit_km2", 1))}
+        cols["lake_share"] = cols["lake_km2"][0] / cols["unit_km2"][0] if cols["unit_km2"][0] > 0 else None
         rivers = all(m["inRiverList"] for m in ms)
         if rivers:
             cols.update({"rivers": ms[0]["rivers"] if one else None,
@@ -115,7 +121,15 @@ def compare(ours, theirs):
     if len(ours) != len(theirs):
         return [{"agrees": False, "why": f"{len(ours)} cases against {len(theirs)}"}]
     for a, b in zip(ours, theirs):
-        checks, gaps = {}, {}
+        checks, gaps = {"name": a["name"] == b["name"]}, {}
+        share, ref_share, unit = a["columns"]["lake_share"], b["columns"]["lake_share"], b["columns"]["unit_km2"][0]
+        if share is None or ref_share is None:
+            checks["lake_share"] = share is None and ref_share is None
+        else:
+            allowed = SHARE_ROUNDING + ROUNDED_KM2 * b["terms"] * (1 + ref_share) / unit
+            checks["lake_share"] = abs(share - ref_share) <= allowed + 1e-12
+            gaps["lake_share"] = {"fieldwork": share, "measured": round(ref_share, 8), "gap": round(abs(share - ref_share), 8),
+                                  "allowed": allowed}
         for key in ("lakes", "rivers"):
             checks[key] = a["columns"][key] == b["columns"][key]
         for key in AREAS:
@@ -158,6 +172,10 @@ def probes(fixture, theirs):
     def counts_added(c):
         case(c, "Rutsiro and Karongi, merged")["lakes"] = 2
 
+    def shares_averaged(c):
+        x = case(c, "Rutsiro and Karongi, merged")
+        x["lake_share"] = round((case(c, "Rutsiro")["lake_share"] + case(c, "Karongi")["lake_share"]) / 2, 5)
+
     def lake_dropped(c):
         x = case(c, "Rutsiro")
         x["land_km2"] = round(x["land_km2"] + x["lake_km2"], 3)
@@ -169,6 +187,7 @@ def probes(fixture, theirs):
     out = {}
     for name, plant in [("river areas left in land", rivers_left_in), ("river areas not less their lakes", rivers_not_less_lakes),
                         ("land outside the river list", land_outside_the_list), ("merged counts added", counts_added),
+                        ("merged lake shares averaged", shares_averaged),
                         ("a lake dropped", lake_dropped), ("a hectare added", hectare_added)]:
         planted = copy.deepcopy(ours)
         plant(planted)
@@ -193,7 +212,8 @@ def run():
         },
         "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                     "operation": fixture["operation"]},
-        "criterion": (f"counts and empties exactly; each area within {ROUNDED_KM2:g} km² for every value rounded to 3 "
+        "criterion": (f"case names and counts and empties exactly; lake_share within {SHARE_ROUNDING:g} plus "
+                      f"{ROUNDED_KM2:g} km² a unit times (1 + the share) over the units' km²; each area within {ROUNDED_KM2:g} km² for every value rounded to 3 "
                       f"decimals that went into it, plus {ROUNDED_KM2:g} km² for Fieldwork's own rounding, of the geodesic "
                       f"area measured here; each geodesic area within {EQUAL_AREA_KM2:g} km² plus {EQUAL_AREA_RELATIVE:g} of "
                       "itself of the same area in an equal-area projection centred on the unit; and every planted error "
