@@ -1,0 +1,688 @@
+{
+ "check": "102-land-area",
+ "ranAt": "2026-12-29T16:05:02.229247+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "shapely": "2.2.0",
+  "geos": "3.14.1",
+  "pyproj": "3.8.0",
+  "proj": "9.8.1"
+ },
+ "fixture": {
+  "id": "land-area-001",
+  "sha256": "84e7d7ba8bc7d3da19e94aa4c47576b9cc6e90b814e5100bad817dc2fe30c0be",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.238.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:polygon_input",
+   "release": "0.13.2",
+   "label": "Polygon layer: land per unit, a held level’s units less their lakes and river areas",
+   "implementation": "src/held-water.ts#unitAreaColumns; src/held-water.ts#unitAreasFrom; src/held-water.ts#unitRiversFrom; src/run-inputs.ts#withUnitAreas",
+   "computation": {
+    "files": [
+     "src/held-water.ts",
+     "src/run-inputs.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": [
+      "@turf/jsts@2.7.2",
+      "@zip.js/zip.js@2.23.0",
+      "cytoscape@3.35.1",
+      "fflate@0.8.3",
+      "h3-js@4.5.0",
+      "hyparquet@1.31.3",
+      "hyparquet-compressors@1.1.5",
+      "pmtiles@4.5.0",
+      "proj4@2.23.0",
+      "terrio-js@0.11.0",
+      "vega@6.4.2",
+      "vega-embed@7.5.0",
+      "vega-lite@6.5.0"
+     ]
+    },
+    "sha256": "d29ff1a396c28bae59e888e86c26ff6816a54c70335e2150b4d37d8fcd24c5cb"
+   }
+  }
+ },
+ "criterion": "case names and counts and empties exactly; lake_share within 5e-06 plus 0.0005 km² a unit times (1 + the share) over the units' km²; each area within 0.0005 km² for every value rounded to 3 decimals that went into it, plus 0.0005 km² for Fieldwork's own rounding, of the geodesic area measured here; each geodesic area within 0.001 km² plus 1e-05 of itself of the same area in an equal-area projection centred on the unit; and every planted error diverging",
+ "cases": [
+  {
+   "name": "Rusizi",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.04257,
+     "measured": 0.0425677,
+     "gap": 2.3e-06,
+     "allowed": 5.542889570076622e-06
+    },
+    "lake_km2": {
+     "fieldwork": 40.874,
+     "geodesic": 40.873605,
+     "equalArea": 40.873605,
+     "gap": 0.000395,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 960.202,
+     "geodesic": 960.202366,
+     "equalArea": 960.202366,
+     "gap": 0.000366,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 3.752,
+     "geodesic": 3.751655,
+     "equalArea": 3.751655,
+     "gap": 0.000345,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 3.554,
+     "geodesic": 3.554044,
+     "equalArea": 3.554044,
+     "gap": 4.4e-05,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 915.774,
+     "geodesic": 915.774716,
+     "equalArea": 915.774716,
+     "gap": 0.000716,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 2,
+   "rivers": 100
+  },
+  {
+   "name": "Nyaruguru",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0,
+     "measured": 0.0,
+     "gap": 0.0,
+     "allowed": 5.494474528072048e-06
+    },
+    "lake_km2": {
+     "fieldwork": 0,
+     "geodesic": 0,
+     "equalArea": 0,
+     "gap": 0,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 1011.174,
+     "geodesic": 1011.174432,
+     "equalArea": 1011.174432,
+     "gap": 0.000432,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 0.033,
+     "geodesic": 0.033183,
+     "equalArea": 0.033183,
+     "gap": 0.000183,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 0.033,
+     "geodesic": 0.033183,
+     "equalArea": 0.033183,
+     "gap": 0.000183,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 1011.141,
+     "geodesic": 1011.141249,
+     "equalArea": 1011.141249,
+     "gap": 0.000249,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 0,
+   "rivers": 2
+  },
+  {
+   "name": "Karongi",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.1974,
+     "measured": 0.19740173,
+     "gap": 1.73e-06,
+     "allowed": 5.6053129354472295e-06
+    },
+    "lake_km2": {
+     "fieldwork": 195.245,
+     "geodesic": 195.245437,
+     "equalArea": 195.245364,
+     "gap": 0.000437,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 989.077,
+     "geodesic": 989.07661,
+     "equalArea": 989.076537,
+     "gap": 0.00039,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 0.398,
+     "geodesic": 0.397994,
+     "equalArea": 0.397994,
+     "gap": 6e-06,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 0.398,
+     "geodesic": 0.397994,
+     "equalArea": 0.397994,
+     "gap": 6e-06,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 793.434,
+     "geodesic": 793.433179,
+     "equalArea": 793.433179,
+     "gap": 0.000821,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 1,
+   "rivers": 7
+  },
+  {
+   "name": "Rutsiro",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.42715,
+     "measured": 0.42715362,
+     "gap": 3.62e-06,
+     "allowed": 5.614700781391882e-06
+    },
+    "lake_km2": {
+     "fieldwork": 495.862,
+     "geodesic": 495.862253,
+     "equalArea": 495.862165,
+     "gap": 0.000253,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 1160.852,
+     "geodesic": 1160.852288,
+     "equalArea": 1160.852199,
+     "gap": 0.000288,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 0.085,
+     "geodesic": 0.085234,
+     "equalArea": 0.085234,
+     "gap": 0.000234,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 0.085,
+     "geodesic": 0.085234,
+     "equalArea": 0.085234,
+     "gap": 0.000234,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 664.905,
+     "geodesic": 664.9048,
+     "equalArea": 664.9048,
+     "gap": 0.0002,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 1,
+   "rivers": 47
+  },
+  {
+   "name": "Rutsiro and Karongi, merged",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.32146,
+     "measured": 0.32145607,
+     "gap": 3.93e-06,
+     "allowed": 5.614651056179608e-06
+    },
+    "lake_km2": {
+     "fieldwork": 691.107,
+     "geodesic": 691.10769,
+     "equalArea": 691.107529,
+     "gap": 0.00069,
+     "allowed": 0.0015
+    },
+    "unit_km2": {
+     "fieldwork": 2149.929,
+     "geodesic": 2149.928898,
+     "equalArea": 2149.928737,
+     "gap": 0.000102,
+     "allowed": 0.0015
+    },
+    "river_km2": {
+     "fieldwork": 0.483,
+     "geodesic": 0.483229,
+     "equalArea": 0.483229,
+     "gap": 0.000229,
+     "allowed": 0.0015
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 0.483,
+     "geodesic": 0.483229,
+     "equalArea": 0.483229,
+     "gap": 0.000229,
+     "allowed": 0.0015
+    },
+    "land_km2": {
+     "fieldwork": 1458.339,
+     "geodesic": 1458.33798,
+     "equalArea": 1458.33798,
+     "gap": 0.00102,
+     "allowed": 0.0035
+    }
+   },
+   "lakes": null,
+   "rivers": null
+  },
+  {
+   "name": "Chuí",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0,
+     "measured": 0.0,
+     "gap": 0.0,
+     "allowed": 7.47227458246439e-06
+    },
+    "lake_km2": {
+     "fieldwork": 0,
+     "geodesic": 0,
+     "equalArea": 0,
+     "gap": 0,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 202.243,
+     "geodesic": 202.242908,
+     "equalArea": 202.242895,
+     "gap": 9.2e-05,
+     "allowed": 0.001
+    }
+   },
+   "lakes": 0,
+   "rivers": null
+  },
+  {
+   "name": "Santa Clara d'Oeste",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.17759,
+     "measured": 0.17758828,
+     "gap": 1.72e-06,
+     "allowed": 8.206404605776675e-06
+    },
+    "lake_km2": {
+     "fieldwork": 32.611,
+     "geodesic": 32.610649,
+     "equalArea": 32.610649,
+     "gap": 0.000351,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 183.631,
+     "geodesic": 183.630642,
+     "equalArea": 183.630642,
+     "gap": 0.000358,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 30.619,
+     "geodesic": 30.618977,
+     "equalArea": 30.618977,
+     "gap": 2.3e-05,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 1.15,
+     "geodesic": 1.149641,
+     "equalArea": 1.149641,
+     "gap": 0.000359,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 149.87,
+     "geodesic": 149.870352,
+     "equalArea": 149.870352,
+     "gap": 0.000352,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 1,
+   "rivers": 1
+  },
+  {
+   "name": "Mesópolis",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.06223,
+     "measured": 0.06223289,
+     "gap": 2.89e-06,
+     "allowed": 8.573176160175291e-06
+    },
+    "lake_km2": {
+     "fieldwork": 9.25,
+     "geodesic": 9.250289,
+     "equalArea": 9.250289,
+     "gap": 0.000289,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 148.64,
+     "geodesic": 148.639872,
+     "equalArea": 148.639872,
+     "gap": 0.000128,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 10.621,
+     "geodesic": 10.621425,
+     "equalArea": 10.621425,
+     "gap": 0.000425,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 1.502,
+     "geodesic": 1.502084,
+     "equalArea": 1.502084,
+     "gap": 8.4e-05,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 137.888,
+     "geodesic": 137.887499,
+     "equalArea": 137.887499,
+     "gap": 0.000501,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 1,
+   "rivers": 1
+  },
+  {
+   "name": "Queimados",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.00193,
+     "measured": 0.00192811,
+     "gap": 1.89e-06,
+     "allowed": 1.1601801175166787e-05
+    },
+    "lake_km2": {
+     "fieldwork": 0.146,
+     "geodesic": 0.146311,
+     "equalArea": 0.146311,
+     "gap": 0.000311,
+     "allowed": 0.001
+    },
+    "unit_km2": {
+     "fieldwork": 75.883,
+     "geodesic": 75.882936,
+     "equalArea": 75.882936,
+     "gap": 6.4e-05,
+     "allowed": 0.001
+    },
+    "river_km2": {
+     "fieldwork": 0.247,
+     "geodesic": 0.246815,
+     "equalArea": 0.246815,
+     "gap": 0.000185,
+     "allowed": 0.001
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 0.187,
+     "geodesic": 0.186938,
+     "equalArea": 0.186938,
+     "gap": 6.2e-05,
+     "allowed": 0.001
+    },
+    "land_km2": {
+     "fieldwork": 75.55,
+     "geodesic": 75.549688,
+     "equalArea": 75.549688,
+     "gap": 0.000312,
+     "allowed": 0.002
+    }
+   },
+   "lakes": 1,
+   "rivers": 4
+  },
+  {
+   "name": "Mesópolis and Santa Clara d'Oeste, merged",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.12598,
+     "measured": 0.12598451,
+     "gap": 4.51e-06,
+     "allowed": 8.388758444988598e-06
+    },
+    "lake_km2": {
+     "fieldwork": 41.861,
+     "geodesic": 41.860938,
+     "equalArea": 41.860938,
+     "gap": 6.2e-05,
+     "allowed": 0.0015
+    },
+    "unit_km2": {
+     "fieldwork": 332.271,
+     "geodesic": 332.270514,
+     "equalArea": 332.270514,
+     "gap": 0.000486,
+     "allowed": 0.0015
+    },
+    "river_km2": {
+     "fieldwork": 41.24,
+     "geodesic": 41.240402,
+     "equalArea": 41.240402,
+     "gap": 0.000402,
+     "allowed": 0.0015
+    },
+    "river_km2_not_lake": {
+     "fieldwork": 2.652,
+     "geodesic": 2.651725,
+     "equalArea": 2.651725,
+     "gap": 0.000275,
+     "allowed": 0.0015
+    },
+    "land_km2": {
+     "fieldwork": 287.758,
+     "geodesic": 287.757851,
+     "equalArea": 287.757851,
+     "gap": 0.000149,
+     "allowed": 0.0035
+    }
+   },
+   "lakes": null,
+   "rivers": null
+  },
+  {
+   "name": "Queimados and Chuí, merged across the edge of Sudeste",
+   "agrees": true,
+   "checks": {
+    "name": true,
+    "lake_share": true,
+    "lakes": true,
+    "rivers": true,
+    "lake_km2": true,
+    "unit_km2": true,
+    "river_km2": true,
+    "river_km2_not_lake": true,
+    "land_km2": true
+   },
+   "areas": {
+    "lake_share": {
+     "fieldwork": 0.00052,
+     "measured": 0.00052606,
+     "gap": 6.06e-06,
+     "allowed": 8.597386156945436e-06
+    },
+    "lake_km2": {
+     "fieldwork": 0.146,
+     "geodesic": 0.146311,
+     "equalArea": 0.146311,
+     "gap": 0.000311,
+     "allowed": 0.0015
+    },
+    "unit_km2": {
+     "fieldwork": 278.126,
+     "geodesic": 278.125844,
+     "equalArea": 278.125831,
+     "gap": 0.000156,
+     "allowed": 0.0015
+    }
+   },
+   "lakes": null,
+   "rivers": null
+  }
+ ],
+ "probes": {
+  "river areas left in land": true,
+  "river areas not less their lakes": true,
+  "land outside the river list": true,
+  "merged counts added": true,
+  "merged lake shares averaged": true,
+  "a lake dropped": true,
+  "a hectare added": true
+ },
+ "agrees": true,
+ "notEstablished": [
+  "That the lists' maker is right where GEOS or PROJ is wrong: the boundaries repository's scripts use shapely and pyproj's geodesic area, as this check does. The equal-area measure is a second code path inside PROJ, not a second library.",
+  "That the units, lakes and river areas are right: they are geoBoundaries', HydroLAKES' and OpenStreetMap's, measured as published. A river mapped only as a line has no area and is in no figure here.",
+  "Other levels and countries: Rwanda's districts and four Brazilian municipalities; the other held levels are made by the same scripts and read by the same Fieldwork code, but are not measured here.",
+  "Pyodide: this run is CPython unless the result says otherwise."
+ ]
+}
