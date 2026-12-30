@@ -262,7 +262,10 @@ def run():
             "That censoring is uninformative, which both implementations assume: a case still in hospital at the cut is "
             "not a random survivor.",
             "Late entry (left truncation), competing risks and weighted subjects: neither side is given them.",
-            "Large cohorts: the largest case is 127 subjects; the log-rank variance matrix for many groups is not tested.",
+            "Large cohorts: the largest case times 746 subjects in five groups; the log-rank variance matrix for many groups is "
+            "not tested.",
+            "How a date is read from its declared form, and the rules that make a group or an event: the fixture gives the "
+            "records as Time to event receives them (date-forms-001 checks the dates).",
             "The subjects are timed here from the declared rules, written again; a rule both sides share and both get "
             "wrong would agree.",
             "Pyodide: this run is CPython unless the result says otherwise; lifelines is not in the browser kernel.",
