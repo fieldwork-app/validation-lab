@@ -1,6 +1,6 @@
 {
  "check": "103-strata-exact",
- "ranAt": "2026-12-29T21:24:56.665610+00:00",
+ "ranAt": "2026-12-30T00:53:14.174128+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -8,14 +8,14 @@
  },
  "fixture": {
   "id": "two-by-two-strata-exact-001",
-  "sha256": "f104bad526c8d930c0407c7729feaf104da09907a2196f455e271a39cf45da12",
+  "sha256": "2e1151f72a95e813e38cd991d175db93bd2b2a3977c7395d7b74e135f6f7a531",
   "application": {
    "name": "Fieldwork",
    "version": "0.238.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
-   "release": "0.18.0",
+   "release": "0.19.0",
    "label": "Two-by-two table: the exact odds ratio across strata",
    "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
    "computation": {
@@ -27,7 +27,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "330e5328d240c8be95c5976dc6949cb6d2bc9c247e418ea17e441c9ccbaae88c"
+    "sha256": "2998275faf37fc12ae83d98dee1da1fa2ed43408d039f4910188e0c91da5f9fd"
    }
   }
  },
@@ -293,7 +293,7 @@
     },
     {
      "what": "lower",
-     "fieldwork": null,
+     "fieldwork": 1.247785488799963,
      "independent": 1.2477854887999626,
      "agrees": true
     },
@@ -304,8 +304,7 @@
      "agrees": true
     }
    ],
-   "unavailable": "Every stratum holds as many exposed cases as it can, so no finite odds ratio fits.",
-   "lowerEndNotReported": 1.2477854887999626
+   "unavailable": "Every stratum holds as many exposed cases as its margins allow, so the conditional MLE is infinite; its Fisher exact interval starts at 1.2478."
   },
   {
    "name": "the kernel's reference at 90%",
@@ -370,13 +369,13 @@
   "Mantel-Haenszel's estimate for the conditional MLE": true,
   "a stratum's cell miscounted": true,
   "the boundary as a number": true,
-  "the upper boundary given an estimate": true
+  "the upper boundary given an estimate": true,
+  "the upper boundary's lower end dropped": true
  },
  "notEstablished": [
   "That the conditional MLE is the estimate to read beside Mantel-Haenszel's: the practitioner's judgement.",
   "A misreading of the conditional likelihood shared by both sides, each written from the same definition (Breslow and Day, 1980, chapter 4).",
-  "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared here only at the fixture's widths.",
-  "That reporting nothing at the upper boundary is right: Fisher's lower end is finite there, and is recorded beside the case as lowerEndNotReported. Whether Fieldwork should report it is Fieldwork's question."
+  "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared here only at the fixture's widths."
  ],
  "agrees": true
 }

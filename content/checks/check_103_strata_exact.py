@@ -20,13 +20,15 @@ Criteria, fixed before running:
 1. **The cells**: each stratum's four counted here from the fixture's rows equal Fieldwork's exactly.
 2. **The estimate and both ends** within REL = 1e-9 relative of those computed here, at the level each case declares.
    At the lower boundary, where the exposed cases are as few as the margins allow, the estimate and its lower end are
-   0 on both sides. At the upper boundary, where they are as many, the estimate is infinite here and Fieldwork reports
-   none, with its reason: the estimate and both ends are absent there, and only that agrees. The lower end that exists
-   there, computed here, is recorded beside the case, so what Fieldwork leaves out is in the result. An infinite end
-   elsewhere must be infinite on both sides.
-3. **Seven wrong answers planted** in a copy of Fieldwork's are each caught: the estimate off by 1e-8, mid-P's lower end
+   0 on both sides. At the upper boundary, where they are as many, the estimate and the upper end are infinite here,
+   and Fieldwork reports neither, with a reason that says infinite; its lower end is finite and must agree as any other
+   does. (Changed 2026-12-29, before this PR was merged: until then Fieldwork reported nothing there, the lower end
+   included, and the practitioner decided it should report the lower end, as it does for a single table.) An infinite
+   end elsewhere must be infinite on both sides.
+3. **Eight wrong answers planted** in a copy of Fieldwork's are each caught: the estimate off by 1e-8, mid-P's lower end
    for Fisher's, a 90% lower end for a 95%, Mantel-Haenszel's estimate for the conditional MLE, a stratum's cell
-   miscounted, the boundary of 0 written as a number, and the upper boundary given an estimate.
+   miscounted, the boundary of 0 written as a number, the upper boundary given an estimate, and the upper boundary's
+   lower end dropped.
 
 What this cannot establish: that the conditional MLE is the estimate to read, which is the practitioner's judgement
 beside Mantel-Haenszel's; a misreading of the conditional likelihood that both sides share, since both are written
@@ -145,18 +147,21 @@ def compare(fixture_cases, inputs, independent):
         if theirs != cells:
             divergences.append({"case": case["name"], "what": "strata cells", "fieldwork": out["strata"], "counted": cells})
         mine, est, figures = independent[case["name"]], out["estimate"], []
-        # AT THE UPPER BOUNDARY Fieldwork reports no estimate, with its reason: that, and only that, agrees there.
+        # AT THE UPPER BOUNDARY the estimate and the upper end are infinite: Fieldwork reports neither, with a reason that
+        # says so. The lower end is finite there and agrees as anywhere else.
         boundary = mine["upperBoundary"]
         for part in ("value", "lower", "upper"):
             fw = decode(est.get(part))
-            ok = (fw is None and bool(est.get("unavailable"))) if boundary else fw is not None and near(fw, mine[part])
+            if boundary and part != "lower":
+                ok = fw is None and "infinite" in (est.get("unavailable") or "")
+            else:
+                ok = fw is not None and near(fw, mine[part])
             figures.append({"what": part, "fieldwork": est.get(part),
                             "independent": "Infinity" if math.isinf(mine[part]) else mine[part], "agrees": ok})
             if not ok:
                 divergences.append({"case": case["name"], "what": part, "fieldwork": est.get(part), "independent": mine[part]})
         cases.append({"name": case["name"], "level": d["level"], "strata": mine["strata"], "width": mine["width"],
-                      "figures": figures, "unavailable": est.get("unavailable"),
-                      **({"lowerEndNotReported": mine["lower"]} if boundary else {})})
+                      "figures": figures, "unavailable": est.get("unavailable")})
     return cases, divergences
 
 
@@ -207,12 +212,16 @@ def probes(fixture, inputs, independent, tables_of):
     def upper_boundary_given_an_estimate(c):
         at(c, upper_boundary)["estimate"].update(value=1e6, unavailable=None)
 
+    def upper_boundary_lower_end_dropped(c):
+        at(c, upper_boundary)["estimate"]["lower"] = None
+
     out = {}
     for name, plant in [("the estimate off by 1e-8", estimate_off), ("mid-P's lower end for Fisher's", mid_p_for_fisher),
                         ("a 90% lower end for a 95%", ninety_for_ninety_five),
                         ("Mantel-Haenszel's estimate for the conditional MLE", mantel_haenszel_for_mle),
                         ("a stratum's cell miscounted", a_cell_miscounted), ("the boundary as a number", boundary_as_a_number),
-                        ("the upper boundary given an estimate", upper_boundary_given_an_estimate)]:
+                        ("the upper boundary given an estimate", upper_boundary_given_an_estimate),
+                        ("the upper boundary's lower end dropped", upper_boundary_lower_end_dropped)]:
         planted = copy.deepcopy(fixture["output"]["cases"])
         plant(planted)
         out[name] = bool(compare(planted, inputs, independent)[1])
@@ -250,8 +259,6 @@ def run(fixture_path: pathlib.Path = FIXTURE) -> dict:
             "(Breslow and Day, 1980, chapter 4).",
             "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared "
             "here only at the fixture's widths.",
-            "That reporting nothing at the upper boundary is right: Fisher's lower end is finite there, and is recorded "
-            "beside the case as lowerEndNotReported. Whether Fieldwork should report it is Fieldwork's question.",
         ],
         "agrees": not divergences and all(planted.values()),
     }

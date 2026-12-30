@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "two-by-two-strata-exact-001",
-  "exportedAt": "2026-12-29T21:24:15.037Z",
+  "exportedAt": "2026-12-30T00:52:25.309Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.238.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.18.0",
+    "release": "0.19.0",
     "label": "Two-by-two table: the exact odds ratio across strata",
     "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
     "computation": {
@@ -20,7 +20,7 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "330e5328d240c8be95c5976dc6949cb6d2bc9c247e418ea17e441c9ccbaae88c"
+      "sha256": "2998275faf37fc12ae83d98dee1da1fa2ed43408d039f4910188e0c91da5f9fd"
     }
   },
   "declaredParameters": {
@@ -2957,10 +2957,10 @@
         "fieldwork": {
           "estimate": {
             "value": null,
-            "lower": null,
+            "lower": 1.247785488799963,
             "upper": null,
             "method": "Fisher exact",
-            "unavailable": "Every stratum holds as many exposed cases as it can, so no finite odds ratio fits.",
+            "unavailable": "Every stratum holds as many exposed cases as its margins allow, so the conditional MLE is infinite; its Fisher exact interval starts at 1.2478.",
             "level": 95
           },
           "strata": [
@@ -3079,6 +3079,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "f104bad526c8d930c0407c7729feaf104da09907a2196f455e271a39cf45da12"
+    "value": "2e1151f72a95e813e38cd991d175db93bd2b2a3977c7395d7b74e135f6f7a531"
   }
 }
