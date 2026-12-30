@@ -1,6 +1,6 @@
 {
   "check": "02-clip",
-  "ranAt": "2026-12-30T03:05:32.051641+00:00",
+  "ranAt": "2026-12-30T03:51:11.971427+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -103,7 +103,8 @@
       "differingCellCount": 2,
       "differingOnCutline": 0,
       "differingOffCutline": 2,
-      "retainedValuesAgree": null
+      "retainedValuesAgree": true,
+      "valuesComparedOn": 144
     },
     {
       "options": {
@@ -727,7 +728,8 @@
       "differingCellCount": 59,
       "differingOnCutline": 1,
       "differingOffCutline": 58,
-      "retainedValuesAgree": null
+      "retainedValuesAgree": null,
+      "valuesComparedOn": 0
     },
     {
       "options": {
@@ -760,7 +762,8 @@
       "differingCellCount": 0,
       "differingOnCutline": 0,
       "differingOffCutline": 0,
-      "retainedValuesAgree": true
+      "retainedValuesAgree": true,
+      "valuesComparedOn": 132
     }
   ],
   "agrees": false,
@@ -824,6 +827,7 @@
         "differingOnCutline": 0,
         "differingOffCutline": 0,
         "retainedValuesAgree": true,
+        "valuesComparedOn": 35,
         "onCutline": {
           "centresOnCutline": 26,
           "kept": {
@@ -1078,6 +1082,7 @@
         "differingOnCutline": 0,
         "differingOffCutline": 0,
         "retainedValuesAgree": true,
+        "valuesComparedOn": 50,
         "onCutline": {
           "centresOnCutline": 20,
           "kept": {
@@ -1284,6 +1289,7 @@
         "differingOnCutline": 0,
         "differingOffCutline": 0,
         "retainedValuesAgree": true,
+        "valuesComparedOn": 10,
         "onCutline": {
           "centresOnCutline": 18,
           "kept": {
@@ -1442,6 +1448,12 @@
         "agreesOffCutline": true
       }
     ],
-    "agreesOffCutline": true
+    "agreesOffCutline": true,
+    "probes": {
+      "an on-cutline cell dropped, values still compared": true,
+      "an on-cutline cell dropped and an off-cutline value changed": true,
+      "an off-cutline cell dropped": true,
+      "an off-cutline value changed": true
+    }
   }
 }
