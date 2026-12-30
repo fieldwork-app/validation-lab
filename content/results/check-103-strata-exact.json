@@ -1,0 +1,381 @@
+{
+ "check": "103-strata-exact",
+ "ranAt": "2026-12-30T00:53:14.174128+00:00",
+ "environment": {
+  "runtime": "CPython 3.13.3 on Darwin arm64",
+  "isPyodide": false,
+  "scipy": "1.18.1"
+ },
+ "fixture": {
+  "id": "two-by-two-strata-exact-001",
+  "sha256": "2e1151f72a95e813e38cd991d175db93bd2b2a3977c7395d7b74e135f6f7a531",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.238.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:two_by_two",
+   "release": "0.19.0",
+   "label": "Two-by-two table: the exact odds ratio across strata",
+   "implementation": "src/two-by-two-strata.ts#stratifiedFigures; kernel/src/lib.rs#stratified_conditional_odds_ratio",
+   "computation": {
+    "files": [
+     "kernel/src/lib.rs",
+     "src/two-by-two-strata.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "2998275faf37fc12ae83d98dee1da1fa2ed43408d039f4910188e0c91da5f9fd"
+   }
+  }
+ },
+ "criterion": {
+  "cells": "each stratum's cells, counted here, equal exactly",
+  "figures": "the estimate and both ends within 1e-09 relative of exact integer coefficients, 80-digit decimal arithmetic and Brent's method; at the lower boundary 0 on both sides, at the upper boundary none from Fieldwork, with its reason"
+ },
+ "cases": [
+  {
+   "name": "two strata of (18, 6, 4, 20), the kernel's reference",
+   "level": 95,
+   "strata": 2,
+   "width": 44,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 13.924175864734357,
+     "independent": 13.924175864734332,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 4.885405167537393,
+     "independent": 4.885405167537392,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 44.3150180641023,
+     "independent": 44.315018064102134,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "three strata of counts, as check 58",
+   "level": 95,
+   "strata": 3,
+   "width": 69,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 2.7217150945442867,
+     "independent": 2.721715094544284,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 1.524734228676711,
+     "independent": 1.524734228676712,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 5.001117612348087,
+     "independent": 5.001117612348076,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "sparse strata with empty cells",
+   "level": 95,
+   "strata": 4,
+   "width": 9,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 1.8612405020643767,
+     "independent": 1.8612405020643772,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 0.32199964401410264,
+     "independent": 0.32199964401410264,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 11.332132890327664,
+     "independent": 11.332132890327673,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "a stratum without a case",
+   "level": 95,
+   "strata": 3,
+   "width": 13,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 3.08954430653403,
+     "independent": 3.0895443065340276,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 0.6678386423422751,
+     "independent": 0.667838642342275,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 17.04167983763564,
+     "independent": 17.041679837635623,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "the exposed cases as few as the margins allow",
+   "level": 95,
+   "strata": 2,
+   "width": 5,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 0,
+     "independent": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 0,
+     "independent": 0.0,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 0.8014198025028592,
+     "independent": 0.8014198025028595,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "forty small strata",
+   "level": 95,
+   "strata": 40,
+   "width": 239,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 2.766758070319238,
+     "independent": 2.766758070319239,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 2.000458546311336,
+     "independent": 2.000458546311336,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 3.8457456983769016,
+     "independent": 3.8457456983768963,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "an unbalanced pair",
+   "level": 95,
+   "strata": 2,
+   "width": 715,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 2.1881966905669104,
+     "independent": 2.188196690566899,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 1.7782985399031634,
+     "independent": 1.7782985399031583,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 2.6954051471766647,
+     "independent": 2.695405147176666,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "two strata of 300 a cell",
+   "level": 95,
+   "strata": 2,
+   "width": 1190,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 1.0005554010094566,
+     "independent": 1.00055540100946,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 0.8498170760219008,
+     "independent": 0.8498170760219059,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 1.17803297762672,
+     "independent": 1.1780329776267149,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "two strata of 1,000 a cell, near the old width of 4,096",
+   "level": 95,
+   "strata": 2,
+   "width": 3980,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 1.0001999899924943,
+     "independent": 1.0001999899924991,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 0.9153572096721974,
+     "independent": 0.9153572096721964,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 1.0929068544808005,
+     "independent": 1.0929068544808078,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "the exposed cases as many as the margins allow",
+   "level": 95,
+   "strata": 2,
+   "width": 5,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": null,
+     "independent": "Infinity",
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 1.247785488799963,
+     "independent": 1.2477854887999626,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": null,
+     "independent": "Infinity",
+     "agrees": true
+    }
+   ],
+   "unavailable": "Every stratum holds as many exposed cases as its margins allow, so the conditional MLE is infinite; its Fisher exact interval starts at 1.2478."
+  },
+  {
+   "name": "the kernel's reference at 90%",
+   "level": 90,
+   "strata": 2,
+   "width": 44,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 13.924175864734357,
+     "independent": 13.924175864734332,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 5.63163106795084,
+     "independent": 5.631631067950842,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 37.14337843234287,
+     "independent": 37.14337843234276,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  },
+  {
+   "name": "the kernel's reference at 99%",
+   "level": 99,
+   "strata": 2,
+   "width": 44,
+   "figures": [
+    {
+     "what": "value",
+     "fieldwork": 13.924175864734357,
+     "independent": 13.924175864734332,
+     "agrees": true
+    },
+    {
+     "what": "lower",
+     "fieldwork": 3.7158197892783336,
+     "independent": 3.7158197892783367,
+     "agrees": true
+    },
+    {
+     "what": "upper",
+     "fieldwork": 63.290863254102426,
+     "independent": 63.290863254102206,
+     "agrees": true
+    }
+   ],
+   "unavailable": null
+  }
+ ],
+ "divergences": [],
+ "probes": {
+  "the estimate off by 1e-8": true,
+  "mid-P's lower end for Fisher's": true,
+  "a 90% lower end for a 95%": true,
+  "Mantel-Haenszel's estimate for the conditional MLE": true,
+  "a stratum's cell miscounted": true,
+  "the boundary as a number": true,
+  "the upper boundary given an estimate": true,
+  "the upper boundary's lower end dropped": true
+ },
+ "notEstablished": [
+  "That the conditional MLE is the estimate to read beside Mantel-Haenszel's: the practitioner's judgement.",
+  "A misreading of the conditional likelihood shared by both sides, each written from the same definition (Breslow and Day, 1980, chapter 4).",
+  "Ranges wider than 3,980: Python's exact integers take about a minute there, so Fieldwork's cutoff is compared here only at the fixture's widths."
+ ],
+ "agrees": true
+}
