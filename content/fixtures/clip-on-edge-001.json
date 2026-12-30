@@ -1,0 +1,317 @@
+{
+  "schema": "fieldwork/validation-fixture/1",
+  "fixtureId": "clip-on-edge-001",
+  "exportedAt": "2026-12-30T03:04:50.515Z",
+  "application": {
+    "name": "Fieldwork",
+    "version": "0.238.0"
+  },
+  "operation": {
+    "widget": "urn:fieldwork:widget:clip_raster",
+    "release": "1.7.0",
+    "label": "Clip raster",
+    "implementation": "kernel/src/clip_mask.rs#mask",
+    "computation": {
+      "files": [
+        "kernel/src/clip_mask.rs"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "eefd09c2a778c96fe5a7cdfe36e003a6a2df2b6d6236a207604b10995443a612"
+    }
+  },
+  "declaredParameters": {
+    "crs": "EPSG:4326",
+    "rasterType": "PixelIsArea",
+    "sourceRaster": "clip-on-edge-001.tif",
+    "sourceGrid": {
+      "width": 24,
+      "height": 18,
+      "origin": [25,-24],
+      "resolution": [0.01,-0.01],
+      "bounds": [
+        25,
+        -24.18,
+        25.24,
+        -24
+      ],
+      "noData": "nan",
+      "dataType": "float64"
+    },
+    "shapes": [
+      "rectangle along centre rows and columns",
+      "diamond with corners on centres",
+      "triangle with a diagonal through centres"
+    ],
+    "cases": [
+      {
+        "method": "cell-center",
+        "marginPixels": 0
+      }
+    ],
+    "semantics": "A cell is included when its centre is inside or on the cutline. Every cutline here has edges through cell centres, where that test is decided by rounding."
+  },
+  "selfReported": {
+    "cells": 432,
+    "shapes": 3
+  },
+  "input": {
+    "raster": "clip-on-edge-001.tif",
+    "rasterSHA256": "1f364ce815febc3d4fb2b2d2b10e8e7dad7ed2a0fa09ebb967e3b918eebbd4e2",
+    "cutlines": [
+      {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.035,-24.035],[25.105,-24.035],[25.105,-24.095],[25.035,-24.095],[25.035,-24.035]]
+        ]
+      },
+      {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.125,-24.035],[25.175,-24.085],[25.125,-24.135],[25.075,-24.085],[25.125,-24.035]]
+        ]
+      },
+      {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.015,-24.105],[25.075,-24.105],[25.015,-24.165],[25.015,-24.105]]
+        ]
+      }
+    ]
+  },
+  "output": [
+    {
+      "shape": "rectangle along centre rows and columns",
+      "cutline": {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.035,-24.035],[25.105,-24.035],[25.105,-24.095],[25.035,-24.095],[25.035,-24.035]]
+        ]
+      },
+      "options": {
+        "method": "cell-center",
+        "marginPixels": 0
+      },
+      "window": {
+        "origin": [25.03,-24.03],
+        "width": 8,
+        "height": 7,
+        "bounds": [
+          25.03,
+          -24.1,
+          25.11,
+          -24.03
+        ]
+      },
+      "counts": {
+        "included": 35,
+        "valid": 35,
+        "excluded": 21
+      },
+      "includedRows": [
+        "00000000",
+        "01111111",
+        "01111111",
+        "01111111",
+        "01111111",
+        "01111111",
+        "00000000"
+      ],
+      "includedValues": [
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810
+      ]
+    },
+    {
+      "shape": "diamond with corners on centres",
+      "cutline": {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.125,-24.035],[25.175,-24.085],[25.125,-24.135],[25.075,-24.085],[25.125,-24.035]]
+        ]
+      },
+      "options": {
+        "method": "cell-center",
+        "marginPixels": 0
+      },
+      "window": {
+        "origin": [25.07,-24.03],
+        "width": 11,
+        "height": 11,
+        "bounds": [
+          25.07,
+          -24.14,
+          25.18,
+          -24.03
+        ]
+      },
+      "counts": {
+        "included": 50,
+        "valid": 50,
+        "excluded": 71
+      },
+      "includedRows": [
+        "00000000000",
+        "00000100000",
+        "00001110000",
+        "00011111000",
+        "00111111100",
+        "01111111110",
+        "01111111110",
+        "00111111100",
+        "00011111000",
+        "00001110000",
+        "00000100000"
+      ],
+      "includedValues": [
+        412,
+        511,
+        512,
+        513,
+        610,
+        611,
+        612,
+        613,
+        614,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1211,
+        1212,
+        1213,
+        1312
+      ]
+    },
+    {
+      "shape": "triangle with a diagonal through centres",
+      "cutline": {
+        "type": "Polygon",
+        "coordinates": [
+          [[25.015,-24.105],[25.075,-24.105],[25.015,-24.165],[25.015,-24.105]]
+        ]
+      },
+      "options": {
+        "method": "cell-center",
+        "marginPixels": 0
+      },
+      "window": {
+        "origin": [25.01,-24.1],
+        "width": 7,
+        "height": 7,
+        "bounds": [
+          25.01,
+          -24.17,
+          25.080000000000002,
+          -24.1
+        ]
+      },
+      "counts": {
+        "included": 10,
+        "valid": 10,
+        "excluded": 39
+      },
+      "includedRows": [
+        "0000000",
+        "0111100",
+        "0111000",
+        "0110000",
+        "0100000",
+        "0000000",
+        "0000000"
+      ],
+      "includedValues": [
+        1102,
+        1103,
+        1104,
+        1105,
+        1202,
+        1203,
+        1204,
+        1302,
+        1303,
+        1402
+      ]
+    }
+  ],
+  "note": "Rebuild each clip from the GeoTIFF and that case’s cutline. Report the cells whose centre lies on the cutline apart from the rest: there both answers are decided by rounding.",
+  "assets": {
+    "clip-on-edge-001.tif": {
+      "sha256": "1f364ce815febc3d4fb2b2d2b10e8e7dad7ed2a0fa09ebb967e3b918eebbd4e2",
+      "bytes": 3856
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256-canonical-json",
+    "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
+    "value": "cbfd21085c588374cc2d25fa1e32977938253cda1a6c18b6bd22630a4fcc1a7a"
+  }
+}

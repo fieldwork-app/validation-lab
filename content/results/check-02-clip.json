@@ -1,6 +1,6 @@
 {
   "check": "02-clip",
-  "ranAt": "2026-11-26T13:41:45.999245+00:00",
+  "ranAt": "2026-12-30T03:51:11.971427+00:00",
   "environment": {
     "runtime": "CPython 3.13.3 on Darwin arm64",
     "isPyodide": false,
@@ -13,17 +13,27 @@
   },
   "fixture": {
     "id": "clip-all-touched-001",
-    "sha256": "e52b18abb2b79cf9a1168823cde401d3ecdcff4f6e3aa2fc1e6c44c88f1579f3",
+    "sha256": "7e11bb28fc65c0f35a962bfbe4abd378e997cbcc2b55fb9302e25a00d6828a21",
     "rasterSHA256": "1f364ce815febc3d4fb2b2d2b10e8e7dad7ed2a0fa09ebb967e3b918eebbd4e2",
     "application": {
       "name": "Fieldwork",
-      "version": "0.200.0"
+      "version": "0.238.0"
     },
     "operation": {
       "widget": "urn:fieldwork:widget:clip_raster",
-      "release": "1.3.0",
+      "release": "1.7.0",
       "label": "Clip raster",
-      "implementation": "src/raster-mask.ts#rasterCellPredicate"
+      "implementation": "kernel/src/clip_mask.rs#mask",
+      "computation": {
+        "files": [
+          "kernel/src/clip_mask.rs"
+        ],
+        "reaches": {
+          "kernel": "kernel/fieldwork-kernel.wasm",
+          "libraries": []
+        },
+        "sha256": "eefd09c2a778c96fe5a7cdfe36e003a6a2df2b6d6236a207604b10995443a612"
+      }
     }
   },
   "openedGrid": {
@@ -61,9 +71,10 @@
           -24.03
         ],
         "width": 17,
-        "height": 14
+        "height": 13
       },
-      "windowAgrees": true,
+      "windowAgrees": false,
+      "windowDiffersOnlyByEmptyRowsOrColumns": false,
       "referenceIncluded": 146,
       "fieldworkIncluded": 144,
       "maskAgrees": false,
@@ -75,7 +86,8 @@
           "fieldwork": false,
           "longitude": 25.055,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -84,11 +96,15 @@
           "fieldwork": false,
           "longitude": 25.064999999999998,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         }
       ],
       "differingCellCount": 2,
-      "retainedValuesAgree": null
+      "differingOnCutline": 0,
+      "differingOffCutline": 2,
+      "retainedValuesAgree": true,
+      "valuesComparedOn": 144
     },
     {
       "options": {
@@ -106,15 +122,16 @@
       },
       "fieldworkWindow": {
         "origin": [
-          25.01,
-          -24.01
+          25.02,
+          -24.02
         ],
-        "width": 20,
-        "height": 17
+        "width": 19,
+        "height": 15
       },
       "windowAgrees": false,
+      "windowDiffersOnlyByEmptyRowsOrColumns": false,
       "referenceIncluded": 195,
-      "fieldworkIncluded": 228,
+      "fieldworkIncluded": 226,
       "maskAgrees": false,
       "differingCells": [
         {
@@ -124,7 +141,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.025,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 2,
@@ -133,7 +151,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.025,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 3,
@@ -142,7 +161,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.035,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 3,
@@ -151,7 +171,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.035,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 4,
@@ -160,7 +181,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.044999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 4,
@@ -169,7 +191,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.044999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 5,
@@ -178,7 +201,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.055,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 5,
@@ -187,7 +211,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.055,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 6,
@@ -196,7 +221,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.064999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 6,
@@ -205,7 +231,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.064999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 7,
@@ -214,7 +241,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.075,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 7,
@@ -223,7 +251,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.075,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 8,
@@ -232,7 +261,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.084999999999997,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 8,
@@ -241,7 +271,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.084999999999997,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -250,7 +281,8 @@
           "fieldwork": false,
           "longitude": 25.025,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -259,7 +291,8 @@
           "fieldwork": true,
           "longitude": 25.115,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -268,7 +301,8 @@
           "fieldwork": true,
           "longitude": 25.125,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -277,7 +311,8 @@
           "fieldwork": true,
           "longitude": 25.134999999999998,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -286,7 +321,8 @@
           "fieldwork": true,
           "longitude": 25.145,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -295,7 +331,8 @@
           "fieldwork": true,
           "longitude": 25.154999999999998,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -304,7 +341,8 @@
           "fieldwork": true,
           "longitude": 25.165,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -313,7 +351,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 9,
@@ -322,7 +361,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.095,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 10,
@@ -331,7 +371,8 @@
           "fieldwork": false,
           "longitude": 25.025,
           "latitude": -24.105,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 10,
@@ -340,7 +381,8 @@
           "fieldwork": true,
           "longitude": 25.115,
           "latitude": -24.105,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 11,
@@ -349,7 +391,8 @@
           "fieldwork": false,
           "longitude": 25.025,
           "latitude": -24.115,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 11,
@@ -358,7 +401,8 @@
           "fieldwork": true,
           "longitude": 25.115,
           "latitude": -24.115,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -367,7 +411,8 @@
           "fieldwork": false,
           "longitude": 25.025,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -376,7 +421,8 @@
           "fieldwork": false,
           "longitude": 25.125,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -385,7 +431,8 @@
           "fieldwork": false,
           "longitude": 25.134999999999998,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -394,7 +441,8 @@
           "fieldwork": false,
           "longitude": 25.145,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -403,7 +451,8 @@
           "fieldwork": false,
           "longitude": 25.154999999999998,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 12,
@@ -412,7 +461,8 @@
           "fieldwork": false,
           "longitude": 25.165,
           "latitude": -24.125,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 13,
@@ -421,7 +471,8 @@
           "fieldwork": false,
           "longitude": 25.035,
           "latitude": -24.134999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 13,
@@ -430,7 +481,8 @@
           "fieldwork": false,
           "longitude": 25.175,
           "latitude": -24.134999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 13,
@@ -439,7 +491,8 @@
           "fieldwork": false,
           "longitude": 25.185,
           "latitude": -24.134999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 14,
@@ -448,7 +501,8 @@
           "fieldwork": false,
           "longitude": 25.035,
           "latitude": -24.145,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 14,
@@ -457,7 +511,8 @@
           "fieldwork": true,
           "longitude": 25.195,
           "latitude": -24.145,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 14,
@@ -466,7 +521,8 @@
           "fieldwork": true,
           "longitude": 25.205,
           "latitude": -24.145,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 15,
@@ -475,7 +531,8 @@
           "fieldwork": false,
           "longitude": 25.035,
           "latitude": -24.154999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 15,
@@ -484,7 +541,8 @@
           "fieldwork": true,
           "longitude": 25.195,
           "latitude": -24.154999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": true
         },
         {
           "row": 15,
@@ -493,7 +551,8 @@
           "fieldwork": true,
           "longitude": 25.205,
           "latitude": -24.154999999999998,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -502,7 +561,8 @@
           "fieldwork": true,
           "longitude": 25.044999999999998,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -511,7 +571,8 @@
           "fieldwork": true,
           "longitude": 25.055,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -520,7 +581,8 @@
           "fieldwork": true,
           "longitude": 25.064999999999998,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -529,7 +591,8 @@
           "fieldwork": true,
           "longitude": 25.075,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -538,7 +601,8 @@
           "fieldwork": true,
           "longitude": 25.084999999999997,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -547,7 +611,8 @@
           "fieldwork": true,
           "longitude": 25.095,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -556,7 +621,8 @@
           "fieldwork": true,
           "longitude": 25.105,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -565,7 +631,8 @@
           "fieldwork": true,
           "longitude": 25.115,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -574,7 +641,8 @@
           "fieldwork": true,
           "longitude": 25.125,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -583,7 +651,8 @@
           "fieldwork": true,
           "longitude": 25.134999999999998,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -592,7 +661,8 @@
           "fieldwork": true,
           "longitude": 25.145,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -601,7 +671,8 @@
           "fieldwork": true,
           "longitude": 25.154999999999998,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -610,7 +681,8 @@
           "fieldwork": true,
           "longitude": 25.165,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -619,7 +691,8 @@
           "fieldwork": true,
           "longitude": 25.175,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -628,7 +701,8 @@
           "fieldwork": true,
           "longitude": 25.185,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -637,7 +711,8 @@
           "fieldwork": true,
           "longitude": 25.195,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         },
         {
           "row": 16,
@@ -646,20 +721,15 @@
           "fieldwork": true,
           "longitude": 25.205,
           "latitude": -24.165,
-          "besidePixelAlignedCutline": true
-        },
-        {
-          "row": 17,
-          "column": 5,
-          "reference": false,
-          "fieldwork": true,
-          "longitude": 25.055,
-          "latitude": -24.175,
-          "besidePixelAlignedCutline": true
+          "besidePixelAlignedCutline": true,
+          "centreOnCutline": false
         }
       ],
-      "differingCellCount": 61,
-      "retainedValuesAgree": null
+      "differingCellCount": 59,
+      "differingOnCutline": 1,
+      "differingOffCutline": 58,
+      "retainedValuesAgree": null,
+      "valuesComparedOn": 0
     },
     {
       "options": {
@@ -681,16 +751,709 @@
           -24.03
         ],
         "width": 17,
-        "height": 14
+        "height": 13
       },
-      "windowAgrees": true,
+      "windowAgrees": false,
+      "windowDiffersOnlyByEmptyRowsOrColumns": true,
       "referenceIncluded": 132,
       "fieldworkIncluded": 132,
       "maskAgrees": true,
       "differingCells": [],
       "differingCellCount": 0,
-      "retainedValuesAgree": true
+      "differingOnCutline": 0,
+      "differingOffCutline": 0,
+      "retainedValuesAgree": true,
+      "valuesComparedOn": 132
     }
   ],
-  "agrees": false
+  "agrees": false,
+  "onEdge": {
+    "fixture": {
+      "id": "clip-on-edge-001",
+      "sha256": "cbfd21085c588374cc2d25fa1e32977938253cda1a6c18b6bd22630a4fcc1a7a",
+      "rasterSHA256": "1f364ce815febc3d4fb2b2d2b10e8e7dad7ed2a0fa09ebb967e3b918eebbd4e2",
+      "application": {
+        "name": "Fieldwork",
+        "version": "0.238.0"
+      },
+      "operation": {
+        "widget": "urn:fieldwork:widget:clip_raster",
+        "release": "1.7.0",
+        "label": "Clip raster",
+        "implementation": "kernel/src/clip_mask.rs#mask",
+        "computation": {
+          "files": [
+            "kernel/src/clip_mask.rs"
+          ],
+          "reaches": {
+            "kernel": "kernel/fieldwork-kernel.wasm",
+            "libraries": []
+          },
+          "sha256": "eefd09c2a778c96fe5a7cdfe36e003a6a2df2b6d6236a207604b10995443a612"
+        }
+      }
+    },
+    "shapes": [
+      {
+        "shape": "rectangle along centre rows and columns",
+        "options": {
+          "method": "cell-center",
+          "marginPixels": 0
+        },
+        "marginModelledAs": null,
+        "referenceWindow": {
+          "origin": [
+            25.03,
+            -24.03
+          ],
+          "width": 8,
+          "height": 7
+        },
+        "fieldworkWindow": {
+          "origin": [
+            25.03,
+            -24.03
+          ],
+          "width": 8,
+          "height": 7
+        },
+        "windowAgrees": true,
+        "windowDiffersOnlyByEmptyRowsOrColumns": false,
+        "referenceIncluded": 35,
+        "fieldworkIncluded": 35,
+        "maskAgrees": true,
+        "differingCells": [],
+        "differingCellCount": 0,
+        "differingOnCutline": 0,
+        "differingOffCutline": 0,
+        "retainedValuesAgree": true,
+        "valuesComparedOn": 35,
+        "onCutline": {
+          "centresOnCutline": 26,
+          "kept": {
+            "both": 5,
+            "rasterioOnly": 0,
+            "fieldworkOnly": 0,
+            "neither": 21
+          },
+          "cells": [
+            {
+              "row": 3,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 4,
+              "longitude": 25.045,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 5,
+              "longitude": 25.055,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 6,
+              "longitude": 25.065,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 7,
+              "longitude": 25.075,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 8,
+              "longitude": 25.085,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 9,
+              "longitude": 25.095,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 3,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 4,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.045,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 4,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.045,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 5,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.055,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 5,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.055,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 6,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.065,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 6,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.065,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 7,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.075,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 7,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.075,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 8,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.085,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 8,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.085,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 9,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 4,
+              "longitude": 25.045,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 5,
+              "longitude": 25.055,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 6,
+              "longitude": 25.065,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 7,
+              "longitude": 25.075,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 8,
+              "longitude": 25.085,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 9,
+              "longitude": 25.095,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.095,
+              "reference": false,
+              "fieldwork": false
+            }
+          ]
+        },
+        "agreesOffCutline": true
+      },
+      {
+        "shape": "diamond with corners on centres",
+        "options": {
+          "method": "cell-center",
+          "marginPixels": 0
+        },
+        "marginModelledAs": null,
+        "referenceWindow": {
+          "origin": [
+            25.07,
+            -24.03
+          ],
+          "width": 11,
+          "height": 11
+        },
+        "fieldworkWindow": {
+          "origin": [
+            25.07,
+            -24.03
+          ],
+          "width": 11,
+          "height": 11
+        },
+        "windowAgrees": true,
+        "windowDiffersOnlyByEmptyRowsOrColumns": false,
+        "referenceIncluded": 50,
+        "fieldworkIncluded": 50,
+        "maskAgrees": true,
+        "differingCells": [],
+        "differingCellCount": 0,
+        "differingOnCutline": 0,
+        "differingOffCutline": 0,
+        "retainedValuesAgree": true,
+        "valuesComparedOn": 50,
+        "onCutline": {
+          "centresOnCutline": 20,
+          "kept": {
+            "both": 9,
+            "rasterioOnly": 0,
+            "fieldworkOnly": 0,
+            "neither": 11
+          },
+          "cells": [
+            {
+              "row": 3,
+              "column": 12,
+              "longitude": 25.125,
+              "latitude": -24.035,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 4,
+              "column": 11,
+              "longitude": 25.115,
+              "latitude": -24.045,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 4,
+              "column": 13,
+              "longitude": 25.135,
+              "latitude": -24.045,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 5,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.055,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 5,
+              "column": 14,
+              "longitude": 25.145,
+              "latitude": -24.055,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 6,
+              "column": 9,
+              "longitude": 25.095,
+              "latitude": -24.065,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 6,
+              "column": 15,
+              "longitude": 25.155,
+              "latitude": -24.065,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 7,
+              "column": 8,
+              "longitude": 25.085,
+              "latitude": -24.075,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 7,
+              "column": 16,
+              "longitude": 25.165,
+              "latitude": -24.075,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 8,
+              "column": 7,
+              "longitude": 25.075,
+              "latitude": -24.085,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 8,
+              "column": 17,
+              "longitude": 25.175,
+              "latitude": -24.085,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 9,
+              "column": 8,
+              "longitude": 25.085,
+              "latitude": -24.095,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 9,
+              "column": 16,
+              "longitude": 25.165,
+              "latitude": -24.095,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 10,
+              "column": 9,
+              "longitude": 25.095,
+              "latitude": -24.105,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 10,
+              "column": 15,
+              "longitude": 25.155,
+              "latitude": -24.105,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 11,
+              "column": 10,
+              "longitude": 25.105,
+              "latitude": -24.115,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 11,
+              "column": 14,
+              "longitude": 25.145,
+              "latitude": -24.115,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 12,
+              "column": 11,
+              "longitude": 25.115,
+              "latitude": -24.125,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 12,
+              "column": 13,
+              "longitude": 25.135,
+              "latitude": -24.125,
+              "reference": true,
+              "fieldwork": true
+            },
+            {
+              "row": 13,
+              "column": 12,
+              "longitude": 25.125,
+              "latitude": -24.135,
+              "reference": true,
+              "fieldwork": true
+            }
+          ]
+        },
+        "agreesOffCutline": true
+      },
+      {
+        "shape": "triangle with a diagonal through centres",
+        "options": {
+          "method": "cell-center",
+          "marginPixels": 0
+        },
+        "marginModelledAs": null,
+        "referenceWindow": {
+          "origin": [
+            25.01,
+            -24.1
+          ],
+          "width": 7,
+          "height": 7
+        },
+        "fieldworkWindow": {
+          "origin": [
+            25.01,
+            -24.1
+          ],
+          "width": 7,
+          "height": 7
+        },
+        "windowAgrees": true,
+        "windowDiffersOnlyByEmptyRowsOrColumns": false,
+        "referenceIncluded": 10,
+        "fieldworkIncluded": 10,
+        "maskAgrees": true,
+        "differingCells": [],
+        "differingCellCount": 0,
+        "differingOnCutline": 0,
+        "differingOffCutline": 0,
+        "retainedValuesAgree": true,
+        "valuesComparedOn": 10,
+        "onCutline": {
+          "centresOnCutline": 18,
+          "kept": {
+            "both": 0,
+            "rasterioOnly": 0,
+            "fieldworkOnly": 0,
+            "neither": 18
+          },
+          "cells": [
+            {
+              "row": 10,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 2,
+              "longitude": 25.025,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 4,
+              "longitude": 25.045,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 5,
+              "longitude": 25.055,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 6,
+              "longitude": 25.065,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 10,
+              "column": 7,
+              "longitude": 25.075,
+              "latitude": -24.105,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 11,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.115,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 11,
+              "column": 6,
+              "longitude": 25.065,
+              "latitude": -24.115,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 12,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.125,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 12,
+              "column": 5,
+              "longitude": 25.055,
+              "latitude": -24.125,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 13,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.135,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 13,
+              "column": 4,
+              "longitude": 25.045,
+              "latitude": -24.135,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 14,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.145,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 14,
+              "column": 3,
+              "longitude": 25.035,
+              "latitude": -24.145,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 15,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.155,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 15,
+              "column": 2,
+              "longitude": 25.025,
+              "latitude": -24.155,
+              "reference": false,
+              "fieldwork": false
+            },
+            {
+              "row": 16,
+              "column": 1,
+              "longitude": 25.015,
+              "latitude": -24.165,
+              "reference": false,
+              "fieldwork": false
+            }
+          ]
+        },
+        "agreesOffCutline": true
+      }
+    ],
+    "agreesOffCutline": true,
+    "probes": {
+      "an on-cutline cell dropped, values still compared": true,
+      "an on-cutline cell dropped and an off-cutline value changed": true,
+      "an off-cutline cell dropped": true,
+      "an off-cutline value changed": true
+    }
+  }
 }

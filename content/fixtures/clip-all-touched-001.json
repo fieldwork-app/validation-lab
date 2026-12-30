@@ -1,16 +1,26 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "clip-all-touched-001",
-  "exportedAt": "2026-11-26T13:41:10.032Z",
+  "exportedAt": "2026-12-30T03:04:50.264Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.200.0"
+    "version": "0.238.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:clip_raster",
-    "release": "1.3.0",
+    "release": "1.7.0",
     "label": "Clip raster",
-    "implementation": "src/raster-mask.ts#rasterCellPredicate"
+    "implementation": "kernel/src/clip_mask.rs#mask",
+    "computation": {
+      "files": [
+        "kernel/src/clip_mask.rs"
+      ],
+      "reaches": {
+        "kernel": "kernel/fieldwork-kernel.wasm",
+        "libraries": []
+      },
+      "sha256": "eefd09c2a778c96fe5a7cdfe36e003a6a2df2b6d6236a207604b10995443a612"
+    }
   },
   "declaredParameters": {
     "crs": "EPSG:4326",
@@ -75,10 +85,10 @@
       "window": {
         "origin": [25.03,-24.03],
         "width": 17,
-        "height": 14,
+        "height": 13,
         "bounds": [
           25.03,
-          -24.17,
+          -24.16,
           25.200000000000003,
           -24.03
         ]
@@ -86,7 +96,7 @@
       "counts": {
         "included": 144,
         "valid": 144,
-        "excluded": 94
+        "excluded": 77
       },
       "includedRows": [
         "11111111111111000",
@@ -101,8 +111,7 @@
         "01111111000000000",
         "00111111000000000",
         "00111111111111000",
-        "00111111111111111",
-        "00000000000000000"
+        "00111111111111111"
       ],
       "includedValues": [
         303,
@@ -257,39 +266,37 @@
         "marginPixels": 1
       },
       "window": {
-        "origin": [25.01,-24.01],
-        "width": 20,
-        "height": 17,
+        "origin": [25.02,-24.02],
+        "width": 19,
+        "height": 15,
         "bounds": [
-          25.01,
-          -24.180000000000003,
+          25.02,
+          -24.169999999999998,
           25.21,
-          -24.01
+          -24.02
         ]
       },
       "counts": {
-        "included": 228,
-        "valid": 228,
-        "excluded": 112
+        "included": 226,
+        "valid": 226,
+        "excluded": 59
       },
       "includedRows": [
-        "00000000000000000000",
-        "01111111111111111100",
-        "01111111111111111100",
-        "01111111111111111100",
-        "01111111111111111100",
-        "01111111111111111100",
-        "01111111111111111100",
-        "01111111111111111100",
-        "00111111111111111100",
-        "00111111111000000000",
-        "00111111111000000000",
-        "00111111111000000000",
-        "00011111111111110000",
-        "00011111111111111111",
-        "00011111111111111111",
-        "00011111111111111111",
-        "00001100000000000000"
+        "1111111111111111100",
+        "1111111111111111100",
+        "1111111111111111100",
+        "1111111111111111100",
+        "1111111111111111100",
+        "1111111111111111100",
+        "1111111111111111100",
+        "0111111111111111100",
+        "0111111111000000000",
+        "0111111111000000000",
+        "0111111111000000000",
+        "0011111111111110000",
+        "0011111111111111111",
+        "0011111111111111111",
+        "0011111111111111111"
       ],
       "includedValues": [
         202,
@@ -517,9 +524,7 @@
         1617,
         1618,
         1619,
-        1620,
-        1705,
-        1706
+        1620
       ]
     },
     {
@@ -530,10 +535,10 @@
       "window": {
         "origin": [25.03,-24.03],
         "width": 17,
-        "height": 14,
+        "height": 13,
         "bounds": [
           25.03,
-          -24.17,
+          -24.16,
           25.200000000000003,
           -24.03
         ]
@@ -541,7 +546,7 @@
       "counts": {
         "included": 132,
         "valid": 132,
-        "excluded": 106
+        "excluded": 89
       },
       "includedRows": [
         "11111111111111000",
@@ -556,8 +561,7 @@
         "00111111000000000",
         "00111111000000000",
         "00011111111000000",
-        "00011111111111110",
-        "00000000000000000"
+        "00011111111111110"
       ],
       "includedValues": [
         303,
@@ -705,6 +709,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "e52b18abb2b79cf9a1168823cde401d3ecdcff4f6e3aa2fc1e6c44c88f1579f3"
+    "value": "7e11bb28fc65c0f35a962bfbe4abd378e997cbcc2b55fb9302e25a00d6828a21"
   }
 }
