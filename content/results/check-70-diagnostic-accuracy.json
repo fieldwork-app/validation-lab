@@ -2,14 +2,14 @@
  "check": "70-diagnostic-accuracy",
  "fixture": {
   "id": "diagnostic-accuracy-001",
-  "sha256": "34e8def3a429d732db52ead48233abd241318807e0a9287c44c4bb71f460333b",
+  "sha256": "18727d642e1ac49f23b4ca40d2879431eee10ee103ddd597ee3ad2eda9248de7",
   "application": {
    "name": "Fieldwork",
-   "version": "0.237.0"
+   "version": "0.238.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:two_by_two",
-   "release": "0.15.1",
+   "release": "0.21.0",
    "label": "Two-by-two table: a test against its reference standard",
    "implementation": "src/diagnostic-accuracy.ts#diagnosticEstimates; src/study-design.ts#readUnderDesign",
    "computation": {
@@ -21,11 +21,11 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "d59501483800e80b8be71a350b19ecdb344ef2859c1c8fb0566472125ffe2292"
+    "sha256": "d1075c2adfcd1bcb84773db05f1a6421cb86b251a0759be4210ff1db1a1ec622"
    }
   }
  },
- "release": "0.15.1",
+ "release": "0.21.0",
  "agrees": true,
  "cases": [
   {
@@ -81,6 +81,38 @@
        1.5066167280419762e-07
       ]
      }
+    },
+    {
+     "name": "positive likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      27,
+      18.878015373459323,
+      38.61634740614228
+     ],
+     "statsmodels": [
+      27.0,
+      18.878015373459323,
+      38.61634740614228
+     ],
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      0.10344827586206896,
+      0.05745243558588532,
+      0.1862679217983202
+     ],
+     "statsmodels": [
+      0.10344827586206896,
+      0.05745243558588535,
+      0.1862679217983203
+     ],
+     "agrees": true
     },
     {
      "name": "positive predictive value",
@@ -169,6 +201,38 @@
       0.8181818181818182,
       0.4822441476398273,
       0.9771688017000404
+     ],
+     "agrees": true
+    },
+    {
+     "name": "positive likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      4.888888888888888,
+      1.3665171784703662,
+      17.490621372689567
+     ],
+     "statsmodels": [
+      4.888888888888888,
+      1.366517178470366,
+      17.490621372689574
+     ],
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      0.13580246913580246,
+      0.020956504208147077,
+      0.8800280065895213
+     ],
+     "statsmodels": [
+      0.13580246913580246,
+      0.020956504208147056,
+      0.8800280065895217
      ],
      "agrees": true
     },
@@ -263,6 +327,38 @@
      }
     },
     {
+     "name": "positive likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      8.361204013377925,
+      5.932453569640737,
+      11.784286506866124
+     ],
+     "statsmodels": [
+      8.361204013377925,
+      5.932453569640737,
+      11.784286506866128
+     ],
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      0.18208844295800816,
+      0.1405695883383255,
+      0.23587037175545275
+     ],
+     "statsmodels": [
+      0.18208844295800816,
+      0.1405695883383255,
+      0.23587037175545275
+     ],
+     "agrees": true
+    },
+    {
      "name": "positive predictive value",
      "denominator": 280,
      "method": "exact (Clopper-Pearson)",
@@ -353,6 +449,32 @@
      "agrees": true
     },
     {
+     "name": "positive likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      12,
+      5.184638966497033,
+      27.774354382344324
+     ],
+     "statsmodels": [
+      12.0,
+      5.184638966497033,
+      27.774354382344324
+     ],
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "fieldwork": [
+      0,
+      null,
+      null
+     ],
+     "expected": "0, no interval, and why",
+     "agrees": true
+    },
+    {
      "name": "positive predictive value",
      "denominator": 45,
      "method": "exact (Clopper-Pearson)",
@@ -433,6 +555,32 @@
      "agrees": true
     },
     {
+     "name": "positive likelihood ratio",
+     "fieldwork": [
+      null,
+      null,
+      null
+     ],
+     "expected": "no value, and why",
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      0.1111111111111111,
+      0.048624976820527584,
+      0.25389583336796173
+     ],
+     "statsmodels": [
+      0.1111111111111111,
+      0.048624976820527584,
+      0.25389583336796173
+     ],
+     "agrees": true
+    },
+    {
      "name": "positive predictive value",
      "denominator": 40,
      "method": "exact (Clopper-Pearson)",
@@ -498,6 +646,26 @@
     {
      "name": "specificity",
      "denominator": 0,
+     "agrees": true
+    },
+    {
+     "name": "positive likelihood ratio",
+     "fieldwork": [
+      null,
+      null,
+      null
+     ],
+     "expected": "no value, and why",
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "fieldwork": [
+      null,
+      null,
+      null
+     ],
+     "expected": "no value, and why",
      "agrees": true
     },
     {
@@ -599,6 +767,38 @@
        5.848448614287349e-09
       ]
      }
+    },
+    {
+     "name": "positive likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      285,
+      254.45710023421427,
+      319.2090137207283
+     ],
+     "statsmodels": [
+      285.0,
+      254.45710023421427,
+      319.2090137207283
+     ],
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "method": "Katz log",
+     "expectedMethod": "Katz log",
+     "fieldwork": [
+      0.1003167898627244,
+      0.09231236313772544,
+      0.10901528231216251
+     ],
+     "statsmodels": [
+      0.1003167898627244,
+      0.09231236313772544,
+      0.10901528231216251
+     ],
+     "agrees": true
     },
     {
      "name": "positive predictive value",
@@ -731,6 +931,26 @@
      }
     },
     {
+     "name": "positive likelihood ratio",
+     "fieldwork": [
+      null,
+      null,
+      null
+     ],
+     "expected": "no value, and why",
+     "agrees": true
+    },
+    {
+     "name": "negative likelihood ratio",
+     "fieldwork": [
+      0,
+      null,
+      null
+     ],
+     "expected": "0, no interval, and why",
+     "agrees": true
+    },
+    {
      "name": "positive predictive value",
      "denominator": 300,
      "method": "all observations (100% by convention)",
@@ -803,7 +1023,7 @@
   "scipy": "1.18.1",
   "statsmodels": "0.15.0"
  },
- "ranAt": "2026-12-28T18:52:47+00:00",
+ "ranAt": "2026-12-30T13:47:01+00:00",
  "notEstablished": [
   "That the rows and columns were named the right way round: the practitioner's declaration.",
   "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",

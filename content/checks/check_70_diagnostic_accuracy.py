@@ -29,6 +29,16 @@ Criteria, fixed before running:
    Wilson bounds differ from statsmodels' in the seventh decimal. Recorded for each Wilson bound as
    `zRounding`; whether the kernel should take the exact quantile is the practitioner's decision.
 
+THE LIKELIHOOD RATIOS (Two-by-two 0.21.0, 2026-12-30): the positive [a/(a+c)]/[b/(b+d)] and the negative
+[c/(a+c)]/[d/(b+d)], each with the Katz log interval of a ratio of two proportions. Each is the risk ratio of the
+table read down its columns, so statsmodels' `Table2x2` on [[a, c], [b, d]] (and [[c, a], [d, b]] for the negative)
+computes it again, `riskratio` and `riskratio_confint(method="normal")`, its log-normal interval, at the exact
+quantile; the fixture declares that Fieldwork uses the same one.
+
+4. Each likelihood ratio within 1e-12 relative of statsmodels' and each bound within 1e-9 relative, its method "Katz
+   log". Where the ratio's denominator proportion is 0, or a column is empty, Fieldwork gives no value and says why;
+   where its numerator is 0, the value 0 and no interval, and says why.
+
 What this cannot establish: that the rows and columns were named the right way round, which is the practitioner's
 declaration; whether the predictive values should be reported, which follows how people were enrolled and is the
 practitioner's answer; a table with an empty group, which the two-by-two refuses before any measure is computed.
@@ -42,9 +52,11 @@ import platform
 import sys
 from datetime import datetime, timezone
 
+import numpy as np
 import scipy
 import statsmodels
 from scipy.stats import beta
+from statsmodels.stats.contingency_tables import Table2x2
 from statsmodels.stats.proportion import proportion_confint
 
 from .fixtures import load_fixture
@@ -82,6 +94,31 @@ def clopper_pearson(k, n, level=0.95):
     return float(lo), float(hi)
 
 
+LIKELIHOOD_RATIOS = {"positive likelihood ratio": ("a", "c", "b", "d"), "negative likelihood ratio": ("c", "a", "d", "b")}
+KATZ = "Katz log"
+
+
+def likelihood_ratio(e, cells):
+    """One likelihood ratio against statsmodels' risk ratio of the table read down its columns."""
+    w, x, y, z = (cells[k] for k in LIKELIHOOD_RATIOS[e["name"]])
+    if w + x == 0 or y + z == 0 or y == 0:
+        # No column to divide by, or a denominator proportion of 0: no finite value.
+        ok = e["value"] is None and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
+        return {"name": e["name"], "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "no value, and why", "agrees": ok}
+    if w == 0:
+        # A numerator of 0: the ratio is 0 and its log interval is undefined.
+        ok = e["value"] == 0 and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
+        return {"name": e["name"], "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "0, no interval, and why", "agrees": ok}
+    # NO HALF ADDED TO THE CELLS: statsmodels adds 0.5 to every cell of a table with a zero unless told not to, and
+    # Fieldwork adds nothing (the first run, 2026-12-30, disagreed on exactly the two tables with a zero cell).
+    t = Table2x2(np.array([[w, x], [y, z]], dtype=float), shift_zeros=False)
+    lo, hi = t.riskratio_confint(alpha=0.05, method="normal")
+    want = [float(t.riskratio), float(lo), float(hi)]
+    got = [e["value"], e["lower"], e["upper"]]
+    ok = near(got[0], want[0], 1e-12) and near(got[1], want[1]) and near(got[2], want[2]) and e["method"] == KATZ
+    return {"name": e["name"], "method": e["method"], "expectedMethod": KATZ, "fieldwork": got, "statsmodels": want, "agrees": ok}
+
+
 def run(fixture_path=FIXTURE):
     fixture, digest = load_fixture(fixture_path)
     exact_below = fixture["declaredParameters"]["exactBelow"]
@@ -91,6 +128,12 @@ def run(fixture_path=FIXTURE):
         cells = inputs[table["name"]]
         figures = []
         for e in table["estimates"]:
+            if e["name"] in LIKELIHOOD_RATIOS:
+                figure = likelihood_ratio(e, cells)
+                figures.append(figure)
+                if not figure["agrees"]:
+                    divergences.append({"case": table["name"], "what": e["name"], "figure": figure})
+                continue
             of, over = FORMULA[e["name"]]
             k, n = cells[of], sum(cells[x] for x in over)
             if n == 0:

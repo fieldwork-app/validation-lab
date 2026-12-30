@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "diagnostic-accuracy-001",
-  "exportedAt": "2026-12-28T18:50:48.652Z",
+  "exportedAt": "2026-12-30T13:45:37.842Z",
   "application": {
     "name": "Fieldwork",
-    "version": "0.237.0"
+    "version": "0.238.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:two_by_two",
-    "release": "0.15.1",
+    "release": "0.21.0",
     "label": "Two-by-two table: a test against its reference standard",
     "implementation": "src/diagnostic-accuracy.ts#diagnosticEstimates; src/study-design.ts#readUnderDesign",
     "computation": {
@@ -20,11 +20,11 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "d59501483800e80b8be71a350b19ecdb344ef2859c1c8fb0566472125ffe2292"
+      "sha256": "d1075c2adfcd1bcb84773db05f1a6421cb86b251a0759be4210ff1db1a1ec622"
     }
   },
   "declaredParameters": {
-    "semantics": "Rows the test, positive then negative; columns the reference standard, present then absent. Sensitivity a/(a+c), specificity d/(b+d), positive predictive value a/(a+b), negative predictive value d/(c+d). Each 95% interval exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300 - except where the measure's numerator is its whole denominator, which from 300 is reported as 100% to 100% by the reference program's convention and named as that, not as Wilson's. A denominator of 0 gives no value.",
+    "semantics": "Rows the test, positive then negative; columns the reference standard, present then absent. Sensitivity a/(a+c), specificity d/(b+d), positive predictive value a/(a+b), negative predictive value d/(c+d). Each 95% interval exact (Clopper-Pearson) below a denominator of 300, the Wilson score from 300 - except where the measure's numerator is its whole denominator, which from 300 is reported as 100% to 100% by the reference program's convention and named as that, not as Wilson's. A denominator of 0 gives no value. From Two-by-two 0.21.0, the positive likelihood ratio [a/(a+c)]/[b/(b+d)] and the negative likelihood ratio [c/(a+c)]/[d/(b+d)], each with the Katz log interval of a ratio of two proportions, SE(ln LR+) = sqrt(1/a - 1/(a+c) + 1/b - 1/(b+d)), at z = 1.959963984540054: no value where its denominator proportion is 0 or a column is empty, and no interval where its numerator is 0.",
     "level": 95,
     "exactBelow": 300
   },
@@ -119,6 +119,24 @@
             "unavailable": null
           },
           {
+            "name": "positive likelihood ratio",
+            "value": 27,
+            "lower": 18.878015373459323,
+            "upper": 38.61634740614228,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0.10344827586206896,
+            "lower": 0.05745243558588532,
+            "upper": 0.1862679217983202,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
             "name": "positive predictive value",
             "value": 0.75,
             "lower": 0.6627307837080039,
@@ -162,6 +180,24 @@
             "lower": 0.48224414763982726,
             "upper": 0.9771688017000404,
             "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive likelihood ratio",
+            "value": 4.888888888888888,
+            "lower": 1.3665171784703662,
+            "upper": 17.490621372689567,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0.13580246913580246,
+            "lower": 0.020956504208147077,
+            "upper": 0.8800280065895213,
+            "method": "Katz log",
             "level": 95,
             "unavailable": null
           },
@@ -213,6 +249,24 @@
             "unavailable": null
           },
           {
+            "name": "positive likelihood ratio",
+            "value": 8.361204013377925,
+            "lower": 5.932453569640737,
+            "upper": 11.784286506866124,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0.18208844295800816,
+            "lower": 0.1405695883383255,
+            "upper": 0.23587037175545275,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
             "name": "positive predictive value",
             "value": 0.8928571428571429,
             "lower": 0.8505887202082691,
@@ -260,6 +314,24 @@
             "unavailable": null
           },
           {
+            "name": "positive likelihood ratio",
+            "value": 12,
+            "lower": 5.184638966497033,
+            "upper": 27.774354382344324,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one tested negative with the condition, so the negative likelihood ratio is 0 and its log interval is undefined."
+          },
+          {
             "name": "positive predictive value",
             "value": 0.8888888888888888,
             "lower": 0.759464191504486,
@@ -303,6 +375,24 @@
             "lower": 0.9351292391745754,
             "upper": 1,
             "method": "exact (Clopper-Pearson)",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive likelihood ratio",
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one tested positive without the condition, so the positive likelihood ratio has no finite value."
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0.1111111111111111,
+            "lower": 0.048624976820527584,
+            "upper": 0.25389583336796173,
+            "method": "Katz log",
             "level": 95,
             "unavailable": null
           },
@@ -354,6 +444,24 @@
             "unavailable": "No one in the table is free of the condition by the reference standard, so there is no specificity."
           },
           {
+            "name": "positive likelihood ratio",
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one in the table has the condition, or no one is free of it, by the reference standard, so there is no likelihood ratio."
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one in the table has the condition, or no one is free of it, by the reference standard, so there is no likelihood ratio."
+          },
+          {
             "name": "positive predictive value",
             "value": 1,
             "lower": 0.8842966917779722,
@@ -397,6 +505,24 @@
             "lower": 0.9964646720859409,
             "upper": 0.9971793575676979,
             "method": "Wilson score",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "positive likelihood ratio",
+            "value": 285,
+            "lower": 254.45710023421427,
+            "upper": 319.2090137207283,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": null
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0.1003167898627244,
+            "lower": 0.09231236313772544,
+            "upper": 0.10901528231216251,
+            "method": "Katz log",
             "level": 95,
             "unavailable": null
           },
@@ -448,6 +574,24 @@
             "unavailable": null
           },
           {
+            "name": "positive likelihood ratio",
+            "value": null,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one tested positive without the condition, so the positive likelihood ratio has no finite value."
+          },
+          {
+            "name": "negative likelihood ratio",
+            "value": 0,
+            "lower": null,
+            "upper": null,
+            "method": "Katz log",
+            "level": 95,
+            "unavailable": "No one tested negative with the condition, so the negative likelihood ratio is 0 and its log interval is undefined."
+          },
+          {
             "name": "positive predictive value",
             "value": 1,
             "lower": 1,
@@ -473,6 +617,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "34e8def3a429d732db52ead48233abd241318807e0a9287c44c4bb71f460333b"
+    "value": "18727d642e1ac49f23b4ca40d2879431eee10ee103ddd597ee3ad2eda9248de7"
   }
 }
