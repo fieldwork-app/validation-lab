@@ -1,14 +1,14 @@
 {
   "schema": "fieldwork/validation-fixture/1",
   "fixtureId": "time-to-event-001",
-  "exportedAt": "2026-12-30T23:07:17.586Z",
+  "exportedAt": "2026-12-30T23:48:15.944Z",
   "application": {
     "name": "Fieldwork",
     "version": "0.238.0"
   },
   "operation": {
     "widget": "urn:fieldwork:widget:time_to_event",
-    "release": "0.1.2",
+    "release": "0.2.0",
     "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
     "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
     "computation": {
@@ -20,13 +20,13 @@
         "kernel": "kernel/fieldwork-kernel.wasm",
         "libraries": []
       },
-      "sha256": "688bef49612ab84393864701e36659e452a1f08756235357d2835a8d2efd0482"
+      "sha256": "f5f61030ddd31d03a30e3a66d3e199ba978821e224e4281af2c7f728779b1764"
     }
   },
   "declaredParameters": {
-    "time": "Each subject’s time is whole days from startField to endField, dates read as YYYY-MM-DD with any time of day after it ignored. A subject without the event and with no end is followed to followUpEnds.",
+    "time": "Each subject’s time is whole days from startField to endField, dates read as YYYY-MM-DD with any time of day after it ignored. A subject without the event and with no end is followed to followUpEnds. Where daysField is given instead, the time is that column, trimmed, read as a whole number of days: digits only.",
     "event": "The event happened where eventField, trimmed, is one of eventValues exactly.",
-    "leftOut": "Checked in this order, the first that holds: no start (empty); start not a date; end not a date (an end given and not a date); event without an end date; no end and no follow-up date; ends before it starts. Each is counted, not timed.",
+    "leftOut": "With daysField: no days followed (empty); days not a whole number of 0 or more (anything but digits). With dates, checked in this order, the first that holds: no start (empty); start not a date; end not a date (an end given and not a date); event without an end date; no end and no follow-up date; ends before it starts. Each is counted, not timed.",
     "groups": "One curve per value of groupBy, trimmed; an empty value is the group \"No <groupBy>\". Groups in numeric-aware alphabetical order. Without groupBy, one group \"all\".",
     "curve": "Kaplan–Meier: one row per day on which an event or a censoring happened, with the number at risk at the start of the day, events, censorings and survival after the day. On a day with both, events are counted first, so the censored are at risk.",
     "interval": "95% exponential Greenwood interval (log(−log)), z = 1.959963984540054: survival^exp(±z·sqrt(V)), V = Σ d/(n(n−d)) / (ln S)². Null where survival is 0 or 1. The lower limit takes +z.",
@@ -35,7 +35,7 @@
     "personDays": "The sum of the group’s subjects’ days.",
     "logRank": "Between groups, where there are two or more: the k−1 statistic (O−E)ᵀV⁻¹(O−E) over every event day, the hypergeometric variance, with its chi-square p on k−1 degrees of freedom."
   },
-  "source": "The MERS Korea, H7N9 China and Sierra Leone measles line lists at their examples’ pinned commits, and three made-up cases written here.",
+  "source": "The MERS Korea, H7N9 China, Sierra Leone measles and TB meningitis Vietnam line lists at their examples’ pinned commits, and four made-up cases written here.",
   "input": {
     "cases": [
       {
@@ -10211,6 +10211,5093 @@
             "year collected": "2023"
           }
         ]
+      },
+      {
+        "name": "TB meningitis Vietnam: days followed, deaths by HIV",
+        "source": "example-2019-vietnam-tb-meningitis at 59413d0eba60a26626c5b4352aa7191deeabe9ec, data/Table_2_source_data.csv",
+        "options": {
+          "startField": "",
+          "daysField": "ttdeath_3M",
+          "eventField": "evdeath_3M",
+          "eventValues": [
+            "1"
+          ],
+          "groupBy": "HIV",
+          "riskAtDays": [
+            30,
+            60,
+            90
+          ]
+        },
+        "keys": [
+          "HIV",
+          "TBMGRADE",
+          "evdeath_3M",
+          "ttdeath_3M"
+        ],
+        "records": [
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "8"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "6"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "33"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "37"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "39"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "27"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "25"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "92"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "38"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "69"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "84"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "77"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "91"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "29"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "8"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "47"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "70"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "11"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "45"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "56"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "90"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "51"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "0"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "43"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "25"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "78"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "55"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "20"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "10"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "5"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "62"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "30"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "96"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "21"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "66"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "13"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "51"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "76"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "74"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "28"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "60"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "35"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "46"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "34"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "18"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "1"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "69"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "10"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "45"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "32"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "58"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "79"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "80"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "76"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "41"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "1"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "20"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "19"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "80"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "29"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "56"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "35"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "33"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "95"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "53"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "46"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "27"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "48"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "66"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "55"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "15"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "32"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "0"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "30"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          }
+        ]
+      },
+      {
+        "name": "TB meningitis Vietnam: days followed, deaths by grade",
+        "source": "example-2019-vietnam-tb-meningitis at 59413d0eba60a26626c5b4352aa7191deeabe9ec, data/Table_2_source_data.csv",
+        "options": {
+          "startField": "",
+          "daysField": "ttdeath_3M",
+          "eventField": "evdeath_3M",
+          "eventValues": [
+            "1"
+          ],
+          "groupBy": "TBMGRADE",
+          "riskAtDays": [
+            30,
+            60,
+            90
+          ]
+        },
+        "keys": [
+          "HIV",
+          "TBMGRADE",
+          "evdeath_3M",
+          "ttdeath_3M"
+        ],
+        "records": [
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "8"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "6"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "33"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "37"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "39"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "27"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "25"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "92"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "38"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "69"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "84"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "77"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "91"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "29"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "8"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "47"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "42"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "70"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "11"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "45"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "56"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "90"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "3"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "51"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "0"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "43"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "25"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "78"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "55"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "20"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "10"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "5"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "62"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "30"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "96"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "21"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "66"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "13"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "51"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "76"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "74"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "9"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "28"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "60"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "35"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "46"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "34"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "18"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "1"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "69"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "10"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "45"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "32"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "58"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "79"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "80"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "49"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "94"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "76"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "41"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "1"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "20"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "16"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "19"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "80"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "29"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "63"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "56"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "4"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "35"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "33"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "95"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "2"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "53"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "83"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "46"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "26"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "27"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "48"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "66"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "55"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "85"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "59"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "15"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "32"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "0"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "3",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "24"
+          },
+          {
+            "HIV": "yes",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "1",
+            "ttdeath_3M": "30"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "1",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          },
+          {
+            "HIV": "no",
+            "TBMGRADE": "2",
+            "evdeath_3M": "0",
+            "ttdeath_3M": "97"
+          }
+        ]
+      },
+      {
+        "name": "made-up: days followed, day 0, ties and every reason days are left out",
+        "source": "written here",
+        "options": {
+          "startField": "",
+          "daysField": "days",
+          "eventField": "outcome",
+          "eventValues": [
+            "dead"
+          ],
+          "riskAtDays": [
+            0,
+            3,
+            10
+          ]
+        },
+        "keys": [
+          "id",
+          "days",
+          "outcome"
+        ],
+        "records": [
+          {
+            "id": "d1",
+            "days": "0",
+            "outcome": "dead"
+          },
+          {
+            "id": "d2",
+            "days": "0",
+            "outcome": "alive"
+          },
+          {
+            "id": "d3",
+            "days": "3",
+            "outcome": "dead"
+          },
+          {
+            "id": "d4",
+            "days": "3",
+            "outcome": "alive"
+          },
+          {
+            "id": "d5",
+            "days": "7",
+            "outcome": "dead"
+          },
+          {
+            "id": "d6",
+            "days": "12",
+            "outcome": "alive"
+          },
+          {
+            "id": "d7",
+            "days": "",
+            "outcome": "dead"
+          },
+          {
+            "id": "d8",
+            "days": "-2",
+            "outcome": "dead"
+          },
+          {
+            "id": "d9",
+            "days": "4.5",
+            "outcome": "alive"
+          },
+          {
+            "id": "d10",
+            "days": "soon",
+            "outcome": "dead"
+          },
+          {
+            "id": "d11",
+            "days": " 9 ",
+            "outcome": "dead"
+          }
+        ]
       }
     ]
   },
@@ -14428,6 +19515,1856 @@
           }
         ],
         "tableRows": 994
+      },
+      {
+        "name": "TB meningitis Vietnam: days followed, deaths by HIV",
+        "leftOut": {},
+        "subjects": 413,
+        "logRank": {
+          "chiSquare": 5.935488619317621,
+          "degreesOfFreedom": 1,
+          "p": 0.01483895404233241
+        },
+        "groups": [
+          {
+            "name": "no",
+            "subjects": 339,
+            "events": 72,
+            "personDays": 27364,
+            "median": null,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 339,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9941002949852508,
+                "lower": 0.9766181777247107,
+                "upper": 0.9985212253697593
+              },
+              {
+                "day": 1,
+                "atRisk": 337,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9882005899705015,
+                "lower": 0.9688692810142038,
+                "upper": 0.9955550700344996
+              },
+              {
+                "day": 2,
+                "atRisk": 335,
+                "events": 4,
+                "censored": 0,
+                "survival": 0.976401179941003,
+                "lower": 0.9533674053297431,
+                "upper": 0.9881280333388477
+              },
+              {
+                "day": 3,
+                "atRisk": 331,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.967551622418879,
+                "lower": 0.9421738204099744,
+                "upper": 0.9818983992812231
+              },
+              {
+                "day": 4,
+                "atRisk": 328,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.9587020648967551,
+                "lower": 0.9312627361394723,
+                "upper": 0.9753321198516458
+              },
+              {
+                "day": 5,
+                "atRisk": 325,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9557522123893805,
+                "lower": 0.9276763854703878,
+                "upper": 0.9730863284837823
+              },
+              {
+                "day": 6,
+                "atRisk": 324,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9528023598820058,
+                "lower": 0.9241120687777761,
+                "upper": 0.9708163322046169
+              },
+              {
+                "day": 8,
+                "atRisk": 323,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9498525073746311,
+                "lower": 0.9205681590201373,
+                "upper": 0.9685241471401019
+              },
+              {
+                "day": 9,
+                "atRisk": 322,
+                "events": 2,
+                "censored": 1,
+                "survival": 0.9439528023598819,
+                "lower": 0.9135359721350957,
+                "upper": 0.9638799430037982
+              },
+              {
+                "day": 10,
+                "atRisk": 319,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9380346029720456,
+                "lower": 0.9065423593882268,
+                "upper": 0.9591529806820184
+              },
+              {
+                "day": 11,
+                "atRisk": 317,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9350755032781275,
+                "lower": 0.9030683970184218,
+                "upper": 0.9567656845421895
+              },
+              {
+                "day": 13,
+                "atRisk": 316,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9321164035842093,
+                "lower": 0.8996084907237899,
+                "upper": 0.9543638011148549
+              },
+              {
+                "day": 15,
+                "atRisk": 315,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9291573038902912,
+                "lower": 0.8961618671780803,
+                "upper": 0.9519481726379476
+              },
+              {
+                "day": 16,
+                "atRisk": 314,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.9202800048085368,
+                "lower": 0.8858949887206848,
+                "upper": 0.9446260570736089
+              },
+              {
+                "day": 18,
+                "atRisk": 311,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9173209051146187,
+                "lower": 0.8824950781261904,
+                "upper": 0.9421623640035198
+              },
+              {
+                "day": 19,
+                "atRisk": 310,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9143618054207007,
+                "lower": 0.8791055046423641,
+                "upper": 0.9396880866438826
+              },
+              {
+                "day": 20,
+                "atRisk": 309,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9114027057267826,
+                "lower": 0.8757258168584872,
+                "upper": 0.9372037031231284
+              },
+              {
+                "day": 24,
+                "atRisk": 308,
+                "events": 1,
+                "censored": 2,
+                "survival": 0.9084436060328644,
+                "lower": 0.872355597937251,
+                "upper": 0.9347096535546484
+              },
+              {
+                "day": 25,
+                "atRisk": 305,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9084436060328644,
+                "lower": 0.872355597937251,
+                "upper": 0.9347096535546484
+              },
+              {
+                "day": 26,
+                "atRisk": 304,
+                "events": 1,
+                "censored": 3,
+                "survival": 0.90545530469723,
+                "lower": 0.8689540625690025,
+                "upper": 0.9321854971585181
+              },
+              {
+                "day": 27,
+                "atRisk": 300,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.90545530469723,
+                "lower": 0.8689540625690025,
+                "upper": 0.9321854971585181
+              },
+              {
+                "day": 28,
+                "atRisk": 298,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.90545530469723,
+                "lower": 0.8689540625690025,
+                "upper": 0.9321854971585181
+              },
+              {
+                "day": 29,
+                "atRisk": 297,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.90545530469723,
+                "lower": 0.8689540625690025,
+                "upper": 0.9321854971585181
+              },
+              {
+                "day": 30,
+                "atRisk": 295,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9023859646813073,
+                "lower": 0.8654495788731661,
+                "upper": 0.9295943934604065
+              },
+              {
+                "day": 32,
+                "atRisk": 294,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8962472846494617,
+                "lower": 0.8584709865818474,
+                "upper": 0.9243840147707469
+              },
+              {
+                "day": 33,
+                "atRisk": 292,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8931779446335388,
+                "lower": 0.8549960254891656,
+                "upper": 0.9217654669552173
+              },
+              {
+                "day": 34,
+                "atRisk": 291,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.890108604617616,
+                "lower": 0.8515301067449842,
+                "upper": 0.919138456217147
+              },
+              {
+                "day": 35,
+                "atRisk": 290,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8839699245857704,
+                "lower": 0.8446240198270284,
+                "upper": 0.9138602423821411
+              },
+              {
+                "day": 37,
+                "atRisk": 288,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8809005845698475,
+                "lower": 0.8411832232452423,
+                "upper": 0.91120958950559
+              },
+              {
+                "day": 38,
+                "atRisk": 287,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8778312445539248,
+                "lower": 0.8377502076279826,
+                "upper": 0.9085515775044801
+              },
+              {
+                "day": 39,
+                "atRisk": 286,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.874761904538002,
+                "lower": 0.83432470880452,
+                "upper": 0.9058864407354456
+              },
+              {
+                "day": 41,
+                "atRisk": 285,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8716925645220791,
+                "lower": 0.8309064794060779,
+                "upper": 0.9032143996674465
+              },
+              {
+                "day": 42,
+                "atRisk": 284,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8655538844902335,
+                "lower": 0.8240909147650383,
+                "upper": 0.8978504236988364
+              },
+              {
+                "day": 43,
+                "atRisk": 282,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8624845444743108,
+                "lower": 0.8206931563624138,
+                "upper": 0.8951588698501866
+              },
+              {
+                "day": 45,
+                "atRisk": 281,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8594152044583879,
+                "lower": 0.8173018188571133,
+                "upper": 0.8924611755338162
+              },
+              {
+                "day": 46,
+                "atRisk": 280,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.8563458644424651,
+                "lower": 0.8139167198010536,
+                "upper": 0.8897575065371297
+              },
+              {
+                "day": 47,
+                "atRisk": 278,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8532654836351181,
+                "lower": 0.810523387925504,
+                "upper": 0.8870396089494363
+              },
+              {
+                "day": 49,
+                "atRisk": 277,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.850185102827771,
+                "lower": 0.8071360687953089,
+                "upper": 0.8843159781669301
+              },
+              {
+                "day": 51,
+                "atRisk": 276,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8471047220204241,
+                "lower": 0.8037546027583916,
+                "upper": 0.8815867582581599
+              },
+              {
+                "day": 53,
+                "atRisk": 275,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.844024341213077,
+                "lower": 0.8003788385125243,
+                "upper": 0.8788520862014728
+              },
+              {
+                "day": 55,
+                "atRisk": 274,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.837863579598383,
+                "lower": 0.7936438484014207,
+                "upper": 0.8733669009129619
+              },
+              {
+                "day": 56,
+                "atRisk": 272,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.834783198791036,
+                "lower": 0.790284356566858,
+                "upper": 0.8706166302590276
+              },
+              {
+                "day": 59,
+                "atRisk": 271,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8317028179836891,
+                "lower": 0.78693003363871,
+                "upper": 0.8678613933760141
+              },
+              {
+                "day": 60,
+                "atRisk": 270,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.8317028179836891,
+                "lower": 0.78693003363871,
+                "upper": 0.8678613933760141
+              },
+              {
+                "day": 62,
+                "atRisk": 269,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.828610985946575,
+                "lower": 0.7835662707501463,
+                "upper": 0.8650923733271346
+              },
+              {
+                "day": 63,
+                "atRisk": 268,
+                "events": 2,
+                "censored": 2,
+                "survival": 0.8224273218723468,
+                "lower": 0.7768537308633658,
+                "upper": 0.8595399961213778
+              },
+              {
+                "day": 66,
+                "atRisk": 264,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.8224273218723468,
+                "lower": 0.7768537308633658,
+                "upper": 0.8595399961213778
+              },
+              {
+                "day": 69,
+                "atRisk": 263,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8193002217891819,
+                "lower": 0.7734603671564767,
+                "upper": 0.8567291938718691
+              },
+              {
+                "day": 70,
+                "atRisk": 262,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8161731217060172,
+                "lower": 0.77007199118696,
+                "upper": 0.8539136973464642
+              },
+              {
+                "day": 74,
+                "atRisk": 261,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8130460216228523,
+                "lower": 0.7666884963993281,
+                "upper": 0.85109359968068
+              },
+              {
+                "day": 77,
+                "atRisk": 260,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8099189215396875,
+                "lower": 0.7633097810281169,
+                "upper": 0.848268990123942
+              },
+              {
+                "day": 79,
+                "atRisk": 259,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8067918214565226,
+                "lower": 0.7599357478068316,
+                "upper": 0.8454399542568795
+              },
+              {
+                "day": 80,
+                "atRisk": 258,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.800537621290193,
+                "lower": 0.7532013596534508,
+                "upper": 0.8397689287662866
+              },
+              {
+                "day": 83,
+                "atRisk": 256,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.7974105212070282,
+                "lower": 0.749840830369142,
+                "upper": 0.8369270937053358
+              },
+              {
+                "day": 84,
+                "atRisk": 254,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7942711097062131,
+                "lower": 0.7464694081229132,
+                "upper": 0.8340713304762425
+              },
+              {
+                "day": 85,
+                "atRisk": 253,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.7848528752037678,
+                "lower": 0.7363808523382491,
+                "upper": 0.8254797142066073
+              },
+              {
+                "day": 91,
+                "atRisk": 250,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7848528752037678,
+                "lower": 0.7363808523382491,
+                "upper": 0.8254797142066073
+              },
+              {
+                "day": 92,
+                "atRisk": 249,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7848528752037678,
+                "lower": 0.7363808523382491,
+                "upper": 0.8254797142066073
+              },
+              {
+                "day": 94,
+                "atRisk": 248,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7848528752037678,
+                "lower": 0.7363808523382491,
+                "upper": 0.8254797142066073
+              },
+              {
+                "day": 95,
+                "atRisk": 247,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7816753331988942,
+                "lower": 0.7329794670080392,
+                "upper": 0.8225773800148677
+              },
+              {
+                "day": 96,
+                "atRisk": 246,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7816753331988942,
+                "lower": 0.7329794670080392,
+                "upper": 0.8225773800148677
+              },
+              {
+                "day": 97,
+                "atRisk": 245,
+                "events": 0,
+                "censored": 245,
+                "survival": 0.7816753331988942,
+                "lower": 0.7329794670080392,
+                "upper": 0.8225773800148677
+              }
+            ],
+            "risks": [
+              {
+                "day": 30,
+                "risk": 0.09761403531869273,
+                "lower": 0.07040560653959349,
+                "upper": 0.1345504211268339
+              },
+              {
+                "day": 60,
+                "risk": 0.16829718201631094,
+                "lower": 0.1321386066239859,
+                "upper": 0.21306996636129005
+              },
+              {
+                "day": 90,
+                "risk": 0.21514712479623221,
+                "lower": 0.17452028579339274,
+                "upper": 0.2636191476617509
+              }
+            ]
+          },
+          {
+            "name": "yes",
+            "subjects": 74,
+            "events": 27,
+            "personDays": 5900,
+            "median": null,
+            "curve": [
+              {
+                "day": 4,
+                "atRisk": 74,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.972972972972973,
+                "lower": 0.8962303130967384,
+                "upper": 0.9931713001641529
+              },
+              {
+                "day": 8,
+                "atRisk": 72,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9594594594594595,
+                "lower": 0.8795647528942574,
+                "upper": 0.9867421294352986
+              },
+              {
+                "day": 20,
+                "atRisk": 71,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.945945945945946,
+                "lower": 0.8623626047630304,
+                "upper": 0.9793622076261679
+              },
+              {
+                "day": 21,
+                "atRisk": 70,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9324324324324326,
+                "lower": 0.8452628053879068,
+                "upper": 0.9713062094400944
+              },
+              {
+                "day": 25,
+                "atRisk": 69,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9189189189189191,
+                "lower": 0.8283997928531424,
+                "upper": 0.962732911914975
+              },
+              {
+                "day": 30,
+                "atRisk": 68,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9054054054054056,
+                "lower": 0.8117946524055487,
+                "upper": 0.9537441882426055
+              },
+              {
+                "day": 33,
+                "atRisk": 67,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.891891891891892,
+                "lower": 0.79543788334389,
+                "upper": 0.9444101528345945
+              },
+              {
+                "day": 42,
+                "atRisk": 66,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8783783783783785,
+                "lower": 0.7793120738445258,
+                "upper": 0.9347815626188638
+              },
+              {
+                "day": 45,
+                "atRisk": 65,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.864864864864865,
+                "lower": 0.7633989213042636,
+                "upper": 0.9248965886549775
+              },
+              {
+                "day": 48,
+                "atRisk": 64,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8513513513513515,
+                "lower": 0.7476814360670545,
+                "upper": 0.9147848033434798
+              },
+              {
+                "day": 49,
+                "atRisk": 63,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8243243243243245,
+                "lower": 0.7167749709322304,
+                "upper": 0.8939701651717422
+              },
+              {
+                "day": 51,
+                "atRisk": 61,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.810810810810811,
+                "lower": 0.701561321447651,
+                "upper": 0.8833018933401818
+              },
+              {
+                "day": 56,
+                "atRisk": 60,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7972972972972974,
+                "lower": 0.6864936062865084,
+                "upper": 0.872477851825117
+              },
+              {
+                "day": 58,
+                "atRisk": 59,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7837837837837839,
+                "lower": 0.6715631571119935,
+                "upper": 0.8615089932198179
+              },
+              {
+                "day": 59,
+                "atRisk": 58,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.7567567567567569,
+                "lower": 0.6420847617526634,
+                "upper": 0.8391727686607889
+              },
+              {
+                "day": 63,
+                "atRisk": 56,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7432432432432433,
+                "lower": 0.6275244018589057,
+                "upper": 0.8278202942757686
+              },
+              {
+                "day": 66,
+                "atRisk": 55,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7297297297297298,
+                "lower": 0.6130762336126416,
+                "upper": 0.8163532046521449
+              },
+              {
+                "day": 69,
+                "atRisk": 54,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7297297297297298,
+                "lower": 0.6130762336126416,
+                "upper": 0.8163532046521449
+              },
+              {
+                "day": 76,
+                "atRisk": 53,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.7021927587965325,
+                "lower": 0.5838062599689847,
+                "upper": 0.7927449780207276
+              },
+              {
+                "day": 78,
+                "atRisk": 51,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6884242733299338,
+                "lower": 0.5693398592944816,
+                "upper": 0.7807793979756922
+              },
+              {
+                "day": 83,
+                "atRisk": 50,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6746557878633351,
+                "lower": 0.5549803229987347,
+                "upper": 0.7687114147203508
+              },
+              {
+                "day": 85,
+                "atRisk": 49,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6608873023967364,
+                "lower": 0.5407241645941088,
+                "upper": 0.7565443676507206
+              },
+              {
+                "day": 90,
+                "atRisk": 48,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6471188169301377,
+                "lower": 0.5265683438883807,
+                "upper": 0.7442811914680334
+              },
+              {
+                "day": 94,
+                "atRisk": 47,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.633350331463539,
+                "lower": 0.512510214537607,
+                "upper": 0.7319244616020897
+              },
+              {
+                "day": 97,
+                "atRisk": 45,
+                "events": 0,
+                "censored": 45,
+                "survival": 0.633350331463539,
+                "lower": 0.512510214537607,
+                "upper": 0.7319244616020897
+              }
+            ],
+            "risks": [
+              {
+                "day": 30,
+                "risk": 0.0945945945945944,
+                "lower": 0.04625581175739446,
+                "upper": 0.1882053475944513
+              },
+              {
+                "day": 60,
+                "risk": 0.2432432432432431,
+                "lower": 0.16082723133921106,
+                "upper": 0.3579152382473366
+              },
+              {
+                "day": 90,
+                "risk": 0.35288118306986227,
+                "lower": 0.2557188085319666,
+                "upper": 0.4734316561116193
+              }
+            ]
+          }
+        ],
+        "tableRows": 616
+      },
+      {
+        "name": "TB meningitis Vietnam: days followed, deaths by grade",
+        "leftOut": {},
+        "subjects": 413,
+        "logRank": {
+          "chiSquare": 107.31910854895821,
+          "degreesOfFreedom": 2,
+          "p": 4.9653707001464804e-24
+        },
+        "groups": [
+          {
+            "name": "1",
+            "subjects": 161,
+            "events": 10,
+            "personDays": 14602,
+            "median": null,
+            "curve": [
+              {
+                "day": 6,
+                "atRisk": 161,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9937888198757764,
+                "lower": 0.9567326801218851,
+                "upper": 0.9991227308001895
+              },
+              {
+                "day": 9,
+                "atRisk": 160,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.9875776397515528,
+                "lower": 0.9512469474860861,
+                "upper": 0.9968786484142176
+              },
+              {
+                "day": 15,
+                "atRisk": 158,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9813271483607201,
+                "lower": 0.9432291804070476,
+                "upper": 0.9939393320669015
+              },
+              {
+                "day": 16,
+                "atRisk": 157,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9688261655790549,
+                "lower": 0.9267299929130861,
+                "upper": 0.9869053368898197
+              },
+              {
+                "day": 26,
+                "atRisk": 155,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9688261655790549,
+                "lower": 0.9267299929130861,
+                "upper": 0.9869053368898197
+              },
+              {
+                "day": 28,
+                "atRisk": 153,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9688261655790549,
+                "lower": 0.9267299929130861,
+                "upper": 0.9869053368898197
+              },
+              {
+                "day": 29,
+                "atRisk": 152,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9688261655790549,
+                "lower": 0.9267299929130861,
+                "upper": 0.9869053368898197
+              },
+              {
+                "day": 45,
+                "atRisk": 151,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9624100982573393,
+                "lower": 0.918237796670667,
+                "upper": 0.9829370567891722
+              },
+              {
+                "day": 49,
+                "atRisk": 150,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9559940309356236,
+                "lower": 0.9098982169809975,
+                "upper": 0.9787788141541438
+              },
+              {
+                "day": 53,
+                "atRisk": 149,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.949577963613908,
+                "lower": 0.901690516220906,
+                "upper": 0.9744650155718516
+              },
+              {
+                "day": 58,
+                "atRisk": 148,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9431618962921924,
+                "lower": 0.8935976656617962,
+                "upper": 0.9700204539269137
+              },
+              {
+                "day": 60,
+                "atRisk": 147,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9431618962921924,
+                "lower": 0.8935976656617962,
+                "upper": 0.9700204539269137
+              },
+              {
+                "day": 94,
+                "atRisk": 146,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9431618962921924,
+                "lower": 0.8935976656617962,
+                "upper": 0.9700204539269137
+              },
+              {
+                "day": 95,
+                "atRisk": 145,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9366573314901773,
+                "lower": 0.8854454554020001,
+                "upper": 0.965416168171568
+              },
+              {
+                "day": 97,
+                "atRisk": 144,
+                "events": 0,
+                "censored": 144,
+                "survival": 0.9366573314901773,
+                "lower": 0.8854454554020001,
+                "upper": 0.965416168171568
+              }
+            ],
+            "risks": [
+              {
+                "day": 30,
+                "risk": 0.031173834420945123,
+                "lower": 0.01309466311018026,
+                "upper": 0.07327000708691389
+              },
+              {
+                "day": 60,
+                "risk": 0.05683810370780762,
+                "lower": 0.029979546073086283,
+                "upper": 0.10640233433820379
+              },
+              {
+                "day": 90,
+                "risk": 0.05683810370780762,
+                "lower": 0.029979546073086283,
+                "upper": 0.10640233433820379
+              }
+            ]
+          },
+          {
+            "name": "2",
+            "subjects": 211,
+            "events": 61,
+            "personDays": 16752,
+            "median": null,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 211,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.995260663507109,
+                "lower": 0.9668374157825811,
+                "upper": 0.9993310385842372
+              },
+              {
+                "day": 1,
+                "atRisk": 210,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.990521327014218,
+                "lower": 0.9626351080166321,
+                "upper": 0.997620946504225
+              },
+              {
+                "day": 2,
+                "atRisk": 209,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9810426540284359,
+                "lower": 0.9502826817162824,
+                "upper": 0.9928425090085589
+              },
+              {
+                "day": 4,
+                "atRisk": 207,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.971563981042654,
+                "lower": 0.9378040197666405,
+                "upper": 0.9871236366584099
+              },
+              {
+                "day": 5,
+                "atRisk": 205,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9668246445497629,
+                "lower": 0.9316744621260551,
+                "upper": 0.9840450990593553
+              },
+              {
+                "day": 8,
+                "atRisk": 204,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.962085308056872,
+                "lower": 0.9256190247657952,
+                "upper": 0.9808565901160601
+              },
+              {
+                "day": 9,
+                "atRisk": 203,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9573459715639809,
+                "lower": 0.9196322812613733,
+                "upper": 0.9775756738022614
+              },
+              {
+                "day": 10,
+                "atRisk": 202,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.947867298578199,
+                "lower": 0.9078413121178677,
+                "upper": 0.9707864211700303
+              },
+              {
+                "day": 11,
+                "atRisk": 200,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9431279620853079,
+                "lower": 0.9020263575978645,
+                "upper": 0.9672964113185856
+              },
+              {
+                "day": 16,
+                "atRisk": 199,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9383886255924169,
+                "lower": 0.8962589199024321,
+                "upper": 0.9637520811707667
+              },
+              {
+                "day": 18,
+                "atRisk": 198,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9336492890995258,
+                "lower": 0.890535078754636,
+                "upper": 0.9601588379990331
+              },
+              {
+                "day": 20,
+                "atRisk": 197,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9289099526066348,
+                "lower": 0.8848514038788315,
+                "upper": 0.9565211994367097
+              },
+              {
+                "day": 21,
+                "atRisk": 196,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9241706161137438,
+                "lower": 0.8792048874479761,
+                "upper": 0.9528429868782067
+              },
+              {
+                "day": 24,
+                "atRisk": 195,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9241706161137438,
+                "lower": 0.8792048874479761,
+                "upper": 0.9528429868782067
+              },
+              {
+                "day": 25,
+                "atRisk": 193,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9241706161137438,
+                "lower": 0.8792048874479761,
+                "upper": 0.9528429868782067
+              },
+              {
+                "day": 26,
+                "atRisk": 192,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.9193572274881514,
+                "lower": 0.8734771303505733,
+                "upper": 0.9490810255101438
+              },
+              {
+                "day": 27,
+                "atRisk": 190,
+                "events": 0,
+                "censored": 2,
+                "survival": 0.9193572274881514,
+                "lower": 0.8734771303505733,
+                "upper": 0.9490810255101438
+              },
+              {
+                "day": 29,
+                "atRisk": 188,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.9193572274881514,
+                "lower": 0.8734771303505733,
+                "upper": 0.9490810255101438
+              },
+              {
+                "day": 30,
+                "atRisk": 187,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9144408786780543,
+                "lower": 0.8676251791007044,
+                "upper": 0.9452181816258197
+              },
+              {
+                "day": 32,
+                "atRisk": 186,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9095245298679573,
+                "lower": 0.8618111815883254,
+                "upper": 0.9413200201912507
+              },
+              {
+                "day": 33,
+                "atRisk": 185,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9046081810578602,
+                "lower": 0.8560322736942269,
+                "upper": 0.9373889918834111
+              },
+              {
+                "day": 34,
+                "atRisk": 184,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8996918322477632,
+                "lower": 0.8502859712842654,
+                "upper": 0.9334272522227133
+              },
+              {
+                "day": 35,
+                "atRisk": 183,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.889859134627569,
+                "lower": 0.838882752061719,
+                "upper": 0.9254190614124452
+              },
+              {
+                "day": 38,
+                "atRisk": 181,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.884942785817472,
+                "lower": 0.8332222247706519,
+                "upper": 0.9213758289643746
+              },
+              {
+                "day": 39,
+                "atRisk": 180,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8800264370073749,
+                "lower": 0.8275870067981923,
+                "upper": 0.9173083786850393
+              },
+              {
+                "day": 42,
+                "atRisk": 179,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8751100881972779,
+                "lower": 0.821975741372739,
+                "upper": 0.9132179449494674
+              },
+              {
+                "day": 43,
+                "atRisk": 178,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8701937393871808,
+                "lower": 0.8163872062353,
+                "upper": 0.9091056469736827
+              },
+              {
+                "day": 47,
+                "atRisk": 177,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8652773905770837,
+                "lower": 0.8108202955060597,
+                "upper": 0.9049725032988029
+              },
+              {
+                "day": 48,
+                "atRisk": 176,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8603610417669867,
+                "lower": 0.8052740046188889,
+                "upper": 0.9008194440024928
+              },
+              {
+                "day": 49,
+                "atRisk": 175,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8554446929568896,
+                "lower": 0.7997474177070683,
+                "upper": 0.8966473210596044
+              },
+              {
+                "day": 51,
+                "atRisk": 174,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8456119953366955,
+                "lower": 0.7887500736226405,
+                "upper": 0.888248953416948
+              },
+              {
+                "day": 55,
+                "atRisk": 172,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8357792977165014,
+                "lower": 0.7778223440229222,
+                "upper": 0.879782960392367
+              },
+              {
+                "day": 56,
+                "atRisk": 170,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.8259466000963073,
+                "lower": 0.7669591921268745,
+                "upper": 0.87125410476722
+              },
+              {
+                "day": 59,
+                "atRisk": 168,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.811197553666016,
+                "lower": 0.7507762425016675,
+                "upper": 0.858351807808906
+              },
+              {
+                "day": 62,
+                "atRisk": 165,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.8062812048559189,
+                "lower": 0.7454098904331027,
+                "upper": 0.8540237341373969
+              },
+              {
+                "day": 63,
+                "atRisk": 164,
+                "events": 3,
+                "censored": 2,
+                "survival": 0.7915321584256277,
+                "lower": 0.729389183860724,
+                "upper": 0.8409629147193218
+              },
+              {
+                "day": 66,
+                "atRisk": 159,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.7865539687499948,
+                "lower": 0.7239941300246834,
+                "upper": 0.8365380459873382
+              },
+              {
+                "day": 69,
+                "atRisk": 157,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.7815440708598674,
+                "lower": 0.7185709651800418,
+                "upper": 0.8320769741411046
+              },
+              {
+                "day": 70,
+                "atRisk": 155,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7765018510478683,
+                "lower": 0.7131190636502371,
+                "upper": 0.8275792478190964
+              },
+              {
+                "day": 74,
+                "atRisk": 154,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7714596312358691,
+                "lower": 0.7076800732673533,
+                "upper": 0.8230694578327928
+              },
+              {
+                "day": 76,
+                "atRisk": 153,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.7613751916118708,
+                "lower": 0.6968395325687351,
+                "upper": 0.8140147969091323
+              },
+              {
+                "day": 77,
+                "atRisk": 151,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7563329717998717,
+                "lower": 0.6914373831341064,
+                "upper": 0.809470443329334
+              },
+              {
+                "day": 79,
+                "atRisk": 150,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7512907519878725,
+                "lower": 0.6860469437230896,
+                "upper": 0.8049150628769943
+              },
+              {
+                "day": 80,
+                "atRisk": 149,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.7412063123638742,
+                "lower": 0.6753001764342789,
+                "upper": 0.7957721117504966
+              },
+              {
+                "day": 83,
+                "atRisk": 147,
+                "events": 2,
+                "censored": 1,
+                "survival": 0.7311218727398759,
+                "lower": 0.6645973317013323,
+                "upper": 0.7865876117278168
+              },
+              {
+                "day": 84,
+                "atRisk": 144,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7260446375125157,
+                "lower": 0.6592182858838197,
+                "upper": 0.7819528062043986
+              },
+              {
+                "day": 85,
+                "atRisk": 143,
+                "events": 4,
+                "censored": 0,
+                "survival": 0.7057356966030747,
+                "lower": 0.6378073181273125,
+                "upper": 0.7633146568022879
+              },
+              {
+                "day": 91,
+                "atRisk": 139,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7057356966030747,
+                "lower": 0.6378073181273125,
+                "upper": 0.7633146568022879
+              },
+              {
+                "day": 92,
+                "atRisk": 138,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7057356966030747,
+                "lower": 0.6378073181273125,
+                "upper": 0.7633146568022879
+              },
+              {
+                "day": 94,
+                "atRisk": 137,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.7005843411534172,
+                "lower": 0.6323888432510476,
+                "upper": 0.7585724510411238
+              },
+              {
+                "day": 96,
+                "atRisk": 135,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.7005843411534172,
+                "lower": 0.6323888432510476,
+                "upper": 0.7585724510411238
+              },
+              {
+                "day": 97,
+                "atRisk": 134,
+                "events": 0,
+                "censored": 134,
+                "survival": 0.7005843411534172,
+                "lower": 0.6323888432510476,
+                "upper": 0.7585724510411238
+              }
+            ],
+            "risks": [
+              {
+                "day": 30,
+                "risk": 0.08555912132194565,
+                "lower": 0.05478181837418028,
+                "upper": 0.13237482089929564
+              },
+              {
+                "day": 60,
+                "risk": 0.18880244633398402,
+                "lower": 0.14164819219109404,
+                "upper": 0.24922375749833248
+              },
+              {
+                "day": 90,
+                "risk": 0.29426430339692533,
+                "lower": 0.23668534319771206,
+                "upper": 0.3621926818726875
+              }
+            ]
+          },
+          {
+            "name": "3",
+            "subjects": 41,
+            "events": 28,
+            "personDays": 1910,
+            "median": 41,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 41,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.975609756097561,
+                "lower": 0.8392024115922916,
+                "upper": 0.9965279271383641
+              },
+              {
+                "day": 1,
+                "atRisk": 40,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.9512195121951219,
+                "lower": 0.8187369290497497,
+                "upper": 0.9875721885968728
+              },
+              {
+                "day": 2,
+                "atRisk": 39,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.9024390243902438,
+                "lower": 0.7606132171607282,
+                "upper": 0.9622207734602163
+              },
+              {
+                "day": 3,
+                "atRisk": 37,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.8292682926829267,
+                "lower": 0.6749468591717613,
+                "upper": 0.914705108940567
+              },
+              {
+                "day": 4,
+                "atRisk": 34,
+                "events": 3,
+                "censored": 0,
+                "survival": 0.7560975609756097,
+                "lower": 0.5941207766740944,
+                "upper": 0.8605975629434046
+              },
+              {
+                "day": 8,
+                "atRisk": 31,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7317073170731706,
+                "lower": 0.5681242061420454,
+                "upper": 0.8414930702545355
+              },
+              {
+                "day": 13,
+                "atRisk": 30,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.7073170731707316,
+                "lower": 0.5425544490177009,
+                "upper": 0.8219319377072414
+              },
+              {
+                "day": 19,
+                "atRisk": 29,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6829268292682926,
+                "lower": 0.5173900911294715,
+                "upper": 0.8019460993496959
+              },
+              {
+                "day": 20,
+                "atRisk": 28,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6585365853658536,
+                "lower": 0.49261345248006155,
+                "upper": 0.7815609624643184
+              },
+              {
+                "day": 24,
+                "atRisk": 27,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6341463414634146,
+                "lower": 0.468210176087156,
+                "upper": 0.7607967820467503
+              },
+              {
+                "day": 25,
+                "atRisk": 26,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.6097560975609756,
+                "lower": 0.4441688581315286,
+                "upper": 0.7396696341326796
+              },
+              {
+                "day": 30,
+                "atRisk": 25,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5853658536585366,
+                "lower": 0.4204807437706062,
+                "upper": 0.7181921135114431
+              },
+              {
+                "day": 32,
+                "atRisk": 24,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5609756097560975,
+                "lower": 0.39713949230127005,
+                "upper": 0.6963738352080328
+              },
+              {
+                "day": 33,
+                "atRisk": 23,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5365853658536585,
+                "lower": 0.37414100861613886,
+                "upper": 0.6742217909203927
+              },
+              {
+                "day": 37,
+                "atRisk": 22,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.5121951219512194,
+                "lower": 0.3514833368217618,
+                "upper": 0.6517405936246251
+              },
+              {
+                "day": 41,
+                "atRisk": 21,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.48780487804878037,
+                "lower": 0.32916661317087736,
+                "upper": 0.6289326315386194
+              },
+              {
+                "day": 42,
+                "atRisk": 20,
+                "events": 2,
+                "censored": 0,
+                "survival": 0.43902439024390233,
+                "lower": 0.28556714804062455,
+                "upper": 0.5823352259104112
+              },
+              {
+                "day": 45,
+                "atRisk": 18,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.4146341463414633,
+                "lower": 0.26429555907763846,
+                "upper": 0.5585397592335726
+              },
+              {
+                "day": 46,
+                "atRisk": 17,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.39024390243902424,
+                "lower": 0.24338758411295988,
+                "upper": 0.5344052692987724
+              },
+              {
+                "day": 49,
+                "atRisk": 15,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.3642276422764226,
+                "lower": 0.22103395007273074,
+                "upper": 0.5087583244434127
+              },
+              {
+                "day": 78,
+                "atRisk": 14,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.338211382113821,
+                "lower": 0.19920897574873028,
+                "upper": 0.4826694940948164
+              },
+              {
+                "day": 90,
+                "atRisk": 13,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.3121951219512194,
+                "lower": 0.17793086800756547,
+                "upper": 0.4561200496486825
+              },
+              {
+                "day": 97,
+                "atRisk": 12,
+                "events": 0,
+                "censored": 12,
+                "survival": 0.3121951219512194,
+                "lower": 0.17793086800756547,
+                "upper": 0.4561200496486825
+              }
+            ],
+            "risks": [
+              {
+                "day": 30,
+                "risk": 0.41463414634146345,
+                "lower": 0.2818078864885569,
+                "upper": 0.5795192562293938
+              },
+              {
+                "day": 60,
+                "risk": 0.6357723577235774,
+                "lower": 0.49124167555658727,
+                "upper": 0.7789660499272693
+              },
+              {
+                "day": 90,
+                "risk": 0.6878048780487807,
+                "lower": 0.5438799503513174,
+                "upper": 0.8220691319924345
+              }
+            ]
+          }
+        ],
+        "tableRows": 637
+      },
+      {
+        "name": "made-up: days followed, day 0, ties and every reason days are left out",
+        "leftOut": {
+          "no days followed": 1,
+          "days not a whole number of 0 or more": 3
+        },
+        "subjects": 11,
+        "logRank": null,
+        "groups": [
+          {
+            "name": "all",
+            "subjects": 7,
+            "events": 4,
+            "personDays": 34,
+            "median": 7,
+            "curve": [
+              {
+                "day": 0,
+                "atRisk": 7,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.8571428571428572,
+                "lower": 0.33405387929222174,
+                "upper": 0.9785610585261756
+              },
+              {
+                "day": 3,
+                "atRisk": 5,
+                "events": 1,
+                "censored": 1,
+                "survival": 0.6857142857142858,
+                "lower": 0.21279740542935327,
+                "upper": 0.9121117612054142
+              },
+              {
+                "day": 7,
+                "atRisk": 3,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.4571428571428573,
+                "lower": 0.06909121833548473,
+                "upper": 0.7951056045270967
+              },
+              {
+                "day": 9,
+                "atRisk": 2,
+                "events": 1,
+                "censored": 0,
+                "survival": 0.22857142857142865,
+                "lower": 0.0097796888917712,
+                "upper": 0.6245432619841714
+              },
+              {
+                "day": 12,
+                "atRisk": 1,
+                "events": 0,
+                "censored": 1,
+                "survival": 0.22857142857142865,
+                "lower": 0.0097796888917712,
+                "upper": 0.6245432619841714
+              }
+            ],
+            "risks": [
+              {
+                "day": 0,
+                "risk": 0.1428571428571428,
+                "lower": 0.021438941473824413,
+                "upper": 0.6659461207077783
+              },
+              {
+                "day": 3,
+                "risk": 0.31428571428571417,
+                "lower": 0.08788823879458585,
+                "upper": 0.7872025945706467
+              },
+              {
+                "day": 10,
+                "risk": 0.7714285714285714,
+                "lower": 0.3754567380158286,
+                "upper": 0.9902203111082288
+              }
+            ]
+          }
+        ],
+        "tableRows": 35
       }
     ]
   },
@@ -14436,6 +21373,6 @@
   "integrity": {
     "algorithm": "sha256-canonical-json",
     "note": "SHA-256 of this fixture with the integrity field removed, serialised with object keys sorted, no whitespace and UTF-8. Not the file's bytes: the lab reads fixtures through a transport that re-serialises JSON.",
-    "value": "badb939fdf35744cfa1a1092d71d4bd651dc843f8c313099407b2f2d7291cfb8"
+    "value": "becfc533416746f2a9df1409ea7411f01868eda70cf5e9aed048627b7192f787"
   }
 }

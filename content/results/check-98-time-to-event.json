@@ -1,6 +1,6 @@
 {
  "check": "98-time-to-event",
- "ranAt": "2026-12-30T23:07:51.102840+00:00",
+ "ranAt": "2026-12-30T23:48:40.608153+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "time-to-event-001",
-  "sha256": "badb939fdf35744cfa1a1092d71d4bd651dc843f8c313099407b2f2d7291cfb8",
+  "sha256": "becfc533416746f2a9df1409ea7411f01868eda70cf5e9aed048627b7192f787",
   "application": {
    "name": "Fieldwork",
    "version": "0.238.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:time_to_event",
-   "release": "0.1.2",
+   "release": "0.2.0",
    "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
    "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
    "computation": {
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "688bef49612ab84393864701e36659e452a1f08756235357d2835a8d2efd0482"
+    "sha256": "f5f61030ddd31d03a30e3a66d3e199ba978821e224e4281af2c7f728779b1764"
    }
   }
  },
@@ -490,6 +490,151 @@
      "p": 0.0021689667872410966
     }
    }
+  },
+  {
+   "name": "TB meningitis Vietnam: days followed, deaths by HIV",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group no: counts": true,
+    "group no: median": true,
+    "group no: days, at risk, events, censored": true,
+    "group no: survival": true,
+    "group no: limits": true,
+    "group no: risks": true,
+    "group yes: counts": true,
+    "group yes: median": true,
+    "group yes: days, at risk, events, censored": true,
+    "group yes: survival": true,
+    "group yes: limits": true,
+    "group yes: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.4432899320127035e-15,
+    "limit": 1.4432899320127035e-15
+   },
+   "medians": [
+    {
+     "group": "no",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "yes",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 5.935488619317621,
+     "degreesOfFreedom": 1,
+     "p": 0.01483895404233241
+    },
+    "lifelines": {
+     "chiSquare": 5.935488619317642,
+     "degreesOfFreedom": 1,
+     "p": 0.014838954042332342
+    }
+   }
+  },
+  {
+   "name": "TB meningitis Vietnam: days followed, deaths by grade",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group 1: counts": true,
+    "group 1: median": true,
+    "group 1: days, at risk, events, censored": true,
+    "group 1: survival": true,
+    "group 1: limits": true,
+    "group 1: risks": true,
+    "group 2: counts": true,
+    "group 2: median": true,
+    "group 2: days, at risk, events, censored": true,
+    "group 2: survival": true,
+    "group 2: limits": true,
+    "group 2: risks": true,
+    "group 3: counts": true,
+    "group 3: median": true,
+    "group 3: days, at risk, events, censored": true,
+    "group 3: survival": true,
+    "group 3: limits": true,
+    "group 3: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 6.661338147750939e-16,
+    "limit": 2.886579864025407e-15
+   },
+   "medians": [
+    {
+     "group": "1",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "2",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "3",
+     "fieldwork": 41,
+     "atHalf": 41,
+     "lifelines": 41.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 107.31910854895821,
+     "degreesOfFreedom": 2,
+     "p": 4.9653707001464804e-24
+    },
+    "lifelines": {
+     "chiSquare": 107.31910854895852,
+     "degreesOfFreedom": 2,
+     "p": 4.965370700145692e-24
+    }
+   }
+  },
+  {
+   "name": "made-up: days followed, day 0, ties and every reason days are left out",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group all: counts": true,
+    "group all: median": true,
+    "group all: days, at risk, events, censored": true,
+    "group all: survival": true,
+    "group all: limits": true,
+    "group all: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.6653345369377348e-16,
+    "limit": 1.1102230246251565e-16
+   },
+   "medians": [
+    {
+     "group": "all",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": null,
+    "lifelines": null
+   }
   }
  ],
  "probes": {
@@ -497,7 +642,8 @@
   "plain Greenwood interval": true,
   "log-rank on k degrees of freedom": true,
   "a reason miscounted": true,
-  "median one day later": true
+  "median one day later": true,
+  "a fractional day timed": true
  },
  "agrees": true,
  "notEstablished": [

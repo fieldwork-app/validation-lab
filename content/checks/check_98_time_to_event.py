@@ -8,6 +8,8 @@ the risk by chosen days and person-days, and the log-rank test between groups.
 declares, written again here; the curve, its interval, the median and the test are lifelines'.
 
 - **Who is left out, and why**: the same counts by reason.
+- **Days already counted** (Time to event 0.2.0, 2026-12-30): where a case gives daysField, each subject's time is that
+  column, a whole number of 0 or more, and there is no start or end date.
 - **The groups**: the same names in the same order, subjects, events and person-days exactly.
 - **The curve**: the same days, number at risk, events and censorings exactly (lifelines' event table); survival within
   1e-12; each limit within 1e-9 of lifelines' exponential Greenwood interval, and empty where lifelines' is not finite
@@ -20,7 +22,7 @@ declares, written again here; the curve, its interval, the median and the test a
   freedom exactly and its p within 1e-9.
 
 Probes: censorings counted before events on a shared day, the plain Greenwood interval, the log-rank test on k degrees
-of freedom, a left-out reason miscounted and a median moved one day must each diverge.
+of freedom, a left-out reason miscounted, a median moved one day and a fractional day timed must each diverge.
 """
 import copy
 import json
@@ -67,9 +69,20 @@ def timed(case):
     o, left, subjects = case["options"], {}, []
     events = {v.strip() for v in o["eventValues"]}
     ends = day_of(o["followUpEnds"]) if o.get("followUpEnds") else None
+    days_field = (o.get("daysField") or "").strip()
     for r in case["records"]:
         def drop(why):
             left[why] = left.get(why, 0) + 1
+        group = ((r.get(o["groupBy"]) or "").strip() or f"No {o['groupBy']}") if o.get("groupBy") else "all"
+        if days_field:
+            # Days already counted (Time to event 0.2.0): the column itself, a whole number of 0 or more.
+            text = (r.get(days_field) or "").strip()
+            if not text:
+                drop("no days followed"); continue
+            if not re.fullmatch(r"[0-9]+", text):
+                drop("days not a whole number of 0 or more"); continue
+            subjects.append({"group": group, "days": int(text), "event": (r.get(o["eventField"]) or "").strip() in events})
+            continue
         start_text = (r.get(o["startField"]) or "").strip()
         if not start_text:
             drop("no start"); continue
@@ -90,7 +103,6 @@ def timed(case):
             end = ends
         if end < start:
             drop("ends before it starts"); continue
-        group = ((r.get(o["groupBy"]) or "").strip() or f"No {o['groupBy']}") if o.get("groupBy") else "all"
         subjects.append({"group": group, "days": end - start, "event": event})
     return subjects, left
 
@@ -224,10 +236,16 @@ def probes(cases, theirs):
     def median_moved(c):
         c[1]["groups"][0]["median"] += 1
 
+    def fractional_day_timed(c):
+        # 4.5 days read as a time rather than left out: one fewer left out, one more subject, an extra censoring.
+        case = next(x for x in c if x["leftOut"].get("days not a whole number of 0 or more"))
+        case["leftOut"]["days not a whole number of 0 or more"] -= 1
+        case["groups"][0]["subjects"] += 1
+
     out = {}
     for name, plant in [("censorings before events", censored_first), ("plain Greenwood interval", plain_greenwood),
                         ("log-rank on k degrees of freedom", k_degrees), ("a reason miscounted", miscounted),
-                        ("median one day later", median_moved)]:
+                        ("median one day later", median_moved), ("a fractional day timed", fractional_day_timed)]:
         planted = copy.deepcopy(cases)
         plant(planted)
         out[name] = not all(compare_case(a, b)["agrees"] for a, b in zip(planted, theirs))
