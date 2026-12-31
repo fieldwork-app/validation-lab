@@ -1,6 +1,6 @@
 {
  "check": "98-time-to-event",
- "ranAt": "2026-12-30T23:48:40.608153+00:00",
+ "ranAt": "2026-12-31T02:11:19.092611+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,

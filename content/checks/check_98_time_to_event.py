@@ -76,7 +76,8 @@ def timed(case):
         group = ((r.get(o["groupBy"]) or "").strip() or f"No {o['groupBy']}") if o.get("groupBy") else "all"
         if days_field:
             # Days already counted (Time to event 0.2.0): the column itself, a whole number of 0 or more.
-            text = (r.get(days_field) or "").strip()
+            value = r.get(days_field)
+            text = ("" if value is None else str(value)).strip()
             if not text:
                 drop("no days followed"); continue
             if not re.fullmatch(r"[0-9]+", text):
