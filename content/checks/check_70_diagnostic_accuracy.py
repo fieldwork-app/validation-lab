@@ -45,6 +45,7 @@ practitioner's answer; a table with an empty group, which the two-by-two refuses
 
 Design record: fieldwork TODO, 0.232 item 8.
 """
+import copy
 import json
 import math
 import pathlib
@@ -101,14 +102,19 @@ KATZ = "Katz log"
 def likelihood_ratio(e, cells):
     """One likelihood ratio against statsmodels' risk ratio of the table read down its columns."""
     w, x, y, z = (cells[k] for k in LIKELIHOOD_RATIOS[e["name"]])
+    # The method is named on every likelihood ratio Fieldwork returns, with a value or without (PR #53 review).
     if w + x == 0 or y + z == 0 or y == 0:
         # No column to divide by, or a denominator proportion of 0: no finite value.
-        ok = e["value"] is None and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
-        return {"name": e["name"], "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "no value, and why", "agrees": ok}
+        ok = (e["value"] is None and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
+              and e["method"] == KATZ)
+        return {"name": e["name"], "method": e["method"], "expectedMethod": KATZ,
+                "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "no value, and why", "agrees": ok}
     if w == 0:
         # A numerator of 0: the ratio is 0 and its log interval is undefined.
-        ok = e["value"] == 0 and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
-        return {"name": e["name"], "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "0, no interval, and why", "agrees": ok}
+        ok = (e["value"] == 0 and e["lower"] is None and e["upper"] is None and bool(e["unavailable"])
+              and e["method"] == KATZ)
+        return {"name": e["name"], "method": e["method"], "expectedMethod": KATZ,
+                "fieldwork": [e["value"], e["lower"], e["upper"]], "expected": "0, no interval, and why", "agrees": ok}
     # NO HALF ADDED TO THE CELLS: statsmodels adds 0.5 to every cell of a table with a zero unless told not to, and
     # Fieldwork adds nothing (the first run, 2026-12-30, disagreed on exactly the two tables with a zero cell).
     t = Table2x2(np.array([[w, x], [y, z]], dtype=float), shift_zeros=False)
@@ -119,14 +125,26 @@ def likelihood_ratio(e, cells):
     return {"name": e["name"], "method": e["method"], "expectedMethod": KATZ, "fieldwork": got, "statsmodels": want, "agrees": ok}
 
 
-def run(fixture_path=FIXTURE):
-    fixture, digest = load_fixture(fixture_path)
+# EVERY TABLE MUST CARRY EVERY MEASURE: a measure missing from the fixture was compared with nothing and passed
+# (PR #53 review: deleting all 16 likelihood ratios still agreed). The fixture's tables are all read as people
+# came, so the predictive values are expected too.
+EXPECTED = set(FORMULA) | set(LIKELIHOOD_RATIOS)
+
+
+def evaluate(fixture):
+    """Every table's figures and the divergences, from a fixture already loaded."""
     exact_below = fixture["declaredParameters"]["exactBelow"]
     divergences, cases = [], []
     inputs = {t["name"]: t for t in fixture["input"]["tables"]}
     for table in fixture["output"]["tables"]:
         cells = inputs[table["name"]]
         figures = []
+        names = [e["name"] for e in table["estimates"]]
+        for name in sorted(EXPECTED - set(names)):
+            divergences.append({"case": table["name"], "what": name, "expected": "the measure", "fieldwork": "missing"})
+        for name in sorted({n for n in names if names.count(n) > 1} | (set(names) - EXPECTED)):
+            divergences.append({"case": table["name"], "what": name, "expected": "once, by a known name",
+                                "fieldwork": f"{names.count(name)} times"})
         for e in table["estimates"]:
             if e["name"] in LIKELIHOOD_RATIOS:
                 figure = likelihood_ratio(e, cells)
@@ -171,15 +189,94 @@ def run(fixture_path=FIXTURE):
             if not ok:
                 divergences.append({"case": table["name"], "what": e["name"], "figure": figure})
         cases.append({"name": table["name"], "cells": cells, "figures": figures})
+    return cases, divergences
+
+
+def probes(fixture):
+    """Wrong answers planted in a copy of the fixture; each must be caught. True means caught."""
+    def caught(change):
+        planted = copy.deepcopy(fixture)
+        change(planted["output"]["tables"])
+        return bool(evaluate(planted)[1])
+
+    def estimate(tables, table, name):
+        return next(e for t in tables if t["name"] == table for e in t["estimates"] if e["name"] == name)
+
+    def finite_bound(tables):
+        estimate(tables, "moderate", "positive likelihood ratio")["upper"] *= 1 + 1e-6
+
+    def wrong_method(tables):
+        estimate(tables, "moderate", "positive likelihood ratio")["method"] = "Wald"
+
+    def swapped(tables):
+        for t in tables:
+            if t["name"] == "moderate":
+                p, n = (next(e for e in t["estimates"] if e["name"] == k) for k in LIKELIHOOD_RATIOS)
+                for k in ("value", "lower", "upper"):
+                    p[k], n[k] = n[k], p[k]
+
+    def value_where_none(tables):
+        for t in tables:
+            for e in t["estimates"]:
+                if e["name"] in LIKELIHOOD_RATIOS and e["value"] is None:
+                    e["value"] = 1.0
+                    return
+
+    def interval_at_zero(tables):
+        for t in tables:
+            for e in t["estimates"]:
+                if e["name"] in LIKELIHOOD_RATIOS and e["value"] == 0:
+                    e["lower"], e["upper"] = 0.0, 0.5
+                    return
+
+    def half_added(tables):
+        cells = {t["name"]: t for t in fixture["input"]["tables"]}["a zero false negative"]
+        a, b, c, d = (cells[k] + 0.5 for k in "abcd")
+        estimate(tables, "a zero false negative", "positive likelihood ratio")["value"] = (a / (a + c)) / (b / (b + d))
+
+    def ratios_deleted(tables):
+        for t in tables:
+            t["estimates"] = [e for e in t["estimates"] if e["name"] not in LIKELIHOOD_RATIOS]
+
+    def method_at_zero_cell(tables):
+        for t in tables:
+            for e in t["estimates"]:
+                if e["name"] in LIKELIHOOD_RATIOS and e["value"] in (None, 0):
+                    e["method"] = "WRONG"
+                    return
+
+    def measure_twice(tables):
+        t = tables[0]
+        t["estimates"].append(copy.deepcopy(t["estimates"][0]))
+
+    return {"a bound off by one part in a million": caught(finite_bound),
+            "the wrong method on a finite ratio": caught(wrong_method),
+            "the two ratios swapped": caught(swapped),
+            "a value where there is none": caught(value_where_none),
+            "an interval at a ratio of 0": caught(interval_at_zero),
+            "the half added to the cells": caught(half_added),
+            "the likelihood ratios deleted": caught(ratios_deleted),
+            "the wrong method at a zero cell": caught(method_at_zero_cell),
+            "a measure given twice": caught(measure_twice)}
+
+
+def run(fixture_path=FIXTURE):
+    fixture, digest = load_fixture(fixture_path)
+    cases, divergences = evaluate(fixture)
+    planted = probes(fixture)
     report = {"check": "70-diagnostic-accuracy", "fixture": {"id": fixture["fixtureId"], "sha256": digest, "application": fixture["application"],
                           "operation": fixture["operation"]},
-              "release": fixture["operation"]["release"], "agrees": not divergences, "cases": cases,
-              "divergences": divergences,
+              "release": fixture["operation"]["release"], "agrees": not divergences and all(planted.values()),
+              "cases": cases, "divergences": divergences, "probes": planted,
               "environment": {"python": platform.python_version(), "scipy": scipy.__version__, "statsmodels": statsmodels.__version__},
               "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "notEstablished": ["That the rows and columns were named the right way round: the practitioner's declaration.",
                                  "Whether the predictive values should be reported: it follows how people were enrolled, the practitioner's answer.",
                                  "A table with an empty group, which the two-by-two refuses before any measure is computed.",
+                                 "The likelihood ratios' intervals at 90% and 99%, which Fieldwork computes but this fixture "
+                                 "holds at 95% only.",
+                                 "A table read with the predictive values withheld (people not enrolled as they came): every "
+                                 "table in this fixture carries all six measures, and the check expects all six.",
                                  "Whether 100% to 100% is the right interval where every observation is in the numerator: it is a "
                                  "convention taken from the reference program, and what it gives up against Wilson's interval is "
                                  "measured here (conventionInsteadOfWilson), not judged."]}
@@ -192,5 +289,6 @@ def run(fixture_path=FIXTURE):
 if __name__ == "__main__":
     r = run()
     print("agrees:", r["agrees"])
+    print("planted errors caught:", r["probes"])
     for d in r["divergences"]:
         print(" ", d)
