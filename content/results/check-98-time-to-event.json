@@ -1,6 +1,6 @@
 {
  "check": "98-time-to-event",
- "ranAt": "2026-12-28T18:53:10.073525+00:00",
+ "ranAt": "2026-12-31T02:11:19.092611+00:00",
  "environment": {
   "runtime": "CPython 3.13.3 on Darwin arm64",
   "isPyodide": false,
@@ -10,14 +10,14 @@
  },
  "fixture": {
   "id": "time-to-event-001",
-  "sha256": "0bad7b281222fe9e242a8e3f14b888cd111e3a434629ab877fff1ca271b3f820",
+  "sha256": "becfc533416746f2a9df1409ea7411f01868eda70cf5e9aed048627b7192f787",
   "application": {
    "name": "Fieldwork",
-   "version": "0.237.0"
+   "version": "0.238.0"
   },
   "operation": {
    "widget": "urn:fieldwork:widget:time_to_event",
-   "release": "0.1.2",
+   "release": "0.2.0",
    "label": "Time to event: Kaplan–Meier, its interval and the log-rank test",
    "implementation": "src/time-to-event.ts#timeToEvent; kernel/src/survival.rs",
    "computation": {
@@ -29,7 +29,7 @@
      "kernel": "kernel/fieldwork-kernel.wasm",
      "libraries": []
     },
-    "sha256": "1bbf905e1b30dec5a32b43efda4f747c4987361e90c026c551339d659b1d7cc4"
+    "sha256": "f5f61030ddd31d03a30e3a66d3e199ba978821e224e4281af2c7f728779b1764"
    }
   }
  },
@@ -222,6 +222,419 @@
     "fieldwork": null,
     "lifelines": null
    }
+  },
+  {
+   "name": "H7N9 China: onset to death by province, followed to 11 August 2013",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group Jiangsu: counts": true,
+    "group Jiangsu: median": true,
+    "group Jiangsu: days, at risk, events, censored": true,
+    "group Jiangsu: survival": true,
+    "group Jiangsu: limits": true,
+    "group Jiangsu: risks": true,
+    "group Other: counts": true,
+    "group Other: median": true,
+    "group Other: days, at risk, events, censored": true,
+    "group Other: survival": true,
+    "group Other: limits": true,
+    "group Other: risks": true,
+    "group Shanghai: counts": true,
+    "group Shanghai: median": true,
+    "group Shanghai: days, at risk, events, censored": true,
+    "group Shanghai: survival": true,
+    "group Shanghai: limits": true,
+    "group Shanghai: risks": true,
+    "group Zhejiang: counts": true,
+    "group Zhejiang: median": true,
+    "group Zhejiang: days, at risk, events, censored": true,
+    "group Zhejiang: survival": true,
+    "group Zhejiang: limits": true,
+    "group Zhejiang: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 3.3306690738754696e-16,
+    "limit": 1.7763568394002505e-15
+   },
+   "medians": [
+    {
+     "group": "Jiangsu",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "Other",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "Shanghai",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "Zhejiang",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 14.847181510609811,
+     "degreesOfFreedom": 3,
+     "p": 0.0019520110679628238
+    },
+    "lifelines": {
+     "chiSquare": 14.847181510609811,
+     "degreesOfFreedom": 3,
+     "p": 0.0019520110679628207
+    }
+   }
+  },
+  {
+   "name": "H7N9 China: the same, cases with no reported outcome left out",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group Jiangsu: counts": true,
+    "group Jiangsu: median": true,
+    "group Jiangsu: days, at risk, events, censored": true,
+    "group Jiangsu: survival": true,
+    "group Jiangsu: limits": true,
+    "group Jiangsu: risks": true,
+    "group Other: counts": true,
+    "group Other: median": true,
+    "group Other: days, at risk, events, censored": true,
+    "group Other: survival": true,
+    "group Other: limits": true,
+    "group Other: risks": true,
+    "group Shanghai: counts": true,
+    "group Shanghai: median": true,
+    "group Shanghai: days, at risk, events, censored": true,
+    "group Shanghai: survival": true,
+    "group Shanghai: limits": true,
+    "group Shanghai: risks": true,
+    "group Zhejiang: counts": true,
+    "group Zhejiang: median": true,
+    "group Zhejiang: days, at risk, events, censored": true,
+    "group Zhejiang: survival": true,
+    "group Zhejiang: limits": true,
+    "group Zhejiang: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 3.3306690738754696e-16,
+    "limit": 5.551115123125783e-16
+   },
+   "medians": [
+    {
+     "group": "Jiangsu",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "Other",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "Shanghai",
+     "fieldwork": 67,
+     "atHalf": 67,
+     "lifelines": 67.0
+    },
+    {
+     "group": "Zhejiang",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 3.6941991892364126,
+     "degreesOfFreedom": 3,
+     "p": 0.2964347038240178
+    },
+    "lifelines": {
+     "chiSquare": 3.6941991892364148,
+     "degreesOfFreedom": 3,
+     "p": 0.2964347038240174
+    }
+   }
+  },
+  {
+   "name": "H7N9 China: onset to hospitalisation, no follow-up date",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group all: counts": true,
+    "group all: median": true,
+    "group all: days, at risk, events, censored": true,
+    "group all: survival": true,
+    "group all: limits": true,
+    "group all: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.1102230246251565e-16,
+    "limit": 1.1102230246251565e-16
+   },
+   "medians": [
+    {
+     "group": "all",
+     "fieldwork": 4,
+     "atHalf": 4,
+     "lifelines": 4.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": null,
+    "lifelines": null
+   }
+  },
+  {
+   "name": "Sierra Leone measles: specimen to result by year collected",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group 2019: counts": true,
+    "group 2019: median": true,
+    "group 2019: days, at risk, events, censored": true,
+    "group 2019: survival": true,
+    "group 2019: limits": true,
+    "group 2019: risks": true,
+    "group 2020: counts": true,
+    "group 2020: median": true,
+    "group 2020: days, at risk, events, censored": true,
+    "group 2020: survival": true,
+    "group 2020: limits": true,
+    "group 2020: risks": true,
+    "group 2021: counts": true,
+    "group 2021: median": true,
+    "group 2021: days, at risk, events, censored": true,
+    "group 2021: survival": true,
+    "group 2021: limits": true,
+    "group 2021: risks": true,
+    "group 2022: counts": true,
+    "group 2022: median": true,
+    "group 2022: days, at risk, events, censored": true,
+    "group 2022: survival": true,
+    "group 2022: limits": true,
+    "group 2022: risks": true,
+    "group 2023: counts": true,
+    "group 2023: median": true,
+    "group 2023: days, at risk, events, censored": true,
+    "group 2023: survival": true,
+    "group 2023: limits": true,
+    "group 2023: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 3.3306690738754696e-16,
+    "limit": 4.440892098500626e-16
+   },
+   "medians": [
+    {
+     "group": "2019",
+     "fieldwork": 21,
+     "atHalf": 21,
+     "lifelines": 21.0
+    },
+    {
+     "group": "2020",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    },
+    {
+     "group": "2021",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    },
+    {
+     "group": "2022",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    },
+    {
+     "group": "2023",
+     "fieldwork": 28,
+     "atHalf": 28,
+     "lifelines": 28.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 16.74227801512839,
+     "degreesOfFreedom": 4,
+     "p": 0.0021689667872410983
+    },
+    "lifelines": {
+     "chiSquare": 16.742278015128395,
+     "degreesOfFreedom": 4,
+     "p": 0.0021689667872410966
+    }
+   }
+  },
+  {
+   "name": "TB meningitis Vietnam: days followed, deaths by HIV",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group no: counts": true,
+    "group no: median": true,
+    "group no: days, at risk, events, censored": true,
+    "group no: survival": true,
+    "group no: limits": true,
+    "group no: risks": true,
+    "group yes: counts": true,
+    "group yes: median": true,
+    "group yes: days, at risk, events, censored": true,
+    "group yes: survival": true,
+    "group yes: limits": true,
+    "group yes: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.4432899320127035e-15,
+    "limit": 1.4432899320127035e-15
+   },
+   "medians": [
+    {
+     "group": "no",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "yes",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 5.935488619317621,
+     "degreesOfFreedom": 1,
+     "p": 0.01483895404233241
+    },
+    "lifelines": {
+     "chiSquare": 5.935488619317642,
+     "degreesOfFreedom": 1,
+     "p": 0.014838954042332342
+    }
+   }
+  },
+  {
+   "name": "TB meningitis Vietnam: days followed, deaths by grade",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group 1: counts": true,
+    "group 1: median": true,
+    "group 1: days, at risk, events, censored": true,
+    "group 1: survival": true,
+    "group 1: limits": true,
+    "group 1: risks": true,
+    "group 2: counts": true,
+    "group 2: median": true,
+    "group 2: days, at risk, events, censored": true,
+    "group 2: survival": true,
+    "group 2: limits": true,
+    "group 2: risks": true,
+    "group 3: counts": true,
+    "group 3: median": true,
+    "group 3: days, at risk, events, censored": true,
+    "group 3: survival": true,
+    "group 3: limits": true,
+    "group 3: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 6.661338147750939e-16,
+    "limit": 2.886579864025407e-15
+   },
+   "medians": [
+    {
+     "group": "1",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "2",
+     "fieldwork": null,
+     "atHalf": null,
+     "lifelines": null
+    },
+    {
+     "group": "3",
+     "fieldwork": 41,
+     "atHalf": 41,
+     "lifelines": 41.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": {
+     "chiSquare": 107.31910854895821,
+     "degreesOfFreedom": 2,
+     "p": 4.9653707001464804e-24
+    },
+    "lifelines": {
+     "chiSquare": 107.31910854895852,
+     "degreesOfFreedom": 2,
+     "p": 4.965370700145692e-24
+    }
+   }
+  },
+  {
+   "name": "made-up: days followed, day 0, ties and every reason days are left out",
+   "agrees": true,
+   "checks": {
+    "leftOut": true,
+    "groups": true,
+    "group all: counts": true,
+    "group all: median": true,
+    "group all: days, at risk, events, censored": true,
+    "group all: survival": true,
+    "group all: limits": true,
+    "group all: risks": true,
+    "log-rank": true
+   },
+   "largestDifference": {
+    "survival": 1.6653345369377348e-16,
+    "limit": 1.1102230246251565e-16
+   },
+   "medians": [
+    {
+     "group": "all",
+     "fieldwork": 7,
+     "atHalf": 7,
+     "lifelines": 7.0
+    }
+   ],
+   "logRank": {
+    "fieldwork": null,
+    "lifelines": null
+   }
   }
  ],
  "probes": {
@@ -229,13 +642,15 @@
   "plain Greenwood interval": true,
   "log-rank on k degrees of freedom": true,
   "a reason miscounted": true,
-  "median one day later": true
+  "median one day later": true,
+  "a fractional day timed": true
  },
  "agrees": true,
  "notEstablished": [
   "That censoring is uninformative, which both implementations assume: a case still in hospital at the cut is not a random survivor.",
   "Late entry (left truncation), competing risks and weighted subjects: neither side is given them.",
-  "Large cohorts: the largest case is 127 subjects; the log-rank variance matrix for many groups is not tested.",
+  "Large cohorts: the largest case times 746 subjects in five groups; the log-rank variance matrix for many groups is not tested.",
+  "How a date is read from its declared form, and the rules that make a group or an event: the fixture gives the records as Time to event receives them (date-forms-001 checks the dates).",
   "The subjects are timed here from the declared rules, written again; a rule both sides share and both get wrong would agree.",
   "Pyodide: this run is CPython unless the result says otherwise; lifelines is not in the browser kernel."
  ]
