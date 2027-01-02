@@ -1,0 +1,112 @@
+{
+ "check": "104-tariff",
+ "ranAt": "2027-01-02T06:39:50.661844+00:00",
+ "environment": {
+  "runtime": "CPython 3.11.15 on Darwin arm64",
+  "isPyodide": false,
+  "numpy": "2.4.3"
+ },
+ "fixture": {
+  "id": "tariff-001",
+  "sha256": "bd5a574603377f03da9b3e3f3c2ed0a8be0e866e0b40d7a608569690549b1651",
+  "application": {
+   "name": "Fieldwork",
+   "version": "0.238.0"
+  },
+  "operation": {
+   "widget": "urn:fieldwork:widget:assign_cause_of_death",
+   "release": "0.1.0",
+   "label": "Assign causes of death: the Tariff method",
+   "implementation": "src/cause-of-death.ts#assignCausesOfDeath; kernel/src/tariff.rs",
+   "computation": {
+    "files": [
+     "kernel/src/tariff.rs",
+     "src/cause-of-death.ts"
+    ],
+    "reaches": {
+     "kernel": "kernel/fieldwork-kernel.wasm",
+     "libraries": []
+    },
+    "sha256": "ee6974cecd7fbc14ca943d963493683b03e8e873c7206518323d3df946546224"
+   }
+  }
+ },
+ "criterion": {
+  "learnt": "the causes, the deaths learnt from and the count per cause equal exactly",
+  "figures": "every kept tariff, each death's score and rank, each contributing sign's tariff and the accuracy figures within 1e-09; each death's cause, its contributing signs in order, and the counts equal exactly"
+ },
+ "cases": [
+  {
+   "name": "six causes over thirty signs, the defaults with 200 resamples",
+   "causes": 6,
+   "deaths": 125,
+   "assigned": 102,
+   "undetermined": 23,
+   "zeroTariffs": 135,
+   "tariffs": 180,
+   "right": 81,
+   "meanCcc": 0.61,
+   "csmfAccuracy": 0.8982259570494865,
+   "agrees": true
+  },
+  {
+   "name": "the same, no significance test, unrounded, ten signs kept, other cut-offs",
+   "causes": 6,
+   "deaths": 125,
+   "assigned": 119,
+   "undetermined": 6,
+   "zeroTariffs": 120,
+   "tariffs": 180,
+   "right": 93,
+   "meanCcc": 0.73,
+   "csmfAccuracy": 0.9011604641856742,
+   "agrees": true
+  },
+  {
+   "name": "the same with a count of words, a number of 1 or more also endorsing, and yes in any case",
+   "causes": 6,
+   "deaths": 125,
+   "assigned": 100,
+   "undetermined": 25,
+   "zeroTariffs": 142,
+   "tariffs": 186,
+   "right": 80,
+   "meanCcc": 0.6000000000000001,
+   "csmfAccuracy": 0.9166666666666666,
+   "agrees": true
+  },
+  {
+   "name": "three clear causes by hand, a cause of one death, a death endorsing nothing",
+   "causes": 4,
+   "deaths": 4,
+   "assigned": 2,
+   "undetermined": 2,
+   "zeroTariffs": 7,
+   "tariffs": 16,
+   "right": 2,
+   "meanCcc": 0.33333333333333337,
+   "csmfAccuracy": 0.33333333333333337,
+   "agrees": true
+  }
+ ],
+ "divergences": [],
+ "probes": {
+  "tariff off by half": true,
+  "tariff left by the test": true,
+  "another cause": true,
+  "undetermined given one": true,
+  "rank off": true,
+  "contributing swapped": true,
+  "mean ccc off": true,
+  "csmf with undetermined": true,
+  "right miscounted": true
+ },
+ "notEstablished": [
+  "That the causes assigned are right: only the known causes speak to that, and the figures here are on deaths written for the check.",
+  "That the Tariff method is the one to use, or its cut-offs the ones to choose: the practitioner's judgement, with SmartVA-Analyze's defaults as the start.",
+  "A misreading of Serina et al. (2015) that both sides share, since both follow the same declaration.",
+  "The significance test beyond this generator: both sides draw the same resamples by declaration, and another valid draw would set different tariffs near the boundary to 0.",
+  "The PHMRC adult file, whose non-commercial terms keep it out of this lab."
+ ],
+ "agrees": true
+}
